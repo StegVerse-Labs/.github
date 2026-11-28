@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "kv-assistant-receipts-and-followup-001",
  "task_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
- "observed_registry_generation": 326,
+ "observed_registry_generation": 331,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,

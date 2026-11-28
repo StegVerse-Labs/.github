@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "freedom-books-sandbox-review-gate-a-001",
  "task_id": "FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001",
- "observed_registry_generation": 326,
+ "observed_registry_generation": 348,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3467",
  "allocation_request_ref": null,
@@ -89,7 +89,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Run the eight-area independent review of sandbox item SANDBOX-FREEDOM-BOOKS-REVIEW-01 (FREE-DOM / FREE-DOM_Books protected package, repo goal FDB-CANON-001), admitted at INGRESS_ACCEPTED on 2026-11-27 under ECOSYSTEM_KV_AND_SANDBOX_COMPOSITE_V1. Eligibility: StegVerse AI and ChatGPT jointly, per Item 4 of QUEUE__WORK__FREEDOM_SANDBOX_REVIEW_INGRESS__01; survivor_protection may be seated to another lane by the addressees but must be filed by a reviewer other than the package submitter (the Claude coordinator). Discharge: one filed disposition per area (research, series_architecture, character_continuity, author_voice, narrative_integrity, survivor_protection, automation, production) in the Ecosystem KV coordination folder, ALLOW or six-field NON-ALLOW, plus a paired notice; survivor_protection must read waived=false and gate_status=PASS or the item fails closed; production may at most reach READY_FOR_AUTHOR_REVIEW and authorizes_public_release stays false (publication is the author's act alone). Reviewer access is grade-grant read of the escrow custody (Drive folder FDB-CANON-001__PROTECTED_ESCROW, owner-only ACL); custody never moves for grading; a reviewer who cannot obtain the grade-grant read files that exact predicate as the area NON-ALLOW rather than reviewing public surfaces (the manuscripts are no longer public). The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__FREEDOM_BOOKS_SANDBOX_REVIEW_GATE_A__01, Drive 1ToIDul87y1QblW2gY9R-7Q8mJhm0_s2m, MD5 2fa737eafbc9e77663d6a236258ce7ec). First claim owns an area.",
    "targets": {

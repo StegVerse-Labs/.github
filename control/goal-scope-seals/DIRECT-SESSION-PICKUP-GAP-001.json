@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "DIRECT-SESSION-PICKUP-GAP-001",
+  "scope": {
+    "goal": "Close the direct-session pickup gap: work performed by any lane, in any session the principal opens directly, is picked up and logged by the ecosystem, so no lane is ever unaware of work another lane performed. The operative text (repairs R1-R4 and the exact failed predicates, including AUTOMATIC_WAKE_NOT_ESTABLISHED and the coordinator's own disabled monitor) is the queue item in the Ecosystem KV (QUEUE__WORK__DIRECT_SESSION_PICKUP_GAP__01, Drive 1niyvuxdxxzPbB4T-6SqGQQaawV23uw7x). Failure filing: redress by any capable lane; first claim owns each repair item. The withdrawn pickup/logging assurance may be re-given only when the repairs land on evidence.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "pickup-gap-monitor-state",
+        "pickup-gap-filing-term",
+        "pickup-gap-reconciliation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PICKUP_GAP_MONITOR_STATE_FILED_PER_LANE",
+      "PICKUP_GAP_FILING_TERM_IN_HANDOFFS",
+      "PICKUP_GAP_RECONCILIATION_READBACK"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "DIRECT_SESSION_PICKUP_GAP_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:4118532f1a2cfdb271b28077ff25ebb48bb21542027194a4138b5fbc1d95efe4",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

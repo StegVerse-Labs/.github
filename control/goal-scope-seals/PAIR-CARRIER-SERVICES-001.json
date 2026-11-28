@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "PAIR-CARRIER-SERVICES-001",
+  "scope": {
+    "goal": "Provide a better service, become the standard, expand. Build and list four carrier services the machine economy already selects -- metered inference (API-lane form, SKAP-custodied keys), search and retrieval, chain verdicts and transaction explanation over the ecosystem's own chains, and a machine mailbox on the Receipt Mailer custody pattern -- each provided through the 8374 governed crossing so every paid call issues the matched dual receipt pair as part of its normal response; then make the pair the standard (the W6 listing standard, the published pair format, buyers' plumbing and acceptance written against it) and expand (the same carriers on 4LPH4, the next in-reach categories, the governed packet as a standing offer). The fifth selected category -- stablecoin-to-card conversion -- is out of scope as regulated money transmission. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__PAIR_CARRIER_SERVICES__02, Drive 1FyRoy5hw7ZiuVKsZ-_iTyPYneroMss6-, MD5 7dd9543fdd1e9135efb533a0099ac2a5). Work items: C-1 inference carrier, C-2 search carrier, C-3 verdict carrier, C-4 mailbox carrier, C-5 listing and standard placement, C-6 expansion (claimable once any of C-1..C-4 discharges). Discharge per item is a settled paid call from a payer who is not the operator and not the principal -- a stranger buyer -- with the pair issued at the crossing and verifiable against the public chain anchors, and the listing state read back from its discovery surface; a build without a stranger's paid call is preparation, not discharge. Failure filing: six-field non-ALLOW; first claim owns each item.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "inference-carrier",
+        "search-carrier",
+        "verdict-carrier",
+        "mailbox-carrier",
+        "listing-standard",
+        "pair-carrier-expansion"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PAIR_CARRIER_STRANGER_PAID_CALL_RECEIPTED",
+      "PAIR_CARRIER_PAIR_VERIFIABLE_AT_ANCHORS",
+      "PAIR_CARRIER_LISTING_STATE_READ",
+      "PAIR_CARRIER_STANDARD_ADOPTION_EVIDENCE"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "PAIR_CARRIER_SERVICES_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:4b3d3ea19b1527b69d1da0b7618e2b64ee0e35e04d0351a63d8ca0ce5a845547",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

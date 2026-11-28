@@ -1,0 +1,30 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SETTLEMENT-PATHS-COMMISSION-001",
+  "scope": {
+    "goal": "Develop settlement paths for a set of complaint matters whose operative records stand in the Ecosystem KV coordination folder (COMMISSION__SETTLEMENT_PATHS__ALL_COMPLAINTS__01, Drive 1nlnNyj1ckbKeP3pdOKwtLCa6eY5n82IX). That filing is not anyone-reader; this registration names no counterparty and no matter. Per matter: the demand posture the record supports, the sequence of steps in order, the leverage each step carries including every deadline the counterparty has missed or is running against, the escalation ladder if a step fails, what a court filing looks like at the end of the path, and the earliest date each step can be taken. Discharge per matter: a path memorandum filed to the Ecosystem KV, or a six-field non-ALLOW naming the exact missing evidence. Analysis and drafting only - no lane sends, files, or contacts any counterparty; every outward act remains the principal's. Matters may be claimed separately; first claim owns a matter.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "settlement-paths-analysis"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SETTLEMENT_PATH_MEMO_FILED_PER_MATTER_OR_NONALLOW"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "SETTLEMENT_PATHS_COMMISSION_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:0c6fd4724b4c66306b832910dd233e8a8359e2618d701549d603f7e8f02a7f38",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

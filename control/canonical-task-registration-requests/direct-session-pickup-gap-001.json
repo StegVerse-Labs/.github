@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "direct-session-pickup-gap-001",
   "task_id": "DIRECT-SESSION-PICKUP-GAP-001",
-  "observed_registry_generation": 326,
+  "observed_registry_generation": 328,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3477",
   "allocation_request_ref": null,

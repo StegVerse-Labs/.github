@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+  "scope": {
+    "goal": "Suite-generation automation and failed-Actions conversion. Item A (automate suite generation from the suites page; working link from the 0R10N15 page) was discharged 2026-11-25 by Gemini (suite-gen automation GEN 01, cleanroom-proven, filed to the Ecosystem KV). Item B stands open as a standing conversion: GitHub failed Actions are work, not errors - census first in StegVerse-Labs/Site (the BUILD-Q-51 lineage: eight pre-existing failures recorded 2026-11-19, five of them Python 3.9 legs; current state to be established by the census, not assumed), then every other ecosystem repo with failing runs. Each failure becomes a claimable work item naming repo, workflow, run, failing job/step, and the exact failed predicate from the run log; a failure's cure is a new commit/generation on its own surface; a lane that cannot cure one files the six-field non-ALLOW for that failure only. Any capable lane; first claim owns each failure item. Operative text: Ecosystem KV QUEUE__WORK__SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS__01.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site",
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "failed-actions-census",
+        "failed-actions-conversion"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "FAILED_ACTIONS_CENSUS_FILED",
+      "FAILED_ACTION_ITEMS_CLAIMABLE_PER_FAILURE"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:0ce8d80a8145f6a8bc902ee378ebe0ea2f5beb43190706a8c5da18de0b686d95",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

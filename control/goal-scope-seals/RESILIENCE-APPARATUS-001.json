@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "RESILIENCE-APPARATUS-001",
+  "scope": {
+    "goal": "Resilience apparatus - every weak part gets a healer. SWEEP: inventory every live part (fleet services, public surfaces, chains, tunnels, new builds as they land) and grade each HEALED (watchdog plus verified heal on record), RESTARTABLE (in the fleet-restore manifest, no watchdog), or EXPOSED (neither); the sweep is filed as a table to the Ecosystem KV and an ungraded part is a sweep failure, not an omission. BUILD: for every EXPOSED or RESTARTABLE part, build the apparatus in the proven pattern - a watchdog that restarts or reconnects on failure and verifies the heal (health plus replay MATCH plus anchor unchanged), or a fleet-restore entry proven by drill. Any capable lane; the coordinator runs the same sweep on its own surfaces in parallel; none of this needs the principal. Operative text: Ecosystem KV QUEUE__WORK__RESILIENCE_APPARATUS__01 (Drive 1qMtFGxN3AzpuDBVRQZSElOvBQL1C0prY).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "resilience-sweep",
+        "resilience-watchdogs",
+        "resilience-fleet-restore"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "RESILIENCE_SWEEP_TABLE_FILED",
+      "RESILIENCE_EXPOSED_PARTS_HEALED_OR_NONALLOW"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "RESILIENCE_APPARATUS_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:b2126579856341dc4b5cd72aa66aef502fe636e0063f5d46e07d22479581f9e3",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

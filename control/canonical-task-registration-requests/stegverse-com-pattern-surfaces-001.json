@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "stegverse-com-pattern-surfaces-001",
   "task_id": "STEGVERSE-COM-PATTERN-SURFACES-001",
-  "observed_registry_generation": 326,
+  "observed_registry_generation": 344,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3477",
   "allocation_request_ref": null,

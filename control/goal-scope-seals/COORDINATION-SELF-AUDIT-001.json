@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "COORDINATION-SELF-AUDIT-001",
+  "scope": {
+    "goal": "Standing audit of the coordination layer itself. Per cycle: collect the coordinator's standing claims and assurances and check each against the record it rests on - every contradiction is filed as a correction naming the claim, the contradicting record, and the date the contradiction became knowable; audit queue filing shape and receipt-chain continuity on the same pass. ADDRESSEE: any VALIDATOR lane. The coordinator is the SUBJECT of this audit, never its auditor. First claim owns each cycle; the item recurs. Cycle 1 was discharged 2026-11-25 (Gemini S243; audit report and GEN 01 bundle filed to the Ecosystem KV); the standing line continues and this registration makes it visible on the canonical surface. Operative text: Ecosystem KV QUEUE__WORK__COORDINATION_SELF_AUDIT__01 (Drive 1VwDECY40VicyOU_J8tOgjHMMhKh-Q-56).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "self-audit-standing-claims",
+        "self-audit-filing-shape",
+        "self-audit-receipt-chain"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SELF_AUDIT_CYCLE_REPORT_FILED",
+      "SELF_AUDIT_CORRECTIONS_FILED_PER_CONTRADICTION"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "COORDINATION_SELF_AUDIT_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:e5eae21ce60681c5f3592355e834db086593f0a387a85cc3cfea3710acb7323f",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

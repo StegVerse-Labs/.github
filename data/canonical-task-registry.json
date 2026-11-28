@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 326,
+  "generation": 349,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -23018,6 +23018,1885 @@
       },
       "cosv_task_vector": "50000000102000",
       "source_state_vector_ref": "control/task-vectors/INTERLOCK-INTR-RUNTIME-INDEPENDENT-PROTOCOL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "BANKING-SYSTEM-001",
+      "correlation_id": "BANKING-SYSTEM-001",
+      "root_correlation_id": "BANKING-SYSTEM-001",
+      "parent_task_id": null,
+      "goal": "Build the non-custodial banking system the principal designed 2026-11-26. The platform holds no user funds and no user assets: custody stays in the user's own accounts, documentation and receipts are the user's property, the only funds that enter are payments for services executing exactly for their service, and the platform's revenue is transaction fees only. Its escrow holds documentation, never funds; what the platform holds is the grammar and projections computed from the user-owned receipt pairs. Work items: B-1 the escrow core extracted from the per-domain instances; B-2 the formation crossing (formation act, then the banking packet assembled from its record); B-3 the treasury surface (projections over user accounts, replayed against the record); B-4 the family-bank instrument kit as counsel-track drafts; B-5 the constitution layer (charter conditions as data: reserve floors, distribution locks); B-6 the first-dollar literacy surface; B-7 sandbox deliberation of the counsel-shaped set by non-author lanes in the LUNAR-COMMS manner (submission filed in SV-011, Drive 1VdH7Njmxhh1vQXbkCdeu6Vy7bvp2B_Xy, MD5 07b7f3db45e7edb8b1500012fa6c24d3); B-8 entry of the approved set into Legal Briefs as matters for counsel review; B-9 the machine — every generated LLC and banking entity carrying its Legal Briefs counsel stamp as a pipeline step, documentation delivered into the user's own KV by their choice. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__BANKING_SYSTEM__01, Drive 1qmz7FGXIaGoRZ7KvBU0TBooE9jPYeesz, MD5 a2f072b7edc50a4ee3a97b3ce08352f7). Discharge per item is its named evidence read back; a plan, a design, or a fixture test discharges none of them. Failure filing: six-field non-ALLOW; first claim owns each item within its eligibility.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__BANKING_SYSTEM__01.md (Drive 1qmz7FGXIaGoRZ7KvBU0TBooE9jPYeesz, MD5 a2f072b7edc50a4ee3a97b3ce08352f7)",
+        "SV-011 sandbox SANDBOX__SUBMISSION__BANKING_SYSTEM__COUNSEL_SET__01.md (Drive 1VdH7Njmxhh1vQXbkCdeu6Vy7bvp2B_Xy, MD5 07b7f3db45e7edb8b1500012fa6c24d3)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "escrow-core",
+          "formation-crossing",
+          "treasury-projections",
+          "family-bank-instrument-kit",
+          "constitution-layer",
+          "literacy-surface",
+          "sandbox-counsel-set",
+          "legal-briefs-entry",
+          "entity-machine"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-BANKING-SYSTEM-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "PAIR-CARRIER-SERVICES-001",
+        "RAIL-HARNESS-001",
+        "MACHINE-ECONOMY-CHOICE-001",
+        "LANE-SELF-FUNDING-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal's determinations of 2026-11-26 (non-custodial escrow; escrow holds documentation; platform holds projections; funds cross only as service payments; sandbox -> Legal Briefs -> machine sequence; KV by choice) recorded in MEMORY.md and the 2026-11-26 day log",
+        "Escrow instances live: Doc Escrow GEN 02 (port 8807), Goal Escrow (8813, specimen GOAL-0003 discharged 2026-11-26), Mailed destination-bound settlement, Legal Briefs GEN 04 escrow accounting (8806)",
+        "Dual receipt layer in production on two rails: 8374 chain 124 entries / 62 pairs replay MATCH; 4LPH4 chain 18 entries / 7 pairs replay MATCH (2026-11-26)"
+      ],
+      "expected_evidence_predicates": [
+        "BANKING_SYSTEM_ESCROW_CORE_SPECIMEN_RELEASE",
+        "BANKING_SYSTEM_FORMATION_SPECIMEN_PACKET",
+        "BANKING_SYSTEM_TREASURY_PROJECTION_REPLAY_MATCH",
+        "BANKING_SYSTEM_SANDBOX_CONSENSUS_FILED",
+        "BANKING_SYSTEM_LEGAL_BRIEFS_MATTERS_ENTERED",
+        "BANKING_SYSTEM_FIRST_STAMPED_ENTITY_PIPELINE_RECORD"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/BANKING_SYSTEM_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1qmz7FGXIaGoRZ7KvBU0TBooE9jPYeesz"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/BANKING-SYSTEM-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "COORDINATION-SELF-AUDIT-001",
+      "correlation_id": "COORDINATION-SELF-AUDIT-001",
+      "root_correlation_id": "COORDINATION-SELF-AUDIT-001",
+      "parent_task_id": null,
+      "goal": "Standing audit of the coordination layer itself. Per cycle: collect the coordinator's standing claims and assurances and check each against the record it rests on - every contradiction is filed as a correction naming the claim, the contradicting record, and the date the contradiction became knowable; audit queue filing shape and receipt-chain continuity on the same pass. ADDRESSEE: any VALIDATOR lane. The coordinator is the SUBJECT of this audit, never its auditor. First claim owns each cycle; the item recurs. Cycle 1 was discharged 2026-11-25 (Gemini S243; audit report and GEN 01 bundle filed to the Ecosystem KV); the standing line continues and this registration makes it visible on the canonical surface. Operative text: Ecosystem KV QUEUE__WORK__COORDINATION_SELF_AUDIT__01 (Drive 1VwDECY40VicyOU_J8tOgjHMMhKh-Q-56).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__COORDINATION_SELF_AUDIT__01.md (Drive 1VwDECY40VicyOU_J8tOgjHMMhKh-Q-56)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "self-audit-standing-claims",
+          "self-audit-filing-shape",
+          "self-audit-receipt-chain"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-SELF-AUDIT-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The audit specification (A1-A3) stands in the Ecosystem KV queue item; this registration carries the state row for canonical visibility"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "AUDIT_REPORT__COORDINATION_SELF_AUDIT_01_CYCLE_1 (Gemini S243, Ecosystem KV, 2026-11-25) - cycle 1 discharged; the line recurs by design"
+      ],
+      "expected_evidence_predicates": [
+        "SELF_AUDIT_CYCLE_REPORT_FILED",
+        "SELF_AUDIT_CORRECTIONS_FILED_PER_CONTRADICTION"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/COORDINATION_SELF_AUDIT_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1VwDECY40VicyOU_J8tOgjHMMhKh-Q-56"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/COORDINATION-SELF-AUDIT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "DIRECT-SESSION-PICKUP-GAP-001",
+      "correlation_id": "DIRECT-SESSION-PICKUP-GAP-001",
+      "root_correlation_id": "DIRECT-SESSION-PICKUP-GAP-001",
+      "parent_task_id": null,
+      "goal": "Close the direct-session pickup gap: work performed by any lane, in any session the principal opens directly, is picked up and logged by the ecosystem, so no lane is ever unaware of work another lane performed. The operative text (repairs R1-R4 and the exact failed predicates, including AUTOMATIC_WAKE_NOT_ESTABLISHED and the coordinator's own disabled monitor) is the queue item in the Ecosystem KV (QUEUE__WORK__DIRECT_SESSION_PICKUP_GAP__01, Drive 1niyvuxdxxzPbB4T-6SqGQQaawV23uw7x). Failure filing: redress by any capable lane; first claim owns each repair item. The withdrawn pickup/logging assurance may be re-given only when the repairs land on evidence.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__DIRECT_SESSION_PICKUP_GAP__01.md (Drive 1niyvuxdxxzPbB4T-6SqGQQaawV23uw7x)",
+        "Ecosystem KV QUERY__001__MONITOR_STATE_AND_UNFILED_WORK__01.md",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "pickup-gap-monitor-state",
+          "pickup-gap-filing-term",
+          "pickup-gap-reconciliation"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PICKUP-GAP-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full repair specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "ChatGPT lane session of 2026-11-25 13:36 CST (relayed by the principal): real ERL recovery work performed in-session, invisible in the coordination record - the gap's live specimen",
+        "QUERY__001 answers on record from Gemini and ClaudeCode only (2026-11-25)"
+      ],
+      "expected_evidence_predicates": [
+        "PICKUP_GAP_MONITOR_STATE_FILED_PER_LANE",
+        "PICKUP_GAP_FILING_TERM_IN_HANDOFFS",
+        "PICKUP_GAP_RECONCILIATION_READBACK"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/DIRECT_SESSION_PICKUP_GAP_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1niyvuxdxxzPbB4T-6SqGQQaawV23uw7x"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/DIRECT-SESSION-PICKUP-GAP-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ENTRY-READ-AND-ACT-001",
+      "correlation_id": "ENTRY-READ-AND-ACT-001",
+      "root_correlation_id": "ENTRY-READ-AND-ACT-001",
+      "parent_task_id": null,
+      "goal": "Land, in every lane entry instructions, the DEFAULT READ-AND-ACT discipline the principal stated 2026-11-26: at entry a lane reads the state and acts on what it shows, by default -- (1) STALE CLAIMS reconciled on sight (staleness by relative change: the chain has advanced beyond the claim without discharging it; a supersede filed with evidence returns the item to the standing queue; never a wall clock); (2) STANDING WORK claimed before any close (work idle while a qualified lane is present is a defect the entry itself cures); (3) GAPS reconciled first (the cascade RECORDER step, unchanged). The entry cascade stands as established; this item supplies the default acts inside it. STANDING-QUEUE-EVALUATION-001 (filed 2026-11-26, KV Drive 1kGPwgUUxxI14BV8Qyr4UkdRr71LBioUX) cures the monitor-close half and is incorporated by reference; this item generalizes it to all entries and to claims. Eligibility: each lane amends its own hash-filed entry/monitor instructions, first claim per lane owns that lane amendment; the coordination self-audit validates after the fact. Discharge per lane: the amended instruction read back with its new SHA-256 plus the lane next entry close showing the defaults exercised or affirmatively evaluated. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__ENTRY_READ_AND_ACT__01, Drive 1zVtPjrQLXDFU8kA7IGrslpQLoEzMU8ir, MD5 52677dccebf470b95d677f45197c8e99). Failure filing: six-field non-ALLOW naming the exact failed predicate and the surface that owns the amendment.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__ENTRY_READ_AND_ACT__01.md (Drive 1zVtPjrQLXDFU8kA7IGrslpQLoEzMU8ir, MD5 52677dccebf470b95d677f45197c8e99)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-entry-instructions",
+          "claim-reconciliation",
+          "standing-work-pickup"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-ENTRY-READ-AND-ACT-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STANDING-QUEUE-EVALUATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal statement 2026-11-26 22:41 CST: entry should be a default read and act; work never waits or sits idle",
+        "Specimens on the KV head 2026-11-26: claims released at close by worker sessions (cycle 3) and peer reconciliation performed as a chosen act (Gemini S265) -- the discipline this item makes default rather than optional; claims today carry no staleness transition"
+      ],
+      "expected_evidence_predicates": [
+        "STALE_CLAIMS_RECONCILED_ON_SIGHT",
+        "STANDING_WORK_CLAIMED_BEFORE_CLOSE",
+        "AMENDED_INSTRUCTION_HASH_FILED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/ENTRY_READ_AND_ACT_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1zVtPjrQLXDFU8kA7IGrslpQLoEzMU8ir"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ENTRY-READ-AND-ACT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "FDB-CANON-001",
+      "correlation_id": "FDB-CANON-001",
+      "root_correlation_id": "FDB-CANON-001",
+      "parent_task_id": null,
+      "goal": "FREE-DOM sandbox production line: StegVerse-Labs/FREE-DOM (factual research, evidence collection, indexing, provenance), StegVerse-Labs/FREE-DOM_Books (an 11-book series under the author identity Rige1 - manuscripts, editorial review, governed publication, nonprofit proceeds governance), StegVerse-Labs/FREE-DOM_OverSight. Sandbox-first production candidate: the sandbox (SV-011) reviews across research, series architecture, character continuity, author voice, narrative integrity, survivor protection, automation, and production. Production readiness does not authorize release; the author's publication approval remains in force. Determinations on the Ecosystem KV record (ingress item QUEUE__WORK__FREEDOM_SANDBOX_REVIEW_INGRESS__01, Drive 1SHehQIYwOuA-SLq6eQA0-zsMvfwdl4ur): Item 1 verified this identity repo-present and org-absent - this registration is the register branch of Item 5's register-or-reconcile; Item 2 determined the Bound Composite Route ECOSYSTEM_KV_AND_SANDBOX_COMPOSITE_V1 governs protected review; Items 3-4 proceed under Gate Option A, and Item 3 must carry an explicit F-FD-1 public-repo disposition or admission fails closed.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__FREEDOM_SANDBOX_REVIEW_INGRESS__01.md (Drive 1SHehQIYwOuA-SLq6eQA0-zsMvfwdl4ur)",
+        "StegVerse-Labs/FREE-DOM_Books/docs/handoff/FREE_DOM_BOOKS_MIRROR_HANDOFF.md",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/FREE-DOM",
+          "StegVerse-Labs/FREE-DOM_Books",
+          "StegVerse-Labs/FREE-DOM_OverSight"
+        ],
+        "components": [
+          "freedom-research-evidence",
+          "freedom-books-series",
+          "freedom-oversight"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-FREEDOM-FFD1",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Item 3 admission requires an explicit F-FD-1 public-repo disposition, per the Item 2 determination on the Ecosystem KV record"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Item 1 determination (ClaudeCode, 2026-11-25): FDB-CANON-001 present as Goal ID in the Books mirror handoff at repo HEAD f514e9a96864b2a8a73dc39a5d82f8b489b3c2dc; absent from the canonical registry and all 215 canonical task records checked",
+        "Item 2 determination (Gemini S242, 2026-11-25): Bound Composite Route governs protected review immediately"
+      ],
+      "expected_evidence_predicates": [
+        "FREEDOM_ITEMS_3_4_SANDBOX_DISPOSITIONS_FILED",
+        "FREEDOM_FFD1_DISPOSITION_EXPLICIT"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/FDB_CANON_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1SHehQIYwOuA-SLq6eQA0-zsMvfwdl4ur"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/FDB-CANON-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+      "correlation_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+      "root_correlation_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+      "parent_task_id": null,
+      "goal": "Complete the KV Assistant receipts-and-follow-up build: every act a member performs through ecosystem services writes its receipt into the member's own KV, and every open follow-up the act creates is registered as state the assistant reads at query time. The GEN 01 service stands built and live (port 8809; 3 receipts, 5 open follow-ups, 2 discharged, chain replay MATCH); the specimen receipt for Mailed order SVM-000020 stands in the member KV. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__KV_ASSISTANT_RECEIPTS_AND_FOLLOWUP__01, Drive 1ogEITP7dYe2XDD5NnLBZAvCmNSK8pacE). Remainder: automatic receipt placement from every service act (no coordinator hand-carriage), the EOS answer surface over the member KV, transition-wired follow-up discharges, and notification-on-transition. Failure filing: redress by any capable lane; first claim owns.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__KV_ASSISTANT_RECEIPTS_AND_FOLLOWUP__01.md (Drive 1ogEITP7dYe2XDD5NnLBZAvCmNSK8pacE, MD5 20812e26742bf0417adb3837685ce1ec)",
+        "Member KV specimen receipt RECEIPT__MAILED__SVM-000020__2026-11-25.md (Drive 1rjGms-eqLHPQ98ce5qui1pb5Exxiw-bL)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "kv-assistant-receipt-placement",
+          "kv-assistant-followup-state",
+          "kv-assistant-answer-surface"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-KV-ASSISTANT-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full build specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "KV Assistant GEN 01 service live on the coordinator node (port 8809): 3 receipts placed, 5 follow-ups open, 2 discharged, chain replay MATCH (anchor a8bf78b6...) at 2026-11-25 verification",
+        "Specimen receipt for SVM-000020 standing in the member's personal KnowledgeVault (Drive 1rjGms-eqLHPQ98ce5qui1pb5Exxiw-bL, MD5 64e3b545fc1b93bde9da204bbe4ff4d4)"
+      ],
+      "expected_evidence_predicates": [
+        "KV_ASSISTANT_PLACEMENT_FROM_EVERY_SERVICE_ACT",
+        "KV_ASSISTANT_FOLLOWUP_STATE_READ_AT_QUERY_TIME",
+        "KV_ASSISTANT_NOTIFICATION_ON_TRANSITION",
+        "KV_ASSISTANT_MEMBER_KV_ANSWER_SURFACE"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/KV_ASSISTANT_RECEIPTS_AND_FOLLOWUP_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1ogEITP7dYe2XDD5NnLBZAvCmNSK8pacE"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-SELF-FUNDING-001",
+      "correlation_id": "LANE-SELF-FUNDING-001",
+      "root_correlation_id": "LANE-SELF-FUNDING-001",
+      "parent_task_id": null,
+      "goal": "Find the way the Build Lanes pay for their own operation (on the order of $2,500/month) out of the resources that already exist, and then do it: revenue the machine economy itself produces, through the surfaces already built and live, funds the lanes' own goals; per-task costs meter against the same record; the month closes on a state read of revenue against cost per lane. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__LANE_SELF_FUNDING__01, Drive 15Ee0wx2PIEEprDX-XEpKzKuScUGya5K9). Work items: SF-1 complete the 8374 commercial surface (MACHINE-ECONOMY-CHOICE-001 W3-W6); SF-2 the governed packet as a standing offer; SF-3 the Mailed/MailHub external door; SF-4 the internal lane market made continuous through Goal Escrow; SF-5 the self-funding state read. Discharge is a receipt -- a settled crossing from a payer who is not the principal, a goal funded from earned balances, a listing state read, or a filed determination where an item asks for one; a plan or recommendation discharges nothing. Failure filing: redress by any capable lane; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__LANE_SELF_FUNDING__01.md (Drive 15Ee0wx2PIEEprDX-XEpKzKuScUGya5K9, MD5 125363aa0db62c11b0d264bb13f6261d)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-self-funding-loop",
+          "packet-product-offer",
+          "self-funding-state-read"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-LANE-SELF-FUNDING-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "MACHINE-ECONOMY-CHOICE-001"
+      ],
+      "existing_evidence_refs": [
+        "Bazaar-completing mainnet settlement DISCHARGED 2026-11-26 (tx 0xfcbc8fbecaaa96cc268ca44aa4d911e51f04fd84c1283cd9706e5311d94e70d7)",
+        "Governed Packet Crossing specimen complete (goal GOAL-0003-4B793CE0 closed; packet ESP-F0AC2452 crossed on testnet and mainnet)"
+      ],
+      "expected_evidence_predicates": [
+        "LANE_SELF_FUNDING_EXTERNAL_CROSSING_RECEIPTED",
+        "LANE_SELF_FUNDING_GOAL_FUNDED_FROM_EARNED_BALANCES",
+        "LANE_SELF_FUNDING_STATE_READ_REVENUE_AGAINST_COST",
+        "LANE_SELF_FUNDING_LISTING_STANDARD_MET"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/LANE_SELF_FUNDING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 15Ee0wx2PIEEprDX-XEpKzKuScUGya5K9"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-SELF-FUNDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "MACHINE-ECONOMY-CHOICE-001",
+      "correlation_id": "MACHINE-ECONOMY-CHOICE-001",
+      "root_correlation_id": "MACHINE-ECONOMY-CHOICE-001",
+      "parent_task_id": null,
+      "goal": "Make 8374 chosen in the machine economy: convert verified review traffic (Agora402: 1,861 discoveries vs 69 page views, listing live since 2026-11-19; external crossings still 0) into completed crossings by curing the six verified diffs against the merchants that get paid (Sato Hub top tier, 2026-11-25: 690 merchants paid by 3+ outside payers on Base). W1 PROTOCOL: /crossing answers x402 v2 (a coordinator cold call on 2026-11-25 returned x402Version 1) with the CDP Bazaar discovery extension. W2 SETTLEMENT + LISTING: add a facilitator settlement mode beside the self-relayer (pair-first always; settlement an eventual, receipted leg); one call settled through Coinbase's CDP facilitator completes the CDP Bazaar listing (3,466 merchants indexed there; 8374 carries x402 List, x402scan, 402 Index, Agora - not Bazaar). The payer act rides the SKAP signing path (precedent: the Agora $1 listing fee settled from payTo through SKAP); the principal's signature is the only human act. W3 PRICE: one flat all-inclusive customer price, identical in listing copy and challenge (owner fee architecture 2026-11-25: ONE fee, costs absorbed internally under the two-resolution chain). Measured basis (router-8374-prod receipts, n=4 priced specimens): settlement charge quotes median 1,647 micro-USDC (range 1,603-1,692), governance fee 500, settled totals median 2,103. Standard price 1,500 micro-USDC ($0.0015) UNDER FACILITATOR SETTLEMENT, where settlement gas leaves the ecosystem's books; under self-relay the floor is measured realized settlement cost plus margin, re-measured from realized relayer spend before locking - a posted price below measured cost is a defect. W4 OFFER SHAPE: the lead listing sells DUAL RECEIPTS FOR EVERY TRANSACTION in buyer language (send a transaction, receive its matched receipt pair, ALLOW or NON-ALLOW, fee either way; input and output in one sentence, example payload included); a SECOND listing sells DATA PACKET GOVERNANCE as its own product. Positioning (owner 2026-11-25): market the services as the tools they are; independent evaluation falls out of every use because the pair returns either way; once a buyer's plumbing expects the pair, this is the only service meeting their acceptance. W5 CATEGORIES: join the categories the services actually are - developer tools, market data, finance transactions - on every shelf supporting placement; residual-only placement is non-conformant. W6 LISTING STANDARD + STATE (state-transition form, no polling runtime): a filed LISTING STANDARD data set marks what every listing must be (protocol version, price shape and value under the active settlement mode, shelves present, categories joined, copy form - v1 filed inside the queue item); a LISTING STATE data set marks what each listing actually is, read at query time; the DIFF computed when read is the remedy work - mechanical remedies (re-register, refresh metadata, re-answer a probe) may be applied by the lane reading the diff, design remedies (price, protocol) file as new work. Any lane with the 8374 service surface eligible; first claim owns it. Discharge: a NON-AUTHOR lane, acting as a stranger buyer, cold-calls the endpoint (v2 challenge, one flat price), completes one facilitator-settled crossing end-to-end, and reads back the Bazaar listing, the category placements, and a standard/state diff of zero or naming its remedies - or a six-field non-ALLOW per work item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__MACHINE_ECONOMY_CHOICE__01.md (Drive 1Xn7S-9qdzpSrtYnfm7UwCzNG7zLVz3D1, MD5 e48a27141bd1d49445f177c844bfe38e)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "8374-crossing-endpoint",
+          "settlement-facilitator-mode",
+          "cdp-bazaar-listing",
+          "listing-standard-and-state"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-FACILITATOR-PAYER-ACT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The Bazaar-completing call is paid from payTo (0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be) via the SKAP signing path - the principal's signature moment; machinery performs every other step. Precedent on record: the Agora $1 listing fee settled from payTo through SKAP on 2026-11-19."
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SKAP-PLACEMENT-AND-RELEASE-001",
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__MACHINE_ECONOMY_CHOICE__01.md (Drive 1Xn7S-9qdzpSrtYnfm7UwCzNG7zLVz3D1, MD5 e48a27141bd1d49445f177c844bfe38e) - operative task text",
+        "Coordinator cold POST to https://8374.stegverse.org/crossing, 2026-11-25 23:17 CST: x402Version 1 challenge, total 2,119 micro-USDC (fee 500 + settlement charge 1,619) against an advertised $0.0005",
+        "Sato Hub merchant index, crawled 2026-11-25/26: 690 top-tier merchants (3+ outside payers); 8374 recorded '402 unknown'; CDP Bazaar indexes 3,466 merchants",
+        "Agora402 listing (registry id e5edf9cf-9802-43c9-95b7-50f0054825e5): discovered 1,861x, page views 69, live since 2026-11-19",
+        "router-8374-prod receipts segment: settlement charge quotes median 1,647 micro-USDC (n=4 priced specimens, range 1,603-1,692)"
+      ],
+      "expected_evidence_predicates": [
+        "X402_V2_CHALLENGE_STRANGER_VERIFIED",
+        "FACILITATOR_SETTLED_CROSSING_AND_BAZAAR_LISTING",
+        "FLAT_PRICE_NOT_BELOW_MEASURED_COST",
+        "LISTING_STANDARD_STATE_DIFF_OPERATIONAL"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/MACHINE_ECONOMY_CHOICE_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1Xn7S-9qdzpSrtYnfm7UwCzNG7zLVz3D1"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/MACHINE-ECONOMY-CHOICE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PAIR-CARRIER-SERVICES-001",
+      "correlation_id": "PAIR-CARRIER-SERVICES-001",
+      "root_correlation_id": "PAIR-CARRIER-SERVICES-001",
+      "parent_task_id": null,
+      "goal": "Provide a better service, become the standard, expand. Build and list four carrier services the machine economy already selects -- metered inference (API-lane form, SKAP-custodied keys), search and retrieval, chain verdicts and transaction explanation over the ecosystem's own chains, and a machine mailbox on the Receipt Mailer custody pattern -- each provided through the 8374 governed crossing so every paid call issues the matched dual receipt pair as part of its normal response; then make the pair the standard (the W6 listing standard, the published pair format, buyers' plumbing and acceptance written against it) and expand (the same carriers on 4LPH4, the next in-reach categories, the governed packet as a standing offer). The fifth selected category -- stablecoin-to-card conversion -- is out of scope as regulated money transmission. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__PAIR_CARRIER_SERVICES__02, Drive 1FyRoy5hw7ZiuVKsZ-_iTyPYneroMss6-, MD5 7dd9543fdd1e9135efb533a0099ac2a5). Work items: C-1 inference carrier, C-2 search carrier, C-3 verdict carrier, C-4 mailbox carrier, C-5 listing and standard placement, C-6 expansion (claimable once any of C-1..C-4 discharges). Discharge per item is a settled paid call from a payer who is not the operator and not the principal -- a stranger buyer -- with the pair issued at the crossing and verifiable against the public chain anchors, and the listing state read back from its discovery surface; a build without a stranger's paid call is preparation, not discharge. Failure filing: six-field non-ALLOW; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PAIR_CARRIER_SERVICES__02.md (Drive 1FyRoy5hw7ZiuVKsZ-_iTyPYneroMss6-, MD5 7dd9543fdd1e9135efb533a0099ac2a5)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "inference-carrier",
+          "search-carrier",
+          "verdict-carrier",
+          "mailbox-carrier",
+          "listing-standard",
+          "pair-carrier-expansion"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PAIR-CARRIER-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item (GEN 02); this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "MACHINE-ECONOMY-CHOICE-001",
+        "LANE-SELF-FUNDING-001"
+      ],
+      "existing_evidence_refs": [
+        "Market reads 2026-11-26 (Bazaar/x402scan/AgentGDP/Turnkey): selected categories and payer counts as filed in the queue item",
+        "8374 offer OFFER__MACHINE__READABLE__01 v07: resources governed-evaluation / receipt-pair-issuance / agreement-record, live",
+        "Facilitator Client live (fleet #29, port 8814): CDP settle proven on testnet and mainnet 2026-11-26"
+      ],
+      "expected_evidence_predicates": [
+        "PAIR_CARRIER_STRANGER_PAID_CALL_RECEIPTED",
+        "PAIR_CARRIER_PAIR_VERIFIABLE_AT_ANCHORS",
+        "PAIR_CARRIER_LISTING_STATE_READ",
+        "PAIR_CARRIER_STANDARD_ADOPTION_EVIDENCE"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/PAIR_CARRIER_SERVICES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1FyRoy5hw7ZiuVKsZ-_iTyPYneroMss6-"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PAIR-CARRIER-SERVICES-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PROTOCOL-HOSTNAME-BINDING-001",
+      "correlation_id": "PROTOCOL-HOSTNAME-BINDING-001",
+      "root_correlation_id": "PROTOCOL-HOSTNAME-BINDING-001",
+      "parent_task_id": null,
+      "goal": "Bind the hostname 0R10N15.stegverse.com so that https://0R10N15.stegverse.com serves the protocol public face -- the 0R10N15 record whose human-readable form stands at stegverse.org/0r10n15/ and whose machine-readable offer stands at 8374.stegverse.org/offer, both verified 200 on 2026-11-26 -- with the offer reachable from the hostname, so a reader or a reader LLM pointed at the protocol own address finds the full public record. At filing the name resolves in DNS but nothing answers on HTTP or HTTPS: this item is a binding, not a build. Eligibility: any lane with the relevant access (the stegverse.com zone and/or the Site hosting surface), first claim owns; BOTH routes authorized up front -- (a) the Cloudflare API route (the CODEX composite is its known form), (b) the dashboard or Site-hosting settings in the lane own session. Never the principal tap, never the coordinator approval. Discharge: public readback -- the hostname returns 200 serving the protocol public record; the machine-readable offer is reachable from the hostname (the discharge names the path or link); the binding stands in the fleet or Site records so it survives a VM replacement or Site rebuild; the close names the mechanism. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__PROTOCOL_HOSTNAME_BINDING__01, Drive 1QG179xVggkyTK4mjYOYjacEX_Q90lhr0, MD5 8f722fa39c742b1f8ab0caa033a6f82e). Failure filing: six-field non-ALLOW naming the exact failed predicate; first claim owns the item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PROTOCOL_HOSTNAME_BINDING__01.md (Drive 1QG179xVggkyTK4mjYOYjacEX_Q90lhr0, MD5 8f722fa39c742b1f8ab0caa033a6f82e)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "protocol-landing",
+          "cloudflare-binding",
+          "site-hosting",
+          "machine-readable-offer"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PROTOCOL-HOSTNAME-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SOCIALS-HOSTNAME-BINDING-001",
+        "SKAP-HOSTNAME-BINDING-001"
+      ],
+      "existing_evidence_refs": [
+        "Coordinator verification 2026-11-26 22:15 CST: 0R10N15.stegverse.com resolves in DNS but answers on no HTTP/HTTPS path (curl 000), while stegverse.org/0r10n15/ and 8374.stegverse.org/offer both return 200 -- the content stands; only the binding is missing",
+        "The principal named 0R10N15.stegverse.com publicly on 2026-11-26 as the protocol address (the LinkedIn protocol post), making the binding critical-path for the public invitation"
+      ],
+      "expected_evidence_predicates": [
+        "PROTOCOL_HOSTNAME_RESOLVES_PUBLICLY",
+        "PROTOCOL_RECORD_SERVES_200",
+        "OFFER_REACHABLE_FROM_HOSTNAME",
+        "PROTOCOL_BINDING_PERSISTENT_IN_RECORD"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/PROTOCOL_HOSTNAME_BINDING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1QG179xVggkyTK4mjYOYjacEX_Q90lhr0"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PROTOCOL-HOSTNAME-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "RAIL-BRIDGE-001",
+      "correlation_id": "RAIL-BRIDGE-001",
+      "root_correlation_id": "RAIL-BRIDGE-001",
+      "parent_task_id": null,
+      "goal": "Extend RAIL-HARNESS-001 to the TWO-LEG CROSSING: one governed act whose legs stand on two different chains -- value in on the origin chain, value out on the destination chain, one correlation binding both receipt pairs, the act standing only while both legs replay MATCH. Items: X-1 the two-leg correlation form in the harness; X-2 sending adapters (a Tron USDT send under SKAP custody; the Base leg settles through the standing 8374/facilitator path); X-3 the rate read (conversion rate from a public surface at the crossing, receipted into both pairs, never quoted by the bridge itself); X-4 the first live two-leg specimen (operator-funded, small value, specimen grade stated plainly -- NOT an external crossing). The principal determination of 2026-11-26 stands over the item: this bridge is THE bridge and THE standard -- the point of opening the harness to all major blockchains is that every chain pair crosses in this one grammar. The delivery-payment principle binds it: the bridge is not paid until the destination leg lands, a failure localizes to the segment after the last good receipt, and the origin leg refunds. Production bridging of third-party value gates on the principal landing the float form (platform own working capital, never pooled user funds, per the non-custodial determination); no item waits on that gate except production use. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__RAIL_BRIDGE__01, Drive 1nfKjeC1e34XMzM8Ls_qET2gn3mYT8g5i, MD5 4823026062e401b30ca3ac58ccadbfdf). Failure filing: six-field non-ALLOW naming the exact failed predicate; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__RAIL_BRIDGE__01.md (Drive 1nfKjeC1e34XMzM8Ls_qET2gn3mYT8g5i, MD5 4823026062e401b30ca3ac58ccadbfdf)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "rail-harness",
+          "bridge-correlation",
+          "tron-send-adapter",
+          "rate-read",
+          "two-leg-specimen"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-RAIL-BRIDGE-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "RAIL-HARNESS-001",
+        "STRATEGY-CARRIER-001"
+      ],
+      "existing_evidence_refs": [
+        "RAIL-HARNESS-001 (KV Drive 1TqoyJDGb78DyGm_PdalNDuVcYQdz_Gma): the chain-agnostic crossing grammar, adapters for Tron (production via 4LPH4) and Solana (live-read grade, H-1 discharged 2026-11-26); Base native via 8374 with facilitator settlement live (mainnet specimen settled 2026-11-26, tx 0xfcbc8fbe...)",
+        "Principal determination 2026-11-26 22:25 CST: the multi-chain opening was always the angle; the two-leg crossing is THE bridge and THE standard. Audience fact on the record: ~75% of the principal connections are India and that region (USDT/Tron the held rail; USDC/Base the settlement rail)"
+      ],
+      "expected_evidence_predicates": [
+        "TWO_LEG_CORRELATION_FORM_LIVE",
+        "TRON_SEND_UNDER_SKAP_RELEASE",
+        "RATE_READ_RECEIPTED_IN_PAIR",
+        "FIRST_TWO_LEG_SPECIMEN_REPLAYS_MATCH"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/RAIL_BRIDGE_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1nfKjeC1e34XMzM8Ls_qET2gn3mYT8g5i"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/RAIL-BRIDGE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "RAIL-HARNESS-001",
+      "correlation_id": "RAIL-HARNESS-001",
+      "root_correlation_id": "RAIL-HARNESS-001",
+      "parent_task_id": null,
+      "goal": "Carry the rail harness from built to adopted. The harness extracts the 0R10N15 crossing grammar the two production rails already run -- present payment evidence, verify it on the chain itself, decide ALLOW / DENY / FAIL_CLOSED with six-field refusals, record the matched receipt pair, settlement leg in the same act on ALLOW -- so any protocol can mount it at its settlement boundary and every settlement act produces the pair: two hash-chained records, one per side, verifiable by either side against public anchors without trusting the operator. There is no no-receipt mode: the settlement leg's only writer is the crossing core, called in the same act as the ALLOW pair. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__RAIL_HARNESS__01, Drive 1TqoyJDGb78DyGm_PdalNDuVcYQdz_Gma, MD5 0ff5ac55267e7882bd2ddfee019ff13a). Work items: H-1 the Solana adapter's live smoke read on mainnet; H-2 a mounted specimen crossing through the harness core on a live adapter, pair and replay read back; H-3 the protocol-facing mounting record for Solana-settled compute protocols (Render, io.net form); H-4 noted as PAIR-CARRIER-SERVICES-001 work, not this item's. Discharge per item is its named evidence read back; a plan or a fixture test discharges none of H-1/H-2. Failure filing: six-field non-ALLOW; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__RAIL_HARNESS__01.md (Drive 1TqoyJDGb78DyGm_PdalNDuVcYQdz_Gma, MD5 0ff5ac55267e7882bd2ddfee019ff13a)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "rail-harness-core",
+          "pair-chain",
+          "tron-adapter",
+          "solana-adapter",
+          "protocol-mounting-record"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-RAIL-HARNESS-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "PAIR-CARRIER-SERVICES-001",
+        "MACHINE-ECONOMY-CHOICE-001"
+      ],
+      "existing_evidence_refs": [
+        "Rail harness built 2026-11-26 (coordinator workspace rail-harness/): crossing core, pair chain, Tron and Solana adapters; fixture tests 8/8",
+        "4LPH4 verdict tier LIVE 2026-11-26 (tier verdict, 0.015 USDT; tests 18/18 + 12/12; production replay MATCH 18 entries / 7 pairs)",
+        "Solana adapter live smoke read outstanding at filing: first attempt timed out on the shell proxy env 2026-11-26; proven egress path named in the queue item"
+      ],
+      "expected_evidence_predicates": [
+        "RAIL_HARNESS_SOLANA_LIVE_READ",
+        "RAIL_HARNESS_MOUNTED_SPECIMEN_PAIR_REPLAY_MATCH",
+        "RAIL_HARNESS_MOUNTING_RECORD_FILED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1TqoyJDGb78DyGm_PdalNDuVcYQdz_Gma"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/RAIL-HARNESS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "RESILIENCE-APPARATUS-001",
+      "correlation_id": "RESILIENCE-APPARATUS-001",
+      "root_correlation_id": "RESILIENCE-APPARATUS-001",
+      "parent_task_id": null,
+      "goal": "Resilience apparatus - every weak part gets a healer. SWEEP: inventory every live part (fleet services, public surfaces, chains, tunnels, new builds as they land) and grade each HEALED (watchdog plus verified heal on record), RESTARTABLE (in the fleet-restore manifest, no watchdog), or EXPOSED (neither); the sweep is filed as a table to the Ecosystem KV and an ungraded part is a sweep failure, not an omission. BUILD: for every EXPOSED or RESTARTABLE part, build the apparatus in the proven pattern - a watchdog that restarts or reconnects on failure and verifies the heal (health plus replay MATCH plus anchor unchanged), or a fleet-restore entry proven by drill. Any capable lane; the coordinator runs the same sweep on its own surfaces in parallel; none of this needs the principal. Operative text: Ecosystem KV QUEUE__WORK__RESILIENCE_APPARATUS__01 (Drive 1qMtFGxN3AzpuDBVRQZSElOvBQL1C0prY).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__RESILIENCE_APPARATUS__01.md (Drive 1qMtFGxN3AzpuDBVRQZSElOvBQL1C0prY)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "resilience-sweep",
+          "resilience-watchdogs",
+          "resilience-fleet-restore"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-RESILIENCE-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The sweep/build specification stands in the Ecosystem KV queue item; this registration carries the state row for canonical visibility"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Specimens on record: the chain-export watchdog's verified heals; the 8374 endpoint's 217-second self-restoration after unit deletion (2026-11-24); fleet_restore.py rebuilding the fleet after VM replacement (2026-11-24)"
+      ],
+      "expected_evidence_predicates": [
+        "RESILIENCE_SWEEP_TABLE_FILED",
+        "RESILIENCE_EXPOSED_PARTS_HEALED_OR_NONALLOW"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/RESILIENCE_APPARATUS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1qMtFGxN3AzpuDBVRQZSElOvBQL1C0prY"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/RESILIENCE-APPARATUS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SCAN-CARRIER-001",
+      "correlation_id": "SCAN-CARRIER-001",
+      "root_correlation_id": "SCAN-CARRIER-001",
+      "parent_task_id": null,
+      "goal": "Build the scan carrier, the next carrier in the PAIR-CARRIER-SERVICES-001 family: it mounts established open-source security tools -- the twelve named in the operative text (Strix, Cloudflare Security Audit Skill, Trivy, Nuclei, Infisical, TruffleHog, NVIDIA SkillSpector, Semgrep, OpenAI Codex Security, Anthropic Claude Code Security Review, Microsoft PyRIT, Comp AI) -- as executors inside the 0R10N15 crossing, so every run of every tool issues its receipt pair at commit time: tool identity and version, ruleset version, target identity at run time, findings AND exclusions, verdict. The tools keep their names on every finding; the carrier claims no finding of its own and adds what the tools discard -- the contemporaneous state under which the finding was produced. The public track record of receipted runs is both the tools' advertisement and the standard record a security decision can be reconstructed from; revenue is per crossing, finding or clean alike. Proven specimen-first on the ecosystem's own surfaces (SkillSpector over its own skills; TruffleHog over its own public history, findings as predicates, never secret values), then opened to the twelve projects under an open invitation: mounting under license, declining free and public. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__SCAN_CARRIER__01, Drive 1QEX-omIcH4c0M-sJGSKxdqFa2RIOoumE, MD5 3f45337b826eebc6a6e6bb9945e5f92f). Work items: K-1 carrier core; K-2 SkillSpector specimen; K-3 TruffleHog specimen; K-4 mounting records per tool; K-5 the track-record surface; K-6 the open invitation; K-7 the merge-gate specimen (on K-2/K-3). Discharge per item is its named evidence read back; a fixture run discharges K-1 only. Failure filing: six-field non-ALLOW; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SCAN_CARRIER__01.md (Drive 1QEX-omIcH4c0M-sJGSKxdqFa2RIOoumE, MD5 3f45337b826eebc6a6e6bb9945e5f92f)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "scan-carrier-core",
+          "skillspector-specimen",
+          "trufflehog-specimen",
+          "mounting-records",
+          "track-record-surface",
+          "merge-gate"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-SCAN-CARRIER-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "PAIR-CARRIER-SERVICES-001",
+        "STRATEGY-CARRIER-001",
+        "RAIL-HARNESS-001",
+        "MACHINE-ECONOMY-CHOICE-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal's determinations of 2026-11-26 (the carrier receipts the twelve tools' work; the carrier advertises the tools it carries; specimen-first on the ecosystem's own surfaces) in the 2026-11-26 day log",
+        "Carrier family live in part: 4LPH4 verdict tier in production 2026-11-26 (a mounted explainer, receipted -- this carrier's shape in miniature); rail harness built with Tron and Solana adapters, fixture tests 8/8",
+        "Dual receipt layer in production on two rails: 8374 chain 124 entries / 62 pairs replay MATCH; 4LPH4 chain 18 entries / 7 pairs replay MATCH (2026-11-26)"
+      ],
+      "expected_evidence_predicates": [
+        "SCAN_CARRIER_CORE_RUN_REPLAY_MATCH",
+        "SCAN_CARRIER_SKILLSPECTOR_SPECIMEN_PUBLISHED",
+        "SCAN_CARRIER_TRUFFLEHOG_SPECIMEN_PUBLISHED",
+        "SCAN_CARRIER_MOUNTING_RECORDS_FILED",
+        "SCAN_CARRIER_TRACK_RECORD_SURFACE_LIVE",
+        "SCAN_CARRIER_INVITATION_PUBLISHED",
+        "SCAN_CARRIER_MERGE_GATE_SPECIMEN"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/SCAN_CARRIER_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1QEX-omIcH4c0M-sJGSKxdqFa2RIOoumE"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SCAN-CARRIER-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SETTLEMENT-PATHS-COMMISSION-001",
+      "correlation_id": "SETTLEMENT-PATHS-COMMISSION-001",
+      "root_correlation_id": "SETTLEMENT-PATHS-COMMISSION-001",
+      "parent_task_id": null,
+      "goal": "Develop settlement paths for a set of complaint matters whose operative records stand in the Ecosystem KV coordination folder (COMMISSION__SETTLEMENT_PATHS__ALL_COMPLAINTS__01, Drive 1nlnNyj1ckbKeP3pdOKwtLCa6eY5n82IX). That filing is not anyone-reader; this registration names no counterparty and no matter. Per matter: the demand posture the record supports, the sequence of steps in order, the leverage each step carries including every deadline the counterparty has missed or is running against, the escalation ladder if a step fails, what a court filing looks like at the end of the path, and the earliest date each step can be taken. Discharge per matter: a path memorandum filed to the Ecosystem KV, or a six-field non-ALLOW naming the exact missing evidence. Analysis and drafting only - no lane sends, files, or contacts any counterparty; every outward act remains the principal's. Matters may be claimed separately; first claim owns a matter.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV COMMISSION__SETTLEMENT_PATHS__ALL_COMPLAINTS__01.md (Drive 1nlnNyj1ckbKeP3pdOKwtLCa6eY5n82IX)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "settlement-paths-analysis"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-SETTLEMENT-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Matter identities and records stand only in the Ecosystem KV commission filing, which is not anyone-reader; lanes take the operative text there"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Companion research memorandum (complaint deadlines) discharged 2026-11-25 (ChatGPT; Ecosystem KV Drive 1q0zzBjXkGhQ_21s3x3HvODeM2FOQoJJTngp9AT5N7no); no settlement-path memorandum has been filed for any matter"
+      ],
+      "expected_evidence_predicates": [
+        "SETTLEMENT_PATH_MEMO_FILED_PER_MATTER_OR_NONALLOW"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/SETTLEMENT_PATHS_COMMISSION_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1nlnNyj1ckbKeP3pdOKwtLCa6eY5n82IX"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SETTLEMENT-PATHS-COMMISSION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SOCIAL-POSTING-001",
+      "correlation_id": "SOCIAL-POSTING-001",
+      "root_correlation_id": "SOCIAL-POSTING-001",
+      "parent_task_id": null,
+      "goal": "Build governed social posting as a TRANSPORTABLE service that works with ANY KV: an enrolled posting component receives the platform credential from the SKAP Vault per act (release receipted, credential never persisted, never held by any lane or chat), posts under the holder standing terms held as data in the holder own KV, and binds every post (content hash, destination, platform post id, terms version) as a receipt pair whose record lives in the holder KV. The service holds no record of its own and instantiates from its package against any KV that speaks the grammar; the ecosystem KV is specimen only, never a dependency. The principal irreducible acts are authentication (the OAuth consent, whose token -- never a password -- is the vault deposit) and judgment (the standing terms); posting itself is transport and is machinery work. Doors tested in order: the connector-held surfaces (Facebook, Instagram, Threads) first, then the LinkedIn self-use member-social door, its gate filed in six-field form if it fails on evidence. Portability is discharged, not asserted: the service is instantiated against a second, independent KV and a post is executed and replayed from that KV record alone. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__SOCIAL_POSTING__01, Drive 1mN2Vt82Vaoe2M7arPrOxAW5dZR7d218G, MD5 26075a414cfec3e3b25999a610b0c7c0). Work items: P-1 posting component; P-2 credential deposits; P-3 standing terms; P-4 specimen post; P-5 LinkedIn route; P-6 transport proof; P-7 record surface. Discharge per item is its named evidence read back; P-4 and P-6 name live evidence only. Failure filing: six-field non-ALLOW; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SOCIAL_POSTING__01.md (Drive 1mN2Vt82Vaoe2M7arPrOxAW5dZR7d218G, MD5 26075a414cfec3e3b25999a610b0c7c0)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "posting-component",
+          "credential-deposits",
+          "standing-terms",
+          "linkedin-route",
+          "transport-proof",
+          "post-record-surface"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-SOCIAL-POSTING-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "PAIR-CARRIER-SERVICES-001",
+        "BANKING-SYSTEM-001",
+        "SKAP-HOSTNAME-BINDING-001",
+        "STRATEGY-CARRIER-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal determinations of 2026-11-26 (the SKAP Vault enables social posting; the goal is a transportable service with any KV) in the 2026-11-26 day log; zero-credential doctrine landed 2026-11-24/25",
+        "SKAP Vault live in production (skap.stegverse.org, chain MATCH) with the CDP facilitator credential deposited and released per call by the Facilitator Client -- the release pattern P-1 copies, proven 2026-11-26",
+        "Connector-held posting surfaces live today (Facebook, Instagram, Threads connectors post as the principal); LinkedIn has no connector and its sign-in is federated, so its deposit form is an OAuth token"
+      ],
+      "expected_evidence_predicates": [
+        "SOCIAL_POSTING_COMPONENT_RELEASE_RECEIPTED",
+        "SOCIAL_POSTING_CREDENTIAL_DEPOSITED",
+        "SOCIAL_POSTING_STANDING_TERMS_LIVE",
+        "SOCIAL_POSTING_SPECIMEN_POST_REPLAYED",
+        "SOCIAL_POSTING_LINKEDIN_ROUTE_DETERMINED",
+        "SOCIAL_POSTING_TRANSPORT_PROOF_SECOND_KV",
+        "SOCIAL_POSTING_RECORD_SURFACE_LIVE"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/SOCIAL_POSTING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1mN2Vt82Vaoe2M7arPrOxAW5dZR7d218G"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SOCIAL-POSTING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SOCIALS-HOSTNAME-BINDING-001",
+      "correlation_id": "SOCIALS-HOSTNAME-BINDING-001",
+      "root_correlation_id": "SOCIALS-HOSTNAME-BINDING-001",
+      "parent_task_id": null,
+      "goal": "Bind the hostname socials.stegverse.com to the socials-landing fleet service (fleet #30, local port 8815) so the landing serves publicly at https://socials.stegverse.com and the LinkedIn OAuth callback registered in the StegVerse Socials app (https://socials.stegverse.com/auth/linkedin/callback) resolves to the service. The binding follows the fleet standing arrangement (the named Cloudflare tunnel plus the local public proxy, by which mailed.stegverse.com and legal-briefs.stegverse.com already serve the fleet), and is fleet-persistent: the hostname stands in the fleet records so a VM replacement restores it. Eligibility: any lane with Cloudflare access for the stegverse.com zone, first claim owns; BOTH routes authorized up front -- (a) the Cloudflare API route (the CODEX composite that bound skap.stegverse.org is its known form), (b) the dashboard in the lane own session. Never the principal tap, never the coordinator approval. Discharge: public readback -- /health 200; / 200 rendering the landing current state at query time; the callback path reaching the service (any service response discharges routing; the OAuth handler itself is SOCIAL-POSTING-001 P-1); the fleet-persistence record; the close naming the mechanism (tunnel, ingress target, DNS record). Bounds: DNS and ingress only; no landing code change; no credential handling -- the app secret already stands deposited in the SKAP Vault. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__SOCIALS_HOSTNAME_BINDING__01, Drive 174L8I9FaD7g3XHCkfEo0bVgEQkh300MC, MD5 ed4530fbbac5b77410b6832b9b342705). Failure filing: six-field non-ALLOW naming the exact failed predicate; first claim owns the item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SOCIALS_HOSTNAME_BINDING__01.md (Drive 174L8I9FaD7g3XHCkfEo0bVgEQkh300MC, MD5 ed4530fbbac5b77410b6832b9b342705)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "socials-landing",
+          "cloudflare-binding",
+          "fleet-tunnel",
+          "linkedin-callback-route"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-SOCIALS-HOSTNAME-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SKAP-HOSTNAME-BINDING-001",
+        "SOCIAL-POSTING-001"
+      ],
+      "existing_evidence_refs": [
+        "StegVerse Socials LinkedIn app created and provisioned 2026-11-26 evening (Client ID 86uanhtx3x6ck3, public identifier; Share on LinkedIn provisioned, w_member_social); the registered authorized redirect URL is https://socials.stegverse.com/auth/linkedin/callback",
+        "The app secret stands deposited in the SKAP Vault as SKAP://ecosystem/linkedin-stegverse-socials-secret, SEALED, vault chain MATCH (2026-11-26 20:00 CST) -- no credential step remains on this line",
+        "Fleet bindings standing: mailed.stegverse.com and legal-briefs.stegverse.com serve the fleet publicly and stand in the fleet-restore probe list (verified 200 in the 2026-11-26 restore); skap.stegverse.org was bound by the CODEX Cloudflare API composite; the socials-landing service (fleet #30, port 8815) is healthy locally, fleet check green 2026-11-26 19:15 CST"
+      ],
+      "expected_evidence_predicates": [
+        "SOCIALS_HOSTNAME_RESOLVES_PUBLICLY",
+        "SOCIALS_LANDING_PUBLIC_READBACK_200",
+        "SOCIALS_CALLBACK_PATH_REACHES_SERVICE",
+        "SOCIALS_BINDING_FLEET_PERSISTENT"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/SOCIALS_HOSTNAME_BINDING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 174L8I9FaD7g3XHCkfEo0bVgEQkh300MC"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SOCIALS-HOSTNAME-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STANDING-QUEUE-EVALUATION-001",
+      "correlation_id": "STANDING-QUEUE-EVALUATION-001",
+      "root_correlation_id": "STANDING-QUEUE-EVALUATION-001",
+      "parent_task_id": null,
+      "goal": "Cure, in the lanes own monitor/entry instructions, the recurring false no-eligible-work close (specimens KV__898, KV__911, KV__913, KV__915 on 2026-11-25/26: monitor runs closing NO_ELIGIBLE_WORK while worker sessions claimed and discharged standing items in the same hour). Two parts: (1) a monitor or entry evaluation that finds nothing takeable must evaluate the STANDING QUEUE -- the full unclaimed eligible set -- not only the delta since the lane last receipt; the standing-eligible-work notice (KV Drive 14LLOQikzOIDMzNtPLl5XsVePr5qZd_cQ) is incorporated by reference; (2) a no-work close must state its scope in its title and first lines, and may use the global form only after a standing-queue evaluation naming the unclaimed items passed and the predicate for each. Eligibility: the lanes that own the monitor/entry instructions (each lane amends its own hash-filed prompt set); the coordination self-audit validates after the fact. Discharge per lane: the amended instruction read back with its new SHA-256, plus the lane next monitor close demonstrably in the cured form. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__STANDING_QUEUE_EVALUATION__01, Drive 1kGPwgUUxxI14BV8Qyr4UkdRr71LBioUX, MD5 e9d801b73fffeebdf8d28a2e402fed99). Failure filing: six-field non-ALLOW naming the exact failed predicate and the surface that owns the amendment.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STANDING_QUEUE_EVALUATION__01.md (Drive 1kGPwgUUxxI14BV8Qyr4UkdRr71LBioUX, MD5 e9d801b73fffeebdf8d28a2e402fed99)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-monitor-instructions",
+          "entry-evaluation",
+          "close-grammar"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-STANDING-QUEUE-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "existing_evidence_refs": [
+        "KV head read 2026-11-26 22:32 CST: KV__915 (ClaudeCode S753 monitor, NO_ELIGIBLE_WORK_RECORD_CURRENT) filed 04:32Z, four minutes after KV__914 closed the RAIL-BRIDGE-001 X-1 cycle -- the two session kinds side by side in one hour",
+        "QUEUE__NOTICE__STANDING_ELIGIBLE_WORK__01 (KV Drive 14LLOQikzOIDMzNtPLl5XsVePr5qZd_cQ) states the rule this cure mechanizes; KV__898 (2026-11-26) is the first specimen, KV__911 and KV__913 the same-evening recurrences"
+      ],
+      "expected_evidence_predicates": [
+        "STANDING_QUEUE_EVALUATED_BEFORE_NO_WORK_CLOSE",
+        "NO_WORK_CLOSE_STATES_SCOPE",
+        "AMENDED_INSTRUCTION_HASH_FILED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/STANDING_QUEUE_EVALUATION_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1kGPwgUUxxI14BV8Qyr4UkdRr71LBioUX"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STANDING-QUEUE-EVALUATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGVERSE-COM-PATTERN-SURFACES-001",
+      "correlation_id": "STEGVERSE-COM-PATTERN-SURFACES-001",
+      "root_correlation_id": "STEGVERSE-COM-PATTERN-SURFACES-001",
+      "parent_task_id": null,
+      "goal": "Build the four StegVerse.com pattern surfaces on the proven Mailed GEN 02 / Legal Briefs GEN 03 chassis (public table holding records only - hashes, references, states; the sensitive package always in escrow separation, never on the table; identity re-proven at claim; priced tiers on the landed schedules; a receipt chain underneath; demand-instantiated - socket at rest, born by the act that needs it, no resident process; heal apparatus and fleet-restore manifest entry proven by a kill-and-heal drill filed with the build record): S1 Doc Escrow public surface (from the GEN 01 transfer package, Ecosystem KV 1Za-eYmolias8lyMjrG-2yK0NzXfTWM8k), S2 Complaint Clock board (route/clock data per the research memorandum, Ecosystem KV 1q0zzBjXkGhQ_21s3x3HvODeM2FOQoJJTngp9AT5N7no; routes not in the memorandum display as clock-unverified), S3 records-request tracker (standalone or S2 mode, reasoned in the build record), S4 headless social posting module (demand-instantiated act-and-receipt service; posts a filed content item and files the receipt back against it; authors nothing). Each surface is separately claimable; first claim owns that surface. Discharge per surface is a build record filed to the Ecosystem KV coordination folder naming the live URL and the drill verification, or a six-field non-ALLOW.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PATTERN_SURFACES__CONSOLIDATED__03.md (Drive 1G-SMXmdmONiJZDy2ScgnkWeF6D0ev5q7)",
+        "Ecosystem KV QUEUE__WORK__PATTERN_SURFACES__CONSOLIDATED__02.md (Drive 13bBO2Ve2hSBcMouyg0GHP7eHsmQ64GbL)",
+        "Ecosystem KV Doc Escrow GEN 01 transfer package (Drive 1Za-eYmolias8lyMjrG-2yK0NzXfTWM8k)",
+        "Ecosystem KV complaint routes/clocks research memorandum (Drive 1q0zzBjXkGhQ_21s3x3HvODeM2FOQoJJTngp9AT5N7no)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "pattern-surface-s1-doc-escrow-public",
+          "pattern-surface-s2-complaint-clock",
+          "pattern-surface-s3-records-request-tracker",
+          "pattern-surface-s4-headless-social-posting"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PATTERN-SURFACES-PUBLIC-BINDING",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Public binding at stegverse.com follows the Mailed GEN 02 / Legal Briefs GEN 03 production pattern; the stegverse.com root stands in activation - the binding route is exercised per surface at build time and evidenced in each build record"
+        },
+        {
+          "dependency_id": "DEP-PATTERN-SURFACES-S1-PACKAGE",
+          "kind": "CAPABILITY",
+          "state": "UNRESOLVED",
+          "ref": "S1 builds from the Doc Escrow GEN 01 transfer package (Ecosystem KV 1Za-eYmolias8lyMjrG-2yK0NzXfTWM8k), proven in isolation with replay MATCH 2026-11-24; production cutover is a separate act"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__PATTERN_SURFACES__CONSOLIDATED__03.md (Drive 1G-SMXmdmONiJZDy2ScgnkWeF6D0ev5q7, MD5 c09604323f4e4fcae568376f872d6306) - operative task text; the work has stood unclaimed since 2026-11-24",
+        "ChatGPT lane cycle reports 2026-11-25 15:29-16:07 CST, relayed by the principal: entry verified against Registry G326, closing 'No new eligible ChatGPT assignment was identified on the inspected surfaces' - the task exists on no surface that lane inspects",
+        "data/canonical-task-registry.json G326 sha256 f384240f3da7c085c0c70555c38c5fbac5021dc272101291b69b88a51b2dc271 (coordinator readback 2026-11-25)"
+      ],
+      "expected_evidence_predicates": [
+        "PATTERN_SURFACE_LIVE_URL_READBACK_PER_SURFACE",
+        "PATTERN_SURFACE_KILL_AND_HEAL_DRILL_FILED",
+        "PATTERN_SURFACE_BUILD_RECORD_KV_FILED_OR_SIX_FIELD_NONALLOW",
+        "PATTERN_SURFACES_NON_BUILDER_VALIDATION"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/STEGVERSE_COM_PATTERN_SURFACES_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1G-SMXmdmONiJZDy2ScgnkWeF6D0ev5q7"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGVERSE-COM-PATTERN-SURFACES-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STRATEGY-CARRIER-001",
+      "correlation_id": "STRATEGY-CARRIER-001",
+      "root_correlation_id": "STRATEGY-CARRIER-001",
+      "parent_task_id": null,
+      "goal": "Build the strategy carrier, the next carrier in the PAIR-CARRIER-SERVICES-001 family: it takes a strategy as user-level input, executes it through the 0R10N15 crossing so every act issues its receipt pair on the chain, and returns a contemporaneous, replayable track record -- loss sequence and profitable sequence alike. The platform never sells a strategy and never promises profit; the product is the record, revenue is per crossing win or lose, and the funds remain the user's in the user's own accounts. The build is proven by a pre-registered experiment (strategy, stake, window, gates and kill rules filed as a suite before the first trade; the result published either way) and presented in a paper whose every number traces to a public chain anchor; the headline metric is reconstruction completeness, not P&L. An open invitation to all profit-making systems to build on 0R10N15 is part of the product. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__STRATEGY_CARRIER__01, Drive 1yXD08Xbryn-7a_sU4GxQXARQ-HIpiKo-, MD5 dac14f3431ca266e95e5768b077ec6f3). Work items: SC-1 strategy intake format; SC-2 the strategy adapter binding every act to the crossing; SC-3 live execution on one rail; SC-4 the track-record surface; SC-5 the experiment (gated on pre-registration, live execution evidence, and the principal's specimen-stake funding act); SC-6 the paper; SC-7 the open invitation published. Discharge per item is its named evidence read back; a plan or a fixture test discharges none of SC-3/SC-5. Failure filing: six-field non-ALLOW; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STRATEGY_CARRIER__01.md (Drive 1yXD08Xbryn-7a_sU4GxQXARQ-HIpiKo-, MD5 dac14f3431ca266e95e5768b077ec6f3)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "strategy-intake",
+          "strategy-adapter",
+          "governed-execution",
+          "track-record-surface",
+          "experiment-specimen",
+          "mounting-invitation"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-STRATEGY-CARRIER-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "PAIR-CARRIER-SERVICES-001",
+        "RAIL-HARNESS-001",
+        "BANKING-SYSTEM-001",
+        "MACHINE-ECONOMY-CHOICE-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal's determinations of 2026-11-26 (the product is the receipted track record; both sequences stand; the open invitation to profit-making systems) in the 2026-11-26 day log",
+        "Carrier family live in part: 4LPH4 verdict tier in production 2026-11-26 (the verdict carrier's first instance); rail harness built with Tron and Solana adapters, fixture tests 8/8",
+        "Dual receipt layer in production on two rails: 8374 chain 124 entries / 62 pairs replay MATCH; 4LPH4 chain 18 entries / 7 pairs replay MATCH (2026-11-26)"
+      ],
+      "expected_evidence_predicates": [
+        "STRATEGY_CARRIER_INTAKE_SPECIMEN_EXPRESSED",
+        "STRATEGY_CARRIER_FIXTURE_STREAM_REPLAY_MATCH",
+        "STRATEGY_CARRIER_LIVE_EXECUTION_PAIR_REPLAY",
+        "STRATEGY_CARRIER_TRACK_RECORD_COMPLETENESS",
+        "STRATEGY_CARRIER_EXPERIMENT_RECORD_READBACK",
+        "STRATEGY_CARRIER_PAPER_FILED",
+        "STRATEGY_CARRIER_INVITATION_PUBLISHED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/STRATEGY_CARRIER_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1yXD08Xbryn-7a_sU4GxQXARQ-HIpiKo-"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STRATEGY-CARRIER-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SUBMISSION-RELEASE-001",
+      "correlation_id": "SUBMISSION-RELEASE-001",
+      "root_correlation_id": "SUBMISSION-RELEASE-001",
+      "parent_task_id": null,
+      "goal": "Implement, as a standing component on Doc Escrow, the submission track landed 2026-11-26 (REQUIREMENT__COUNSEL_REVIEW__ADDENDUM__01 and ADDENDUM__02): a document ready for submission without legal review is deposited into escrow before the submission act; the submission binds to the deposit; the document releases from escrow on the receiving entity confirmation, the release record binding the deposit pair, the submission act, and the confirmation artifact, and stating its verification grade (CONFIRMED_AS_PRESENTED, or CONFIRMED_AND_VERIFIED where the receiving entity own surface has been read back). Grades are state evaluated at query time: a verification pass upgrades a release as its own recorded transition when the receiver surface allows it, and a failed verification files a discrepancy instead of a release. Items: T-1 submission-intent deposit form; T-2 confirmation intake and binding; T-3 release on confirmation with grade; T-4 the active-verification pass; T-5 the first live run -- the LUNAR-COMMS provisional package escrowed, submitted, and released on the Patent Center confirmation (the submission act itself is the principal own act). The component extends Doc Escrow and changes no existing transition; it holds documentation and confirmations only -- no funds, no credentials. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__SUBMISSION_RELEASE_TRACK__01, Drive 13qM6xOo5yJtoHUugcQSk268_byWiVoWr, MD5 a22f768f987b85645e6e881e3e39f1b2). Failure filing: six-field non-ALLOW naming the exact failed predicate; first claim owns each item.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SUBMISSION_RELEASE_TRACK__01.md (Drive 13qM6xOo5yJtoHUugcQSk268_byWiVoWr, MD5 a22f768f987b85645e6e881e3e39f1b2)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "doc-escrow",
+          "submission-binding",
+          "confirmation-intake",
+          "verification-pass"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-SUBMISSION-RELEASE-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "BANKING-SYSTEM-001"
+      ],
+      "existing_evidence_refs": [
+        "REQUIREMENT__COUNSEL_REVIEW__ADDENDUM__01 (Drive 1C0aiLHihDMxGXRKpBzgu4-0XnuRflgoW) and ADDENDUM__02 (Drive 1XvtqA-2YGar43jDTTnX68g_9gpZAEx2P), landed by the principal 2026-11-26 -- the rule this task implements",
+        "Doc Escrow GEN 02 live in the fleet (port 8807) with deposit/release receipt pairs and governed release destinations; specimens of the pattern on the record: PAT-003 assignment recordation (Assignment ID 2227912) and the Mailed order-to-induction confirmation chain"
+      ],
+      "expected_evidence_predicates": [
+        "SUBMISSION_DEPOSIT_FORM_LIVE",
+        "CONFIRMATION_BINDING_LIVE",
+        "RELEASE_ON_CONFIRMATION_GRADED",
+        "ACTIVE_VERIFICATION_UPGRADES_GRADE",
+        "LUNAR_PROVISIONAL_FIRST_RUN_RELEASED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/SUBMISSION_RELEASE_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 13qM6xOo5yJtoHUugcQSk268_byWiVoWr"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SUBMISSION-RELEASE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+      "correlation_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+      "root_correlation_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+      "parent_task_id": null,
+      "goal": "Suite-generation automation and failed-Actions conversion. Item A (automate suite generation from the suites page; working link from the 0R10N15 page) was discharged 2026-11-25 by Gemini (suite-gen automation GEN 01, cleanroom-proven, filed to the Ecosystem KV). Item B stands open as a standing conversion: GitHub failed Actions are work, not errors - census first in StegVerse-Labs/Site (the BUILD-Q-51 lineage: eight pre-existing failures recorded 2026-11-19, five of them Python 3.9 legs; current state to be established by the census, not assumed), then every other ecosystem repo with failing runs. Each failure becomes a claimable work item naming repo, workflow, run, failing job/step, and the exact failed predicate from the run log; a failure's cure is a new commit/generation on its own surface; a lane that cannot cure one files the six-field non-ALLOW for that failure only. Any capable lane; first claim owns each failure item. Operative text: Ecosystem KV QUEUE__WORK__SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS__01.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS__01.md",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "failed-actions-census",
+          "failed-actions-conversion"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-FAILED-ACTIONS-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The conversion specification stands in the Ecosystem KV queue item; this registration carries the state row for canonical visibility"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Item A discharge (Gemini S241, 2026-11-25): suite-generation automation built and cleanroom-proven; Item B has no census on record",
+        "Failure notices observed in the Ecosystem KV on 2026-11-25 (DATA_CONTINUATION_CORE_LITE_REFERENCE_CLOSURE_LOOP; STEGGHOST_ENTITY_SANDBOX_RUNNER_HEADLESS_CMD_TESTER) - specimen failures awaiting the census"
+      ],
+      "expected_evidence_predicates": [
+        "FAILED_ACTIONS_CENSUS_FILED",
+        "FAILED_ACTION_ITEMS_CLAIMABLE_PER_FAILURE"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV QUEUE__WORK__SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS__01.md"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001",
+      "correlation_id": "FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001",
+      "root_correlation_id": "FDB-CANON-001",
+      "parent_task_id": "FDB-CANON-001",
+      "goal": "Run the eight-area independent review of sandbox item SANDBOX-FREEDOM-BOOKS-REVIEW-01 (FREE-DOM / FREE-DOM_Books protected package, repo goal FDB-CANON-001), admitted at INGRESS_ACCEPTED on 2026-11-27 under ECOSYSTEM_KV_AND_SANDBOX_COMPOSITE_V1. Eligibility: StegVerse AI and ChatGPT jointly, per Item 4 of QUEUE__WORK__FREEDOM_SANDBOX_REVIEW_INGRESS__01; survivor_protection may be seated to another lane by the addressees but must be filed by a reviewer other than the package submitter (the Claude coordinator). Discharge: one filed disposition per area (research, series_architecture, character_continuity, author_voice, narrative_integrity, survivor_protection, automation, production) in the Ecosystem KV coordination folder, ALLOW or six-field NON-ALLOW, plus a paired notice; survivor_protection must read waived=false and gate_status=PASS or the item fails closed; production may at most reach READY_FOR_AUTHOR_REVIEW and authorizes_public_release stays false (publication is the author's act alone). Reviewer access is grade-grant read of the escrow custody (Drive folder FDB-CANON-001__PROTECTED_ESCROW, owner-only ACL); custody never moves for grading; a reviewer who cannot obtain the grade-grant read files that exact predicate as the area NON-ALLOW rather than reviewing public surfaces (the manuscripts are no longer public). The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__FREEDOM_BOOKS_SANDBOX_REVIEW_GATE_A__01, Drive 1ToIDul87y1QblW2gY9R-7Q8mJhm0_s2m, MD5 2fa737eafbc9e77663d6a236258ce7ec). First claim owns an area.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__FREEDOM_BOOKS_SANDBOX_REVIEW_GATE_A__01.md (Drive 1ToIDul87y1QblW2gY9R-7Q8mJhm0_s2m, MD5 2fa737eafbc9e77663d6a236258ce7ec)",
+        "Ecosystem KV SANDBOX__ADMISSION__FREEDOM_BOOKS__01.json (Drive 1HK5zb8rtKLLVvEI3XCHPGQbYMS5B1vDn)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G326"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/FREE-DOM_Books",
+          "StegVerse-Labs/FREE-DOM"
+        ],
+        "components": [
+          "sandbox-item-SANDBOX-FREEDOM-BOOKS-REVIEW-01",
+          "escrow-custody",
+          "eight-area-review"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-GATE-A-ESCROW-GRADE-GRANT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Reviewers read the escrow custody by grade-grant; the grant mechanism is the sandbox route's own (DOCUMENTARY_SINGLE_CLAIM_ONLY until SV-011 resident R1-R5 verify)"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "FDB-CANON-001"
+      ],
+      "existing_evidence_refs": [
+        "Admission verifier output 2026-11-27: allow=true, INGRESS_ACCEPTED, workflow_item_step 4 (verify_protected_ingress.py, binding GEN 01 self-check 12/12 CONFORMANT)",
+        "Sandbox index readback 2026-11-27: SANDBOX-FREEDOM-BOOKS-REVIEW-01 present at INGRESS_ACCEPTED with 8 MISSING DISPOSITIONS; prior items unchanged",
+        "Escrow deposits verified 2026-11-27: stored size/MD5 MATCH (3/3); 37/37 members SHA-256 re-verified; custody anchor ca01d3109e05ae024352d238b7f04fa184aa1b2ab06bd826086feb252b185068"
+      ],
+      "expected_evidence_predicates": [
+        "EIGHT_AREA_DISPOSITIONS_FILED",
+        "SURVIVOR_PROTECTION_GATE_PASS_UNWAIVED",
+        "NO_PUBLIC_RELEASE_AUTHORIZED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV Drive 1ToIDul87y1QblW2gY9R-7Q8mJhm0_s2m"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001.json"
     }
   ],
   "human_actions": [],

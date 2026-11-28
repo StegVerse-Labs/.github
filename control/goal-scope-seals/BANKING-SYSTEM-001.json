@@ -1,0 +1,43 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "BANKING-SYSTEM-001",
+  "scope": {
+    "goal": "Build the non-custodial banking system the principal designed 2026-11-26. The platform holds no user funds and no user assets: custody stays in the user's own accounts, documentation and receipts are the user's property, the only funds that enter are payments for services executing exactly for their service, and the platform's revenue is transaction fees only. Its escrow holds documentation, never funds; what the platform holds is the grammar and projections computed from the user-owned receipt pairs. Work items: B-1 the escrow core extracted from the per-domain instances; B-2 the formation crossing (formation act, then the banking packet assembled from its record); B-3 the treasury surface (projections over user accounts, replayed against the record); B-4 the family-bank instrument kit as counsel-track drafts; B-5 the constitution layer (charter conditions as data: reserve floors, distribution locks); B-6 the first-dollar literacy surface; B-7 sandbox deliberation of the counsel-shaped set by non-author lanes in the LUNAR-COMMS manner (submission filed in SV-011, Drive 1VdH7Njmxhh1vQXbkCdeu6Vy7bvp2B_Xy, MD5 07b7f3db45e7edb8b1500012fa6c24d3); B-8 entry of the approved set into Legal Briefs as matters for counsel review; B-9 the machine — every generated LLC and banking entity carrying its Legal Briefs counsel stamp as a pipeline step, documentation delivered into the user's own KV by their choice. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__BANKING_SYSTEM__01, Drive 1qmz7FGXIaGoRZ7KvBU0TBooE9jPYeesz, MD5 a2f072b7edc50a4ee3a97b3ce08352f7). Discharge per item is its named evidence read back; a plan, a design, or a fixture test discharges none of them. Failure filing: six-field non-ALLOW; first claim owns each item within its eligibility.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "escrow-core",
+        "formation-crossing",
+        "treasury-projections",
+        "family-bank-instrument-kit",
+        "constitution-layer",
+        "literacy-surface",
+        "sandbox-counsel-set",
+        "legal-briefs-entry",
+        "entity-machine"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "BANKING_SYSTEM_ESCROW_CORE_SPECIMEN_RELEASE",
+      "BANKING_SYSTEM_FORMATION_SPECIMEN_PACKET",
+      "BANKING_SYSTEM_TREASURY_PROJECTION_REPLAY_MATCH",
+      "BANKING_SYSTEM_SANDBOX_CONSENSUS_FILED",
+      "BANKING_SYSTEM_LEGAL_BRIEFS_MATTERS_ENTERED",
+      "BANKING_SYSTEM_FIRST_STAMPED_ENTITY_PIPELINE_RECORD"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "BANKING_SYSTEM_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:79125aa370de0d9205380b680c0cb3a82d2e1f5b8b8b641dd5369b241f42db49",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

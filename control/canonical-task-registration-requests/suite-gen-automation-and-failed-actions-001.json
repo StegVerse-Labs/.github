@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "suite-gen-automation-and-failed-actions-001",
   "task_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
-  "observed_registry_generation": 326,
+  "observed_registry_generation": 347,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3477",
   "allocation_request_ref": null,

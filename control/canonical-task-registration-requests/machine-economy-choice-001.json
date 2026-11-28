@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "machine-economy-choice-001",
  "task_id": "MACHINE-ECONOMY-CHOICE-001",
- "observed_registry_generation": 326,
+ "observed_registry_generation": 333,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3467",
  "allocation_request_ref": null,

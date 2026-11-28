@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGVERSE-COM-PATTERN-SURFACES-001",
+  "scope": {
+    "goal": "Build the four StegVerse.com pattern surfaces on the proven Mailed GEN 02 / Legal Briefs GEN 03 chassis (public table holding records only - hashes, references, states; the sensitive package always in escrow separation, never on the table; identity re-proven at claim; priced tiers on the landed schedules; a receipt chain underneath; demand-instantiated - socket at rest, born by the act that needs it, no resident process; heal apparatus and fleet-restore manifest entry proven by a kill-and-heal drill filed with the build record): S1 Doc Escrow public surface (from the GEN 01 transfer package, Ecosystem KV 1Za-eYmolias8lyMjrG-2yK0NzXfTWM8k), S2 Complaint Clock board (route/clock data per the research memorandum, Ecosystem KV 1q0zzBjXkGhQ_21s3x3HvODeM2FOQoJJTngp9AT5N7no; routes not in the memorandum display as clock-unverified), S3 records-request tracker (standalone or S2 mode, reasoned in the build record), S4 headless social posting module (demand-instantiated act-and-receipt service; posts a filed content item and files the receipt back against it; authors nothing). Each surface is separately claimable; first claim owns that surface. Discharge per surface is a build record filed to the Ecosystem KV coordination folder naming the live URL and the drill verification, or a six-field non-ALLOW.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "pattern-surface-s1-doc-escrow-public",
+        "pattern-surface-s2-complaint-clock",
+        "pattern-surface-s3-records-request-tracker",
+        "pattern-surface-s4-headless-social-posting"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PATTERN_SURFACE_LIVE_URL_READBACK_PER_SURFACE",
+      "PATTERN_SURFACE_KILL_AND_HEAL_DRILL_FILED",
+      "PATTERN_SURFACE_BUILD_RECORD_KV_FILED_OR_SIX_FIELD_NONALLOW",
+      "PATTERN_SURFACES_NON_BUILDER_VALIDATION"
+    ],
+    "finish_point": {
+      "acceptance_test": "Each of S1-S4 either serves live at its StegVerse.com URL with its receipt chain replaying MATCH and a kill-and-heal drill filed with its build record, or stands discharged by a six-field non-ALLOW; the coordinator's live verification is filed per surface to the Ecosystem KV",
+      "predicate": "PATTERN_SURFACES_LIVE_OR_NONALLOW_PER_SURFACE",
+      "verifier_entrypoint": "Coordinator live URL readback plus Ecosystem KV build-record readback per surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:52da2a02a26846e44f867aa0c3c4750d79ec41df1d1f4767c36af742ad7ecb97",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

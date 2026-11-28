@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SUBMISSION-RELEASE-001",
+  "scope": {
+    "goal": "Implement, as a standing component on Doc Escrow, the submission track landed 2026-11-26 (REQUIREMENT__COUNSEL_REVIEW__ADDENDUM__01 and ADDENDUM__02): a document ready for submission without legal review is deposited into escrow before the submission act; the submission binds to the deposit; the document releases from escrow on the receiving entity confirmation, the release record binding the deposit pair, the submission act, and the confirmation artifact, and stating its verification grade (CONFIRMED_AS_PRESENTED, or CONFIRMED_AND_VERIFIED where the receiving entity own surface has been read back). Grades are state evaluated at query time: a verification pass upgrades a release as its own recorded transition when the receiver surface allows it, and a failed verification files a discrepancy instead of a release. Items: T-1 submission-intent deposit form; T-2 confirmation intake and binding; T-3 release on confirmation with grade; T-4 the active-verification pass; T-5 the first live run -- the LUNAR-COMMS provisional package escrowed, submitted, and released on the Patent Center confirmation (the submission act itself is the principal own act). The component extends Doc Escrow and changes no existing transition; it holds documentation and confirmations only -- no funds, no credentials. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__SUBMISSION_RELEASE_TRACK__01, Drive 13qM6xOo5yJtoHUugcQSk268_byWiVoWr, MD5 a22f768f987b85645e6e881e3e39f1b2). Failure filing: six-field non-ALLOW naming the exact failed predicate; first claim owns each item.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "doc-escrow",
+        "submission-binding",
+        "confirmation-intake",
+        "verification-pass"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SUBMISSION_DEPOSIT_FORM_LIVE",
+      "CONFIRMATION_BINDING_LIVE",
+      "RELEASE_ON_CONFIRMATION_GRADED",
+      "ACTIVE_VERIFICATION_UPGRADES_GRADE",
+      "LUNAR_PROVISIONAL_FIRST_RUN_RELEASED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every work item stands discharged on its own record (live surface read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+      "predicate": "SUBMISSION_RELEASE_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:911bcad39340e6811266aa81c22fba6631e968b887d974dec8a57e6ca6fa5410",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

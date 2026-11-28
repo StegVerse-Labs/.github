@@ -1,0 +1,34 @@
+{
+  "identity": "StegVerse-Labs/.github:task:FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV Drive 1ToIDul87y1QblW2gY9R-7Q8mJhm0_s2m",
+    "StegVerse-Labs/.github#3467"
+  ],
+  "observed_at": "2026-11-27T16:54:50Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+    "blocker_count": "no blocker recorded"
+  },
+  "authority_effect": "NONE"
+}
