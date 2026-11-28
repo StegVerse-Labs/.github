@@ -6,24 +6,55 @@
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1bc444bJvVuqoMRgL7uM_qTrBkgxDwKU0",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-28T18:23:00Z"
+ },
  "collision_analysis": [
-  "No canonical record carries SUITE-INTAKE-PRODUCTION-ROUTING-001 (G349, 145 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no such request",
+  "No canonical record carries SUITE-INTAKE-PRODUCTION-ROUTING-001 (G349, 145 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
   "Distinct from STEGVERSE-COM-PATTERN-SURFACES-001 (the four pattern surfaces) and from REVENUE-PATHS-LANE-BUILDS-001 (the census build set): this item is the single routing act that discharges W-4's standing PUBLIC_BINDING_NOT_PLACED predicate",
-  "Parent REVENUE-PATHS-LANE-BUILDS-001 is itself unregistered (its parent REVENUE-FIRST-EXTERNAL-CROSSING-001 is STOP_COLLISION-blocked); this request therefore carries at the first registrar cut after the parent chain clears. The KV operative filing is claimable now; registration proposes only (authority NONE_REGISTRATION_ONLY)"
+  "Registration parent is STEGVERSE-COM-PATTERN-SURFACES-001 (registered row, G345). The census lineage parent REVENUE-PATHS-LANE-BUILDS-001 is unregistered (its parent REVENUE-FIRST-EXTERNAL-CROSSING-001 is STOP_COLLISION-blocked) and would fail this request REGISTRATION_PARENT_NOT_REGISTERED; the lineage is preserved in the record goal text"
  ],
  "record": {
   "schema": "stegverse.canonical-task-record/v1",
   "task_id": "SUITE-INTAKE-PRODUCTION-ROUTING-001",
   "correlation_id": "SUITE-INTAKE-PRODUCTION-ROUTING-001",
-  "root_correlation_id": "REVENUE-FIRST-EXTERNAL-CROSSING-001",
-  "parent_task_id": "REVENUE-PATHS-LANE-BUILDS-001",
-  "goal": "Execute production routing for suite-intake.stegverse.com under QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01: permit only /health, /offer and /suite/order; deny /intakes and all other paths; preserve existing ingress; deployment receipt plus independent post-deployment verification by a non-executing lane. Operative filing: QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01 in the Ecosystem KV coordination folder. Evidence of record: BUILD__RECORD__W4_SUITE_INTAKE__01 (KV Drive 1_cFZB6NmbYPEZHd6PTX-uZQOkOzvarlw, MD5 6d40a6844cb3ef4338bf37fad2a66b58); CODEX__DOMAIN_ACTIVATIONS__RECORD__01 (KV Drive 1LKz0EcalKD9zam3mQfBfjPpWiwtSMd1K) states routing rejected pending approval; live check 2026-11-28 12:16 CST shows the hostname unrouted (000 on /health, /offer, /intakes), contradicting ClaudeCode KV947's landed disposition. Eligibility: any lane holding the Cloudflare account door; first claim is the assignment. OWNER ACTS: NONE — the principal directed 2026-11-28 12:20 CST that this be lane work, not his approval.",
+  "root_correlation_id": "STEGVERSE-COM-PATTERN-SURFACES-001",
+  "parent_task_id": "STEGVERSE-COM-PATTERN-SURFACES-001",
+  "goal": "Execute production routing for suite-intake.stegverse.com under QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01 (Ecosystem KV coordination folder): permit only /health, /offer and /suite/order; deny /intakes and all other paths; preserve every existing ingress configuration; file a deployment receipt; independent post-deployment verification by a lane other than the executor. Eligibility: any lane holding the Cloudflare account door; first claim is the assignment. OWNER ACTS: NONE — the principal directed 2026-11-28 12:20 CST that this be submitted to the lanes (to CODEX, the door-holding lane) rather than held for his approval. Lineage: W-4 of the 2026-11-28 revenue census (REVENUE-PATHS-LANE-BUILDS-001, unregistered; its parent chain is STOP_COLLISION-blocked). Registration parent is STEGVERSE-COM-PATTERN-SURFACES-001, the registered StegVerse.com surfaces item (row at G345), so this row carries now.",
   "coordination_state": "PROPOSED",
   "source_refs": [
-   "Ecosystem KV QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01.md",
+   "Ecosystem KV QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01.md (Drive 1bc444bJvVuqoMRgL7uM_qTrBkgxDwKU0, MD5 0e55eef807c3041f62efd9c1fbeddea7)",
    "Ecosystem KV BUILD__RECORD__W4_SUITE_INTAKE__01.md (Drive 1_cFZB6NmbYPEZHd6PTX-uZQOkOzvarlw, MD5 6d40a6844cb3ef4338bf37fad2a66b58)",
-   "CODEX__DOMAIN_ACTIVATIONS__RECORD__01 (Drive 1LKz0EcalKD9zam3mQfBfjPpWiwtSMd1K)",
-   "Principal's direction, 2026-11-28 12:20 CST (submit to the lanes; the principal is not an approver)",
+   "CODEX__DOMAIN_ACTIVATIONS__RECORD__01 (Drive 1LKz0EcalKD9zam3mQfBfjPpWiwtSMd1K) — routing rejected pending approval; no deployment receipt exists",
+   "Live check 2026-11-28 12:16 CST: suite-intake.stegverse.com unrouted (000 on /health, /offer, /intakes), contradicting ClaudeCode KV947's landed disposition",
+   "Principal's direction, 2026-11-28 12:20-12:23 CST (submit to CODEX / the lanes; get it done without him)",
    "data/canonical-task-registry.json G349"
   ],
   "targets": {
@@ -45,12 +76,51 @@
    "REVENUE-PATHS-LANE-BUILDS-001",
    "STEGVERSE-COM-PATTERN-SURFACES-001",
    "RESILIENCE-APPARATUS-001"
-  ]
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "BUILD__RECORD__W4_SUITE_INTAKE__01 (KV Drive 1_cFZB6NmbYPEZHd6PTX-uZQOkOzvarlw): intake built, origin live at 127.0.0.1:8816, /offer carries public_binding NOT_PLACED, tests 18/18",
+   "CODEX__DOMAIN_ACTIVATIONS__RECORD__01 (KV Drive 1LKz0EcalKD9zam3mQfBfjPpWiwtSMd1K): production routing rejected pending approval; hub binding and .com GEN 02 deployment executed by the CODEX lane on this account",
+   "Coordinator live check 2026-11-28 12:16 CST: hostname answers 000 on /health, /offer, /intakes"
+  ],
+  "expected_evidence_predicates": [
+   "SUITE_INTAKE_ROUTING_DEPLOYMENT_RECEIPT_FILED",
+   "SUITE_INTAKE_ALLOWED_PATHS_ANSWER_PUBLIC",
+   "SUITE_INTAKE_DENIED_PATHS_VERIFIED_PUBLIC",
+   "EXISTING_INGRESS_PRESERVED_VERIFIED",
+   "SUITE_INTAKE_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01.md (Drive 1bc444bJvVuqoMRgL7uM_qTrBkgxDwKU0)",
+   "StegVerse-Labs/.github #3477 pairing comment 7243733563"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
  },
  "sealed_scope": {
-  "schema": "stegverse-dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
-   "goal": "Execute production routing for suite-intake.stegverse.com under QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01: permit only /health, /offer and /suite/order; deny /intakes and all other paths; preserve existing ingress; deployment receipt plus independent post-deployment verification by a non-executing lane.",
+   "goal": "Execute production routing for suite-intake.stegverse.com under QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01 (Ecosystem KV coordination folder): permit only /health, /offer and /suite/order; deny /intakes and all other paths; preserve every existing ingress configuration; file a deployment receipt; independent post-deployment verification by a lane other than the executor. Eligibility: any lane holding the Cloudflare account door; first claim is the assignment. OWNER ACTS: NONE — the principal directed 2026-11-28 12:20 CST that this be submitted to the lanes (to CODEX, the door-holding lane) rather than held for his approval. Lineage: W-4 of the 2026-11-28 revenue census (REVENUE-PATHS-LANE-BUILDS-001, unregistered; its parent chain is STOP_COLLISION-blocked). Registration parent is STEGVERSE-COM-PATTERN-SURFACES-001, the registered StegVerse.com surfaces item (row at G345), so this row carries now.",
    "targets": {
     "organizations": [
      "StegVerse-Labs"
@@ -64,14 +134,20 @@
     ]
    },
    "expected_evidence_predicates": [
-    "deployment receipt filed in the Ecosystem KV coordination folder naming the placed route and its readback",
-    "public /health, /offer, /suite/order answer through suite-intake.stegverse.com",
-    "public /intakes and one control path denied through suite-intake.stegverse.com",
-    "hub.stegverse.org /health still 200 after the act (existing ingress preserved)",
-    "independent verification filed by a lane other than the executor"
+    "SUITE_INTAKE_ROUTING_DEPLOYMENT_RECEIPT_FILED",
+    "SUITE_INTAKE_ALLOWED_PATHS_ANSWER_PUBLIC",
+    "SUITE_INTAKE_DENIED_PATHS_VERIFIED_PUBLIC",
+    "EXISTING_INGRESS_PRESERVED_VERIFIED",
+    "SUITE_INTAKE_INDEPENDENT_VERIFICATION_FILED"
    ],
-   "finish_point": "Routing live under the restricted scope with the deployment receipt and the independent verification both filed and paired."
+   "finish_point": {
+    "acceptance_test": "The deployment receipt and the independent verification both stand filed in the Ecosystem KV coordination folder and read back: allowed paths answer through the public hostname, /intakes and a control path are denied, hub.stegverse.org /health still 200",
+    "predicate": "SUITE_INTAKE_PRODUCTION_ROUTING_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed receipt plus live public-path checks against suite-intake.stegverse.com",
+    "lowest_supported_mode": "E0"
+   }
   },
-  "scope_digest": "sha256:6eeaa44f758391d70228870c84d4d6331905547089bb9ea6b0ca524ed73af605"
+  "scope_digest": "sha256:3e96060d391bdc2ea0054dca018f30fc3bce8d46ee2e946b757b49e1a0f194c7",
+  "supersedes_scope_digest": null
  }
 }
