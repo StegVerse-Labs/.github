@@ -1,0 +1,141 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "gen2-tools-kv-install-001",
+ "task_id": "GEN2-TOOLS-KV-INSTALL-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative build record in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01 (filed 2026-11-28)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-28T22:35:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries GEN2-TOOLS-KV-INSTALL-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Registration parent is SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001 (registered row) so this row carries now; the operative build record stands in the Ecosystem KV coordination folder"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "GEN2-TOOLS-KV-INSTALL-001",
+  "correlation_id": "GEN2-TOOLS-KV-INSTALL-001",
+  "root_correlation_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+  "parent_task_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+  "goal": "Establish and place the Tools KV GEN 01 install (suite Tools KV, ProjectID TOOLS-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 1dzRDyyVSbQ5_XloRjvZ-h0MCqd97j8dC, 13/13 stored MD5 MATCH), holding the canonical instrument registry (SUITE__TEMPLATE GEN 01, the registry transition contract and script, the custody instruments) each by hash. Standing remainder: establish the tools location (label, receivability proof, account under the label, its Drive) and place the suite byte for byte with readback. GENESIS receipt sha256:75912109b2fcadeb6406d0dca2ed2506fff1f37e69b18380ec828f20ce3fcf42. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001 (registered row, G348), the suite/tooling automation lineage.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md (filed 2026-11-28)",
+   "Principal's direction, 2026-11-28 16:11 CST (build the Gen 2 location installs)",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "tools-kv",
+    "instruments",
+    "gen2-locations"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "GEN2-INTAKE-KV-INSTALL-001",
+   "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "The GEN 01 suite as filed (folder ids and GENESIS hashes in the build record)"
+  ],
+  "expected_evidence_predicates": [
+   "TOOLS_LOCATION_ESTABLISHED",
+   "TOOLS_KV_PLACEMENT_READBACK_MATCH"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Establish and place the Tools KV GEN 01 install (suite Tools KV, ProjectID TOOLS-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 1dzRDyyVSbQ5_XloRjvZ-h0MCqd97j8dC, 13/13 stored MD5 MATCH), holding the canonical instrument registry (SUITE__TEMPLATE GEN 01, the registry transition contract and script, the custody instruments) each by hash. Standing remainder: establish the tools location (label, receivability proof, account under the label, its Drive) and place the suite byte for byte with readback. GENESIS receipt sha256:75912109b2fcadeb6406d0dca2ed2506fff1f37e69b18380ec828f20ce3fcf42. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001 (registered row, G348), the suite/tooling automation lineage.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "tools-kv",
+     "instruments",
+     "gen2-locations"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "TOOLS_LOCATION_ESTABLISHED",
+    "TOOLS_KV_PLACEMENT_READBACK_MATCH"
+   ],
+   "finish_point": {
+    "acceptance_test": "The discharge filing for this location stands in the Ecosystem KV and reads back with the predicates evidenced",
+    "predicate": "GEN2_TOOLS_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the discharge filing plus stored size/MD5 readbacks",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:fe84875a939f5b476e2611991e0600852a7c2011b7e4a2071b265cc8e76db41e",
+  "supersedes_scope_digest": null
+ }
+}
