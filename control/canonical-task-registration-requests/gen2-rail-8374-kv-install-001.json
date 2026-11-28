@@ -1,0 +1,139 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "gen2-rail-8374-kv-install-001",
+ "task_id": "GEN2-RAIL-8374-KV-INSTALL-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative build record in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01 (filed 2026-11-28)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-28T22:50:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries GEN2-RAIL-8374-KV-INSTALL-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Registration parent is MACHINE-ECONOMY-CHOICE-001 (registered row) so this row carries now; the operative build record stands in the Ecosystem KV coordination folder"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "GEN2-RAIL-8374-KV-INSTALL-001",
+  "correlation_id": "GEN2-RAIL-8374-KV-INSTALL-001",
+  "root_correlation_id": "MACHINE-ECONOMY-CHOICE-001",
+  "parent_task_id": "MACHINE-ECONOMY-CHOICE-001",
+  "goal": "Establish and place the 8374 Rail KV GEN 01 install (suite 8374 Rail KV, ProjectID RAIL-8374-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 17vVUpuhMy0KbWY3ORYaFk_sTne-HltSO): the Base USDC x402 rail's independent KV, chain bound at genesis 128/64 MATCH anchor 8015e83951ed93544f5b64d3b1ff286c89f1cf6f462548a0429048d6ca4b265c, bound to the protocol by hash. Remainder: establish the rail's own location and place; the discovery-scope cure (8374-DISCOVERY-SCOPE-CURE-001) proceeds under the handover. GENESIS sha256:7046d5556ff49d7fa449864837847ba99e56d059666901fef0941d1bdb592b17. Eligibility: Build Lanes Gen 1. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+   "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "rail-8374-kv",
+    "machine-economy"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "MACHINE-ECONOMY-CHOICE-001",
+   "GEN2-INTAKE-KV-INSTALL-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+  ],
+  "expected_evidence_predicates": [
+   "RAIL_8374_LOCATION_ESTABLISHED",
+   "RAIL_8374_KV_PLACEMENT_READBACK_MATCH"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Establish and place the 8374 Rail KV GEN 01 install (suite 8374 Rail KV, ProjectID RAIL-8374-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 17vVUpuhMy0KbWY3ORYaFk_sTne-HltSO): the Base USDC x402 rail's independent KV, chain bound at genesis 128/64 MATCH anchor 8015e83951ed93544f5b64d3b1ff286c89f1cf6f462548a0429048d6ca4b265c, bound to the protocol by hash. Remainder: establish the rail's own location and place; the discovery-scope cure (8374-DISCOVERY-SCOPE-CURE-001) proceeds under the handover. GENESIS sha256:7046d5556ff49d7fa449864837847ba99e56d059666901fef0941d1bdb592b17. Eligibility: Build Lanes Gen 1. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "rail-8374-kv",
+     "machine-economy"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "RAIL_8374_LOCATION_ESTABLISHED",
+    "RAIL_8374_KV_PLACEMENT_READBACK_MATCH"
+   ],
+   "finish_point": {
+    "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+    "predicate": "GEN2_RAIL_8374_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:36fdbffed9bbc7e189314c98b1633d349726d9c2ac8b62fdce77e4b71675943d",
+  "supersedes_scope_digest": null
+ }
+}
