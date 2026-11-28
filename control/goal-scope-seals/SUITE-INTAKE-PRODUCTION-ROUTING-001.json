@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SUITE-INTAKE-PRODUCTION-ROUTING-001",
+  "scope": {
+    "goal": "Execute production routing for suite-intake.stegverse.com under QUEUE__WORK__SUITE_INTAKE_PRODUCTION_ROUTING__01 (Ecosystem KV coordination folder): permit only /health, /offer and /suite/order; deny /intakes and all other paths; preserve every existing ingress configuration; file a deployment receipt; independent post-deployment verification by a lane other than the executor. Eligibility: any lane holding the Cloudflare account door; first claim is the assignment. OWNER ACTS: NONE — the principal directed 2026-11-28 12:20 CST that this be submitted to the lanes (to CODEX, the door-holding lane) rather than held for his approval. Lineage: W-4 of the 2026-11-28 revenue census (REVENUE-PATHS-LANE-BUILDS-001, unregistered; its parent chain is STOP_COLLISION-blocked). Registration parent is STEGVERSE-COM-PATTERN-SURFACES-001, the registered StegVerse.com surfaces item (row at G345), so this row carries now.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "suite-intake",
+        "cloudflare-ingress"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SUITE_INTAKE_ROUTING_DEPLOYMENT_RECEIPT_FILED",
+      "SUITE_INTAKE_ALLOWED_PATHS_ANSWER_PUBLIC",
+      "SUITE_INTAKE_DENIED_PATHS_VERIFIED_PUBLIC",
+      "EXISTING_INGRESS_PRESERVED_VERIFIED",
+      "SUITE_INTAKE_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The deployment receipt and the independent verification both stand filed in the Ecosystem KV coordination folder and read back: allowed paths answer through the public hostname, /intakes and a control path are denied, hub.stegverse.org /health still 200",
+      "predicate": "SUITE_INTAKE_PRODUCTION_ROUTING_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed receipt plus live public-path checks against suite-intake.stegverse.com",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:3e96060d391bdc2ea0054dca018f30fc3bce8d46ee2e946b757b49e1a0f194c7",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
