@@ -1,0 +1,141 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "kv-projection-renderer-001",
+ "task_id": "KV-PROJECTION-RENDERER-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative build record in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV BUILD__RECORD__KV_PROJECTION__01 (filed 2026-11-28)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-28T23:05:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries KV-PROJECTION-RENDERER-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Registration parent is STANDING-QUEUE-EVALUATION-001 (registered row) so this row carries now; the operative build record stands in the Ecosystem KV coordination folder"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "KV-PROJECTION-RENDERER-001",
+  "correlation_id": "KV-PROJECTION-RENDERER-001",
+  "root_correlation_id": "STANDING-QUEUE-EVALUATION-001",
+  "parent_task_id": "STANDING-QUEUE-EVALUATION-001",
+  "goal": "Adopt the KV projection build (suite KV Projection GEN 01, ProjectID KV-PROJECTION-001) under BUILD__RECORD__KV_PROJECTION__01. BUILT, CONFORMANT in-suite, isolation-verified, filed to the Ecosystem KV (folder 1GibYYkVrQF-cjM9_zdcfSPQ3twcshYIU, all members stored MD5 MATCH): PROJECTION__CONTRACT__01 (projection computed at the KV's kept location by its keeper; member + genesis verification before projection; MATCH / PARTIAL naming failures / FAIL_CLOSED six-field; public/owner/lane/distribution views; apex COMPLETE only when every constituent is MATCH; no silent fallback), SPACE__PROJECTION__MAP__01 (the twelve 2026-11-28 KVs by reference; stegverse.ai entity space, stegverse.com commercial space, stegverse.me distribution space), and the renderer project_kv.py (stdlib; fixture battery 5/5: clean MATCH, tampered PARTIAL, missing-genesis PARTIAL, missing-manifest FAIL_CLOSED, space-with-missing-constituent PARTIAL). Discharge: (1) the instrument placed in the Tools KV on that location's establishment; (2) each live page adopted under the contract as its own project, discharged by a rendering read back against its KV (the hub's pages under HUB-PROJECTION-AT-LOCATION-001 first). GENESIS sha256:d845e020c66ac2495af1ebadfc982b4e3e7ac66b46ce45d754431879f052095b. Eligibility: Build Lanes Gen 1, any lane with Site/KV competence. Parent STANDING-QUEUE-EVALUATION-001 (G344).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV BUILD__RECORD__KV_PROJECTION__01.md (filed 2026-11-28)",
+   "Principal's determinations, 2026-11-28 16:29/16:31 CST (subdomain pages as KV projections; apex domains as projections of their complete spaces)",
+   "QUEUE__WORK__HUB_PROJECTION_AT_LOCATION__01 (KV Drive 1H3qTpK2XZ27YfwhIhrgLed7f3HB3NZA5)",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "kv-projection",
+    "site-pages"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "STANDING-QUEUE-EVALUATION-001",
+   "GEN2-TOOLS-KV-INSTALL-001",
+   "HUB-PROJECTION-AT-LOCATION-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+  ],
+  "expected_evidence_predicates": [
+   "KV_PROJECTION_PLACED_IN_TOOLS_KV",
+   "FIRST_PAGE_PROJECTION_READBACK_MATCH"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV BUILD__RECORD__KV_PROJECTION__01.md"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Adopt the KV projection build (suite KV Projection GEN 01, ProjectID KV-PROJECTION-001) under BUILD__RECORD__KV_PROJECTION__01. BUILT, CONFORMANT in-suite, isolation-verified, filed to the Ecosystem KV (folder 1GibYYkVrQF-cjM9_zdcfSPQ3twcshYIU, all members stored MD5 MATCH): PROJECTION__CONTRACT__01 (projection computed at the KV's kept location by its keeper; member + genesis verification before projection; MATCH / PARTIAL naming failures / FAIL_CLOSED six-field; public/owner/lane/distribution views; apex COMPLETE only when every constituent is MATCH; no silent fallback), SPACE__PROJECTION__MAP__01 (the twelve 2026-11-28 KVs by reference; stegverse.ai entity space, stegverse.com commercial space, stegverse.me distribution space), and the renderer project_kv.py (stdlib; fixture battery 5/5: clean MATCH, tampered PARTIAL, missing-genesis PARTIAL, missing-manifest FAIL_CLOSED, space-with-missing-constituent PARTIAL). Discharge: (1) the instrument placed in the Tools KV on that location's establishment; (2) each live page adopted under the contract as its own project, discharged by a rendering read back against its KV (the hub's pages under HUB-PROJECTION-AT-LOCATION-001 first). GENESIS sha256:d845e020c66ac2495af1ebadfc982b4e3e7ac66b46ce45d754431879f052095b. Eligibility: Build Lanes Gen 1, any lane with Site/KV competence. Parent STANDING-QUEUE-EVALUATION-001 (G344).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "kv-projection",
+     "site-pages"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "KV_PROJECTION_PLACED_IN_TOOLS_KV",
+    "FIRST_PAGE_PROJECTION_READBACK_MATCH"
+   ],
+   "finish_point": {
+    "acceptance_test": "The placement discharge stands in the Tools KV and at least one live page's projection under the contract reads back MATCH against its KV",
+    "predicate": "KV_PROJECTION_RENDERER_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the placement filing plus a rendered projection recomputed against its source KV",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:84743b8a1a3e1cab360dee88f31014ecc9c6ed162433ed03c594ae18768550be",
+  "supersedes_scope_digest": null
+ }
+}
