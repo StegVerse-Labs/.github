@@ -1,0 +1,39 @@
+{
+  "authority_effect": "NONE",
+  "boundary_evidence": {
+    "communication_id": "main-merge-transfer:StegVerse-Labs/.github@b2260746272f0e01148d243a7d16495effce367f",
+    "disposition": "ALLOW",
+    "merge_commit": "b2260746272f0e01148d243a7d16495effce367f",
+    "operation": "ORGANIZATION_MAIN_MERGE_TRANSFER",
+    "profile_id": "main-merge-transfer",
+    "repository": "StegVerse-Labs/.github"
+  },
+  "canonical_state_transition_receipt_sha256": null,
+  "custody_authority_basis": "PRE_EXISTING_MATERIALIZATION_UNAUTHENTICATED; LOCATION_CHECK_IS_ANOMALY_DETECTION_ONLY",
+  "custody_generation": 0,
+  "hb_reference": {
+    "authority_effect": "NONE",
+    "derived_from_clock": false,
+    "epoch": 574296107,
+    "frequency_hz": 100,
+    "generation": 574296107,
+    "heartbeat_id": "HB:574296107",
+    "phase_offset_ns": 0,
+    "progression_dependency": "OSCILLATOR_ONLY"
+  },
+  "observed_at": "HB:574296107",
+  "org_transition_class": "REPO_STATE_PROPAGATION",
+  "organization": "StegVerse-Labs",
+  "predecessor_org_state_sha256": "sha256:d3d837a51ba45c6e87274ef1babb715177e26510da873e5fd697aaaaadd54e89",
+  "previous_receipt_sha256": "sha256:19b998c5b268d080c2492e7dfbd5fc84ec150e0f03bda081c334b05240cd41f3",
+  "receipt_sha256": "sha256:3ab4b788ecda5276e4e502f86b58c603279f5cf23140ac7964eb83660cf566fe",
+  "repo_receipt_sha256": "sha256:b513575619aa6bda28bd83e0127ea8ab8f16fb6b6e39e73d0077455d273a7485",
+  "repo_transition_id": "ORGANIZATION_MAIN_MERGE_TRANSFER:b2260746272f0e01148d243a7d16495effce367f",
+  "schema": "stegverse.organization-transition-receipt/v1",
+  "source_receipt_schema": "stegverse.repo-transition-receipt/v1",
+  "source_repository": "StegVerse-Labs/.github",
+  "source_transition_id": "ORGANIZATION_MAIN_MERGE_TRANSFER:b2260746272f0e01148d243a7d16495effce367f",
+  "source_transition_sha256": "sha256:b513575619aa6bda28bd83e0127ea8ab8f16fb6b6e39e73d0077455d273a7485",
+  "subject_or_correlation_id": null,
+  "successor_org_state_sha256": "sha256:67df62d6ef7d13d1ff1d78667313757e0e01252023791b74c2aa54db87425a85"
+}
