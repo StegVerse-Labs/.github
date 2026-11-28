@@ -1,0 +1,149 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "gen2-intake-kv-install-001",
+ "task_id": "GEN2-INTAKE-KV-INSTALL-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative build record in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV BUILD__RECORD__INTAKE_KV_INSTALL__01 (filed 2026-11-28)",
+   "Ecosystem KV INTAKE__KV__GEN_01 folder 15aIjtgznIp3o4c2-Lq3g4li3QsM3BvkW",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-28T22:15:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries GEN2-INTAKE-KV-INSTALL-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001 (the KV Assistant service's receipt placement; this item is Gen 2 location population, parented to that KV lineage) and from COORDINATOR-APPARATUS-HANDOVER-001 (Gen 1 operations transfer; this item builds the Gen 2 locations)",
+  "Registration parent is KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001 (registered row, G332) so this row carries now; the operative build record stands in the Ecosystem KV coordination folder"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "GEN2-INTAKE-KV-INSTALL-001",
+  "correlation_id": "GEN2-INTAKE-KV-INSTALL-001",
+  "root_correlation_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+  "parent_task_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+  "goal": "Populate the Build Lanes Gen 2 locations, beginning with intake, under BUILD__RECORD__INTAKE_KV_INSTALL__01 (Ecosystem KV coordination folder). The intake KV install (suite Intake KV GEN 01, ProjectID INTAKE-KV-001) is BUILT, proven CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 15aIjtgznIp3o4c2-Lq3g4li3QsM3BvkW, 13/13 stored MD5 MATCH). Standing remainder: (1) PLACEMENT of the install into the intake location's own Drive — predicate is a write route into that Drive (the intake account shares the location with the ecosystem carriage account, one batched act); discharge is per-member readback vs the manifest, GENESIS hash recomputed from the placed copy, placement receipted as seq 1 of the intake KV chain; (2) REPETITION of the same install pattern per Gen 2 location (sandbox, tools, suites, then the compute seats): label and location first, then the location's own KV install from SUITE__TEMPLATE GEN 01 with its genesis bound to its own establishment evidence. Eligibility: Build Lanes Gen 1, any capable lane; first claim is the assignment. Registration parent is KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001 (registered row, G332), the KV infrastructure lineage.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV BUILD__RECORD__INTAKE_KV_INSTALL__01.md (filed 2026-11-28)",
+   "Intake KV GEN 01 suite, Ecosystem KV folder 15aIjtgznIp3o4c2-Lq3g4li3QsM3BvkW (CONFORMANT, proof in-suite)",
+   "Principal's direction, 2026-11-28 15:59 CST (build the infrastructure first; start with intake)",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "intake-kv",
+    "gen2-locations",
+    "knowledge-vault"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+   "STEGVERSE-AI-MAIL-ROUTING-001",
+   "COORDINATOR-APPARATUS-HANDOVER-001",
+   "NATIVE-VIEWERSHIP-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Intake establishment filings of 2026-11-28 (receivability verifications 01/02; account and Drive record; lookalike correction) — the GENESIS receipt's bound evidence",
+   "GENESIS receipt hash sha256:280a6255f7209399610054f5ffd9f47d0ebd0fb713e4a0769b47bcbb769f3a58 (recomputes MATCH from the isolated suite copy)"
+  ],
+  "expected_evidence_predicates": [
+   "INTAKE_KV_PLACEMENT_READBACK_MATCH",
+   "INTAKE_KV_CHAIN_OPENED_AT_LOCATION",
+   "GEN2_LOCATION_INSTALLS_REPEATED_PER_LOCATION"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV BUILD__RECORD__INTAKE_KV_INSTALL__01.md"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Populate the Build Lanes Gen 2 locations, beginning with intake, under BUILD__RECORD__INTAKE_KV_INSTALL__01 (Ecosystem KV coordination folder). The intake KV install (suite Intake KV GEN 01, ProjectID INTAKE-KV-001) is BUILT, proven CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 15aIjtgznIp3o4c2-Lq3g4li3QsM3BvkW, 13/13 stored MD5 MATCH). Standing remainder: (1) PLACEMENT of the install into the intake location's own Drive — predicate is a write route into that Drive (the intake account shares the location with the ecosystem carriage account, one batched act); discharge is per-member readback vs the manifest, GENESIS hash recomputed from the placed copy, placement receipted as seq 1 of the intake KV chain; (2) REPETITION of the same install pattern per Gen 2 location (sandbox, tools, suites, then the compute seats): label and location first, then the location's own KV install from SUITE__TEMPLATE GEN 01 with its genesis bound to its own establishment evidence. Eligibility: Build Lanes Gen 1, any capable lane; first claim is the assignment. Registration parent is KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001 (registered row, G332), the KV infrastructure lineage.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "intake-kv",
+     "gen2-locations",
+     "knowledge-vault"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "INTAKE_KV_PLACEMENT_READBACK_MATCH",
+    "INTAKE_KV_CHAIN_OPENED_AT_LOCATION",
+    "GEN2_LOCATION_INSTALLS_REPEATED_PER_LOCATION"
+   ],
+   "finish_point": {
+    "acceptance_test": "The placement filing stands in the Ecosystem KV and reads back: every suite member read back from the intake Drive matching the manifest, GENESIS hash recomputed MATCH from the placed copy, and the intake KV chain opened at its location with placement as seq 1; per-location repetition filings stand for each further Gen 2 location as they are populated",
+    "predicate": "GEN2_INTAKE_KV_INSTALL_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readback of the placed suite from the intake Drive",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:1ae37e7ececbe864dacbe9de7ff5a95002a10e273e4db561049edd5cef409461",
+  "supersedes_scope_digest": null
+ }
+}
