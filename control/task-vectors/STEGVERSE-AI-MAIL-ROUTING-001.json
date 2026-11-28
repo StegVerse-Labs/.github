@@ -1,0 +1,34 @@
+{
+  "identity": "StegVerse-Labs/.github:task:STEGVERSE-AI-MAIL-ROUTING-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV Drive 13thU3RhG3XCkmnlIkVnjkdGVoa3DVGc8",
+    "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-28T18:57:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

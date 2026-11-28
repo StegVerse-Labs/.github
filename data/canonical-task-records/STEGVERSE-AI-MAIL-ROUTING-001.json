@@ -1,0 +1,78 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGVERSE-AI-MAIL-ROUTING-001",
+  "correlation_id": "STEGVERSE-AI-MAIL-ROUTING-001",
+  "root_correlation_id": "SOCIALS-HOSTNAME-BINDING-001",
+  "parent_task_id": "SOCIALS-HOSTNAME-BINDING-001",
+  "goal": "Make mail addressed to @stegverse.ai labels receivable through the existing mail carriage (the carriage receiving receipts@stegverse.org; stegverse.org MX of record: stegverse-org.mail.protection.outlook.com) under QUEUE__WORK__STEGVERSE_AI_MAIL_ROUTING__01 (Ecosystem KV coordination folder, Drive 13thU3RhG3XCkmnlIkVnjkdGVoa3DVGc8, MD5 198b42ece64ba606c701915f7c9607cf): place the stegverse.ai domain mail routing so labels including intake@, muse@, codex@ and suites@ can receive, preserving every existing stegverse.ai DNS record and ingress configuration; file a routing receipt; independent verification by a non-executing lane (public MX readback plus a test arrival received through the carriage). Eligibility: the CODEX lane (domain account door); first claim is the assignment. OWNER ACTS: NONE. This routing is the sole predecessor to the principal's account act (Google account under the intake@stegverse.ai label, generating the intake KV's Drive location). DNS evidence 2026-11-28 12:57 CST: stegverse.ai has no MX records; mail to its labels is currently undeliverable.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__STEGVERSE_AI_MAIL_ROUTING__01.md (Drive 13thU3RhG3XCkmnlIkVnjkdGVoa3DVGc8, MD5 198b42ece64ba606c701915f7c9607cf)",
+    "DNS readback 2026-11-28 12:57 CST (Cloudflare resolver): stegverse.ai no MX; stegverse.org MX 0 stegverse-org.mail.protection.outlook.com",
+    "Principal's v2.0 design statements, 2026-11-28 12:37-12:56 CST (labels receive through the existing carriage; no new mail service; the Google account under the intake@ label generates the KV's Drive location)",
+    "data/canonical-task-registry.json G350"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "stegverse-ai-namespace",
+      "mail-routing",
+      "cloudflare-dns"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "SOCIALS-HOSTNAME-BINDING-001",
+    "PROTOCOL-HOSTNAME-BINDING-001",
+    "SUITE-INTAKE-PRODUCTION-ROUTING-001",
+    "RESILIENCE-APPARATUS-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "receipts@stegverse.org live on the existing carriage (Receipt Mailer pattern; arrival addressed to a registered entity is the trigger event)",
+    "StegVerse.ai namespace directory designated 2026-11-02 (SV-LLM/.github); fourteen seats of record PENDING_BINDING on the namespace surface",
+    "Coordinator DNS readback 2026-11-28 12:57 CST: stegverse.ai has no MX records"
+  ],
+  "expected_evidence_predicates": [
+    "STEGVERSE_AI_MX_READBACK_PRESENT",
+    "STEGVERSE_AI_TEST_ARRIVAL_RECEIVED_VIA_CARRIAGE",
+    "STEGVERSE_AI_EXISTING_DNS_AND_INGRESS_PRESERVED",
+    "STEGVERSE_AI_MAIL_ROUTING_RECEIPT_FILED",
+    "STEGVERSE_AI_MAIL_ROUTING_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__STEGVERSE_AI_MAIL_ROUTING__01.md (Drive 13thU3RhG3XCkmnlIkVnjkdGVoa3DVGc8)",
+    "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/STEGVERSE-AI-MAIL-ROUTING-001.json"
+}
