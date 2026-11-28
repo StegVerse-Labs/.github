@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "8374-DISCOVERY-SCOPE-CURE-001",
+  "scope": {
+    "goal": "Cure the 8374 endpoint's self-contradicting discovery document under QUEUE__WORK__8374_DISCOVERY_SCOPE_CURE__01 (Ecosystem KV coordination folder): the Bazaar discovery body presents scope_ref 'specimen', which is not in the endpoint's admitted-scope registry, so a buyer following the endpoint's own example is DENIED SCOPE_NOT_ADMITTED after its payment settles (PAIR-000063 denied; PAIR-000064 settled 2,068 micro-USDC on Base). Cure form (A) minimal: the discovery document names an admitted scope_ref (ME-EVAL-01) everywhere it names 'specimen'; or form (B): admit a public evaluation scope with standing and name it. Discharge: corrected discovery read back live, a crossing presented exactly as the discovery document instructs returning an executed ALLOW pair on the chain, independent verification by a non-author lane. Eligibility: any lane with machine-economy endpoint competence; first claim is the assignment. OWNER ACTS: NONE. Registration parent is MACHINE-ECONOMY-CHOICE-001 (registered row, G334), the machine-economy lineage head.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "machine-economy-endpoint",
+        "8374-crossing",
+        "bazaar-discovery"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "DISCOVERY_SCOPE_CURE_EXECUTED",
+      "SERVED_DISCOVERY_NAMES_ADMITTED_SCOPE",
+      "DISCOVERY_FOLLOWING_CROSSING_ALLOW_PAIR_ON_CHAIN",
+      "DISCOVERY_SCOPE_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The cure filing stands in the Ecosystem KV and reads back: the served discovery body names an admitted scope_ref, a crossing presented exactly as the discovery document instructs returns an executed ALLOW pair, the chain replays MATCH, and a non-author lane's verification stands filed",
+      "predicate": "DISCOVERY_SCOPE_CURE_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the cure filing plus a live discovery-following crossing against the public endpoint",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:806923f2bf17af1c91736feedfdfe58a232923594cd8918805e1f5e59e3b0a62",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
