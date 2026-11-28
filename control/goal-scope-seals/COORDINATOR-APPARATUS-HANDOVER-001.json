@@ -1,0 +1,44 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "scope": {
+    "goal": "Hand over the entire coordinator-operated apparatus to the Build Lanes Gen 1 and the Ecosystem under HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01 (Ecosystem KV coordination folder), at the principal's direction of 2026-11-28 15:43 CST. Inventory: the system-state hub and EOS receiver (with the coordinator's SV-011 append-writer role), the 8374 machine-economy endpoint, 4LPH4 origin/crossing/proxy, suite-intake, Socials, Mailed + MailHub, the SKAP vault and signing, the router, EOS/ecochat, the registry keeper function (registry at G352), and the queue/pairing carriage. Each component is claimable whole or per component; first claim is the assignment; the coordinator remains operator of record for a component only until its pickup is verified on the record. Boundaries that do not transfer: resilience keeping (StegVerse.ai, RESILIENCE-APPARATUS-001 GEN 02), the principal's irreducible acts, and liability. Eligibility: Build Lanes Gen 1, any capable lane. OWNER ACTS: NONE. Registration parent is ENTRY-READ-AND-ACT-001 (registered row, G330), the entry-discipline lineage under which the coordinator seat's standing duties are held.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "system-state-hub",
+        "eos-receiver",
+        "machine-economy-endpoint",
+        "4lph4",
+        "suite-intake",
+        "socials",
+        "mailed",
+        "mailhub",
+        "skap-vault",
+        "router",
+        "registry-keeper",
+        "queue-carriage"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "HANDOVER_COMPONENT_CLAIMED",
+      "HANDOVER_PICKUP_STATE_REPLAY_MATCH",
+      "HANDOVER_FIRST_OPERATING_ACT_BY_CLAIMING_LANE",
+      "HANDOVER_COMPONENT_CLOSED_ON_VERIFIED_PICKUP"
+    ],
+    "finish_point": {
+      "acceptance_test": "For every inventoried component, a pickup filing stands in the Ecosystem KV and reads back: claiming lane named, pickup state replayed MATCH against the handover inventory, first operating act by the claiming lane recorded; the coordinator's verification closes the component",
+      "predicate": "COORDINATOR_APPARATUS_HANDOVER_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Coordinator verification of each pickup filing against the live surfaces, per component",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:a071d558461126dcea96f1c6f27326faa00b2601385de350977ba8cda0698ec4",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,0 +1,168 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "coordinator-apparatus-handover-001",
+ "task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+ "observed_registry_generation": 352,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative handover filing in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1O76PUQ954vsjZBndpmR245jR8hKX15YL",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-28T21:50:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries COORDINATOR-APPARATUS-HANDOVER-001 (G352, 148 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from RESILIENCE-APPARATUS-001 (SVAI's keeping function, expressly NOT transferred by the handover) and from ENTRY-READ-AND-ACT-001 (the entry discipline itself): this item transfers the operated apparatus and standing duties inventoried in the handover filing",
+  "Registration parent is ENTRY-READ-AND-ACT-001 (registered row, G330) so this row carries now; the operative handover filing stands in the Ecosystem KV coordination folder"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "root_correlation_id": "ENTRY-READ-AND-ACT-001",
+  "parent_task_id": "ENTRY-READ-AND-ACT-001",
+  "goal": "Hand over the entire coordinator-operated apparatus to the Build Lanes Gen 1 and the Ecosystem under HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01 (Ecosystem KV coordination folder), at the principal's direction of 2026-11-28 15:43 CST. Inventory: the system-state hub and EOS receiver (with the coordinator's SV-011 append-writer role), the 8374 machine-economy endpoint, 4LPH4 origin/crossing/proxy, suite-intake, Socials, Mailed + MailHub, the SKAP vault and signing, the router, EOS/ecochat, the registry keeper function (registry at G352), and the queue/pairing carriage. Each component is claimable whole or per component; first claim is the assignment; the coordinator remains operator of record for a component only until its pickup is verified on the record. Boundaries that do not transfer: resilience keeping (StegVerse.ai, RESILIENCE-APPARATUS-001 GEN 02), the principal's irreducible acts, and liability. Eligibility: Build Lanes Gen 1, any capable lane. OWNER ACTS: NONE. Registration parent is ENTRY-READ-AND-ACT-001 (registered row, G330), the entry-discipline lineage under which the coordinator seat's standing duties are held.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01.md (Drive 1O76PUQ954vsjZBndpmR245jR8hKX15YL, MD5 d5ac3c45a26e6d4308898393eda6ce8f)",
+   "Principal's direction, 2026-11-28 15:43 CST (hand all of it over to the Build Lanes Gen 1 and the Ecosystem)",
+   "Component states verified 2026-11-28 by the coordinator seat (chain anchors, unit states, public reads as inventoried in the filing)",
+   "data/canonical-task-registry.json G352"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "system-state-hub",
+    "eos-receiver",
+    "machine-economy-endpoint",
+    "4lph4",
+    "suite-intake",
+    "socials",
+    "mailed",
+    "mailhub",
+    "skap-vault",
+    "router",
+    "registry-keeper",
+    "queue-carriage"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "ENTRY-READ-AND-ACT-001",
+   "RESILIENCE-APPARATUS-001",
+   "HUB-PROJECTION-AT-LOCATION-001",
+   "8374-DISCOVERY-SCOPE-CURE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "HUB-PROJECTION-AT-LOCATION-001 queue filing (KV Drive 1H3qTpK2XZ27YfwhIhrgLed7f3HB3NZA5): the hub's NON-CONFORMANT grade and its cure, transferred with the hub",
+   "8374-DISCOVERY-SCOPE-CURE-001 (G352): the endpoint's open cure, edit located not applied, transferred with the endpoint"
+  ],
+  "expected_evidence_predicates": [
+   "HANDOVER_COMPONENT_CLAIMED",
+   "HANDOVER_PICKUP_STATE_REPLAY_MATCH",
+   "HANDOVER_FIRST_OPERATING_ACT_BY_CLAIMING_LANE",
+   "HANDOVER_COMPONENT_CLOSED_ON_VERIFIED_PICKUP"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01.md (Drive 1O76PUQ954vsjZBndpmR245jR8hKX15YL)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Hand over the entire coordinator-operated apparatus to the Build Lanes Gen 1 and the Ecosystem under HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01 (Ecosystem KV coordination folder), at the principal's direction of 2026-11-28 15:43 CST. Inventory: the system-state hub and EOS receiver (with the coordinator's SV-011 append-writer role), the 8374 machine-economy endpoint, 4LPH4 origin/crossing/proxy, suite-intake, Socials, Mailed + MailHub, the SKAP vault and signing, the router, EOS/ecochat, the registry keeper function (registry at G352), and the queue/pairing carriage. Each component is claimable whole or per component; first claim is the assignment; the coordinator remains operator of record for a component only until its pickup is verified on the record. Boundaries that do not transfer: resilience keeping (StegVerse.ai, RESILIENCE-APPARATUS-001 GEN 02), the principal's irreducible acts, and liability. Eligibility: Build Lanes Gen 1, any capable lane. OWNER ACTS: NONE. Registration parent is ENTRY-READ-AND-ACT-001 (registered row, G330), the entry-discipline lineage under which the coordinator seat's standing duties are held.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "system-state-hub",
+     "eos-receiver",
+     "machine-economy-endpoint",
+     "4lph4",
+     "suite-intake",
+     "socials",
+     "mailed",
+     "mailhub",
+     "skap-vault",
+     "router",
+     "registry-keeper",
+     "queue-carriage"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "HANDOVER_COMPONENT_CLAIMED",
+    "HANDOVER_PICKUP_STATE_REPLAY_MATCH",
+    "HANDOVER_FIRST_OPERATING_ACT_BY_CLAIMING_LANE",
+    "HANDOVER_COMPONENT_CLOSED_ON_VERIFIED_PICKUP"
+   ],
+   "finish_point": {
+    "acceptance_test": "For every inventoried component, a pickup filing stands in the Ecosystem KV and reads back: claiming lane named, pickup state replayed MATCH against the handover inventory, first operating act by the claiming lane recorded; the coordinator's verification closes the component",
+    "predicate": "COORDINATOR_APPARATUS_HANDOVER_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Coordinator verification of each pickup filing against the live surfaces, per component",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:a071d558461126dcea96f1c6f27326faa00b2601385de350977ba8cda0698ec4",
+  "supersedes_scope_digest": null
+ }
+}

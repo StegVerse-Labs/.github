@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 352,
+  "generation": 353,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -25127,6 +25127,90 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/8374-DISCOVERY-SCOPE-CURE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "root_correlation_id": "ENTRY-READ-AND-ACT-001",
+      "parent_task_id": "ENTRY-READ-AND-ACT-001",
+      "goal": "Hand over the entire coordinator-operated apparatus to the Build Lanes Gen 1 and the Ecosystem under HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01 (Ecosystem KV coordination folder), at the principal's direction of 2026-11-28 15:43 CST. Inventory: the system-state hub and EOS receiver (with the coordinator's SV-011 append-writer role), the 8374 machine-economy endpoint, 4LPH4 origin/crossing/proxy, suite-intake, Socials, Mailed + MailHub, the SKAP vault and signing, the router, EOS/ecochat, the registry keeper function (registry at G352), and the queue/pairing carriage. Each component is claimable whole or per component; first claim is the assignment; the coordinator remains operator of record for a component only until its pickup is verified on the record. Boundaries that do not transfer: resilience keeping (StegVerse.ai, RESILIENCE-APPARATUS-001 GEN 02), the principal's irreducible acts, and liability. Eligibility: Build Lanes Gen 1, any capable lane. OWNER ACTS: NONE. Registration parent is ENTRY-READ-AND-ACT-001 (registered row, G330), the entry-discipline lineage under which the coordinator seat's standing duties are held.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01.md (Drive 1O76PUQ954vsjZBndpmR245jR8hKX15YL, MD5 d5ac3c45a26e6d4308898393eda6ce8f)",
+        "Principal's direction, 2026-11-28 15:43 CST (hand all of it over to the Build Lanes Gen 1 and the Ecosystem)",
+        "Component states verified 2026-11-28 by the coordinator seat (chain anchors, unit states, public reads as inventoried in the filing)",
+        "data/canonical-task-registry.json G352"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "system-state-hub",
+          "eos-receiver",
+          "machine-economy-endpoint",
+          "4lph4",
+          "suite-intake",
+          "socials",
+          "mailed",
+          "mailhub",
+          "skap-vault",
+          "router",
+          "registry-keeper",
+          "queue-carriage"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "ENTRY-READ-AND-ACT-001",
+        "RESILIENCE-APPARATUS-001",
+        "HUB-PROJECTION-AT-LOCATION-001",
+        "8374-DISCOVERY-SCOPE-CURE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "HUB-PROJECTION-AT-LOCATION-001 queue filing (KV Drive 1H3qTpK2XZ27YfwhIhrgLed7f3HB3NZA5): the hub's NON-CONFORMANT grade and its cure, transferred with the hub",
+        "8374-DISCOVERY-SCOPE-CURE-001 (G352): the endpoint's open cure, edit located not applied, transferred with the endpoint"
+      ],
+      "expected_evidence_predicates": [
+        "HANDOVER_COMPONENT_CLAIMED",
+        "HANDOVER_PICKUP_STATE_REPLAY_MATCH",
+        "HANDOVER_FIRST_OPERATING_ACT_BY_CLAIMING_LANE",
+        "HANDOVER_COMPONENT_CLOSED_ON_VERIFIED_PICKUP"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV HANDOVER__COORDINATOR_APPARATUS_TO_BUILD_LANES_GEN1__01.md (Drive 1O76PUQ954vsjZBndpmR245jR8hKX15YL)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/COORDINATOR-APPARATUS-HANDOVER-001.json"
     }
   ],
   "human_actions": [],
