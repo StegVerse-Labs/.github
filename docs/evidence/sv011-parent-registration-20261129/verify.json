@@ -1,0 +1,56 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "derived_files": {
+    "control/goal-scope-seals/SV011-GENERATION-BUILD-001.json": "sha256:093d7241670a9dc99ec5f8ef992e2adff16a4c40e30600b9144269b1c4f6a002",
+    "control/task-vector-index.d/SV011-GENERATION-BUILD-001.json": "sha256:54d0c4d12abcb2ac408c7d3914900e856d268ba4f8546e17448cadab4a80c575",
+    "control/task-vectors/SV011-GENERATION-BUILD-001.json": "sha256:d63cdc4c546886e3ad2f24352294bf3940d009381ae3e4c1a19627d7496e859b",
+    "data/canonical-task-records/SV011-GENERATION-BUILD-001.json": "sha256:8121458afde4add4d4b14889039eda5dd7b5a481720f362e67c3c8a3cdec5ffb",
+    "data/canonical-task-registry.json": "sha256:c7bc7537320e244b84c80d8ce74054566920765005a6997eecbe14b328d6330b"
+  },
+  "disposition": "ALLOW",
+  "evidence": {
+    "allocation": null,
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "cosv_task_vector": "10500000110000",
+    "finish_point": {
+      "acceptance_test": "Independent source-bound readback proves all five named GB stages for the same SV011-GENERATION-001: two authentic capability activations, admitted manifest and consumed-source pins, exact existing-executor result and binder packet plus reconstruction, and SV-011 standing installation/published packet. Registration/source/CI alone are insufficient.",
+      "lowest_supported_mode": "E0",
+      "predicate": "SV011_GENERATION_BUILD_FIVE_STAGE_EVIDENCE_READ_BACK",
+      "verifier_entrypoint": "Existing local_source_generation_executor result and admissible_source_generation_capability_worker output validators; independent lifecycle and SV-011 installation/published-packet readbacks"
+    },
+    "lowest_supported_mode": "E0",
+    "predecessor_registry_generation": 353,
+    "predecessor_registry_sha256": "sha256:8f033b6337f9bc21f1a515663df97a2d2ad1842a62f524f646401d682f8f4370",
+    "registration_mode": "NEW_IDENTITY",
+    "row_equals_record": true,
+    "scope_digest": "sha256:801a55d4b173f4f7d36af862f8474003143be99a451ed0ec78c5f5039b18b780",
+    "successor_registry_generation": 354,
+    "task_id": "SV011-GENERATION-BUILD-001",
+    "workercoordinator_claim_request": {
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY",
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "claim_ref": null,
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "fence_ref": null,
+      "registry_generation": 354,
+      "registry_row_sha256": "sha256:df76cf943d75bfa8dabf66db668bfec6137e0965088190ace80b1da187966687",
+      "request_grants_claim_authority": false,
+      "requested_of": "WORKERCOORDINATOR",
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "state": "REQUESTED",
+      "task_id": "SV011-GENERATION-BUILD-001"
+    }
+  },
+  "execution_authority_minted": false,
+  "intr_admission_minted": false,
+  "mode": "verify",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "request_id": "sv011-generation-build-001",
+  "request_sha256": "sha256:fb743f30132321ab340cfdc276b3ca597a6c9500ad0c60c3b659e9285d9147b1",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}

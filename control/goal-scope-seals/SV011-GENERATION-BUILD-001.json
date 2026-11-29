@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SV011-GENERATION-BUILD-001",
+  "scope": {
+    "goal": "Complete one SV-011 generation using the existing canonical source-generation apparatus, not a replacement implementation. GB-1: consume authentic ACTIVATED sovereign-local-model evidence from its existing machine/lifecycle owner. GB-2: consume authentic formalism-source-generation integration and ACTIVATED evidence from StegCore. GB-3: bind the admitted owner work manifest and the exact consumed AE/RTG/GTG/TT/STCM sources while retaining independent target-file/base bindings. GB-4: invoke the existing bounded loopback SHWP-LOCAL-SOURCE-GENERATION-EXECUTOR-001 and existing capability binder, retaining its exact generation result, owner packet, runtime and teardown/reconstruction evidence. GB-5: install the returned standing in SV-011 through its existing owner process and publish the packet through the existing SDK Demo initiation path with independent readback. Scope is this single SV-011 generation only. Reuse existing lifecycle, model/runtime, InTr, TV/TVC repository transport and owner mutation; no new runtime, scheduler, authority, credential path, provider/wallet operation, or claim/fence is created. Source support and registration alone discharge no live stage. Operative contract: Ecosystem KV Drive 1dRP8xYRMvnlixad4VdywQdnUMzdBGSZK. The identifier is already named as parent/root by the existing GB1 and GB2 requests; this request proposes that exact missing lineage, not a SOCIAL-POSTING-001 successor or prompt-counter reset.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "SV-011"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "SV-011/.github"
+      ],
+      "components": [
+        "sv011-generation-build"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SV011_LOCAL_MODEL_ACTIVATION_PROOF_READ_BACK",
+      "SV011_SOURCE_GENERATION_ACTIVATION_PROOF_READ_BACK",
+      "SV011_OWNER_MANIFEST_AND_CONSUMED_FORMALISM_SOURCES_PINNED",
+      "SV011_GENERATION_RESULT_AND_OWNER_PACKET_RECONSTRUCTED",
+      "SV011_GENERATION_STANDING_INSTALLED_AND_PUBLISHED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Independent source-bound readback proves all five named GB stages for the same SV011-GENERATION-001: two authentic capability activations, admitted manifest and consumed-source pins, exact existing-executor result and binder packet plus reconstruction, and SV-011 standing installation/published packet. Registration/source/CI alone are insufficient.",
+      "predicate": "SV011_GENERATION_BUILD_FIVE_STAGE_EVIDENCE_READ_BACK",
+      "verifier_entrypoint": "Existing local_source_generation_executor result and admissible_source_generation_capability_worker output validators; independent lifecycle and SV-011 installation/published-packet readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:801a55d4b173f4f7d36af862f8474003143be99a451ed0ec78c5f5039b18b780",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

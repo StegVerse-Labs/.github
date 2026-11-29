@@ -1,0 +1,21 @@
+{
+  "schema": "stegverse.source-contract-observation/v1",
+  "source_commit": "71f51b3e727cb1cd702f18252a947bb0b3e256e8",
+  "executor_path": "workers/local_source_generation_executor.py",
+  "executor_blob_sha": "f772d06c6803c45d7ad4912d0c39d809d39cd9ba",
+  "executor_sha256": "5b43bb09e25fcb2ccff88ffa7b3f4355700f6e5c53f0e22d4e80d94f182b26bb",
+  "original_manifest_sha256": "d5d7d14f181fdd92b788a656184fead7964aff51e46a85e2d21f9c2bfe04957d",
+  "checks": {
+    "target_payload_source_hashes_accepted": true,
+    "manifest_only_source_hashes_rejected_as": "SOURCE_HASHES_MISSING",
+    "generated_prompt_target_hashes_equal_invocation": true,
+    "manifest_seed_authority_and_purpose_not_consumed_by_generation_prompt": true
+  },
+  "target_source_hashes": {
+    "SV011_GENERATION_MIRROR_HANDOFF.md": null,
+    "resident-runtime/generation-standing.json": null
+  },
+  "manifest_digest_changes_when_fields_added": true,
+  "scope": "Pure binding and prompt functions only; execute/request_completion/runtime launch never called; no synthetic activation evidence supplied.",
+  "repair": "Existing source owner must distinguish owner target-file CAS hashes from consumed formalism source provenance, reconcile the contract and admit actual immutable source delivery/hash checking before claiming GB3 or GB4 consumption."
+}

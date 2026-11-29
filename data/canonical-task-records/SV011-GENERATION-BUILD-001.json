@@ -1,0 +1,80 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "SV011-GENERATION-BUILD-001",
+  "correlation_id": "SV011-GENERATION-BUILD-001",
+  "root_correlation_id": "SV011-GENERATION-BUILD-001",
+  "parent_task_id": null,
+  "goal": "Complete one SV-011 generation using the existing canonical source-generation apparatus, not a replacement implementation. GB-1: consume authentic ACTIVATED sovereign-local-model evidence from its existing machine/lifecycle owner. GB-2: consume authentic formalism-source-generation integration and ACTIVATED evidence from StegCore. GB-3: bind the admitted owner work manifest and the exact consumed AE/RTG/GTG/TT/STCM sources while retaining independent target-file/base bindings. GB-4: invoke the existing bounded loopback SHWP-LOCAL-SOURCE-GENERATION-EXECUTOR-001 and existing capability binder, retaining its exact generation result, owner packet, runtime and teardown/reconstruction evidence. GB-5: install the returned standing in SV-011 through its existing owner process and publish the packet through the existing SDK Demo initiation path with independent readback. Scope is this single SV-011 generation only. Reuse existing lifecycle, model/runtime, InTr, TV/TVC repository transport and owner mutation; no new runtime, scheduler, authority, credential path, provider/wallet operation, or claim/fence is created. Source support and registration alone discharge no live stage. Operative contract: Ecosystem KV Drive 1dRP8xYRMvnlixad4VdywQdnUMzdBGSZK. The identifier is already named as parent/root by the existing GB1 and GB2 requests; this request proposes that exact missing lineage, not a SOCIAL-POSTING-001 successor or prompt-counter reset.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV SV011__GENERATION__BUILD__INVENTORY__AND__CONTRACT__01.md (Drive 1dRP8xYRMvnlixad4VdywQdnUMzdBGSZK)",
+    "control/canonical-task-registration-requests/sv011-gb1-local-model-standing-001.json",
+    "control/canonical-task-registration-requests/sv011-gb2-source-generation-activation-001.json",
+    "docs/SV011_GENERATION_BUILD_MIRROR_HANDOFF.md",
+    "ADMISSIBLE_SOURCE_GENERATION_CAPABILITY_MIRROR_HANDOFF.md",
+    "LOCAL_SOURCE_GENERATION_EXECUTOR_MIRROR_HANDOFF.md",
+    "StegVerse-Labs/.github#3195/7259452084",
+    "data/canonical-task-registry.json G353 / 149 tasks at 71f51b3e727cb1cd702f18252a947bb0b3e256e8"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs",
+      "SV-011"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github",
+      "SV-011/.github"
+    ],
+    "components": [
+      "sv011-generation-build"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "SV011-GB1-LOCAL-MODEL-STANDING-001",
+    "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "The merged August source apparatus is inventoried by the operative contract; current capability worker retains ADMISSIBLE, empty integration_evidence_refs and null activation_proof_ref.",
+    "GB3 original Drive1ug0xt8CaCbUYzqB6cNMpPSKXEhnG7Lyz; non-author source-hash return KV961 Drive1ioswo-frpv6O1uHxasP6R5q1ZVHj3TBp.",
+    "PR3485 merged71f51b3e727cb1cd702f18252a947bb0b3e256e8 after6successfulchecks; parent lineage was not changed by that evidence-only merge."
+  ],
+  "expected_evidence_predicates": [
+    "SV011_LOCAL_MODEL_ACTIVATION_PROOF_READ_BACK",
+    "SV011_SOURCE_GENERATION_ACTIVATION_PROOF_READ_BACK",
+    "SV011_OWNER_MANIFEST_AND_CONSUMED_FORMALISM_SOURCES_PINNED",
+    "SV011_GENERATION_RESULT_AND_OWNER_PACKET_RECONSTRUCTED",
+    "SV011_GENERATION_STANDING_INSTALLED_AND_PUBLISHED"
+  ],
+  "handoff_projection_refs": [
+    "docs/SV011_GENERATION_BUILD_MIRROR_HANDOFF.md",
+    "Ecosystem KV Drive1dRP8xYRMvnlixad4VdywQdnUMzdBGSZK"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10500000110000",
+  "source_state_vector_ref": "control/task-vectors/SV011-GENERATION-BUILD-001.json"
+}

@@ -2340,3 +2340,8 @@ The principal-authorized API binding exposes [skap.stegverse.org](https://skap.s
 ### SV011 GB registration recovery — 2026-11-29
 
 [Executable repair candidates and planner receipts](docs/evidence/sv011-gb-registration-repair-20261129/README.md) correct the GB1/GB2 scope-seal schema without changing their live registration requests. Both candidates pass schema/seal checks and retain the planner's missing-parent refusal at G353. Registry owner #3195 must resolve the parent before sequential native registration. The [Socials handoff](docs/SOCIAL_POSTING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) preserves its PROPOSED state, 20/20 cap, GB3 source-hash return and pending registered rollover; no activation or production discharge is claimed.
+
+
+### SV011 exact parent registration proposal — 2026-11-29
+
+[Native registration evidence](docs/evidence/sv011-parent-registration-20261129/README.md) proposes the exact parent already named by GB1/GB2. Local plan/apply/verify and child plans pass against the proposed tree; main adoption remains Registry-owner work. The [candidate parent handoff](docs/SV011_GENERATION_BUILD_MIRROR_HANDOFF.md) preserves existing execution owners and distinguishes target-file hashes from formalism-source provenance. Socials20/20 and all four actionable watches remain preserved.
