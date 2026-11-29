@@ -1,0 +1,8 @@
+{
+  "authority_effect": "NONE",
+  "persistent_execution_used": false,
+  "proof_id": "SV011-GENERATION-001-22d86260d37f002e",
+  "runtime_terminated_after_operation": true,
+  "runtime_was_launched": true,
+  "schema": "stegverse.local-source-generation-teardown/v0.1"
+}

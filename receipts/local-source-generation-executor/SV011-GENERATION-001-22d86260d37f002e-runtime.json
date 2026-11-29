@@ -1,0 +1,31 @@
+{
+  "authority_effect": "NONE_EXECUTION_EVIDENCE_ONLY",
+  "broadcast": false,
+  "consumer_credential_present": false,
+  "credential_authority": "TV/TVC",
+  "delta_id": "SV011-GENERATION-001",
+  "endpoint_class": "LOOPBACK_ONLY",
+  "github_token_runtime_authority": false,
+  "non_tv_tvc_secret_or_token_used": false,
+  "owner_manifest_sha256": "d5d7d14f181fdd92b788a656184fead7964aff51e46a85e2d21f9c2bfe04957d",
+  "persistent_execution_used": false,
+  "prompt_sha256": "22d86260d37f002efab2e6e6683f321a9babf7deba6fd4d595b42bd9e4457d88",
+  "proof_id": "SV011-GENERATION-001-22d86260d37f002e",
+  "provider_secret_used": false,
+  "runtime_launched": true,
+  "runtime_model": "stegverse-reference-lm-v1",
+  "runtime_model_hash": "f08c5521bb08f95f679b8978625863f71677e368ccc872e8debad7789794ec95",
+  "runtime_reused": false,
+  "runtime_root": "/home/hatch/.stegverse/workloads/micro-node-runtime",
+  "schema": "stegverse.local-source-generation-runtime-proof/v0.1",
+  "signed": false,
+  "usage": {
+    "completion_tokens": 203,
+    "prompt_tokens": 290,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 493
+  },
+  "wallet_contacted": false
+}
