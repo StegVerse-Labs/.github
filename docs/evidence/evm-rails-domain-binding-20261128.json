@@ -1,0 +1,251 @@
+{
+  "work_item": "EVM-RAILS-DOMAIN-BINDING-001",
+  "owning_goal": "RAIL-HARNESS-001",
+  "canonical_registry": {
+    "generation": 353,
+    "source_commit": "853b319271fa90df45f736daa9446bd33dfab8ac",
+    "coordination_state": "PROPOSED",
+    "cosv": "10100000110000",
+    "completion_claimed": false,
+    "completion_validated": false
+  },
+  "provider_evidence": "docs/evidence/evm-rails-cloudflare-provider-20261128.json",
+  "public_reads": [
+    {
+      "url": "https://ethereum.stegverse.org/health",
+      "observed_at": "2026-11-29T05:02:29.469638+00:00",
+      "http_status": 200,
+      "body": "{\n \"status\": \"ok\",\n \"service\": \"0R10N15 Ethereum rail (USDC)\",\n \"rail\": \"ethereum:mainnet\"\n}",
+      "body_sha256": "2a897a14686692397effdbee40acc26d447ac379dce05ac4764f653fef2d0b05",
+      "passed": true,
+      "expectation": "0R10N15 Ethereum rail (USDC)"
+    },
+    {
+      "url": "https://ethereum.stegverse.org/offer",
+      "observed_at": "2026-11-29T05:02:29.470387+00:00",
+      "http_status": 200,
+      "body": "{\n \"service\": \"0R10N15 Ethereum rail (USDC)\",\n \"protocol\": \"0R10N15\",\n \"rail\": {\n  \"network\": \"ethereum:mainnet\",\n  \"asset\": \"USDC (Ethereum)\",\n  \"token_contract\": \"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\"\n },\n \"asset\": \"USDC (Ethereum)\",\n \"receptor_address\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n \"terms\": [\n  \"EVERY crossing -- including every refusal -- returns a matched receipt pair: two hash-chained records, one per side, verifiable by either side against the chain's public anchors without trusting the operator's log. There is no no-receipt mode; a settlement cannot be recorded through this harness without its pair.\",\n  \"A payment reference crosses exactly once; the receipt chain is the registry.\",\n  \"The landed amount must cover the tier price; any excess is recorded in the pair and is not refunded.\",\n  \"Refusals carry the six-field disposition grammar: the exact failed predicate and the retry entrypoint, never a bare error.\"\n ],\n \"tiers\": [\n  {\n   \"id\": \"receipt\",\n   \"label\": \"Receipt-only crossing\",\n   \"price_base_units\": 500,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"verdict\",\n   \"label\": \"Verdict / explanation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"full-eval\",\n   \"label\": \"Full-evaluation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  }\n ],\n \"verify\": \"GET /pair/<pair_id> returns the pair and the chain replay verdict; either side can verify without the operator.\"\n}",
+      "body_sha256": "0521cf268b2aed5b8a19b95507521af5eaf54d545f080580f40f649037e67c58",
+      "passed": true,
+      "expectation": "full-eval"
+    },
+    {
+      "url": "https://ethereum.stegverse.org/status.json",
+      "observed_at": "2026-11-29T05:02:29.470989+00:00",
+      "http_status": 200,
+      "body": "{\n \"product\": \"StegStatus\",\n \"kind\": \"component-self-report\",\n \"component\": \"0R10N15 Ethereum rail (USDC)\",\n \"generated_at\": \"2026-11-29T05:02:30Z\",\n \"chain\": {\n  \"verdict\": \"MATCH\",\n  \"entries\": 1,\n  \"pairs\": 0,\n  \"terminal_anchor\": \"c2fb55f181bb3bef49ae6d71d5f3661e7476ed3178f7c6dab11769a45b6cda59\"\n },\n \"rail\": {\n  \"network\": \"ethereum:mainnet\",\n  \"asset\": \"USDC (Ethereum)\",\n  \"token_contract\": \"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n  \"receptor_state\": \"one EVM keypair for all EVM rails; secret sealed in SKAP (@rail-evm); unfunded \\u2014 the receptor receives, the service only reads\"\n }\n}",
+      "body_sha256": "c10dd3600cb559f0e1707398eb74e7cfd684cdcd6117dfa91863d0a3c35212e5",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_terminal_anchor": "c2fb55f181bb3bef49ae6d71d5f3661e7476ed3178f7c6dab11769a45b6cda59",
+      "observed_verdict": "MATCH"
+    },
+    {
+      "url": "https://ethereum.stegverse.org/replay",
+      "observed_at": "2026-11-29T05:02:29.471577+00:00",
+      "http_status": 200,
+      "body": "{\n \"verdict\": \"MATCH\",\n \"entries\": 1,\n \"pairs\": 0,\n \"problems\": [],\n \"terminal_anchor\": \"c2fb55f181bb3bef49ae6d71d5f3661e7476ed3178f7c6dab11769a45b6cda59\"\n}",
+      "body_sha256": "33db64b053348c56f622f69b0fc14f133b22fa73dd72e7c523bce3aaa15ccac1",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_verdict": "MATCH"
+    },
+    {
+      "url": "https://polygon.stegverse.org/health",
+      "observed_at": "2026-11-29T05:02:29.473066+00:00",
+      "http_status": 200,
+      "body": "{\n \"status\": \"ok\",\n \"service\": \"0R10N15 Polygon rail (USDC)\",\n \"rail\": \"polygon:mainnet\"\n}",
+      "body_sha256": "c7a718add4281eb0e13eeb475ca4ecbb77cb3e4b423873e73d2c269050fa55e0",
+      "passed": true,
+      "expectation": "0R10N15 Polygon rail (USDC)"
+    },
+    {
+      "url": "https://polygon.stegverse.org/offer",
+      "observed_at": "2026-11-29T05:02:29.475774+00:00",
+      "http_status": 200,
+      "body": "{\n \"service\": \"0R10N15 Polygon rail (USDC)\",\n \"protocol\": \"0R10N15\",\n \"rail\": {\n  \"network\": \"polygon:mainnet\",\n  \"asset\": \"USDC (Polygon)\",\n  \"token_contract\": \"0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\"\n },\n \"asset\": \"USDC (Polygon)\",\n \"receptor_address\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n \"terms\": [\n  \"EVERY crossing -- including every refusal -- returns a matched receipt pair: two hash-chained records, one per side, verifiable by either side against the chain's public anchors without trusting the operator's log. There is no no-receipt mode; a settlement cannot be recorded through this harness without its pair.\",\n  \"A payment reference crosses exactly once; the receipt chain is the registry.\",\n  \"The landed amount must cover the tier price; any excess is recorded in the pair and is not refunded.\",\n  \"Refusals carry the six-field disposition grammar: the exact failed predicate and the retry entrypoint, never a bare error.\"\n ],\n \"tiers\": [\n  {\n   \"id\": \"receipt\",\n   \"label\": \"Receipt-only crossing\",\n   \"price_base_units\": 500,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"verdict\",\n   \"label\": \"Verdict / explanation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"full-eval\",\n   \"label\": \"Full-evaluation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  }\n ],\n \"verify\": \"GET /pair/<pair_id> returns the pair and the chain replay verdict; either side can verify without the operator.\"\n}",
+      "body_sha256": "e8032f9a367137d2bea118881f1530deb1dc309b6571512b82af3832a6002cc0",
+      "passed": true,
+      "expectation": "full-eval"
+    },
+    {
+      "url": "https://polygon.stegverse.org/status.json",
+      "observed_at": "2026-11-29T05:02:29.476976+00:00",
+      "http_status": 200,
+      "body": "{\n \"product\": \"StegStatus\",\n \"kind\": \"component-self-report\",\n \"component\": \"0R10N15 Polygon rail (USDC)\",\n \"generated_at\": \"2026-11-29T05:02:31Z\",\n \"chain\": {\n  \"verdict\": \"MATCH\",\n  \"entries\": 1,\n  \"pairs\": 0,\n  \"terminal_anchor\": \"db4f5773ba4f9ca74ebcaf3c90eda317f8973d775905d0c8bd6fdb43053e3b31\"\n },\n \"rail\": {\n  \"network\": \"polygon:mainnet\",\n  \"asset\": \"USDC (Polygon)\",\n  \"token_contract\": \"0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n  \"receptor_state\": \"one EVM keypair for all EVM rails; secret sealed in SKAP (@rail-evm); unfunded \\u2014 the receptor receives, the service only reads\"\n }\n}",
+      "body_sha256": "406fff09e619248675538aa1d014813301d2a9c60d9621da0cd07e553f078b4e",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_terminal_anchor": "db4f5773ba4f9ca74ebcaf3c90eda317f8973d775905d0c8bd6fdb43053e3b31",
+      "observed_verdict": "MATCH"
+    },
+    {
+      "url": "https://polygon.stegverse.org/replay",
+      "observed_at": "2026-11-29T05:02:29.478874+00:00",
+      "http_status": 200,
+      "body": "{\n \"verdict\": \"MATCH\",\n \"entries\": 1,\n \"pairs\": 0,\n \"problems\": [],\n \"terminal_anchor\": \"db4f5773ba4f9ca74ebcaf3c90eda317f8973d775905d0c8bd6fdb43053e3b31\"\n}",
+      "body_sha256": "a515e9adf54cddad79e76aded8be9b73411bd892bc1d314cfa9dd463df488bb1",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_verdict": "MATCH"
+    }
+  ],
+  "technical_discharge": "ALL_EIGHT_PASS",
+  "observed_terminal_anchors": {
+    "ethereum.stegverse.org": "c2fb55f181bb3bef49ae6d71d5f3661e7476ed3178f7c6dab11769a45b6cda59",
+    "polygon.stegverse.org": "db4f5773ba4f9ca74ebcaf3c90eda317f8973d775905d0c8bd6fdb43053e3b31"
+  },
+  "initial_reads": [
+    {
+      "url": "https://ethereum.stegverse.org/health",
+      "http_status": 503,
+      "body": "upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+      "body_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "observed_at": "2026-11-29T05:01:55.236623+00:00",
+      "passed": false,
+      "expectation": "0R10N15 Ethereum rail (USDC)"
+    },
+    {
+      "url": "https://ethereum.stegverse.org/offer",
+      "http_status": 530,
+      "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/\",\"title\":\"Error 1016: Origin DNS error\",\"status\":530,\"detail\":\"Cloudflare is unable to resolve the origin DNS for this domain. The DNS A, AAAA, or CNAME record is missing or returns NXDOMAIN.\",\"instance\":\"a61f0eafb874c982\",\"error_code\":1016,\"error_name\":\"origin_dns_error\",\"error_category\":\"dns\",\"ray_id\":\"a61f0eafb874c982\",\"timestamp\":\"2026-11-29T05:01:57Z\",\"zone\":\"ethereum.stegverse.org\",\"cloudflare_error\":true,\"retryable\":false,\"owner_action_required\":true,\"what_you_should_do\":\"**Do not retry.** The site owner must fix the DNS configuration in the Cloudflare dashboard.\",\"footer\":\"This error was generated by Cloudflare on behalf of the website owner.\"}\n",
+      "body_sha256": "231b27e048eb21d930768054d7bd5a432e690ab8fc412899bb366a1736aa0d18",
+      "observed_at": "2026-11-29T05:01:55.237622+00:00",
+      "passed": false,
+      "expectation": "full-eval"
+    },
+    {
+      "url": "https://ethereum.stegverse.org/status.json",
+      "http_status": 530,
+      "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/\",\"title\":\"Error 1016: Origin DNS error\",\"status\":530,\"detail\":\"Cloudflare is unable to resolve the origin DNS for this domain. The DNS A, AAAA, or CNAME record is missing or returns NXDOMAIN.\",\"instance\":\"a61f0eafb870c982\",\"error_code\":1016,\"error_name\":\"origin_dns_error\",\"error_category\":\"dns\",\"ray_id\":\"a61f0eafb870c982\",\"timestamp\":\"2026-11-29T05:01:57Z\",\"zone\":\"ethereum.stegverse.org\",\"cloudflare_error\":true,\"retryable\":false,\"owner_action_required\":true,\"what_you_should_do\":\"**Do not retry.** The site owner must fix the DNS configuration in the Cloudflare dashboard.\",\"footer\":\"This error was generated by Cloudflare on behalf of the website owner.\"}\n",
+      "body_sha256": "706ede12d5e2284340f19a550db1c8e071192066e58cba593c99aeb8ce66ac89",
+      "observed_at": "2026-11-29T05:01:55.238262+00:00",
+      "passed": false,
+      "expectation": "MATCH",
+      "observed_terminal_anchor": null,
+      "observed_verdict": null
+    },
+    {
+      "url": "https://ethereum.stegverse.org/replay",
+      "http_status": 530,
+      "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/\",\"title\":\"Error 1016: Origin DNS error\",\"status\":530,\"detail\":\"Cloudflare is unable to resolve the origin DNS for this domain. The DNS A, AAAA, or CNAME record is missing or returns NXDOMAIN.\",\"instance\":\"a61f0eafb86ac982\",\"error_code\":1016,\"error_name\":\"origin_dns_error\",\"error_category\":\"dns\",\"ray_id\":\"a61f0eafb86ac982\",\"timestamp\":\"2026-11-29T05:01:57Z\",\"zone\":\"ethereum.stegverse.org\",\"cloudflare_error\":true,\"retryable\":false,\"owner_action_required\":true,\"what_you_should_do\":\"**Do not retry.** The site owner must fix the DNS configuration in the Cloudflare dashboard.\",\"footer\":\"This error was generated by Cloudflare on behalf of the website owner.\"}\n",
+      "body_sha256": "d0b2ffec94b1b7b766bd4e63ef28b4914f8c38d1627ba87c40b1575480a2ba19",
+      "observed_at": "2026-11-29T05:01:55.238865+00:00",
+      "passed": false,
+      "expectation": "MATCH",
+      "observed_verdict": null
+    },
+    {
+      "url": "https://polygon.stegverse.org/health",
+      "http_status": 503,
+      "body": "upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+      "body_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "observed_at": "2026-11-29T05:01:55.240019+00:00",
+      "passed": false,
+      "expectation": "0R10N15 Polygon rail (USDC)"
+    },
+    {
+      "url": "https://polygon.stegverse.org/offer",
+      "http_status": 503,
+      "body": "upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+      "body_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "observed_at": "2026-11-29T05:01:55.241372+00:00",
+      "passed": false,
+      "expectation": "full-eval"
+    },
+    {
+      "url": "https://polygon.stegverse.org/status.json",
+      "http_status": 503,
+      "body": "upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+      "body_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "observed_at": "2026-11-29T05:01:55.242911+00:00",
+      "passed": false,
+      "expectation": "MATCH"
+    },
+    {
+      "url": "https://polygon.stegverse.org/replay",
+      "http_status": 503,
+      "body": "upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+      "body_sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+      "observed_at": "2026-11-29T05:01:55.244687+00:00",
+      "passed": false,
+      "expectation": "MATCH"
+    }
+  ],
+  "resolved_non_allow": [
+    {
+      "failure_code": "PUBLIC_VERIFICATION_TRANSPORT_503",
+      "failed_predicate": "public ingress verification: GET https://ethereum.stegverse.org/health returned HTTP 503 before the successful retry; transport upstream connection failure; origin health not inferred",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://ethereum.stegverse.org/health",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    },
+    {
+      "failure_code": "DNS_PROPAGATION_ERROR_1016",
+      "failed_predicate": "DNS propagation: GET https://ethereum.stegverse.org/offer returned HTTP 530 before the successful retry; Cloudflare error 1016",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://ethereum.stegverse.org/offer",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    },
+    {
+      "failure_code": "DNS_PROPAGATION_ERROR_1016",
+      "failed_predicate": "DNS propagation: GET https://ethereum.stegverse.org/status.json returned HTTP 530 before the successful retry; Cloudflare error 1016",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://ethereum.stegverse.org/status.json",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    },
+    {
+      "failure_code": "DNS_PROPAGATION_ERROR_1016",
+      "failed_predicate": "DNS propagation: GET https://ethereum.stegverse.org/replay returned HTTP 530 before the successful retry; Cloudflare error 1016",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://ethereum.stegverse.org/replay",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    },
+    {
+      "failure_code": "PUBLIC_VERIFICATION_TRANSPORT_503",
+      "failed_predicate": "public ingress verification: GET https://polygon.stegverse.org/health returned HTTP 503 before the successful retry; transport upstream connection failure; origin health not inferred",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://polygon.stegverse.org/health",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    },
+    {
+      "failure_code": "PUBLIC_VERIFICATION_TRANSPORT_503",
+      "failed_predicate": "public ingress verification: GET https://polygon.stegverse.org/offer returned HTTP 503 before the successful retry; transport upstream connection failure; origin health not inferred",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://polygon.stegverse.org/offer",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    },
+    {
+      "failure_code": "PUBLIC_VERIFICATION_TRANSPORT_503",
+      "failed_predicate": "public ingress verification: GET https://polygon.stegverse.org/status.json returned HTTP 503 before the successful retry; transport upstream connection failure; origin health not inferred",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://polygon.stegverse.org/status.json",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    },
+    {
+      "failure_code": "PUBLIC_VERIFICATION_TRANSPORT_503",
+      "failed_predicate": "public ingress verification: GET https://polygon.stegverse.org/replay returned HTTP 503 before the successful retry; transport upstream connection failure; origin health not inferred",
+      "required_evidence_or_repair": "Retain exact DNS and ingress records; retry this public GET after provider propagation and require HTTP 200 with its specified expectation",
+      "retry_entrypoint": "https://polygon.stegverse.org/replay",
+      "owning_goal": "RAIL-HARNESS-001",
+      "next_attempt": "Completed 2026-11-29T05:02:29Z; HTTP 200 and expectation PASS"
+    }
+  ],
+  "constraints": {
+    "all_existing_dns_preserved": true,
+    "all_existing_ingress_preserved": true,
+    "host_and_services_not_modified": true,
+    "no_key_access": true,
+    "new_tunnel_created": false,
+    "watches_unchanged": true
+  },
+  "session_prompt_count": 3,
+  "goal_prompt_count": "UNVERIFIED historical total; this prompt adds one qualifying prompt for RAIL-HARNESS-001"
+}
