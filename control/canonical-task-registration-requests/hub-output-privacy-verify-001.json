@@ -1,0 +1,139 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "hub-output-privacy-verify-001",
+ "task_id": "HUB-OUTPUT-PRIVACY-VERIFY-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-29T17:32:12Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries HUB-OUTPUT-PRIVACY-VERIFY-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from the page-projection adoption work (PROJECTION__CONTRACT__01): this item is a privacy census and cure over the hub's outputs, not page adoption"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "HUB-OUTPUT-PRIVACY-VERIFY-001",
+  "correlation_id": "HUB-OUTPUT-PRIVACY-VERIFY-001",
+  "root_correlation_id": "STEGSTATUS-HUB",
+  "parent_task_id": "STEGSTATUS-HUB",
+  "goal": "Verify every version of the hub's output for third-party personal rows (the CODEX session exhibit names a private individual's payroll row), remove any such row at the generator so no version regenerates it, and read the cured output back. The coordinator seat's partial check (2026-11-29) found no payroll row on the live public hub page or /status; the claiming lane completes the version census, cures at the generator whatever it finds, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the versions checked, or as a NON-ALLOW in the six-field grammar. The hub pages' public character is the design of record; gating or splitting is not presumed. Operative text: QUEUE__WORK__HUB__OUTPUT__PRIVACY__VERIFY__01 (Ecosystem KV, Drive 1jBWTw37ZB-KzLGS8FQ_BtNGOwPBHuD39, MD5 31b0ec16547b0bfd303f3b7ef7d61920). Eligibility: any capable lane holding the hub generator surface; first claim is the assignment. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__HUB__OUTPUT__PRIVACY__VERIFY__01.md (Drive 1jBWTw37ZB-KzLGS8FQ_BtNGOwPBHuD39, MD5 31b0ec16547b0bfd303f3b7ef7d61920)",
+   "CODEX-authenticated session exhibit relayed by the principal 2026-11-29 (nine 'needs you' items in a cycle that acquired no checkout)",
+   "Principal's direction 2026-11-29 11:30 CST: any work a lane can't do is returned back to the lanes; the lane that CAN do the work picks it up",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "hub-generator",
+    "stegstatus"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "RETURN-TO-LANES-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Coordinator partial check 2026-11-29 ~11:12 CST: no 'payroll' string in the live public hub page (174,129 B) or /status (9,194 B) as served",
+   "The exhibit carried the hub item twice (its items 1 and 6), unreconciled"
+  ],
+  "expected_evidence_predicates": [
+   "HUB_OUTPUT_VERSIONS_ENUMERATED_AND_CHECKED",
+   "PERSONAL_ROWS_REMOVED_AT_GENERATOR_READ_BACK"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Verify every version of the hub's output for third-party personal rows (the CODEX session exhibit names a private individual's payroll row), remove any such row at the generator so no version regenerates it, and read the cured output back. The coordinator seat's partial check (2026-11-29) found no payroll row on the live public hub page or /status; the claiming lane completes the version census, cures at the generator whatever it finds, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the versions checked, or as a NON-ALLOW in the six-field grammar. The hub pages' public character is the design of record; gating or splitting is not presumed. Operative text: QUEUE__WORK__HUB__OUTPUT__PRIVACY__VERIFY__01 (Ecosystem KV, Drive 1jBWTw37ZB-KzLGS8FQ_BtNGOwPBHuD39, MD5 31b0ec16547b0bfd303f3b7ef7d61920). Eligibility: any capable lane holding the hub generator surface; first claim is the assignment. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "hub-generator",
+     "stegstatus"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "HUB_OUTPUT_VERSIONS_ENUMERATED_AND_CHECKED",
+    "PERSONAL_ROWS_REMOVED_AT_GENERATOR_READ_BACK"
+   ],
+   "finish_point": {
+    "acceptance_test": "Every hub output version stands enumerated and checked, any third-party personal row found stands removed at the generator with the regenerated output read back clean, and the paired close names the versions checked",
+    "predicate": "HUB_OUTPUT_PRIVACY_VERIFY_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed surfaces plus the paired close",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:b677dd7c2eca8f8aae9f10cd49478c98d1461afc85ba64eb51bd8bcac8eae72c",
+  "supersedes_scope_digest": null
+ }
+}

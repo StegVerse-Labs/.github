@@ -1,0 +1,140 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "return-to-lanes-001",
+ "task_id": "RETURN-TO-LANES-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-29T17:32:12Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries RETURN-TO-LANES-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from NONCE-RECURRENCE-TRIPWIRE-001 (the entry-read recurrence response): this item is the return mechanism for held work; both clauses land in one Amendment 03",
+  "Distinct from the standing referral rule (a referral transfers nothing until pickup is verified): this item mechanizes the return itself; the referral rule is unchanged"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "RETURN-TO-LANES-001",
+  "correlation_id": "RETURN-TO-LANES-001",
+  "root_correlation_id": "LANE-SESSION-DISCIPLINE-AMENDMENTS",
+  "parent_task_id": "NONCE-RECURRENCE-TRIPWIRE-001",
+  "goal": "Install the return mechanism in the lanes' standing discipline as LANE_SESSION__AMENDMENT__03 clause 2 (companion to NONCE-RECURRENCE-TRIPWIRE-001): a lane that determines it cannot discharge work it holds returns that work to the lanes in the same cycle, re-filed as a single self-contained queue item whose eligibility is addressed to the capability the work needs, with its exact six-field failed predicate attached and its state carried in the first lines; the returning lane's close cites the re-filing as its coordination product; a return discharges the holder, never the work. Holding un-completable work across cycles and routing it to the principal are both non-conformant; items genuinely requiring the principal's own act are filed as such with the exact act named. The claiming lane carries the clause into the Amendment 03 text (one amendment, both clauses, either this item's or the tripwire item's lane may draft it), sees it indexed in LANE_REGISTRY__01.md with verified readback, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER. Operative text: QUEUE__WORK__RETURN__TO__LANES__01 (Ecosystem KV, Drive 1lXzsNCwBWV74vq1G_xVVT4jYVthKlhg_, MD5 98fb9c5715178aa8b567ca9a243d04d3). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__RETURN__TO__LANES__01.md (Drive 1lXzsNCwBWV74vq1G_xVVT4jYVthKlhg_, MD5 98fb9c5715178aa8b567ca9a243d04d3)",
+   "Principal's direction 2026-11-29 11:30 CST: any work a lane can't do is returned back to the lanes; the lane that CAN do the work picks it up",
+   "CODEX-authenticated session exhibit relayed by the principal 2026-11-29 (nine 'needs you' items in a cycle that acquired no checkout)",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-registry",
+    "lane-session-discipline"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "NONCE-RECURRENCE-TRIPWIRE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Violation form HELD: Grok sessions 466-485, twenty NONCE closes on one gate, the work never returned (2026-11-27 to 2026-11-29)",
+   "Violation form ESCALATED: the CODEX exhibit's nine principal-routed items, including work already filed claimable that morning (GB-1, GB-2)"
+  ],
+  "expected_evidence_predicates": [
+   "RETURN_CLAUSE_IN_AMENDMENT_03_TEXT",
+   "AMENDMENT_03_INDEXED_IN_LANE_REGISTRY_READ_BACK"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Install the return mechanism in the lanes' standing discipline as LANE_SESSION__AMENDMENT__03 clause 2 (companion to NONCE-RECURRENCE-TRIPWIRE-001): a lane that determines it cannot discharge work it holds returns that work to the lanes in the same cycle, re-filed as a single self-contained queue item whose eligibility is addressed to the capability the work needs, with its exact six-field failed predicate attached and its state carried in the first lines; the returning lane's close cites the re-filing as its coordination product; a return discharges the holder, never the work. Holding un-completable work across cycles and routing it to the principal are both non-conformant; items genuinely requiring the principal's own act are filed as such with the exact act named. The claiming lane carries the clause into the Amendment 03 text (one amendment, both clauses, either this item's or the tripwire item's lane may draft it), sees it indexed in LANE_REGISTRY__01.md with verified readback, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER. Operative text: QUEUE__WORK__RETURN__TO__LANES__01 (Ecosystem KV, Drive 1lXzsNCwBWV74vq1G_xVVT4jYVthKlhg_, MD5 98fb9c5715178aa8b567ca9a243d04d3). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "lane-registry",
+     "lane-session-discipline"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "RETURN_CLAUSE_IN_AMENDMENT_03_TEXT",
+    "AMENDMENT_03_INDEXED_IN_LANE_REGISTRY_READ_BACK"
+   ],
+   "finish_point": {
+    "acceptance_test": "The return clause stands in the filed LANE_SESSION__AMENDMENT__03 text, the amendment stands indexed in LANE_REGISTRY__01.md with verified readback, and the paired close stands filed",
+    "predicate": "RETURN_TO_LANES_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed surfaces plus the paired close",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:63a027e3184455f724efe042a9a9d87f65901ac4acf1fdf56382407cb0a2b4a9",
+  "supersedes_scope_digest": null
+ }
+}
