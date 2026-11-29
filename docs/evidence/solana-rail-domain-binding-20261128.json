@@ -1,0 +1,59 @@
+{
+  "instruction_id": "CODEX__INSTRUCTIONS__SOLANA_RAIL_DOMAIN_BINDING__01",
+  "owning_goal": "SOLANA-RAIL-DOMAIN-BINDING-001",
+  "provider_evidence": "docs/evidence/solana-cloudflare-binding-provider-20261128.json",
+  "public_reads": [
+    {
+      "url": "https://solana.stegverse.org/health",
+      "http_status": 200,
+      "body": "{\n \"status\": \"ok\",\n \"service\": \"0R10N15 Solana rail (USDC)\",\n \"rail\": \"solana:mainnet\"\n}",
+      "sha256": "9cd398b09407467d57ed7144ddf5e859ec7ebd2e422a9cd83b5d8cd2e7e74425",
+      "at": "2026-11-29T04:52:59.539183+00:00",
+      "passed": true
+    },
+    {
+      "url": "https://solana.stegverse.org/offer",
+      "http_status": 200,
+      "body": "{\n \"service\": \"0R10N15 Solana rail (USDC)\",\n \"protocol\": \"0R10N15\",\n \"rail\": {\n  \"network\": \"solana:mainnet\",\n  \"asset\": \"USDC (Solana)\",\n  \"mint\": \"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\n  \"receptor\": \"AbAutf5M9uwfX81VBSvibwEUMBgch9boMT1B9BBvQQid\"\n },\n \"asset\": \"USDC (Solana)\",\n \"receptor_address\": \"AbAutf5M9uwfX81VBSvibwEUMBgch9boMT1B9BBvQQid\",\n \"terms\": [\n  \"EVERY crossing -- including every refusal -- returns a matched receipt pair: two hash-chained records, one per side, verifiable by either side against the chain's public anchors without trusting the operator's log. There is no no-receipt mode; a settlement cannot be recorded through this harness without its pair.\",\n  \"A payment reference crosses exactly once; the receipt chain is the registry.\",\n  \"The landed amount must cover the tier price; any excess is recorded in the pair and is not refunded.\",\n  \"Refusals carry the six-field disposition grammar: the exact failed predicate and the retry entrypoint, never a bare error.\"\n ],\n \"tiers\": [\n  {\n   \"id\": \"receipt\",\n   \"label\": \"Receipt-only crossing\",\n   \"price_base_units\": 500,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"verdict\",\n   \"label\": \"Verdict / explanation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"full-eval\",\n   \"label\": \"Full-evaluation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  }\n ],\n \"verify\": \"GET /pair/<pair_id> returns the pair and the chain replay verdict; either side can verify without the operator.\"\n}",
+      "sha256": "392213db87cfa1db690a9a154ec0dd067cc0dc9a55b6c6b8805b45c7b3f9460a",
+      "at": "2026-11-29T04:52:59.540433+00:00",
+      "passed": true
+    },
+    {
+      "url": "https://solana.stegverse.org/status.json",
+      "http_status": 200,
+      "body": "{\n \"product\": \"StegStatus\",\n \"kind\": \"component-self-report\",\n \"component\": \"0R10N15 Solana rail (USDC)\",\n \"generated_at\": \"2026-11-29T04:53:00Z\",\n \"chain\": {\n  \"verdict\": \"MATCH\",\n  \"entries\": 1,\n  \"pairs\": 0,\n  \"terminal_anchor\": \"da4d1d76dd2bd9eb81b2d50c47a93a4de2490bafc574aec0f0763297699031ac\"\n },\n \"rail\": {\n  \"network\": \"solana:mainnet\",\n  \"asset\": \"USDC (Solana)\",\n  \"mint\": \"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\n  \"receptor\": \"AbAutf5M9uwfX81VBSvibwEUMBgch9boMT1B9BBvQQid\",\n  \"receptor_state\": \"keypair generated 2026-11-28; secret sealed in SKAP (@rail-solana); unfunded \\u2014 the receptor receives, the service only reads\"\n }\n}",
+      "sha256": "67f0c3c917a4d7b8cad2c21c7ce2a0fe0b47f8f8ac1b740ea66222c93995a9ba",
+      "at": "2026-11-29T04:52:59.541117+00:00",
+      "passed": true,
+      "chain_terminal_anchor": "da4d1d76dd2bd9eb81b2d50c47a93a4de2490bafc574aec0f0763297699031ac"
+    },
+    {
+      "url": "https://solana.stegverse.org/replay",
+      "http_status": 200,
+      "body": "{\n \"verdict\": \"MATCH\",\n \"entries\": 1,\n \"pairs\": 0,\n \"problems\": [],\n \"terminal_anchor\": \"da4d1d76dd2bd9eb81b2d50c47a93a4de2490bafc574aec0f0763297699031ac\"\n}",
+      "sha256": "d6bbaab50f9b8e27b3eebccb1e5da3794f882f61f6fb0fcfb5f882c388f79807",
+      "at": "2026-11-29T04:52:59.541810+00:00",
+      "passed": true
+    }
+  ],
+  "technical_discharge": "PASS_ALL_FOUR",
+  "preservation": {
+    "all_existing_dns_unchanged": true,
+    "all_existing_config_unchanged": true,
+    "service_and_token_not_modified": true
+  },
+  "earlier_verification_attempt": {
+    "http_status": 403,
+    "body": "error code: 1010",
+    "failure_code": "INGRESS_EDGE_BROWSER_INTEGRITY_REFUSED_PYTHON_USER_AGENT",
+    "failed_predicate": "ingress: Cloudflare edge rejected Python-urllib GET on all four public verification paths before any origin read",
+    "required_evidence_or_repair": "Retry normal public GET using Mozilla/5.0 User-Agent; do not alter edge security settings",
+    "retry_entrypoint": "Four public verification URLs",
+    "owning_goal": "SOLANA-RAIL-DOMAIN-BINDING-001",
+    "next_attempt": "Completed at 2026-11-29T04:52:59Z; all four HTTP 200 and specified predicates passed"
+  },
+  "canonical_state": "UNREGISTERED on main G353; review candidate G354 PROPOSED; no canonical completion validation",
+  "session_prompt_count": 2,
+  "goal_prompt_count": 1
+}

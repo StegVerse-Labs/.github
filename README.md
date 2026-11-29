@@ -2335,3 +2335,7 @@ This repair restores collection of `test_task8_scope_matches_current_iphone_proj
 ### SKAP Vault placement hostname — 2026-11-26
 
 The principal-authorized API binding exposes [skap.stegverse.org](https://skap.stegverse.org/) through existing tunnel `8374` to `http://localhost:8812`. Configuration readback conserves all prior ingress entries; proxied CNAME, public vault health and placement-page HTTP 200 checks passed. [Handoff](docs/SKAP_HOSTNAME_BINDING_MIRROR_HANDOFF.md) and [provider evidence](docs/evidence/skap-hostname-binding-20261126.json) retain the result. This operation places no credential. Native hostname Goal/COSV registration remains unbound pending the existing request schema/identity repair; provider success does not imply a Task Registry transition.
+
+### Solana rail domain binding
+
+[Solana rail binding handoff](docs/SOLANA_RAIL_DOMAIN_BINDING_MIRROR_HANDOFF.md): solana.stegverse.org joins existing tunnel 8374 at http://127.0.0.1:8817. All four public checks passed on 2026-11-28 America/Chicago; all existing DNS and ingress preserved. [Provider/public evidence](docs/evidence/solana-rail-domain-binding-20261128.json). Registry registration is separate from canonical completion acceptance.

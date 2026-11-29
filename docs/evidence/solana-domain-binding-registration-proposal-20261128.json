@@ -1,0 +1,142 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "solana-rail-domain-binding-001",
+  "task_id": "SOLANA-RAIL-DOMAIN-BINDING-001",
+  "observed_registry_generation": 353,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3195",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "Complete aggregate G353/149 and shard paths read at d2863a1702faacf1ee2383af46b62d95c4ed2c2d: task ID absent.",
+    "Sibling protocol/socials/SKAP hostname goals bind different public hostnames and origins. This scope binds only solana.stegverse.org to the existing tunnel and 127.0.0.1:8817."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "SOLANA-RAIL-DOMAIN-BINDING-001",
+    "correlation_id": "SOLANA-RAIL-DOMAIN-BINDING-001",
+    "root_correlation_id": "SOLANA-RAIL-DOMAIN-BINDING-001",
+    "parent_task_id": null,
+    "goal": "Bind solana.stegverse.org through the existing Cloudflare named tunnel serving 4lph4.stegverse.org to http://127.0.0.1:8817. Add only a proxied CNAME and one hostname ingress rule; preserve all preexisting DNS records and ingress rules, their relative order, tunnel token, origin settings and rail service. No new tunnel. Direct principal instruction CODEX__INSTRUCTIONS__SOLANA_RAIL_DOMAIN_BINDING__01 supplies authorization and four public verification predicates. Coordinator owns StegStatus and rail KV follow-ons outside this scope.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Principal-supplied CODEX__INSTRUCTIONS__SOLANA_RAIL_DOMAIN_BINDING__01, issued 2026-11-28",
+      "docs/SOLANA_RAIL_DOMAIN_BINDING_MIRROR_HANDOFF.md"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "solana.stegverse.org-domain-binding"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "PROTOCOL-HOSTNAME-BINDING-001",
+      "SOCIALS-HOSTNAME-BINDING-001"
+    ],
+    "existing_evidence_refs": [
+      "docs/evidence/solana-rail-domain-binding-20261128.json"
+    ],
+    "expected_evidence_predicates": [
+      "SOLANA_HEALTH_200_IDENTITY",
+      "SOLANA_OFFER_200_FULL_EVAL",
+      "SOLANA_STATUS_200_COMPONENT_SELF_REPORT_CHAIN_MATCH_ANCHOR",
+      "SOLANA_REPLAY_200_MATCH",
+      "EXISTING_DNS_AND_INGRESS_UNCHANGED"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [
+      "docs/SOLANA_RAIL_DOMAIN_BINDING_MIRROR_HANDOFF.md"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Bind solana.stegverse.org through the existing Cloudflare named tunnel serving 4lph4.stegverse.org to http://127.0.0.1:8817. Add only a proxied CNAME and one hostname ingress rule; preserve all preexisting DNS records and ingress rules, their relative order, tunnel token, origin settings and rail service. No new tunnel. Direct principal instruction CODEX__INSTRUCTIONS__SOLANA_RAIL_DOMAIN_BINDING__01 supplies authorization and four public verification predicates. Coordinator owns StegStatus and rail KV follow-ons outside this scope.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "solana.stegverse.org-domain-binding"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SOLANA_HEALTH_200_IDENTITY",
+        "SOLANA_OFFER_200_FULL_EVAL",
+        "SOLANA_STATUS_200_COMPONENT_SELF_REPORT_CHAIN_MATCH_ANCHOR",
+        "SOLANA_REPLAY_200_MATCH",
+        "EXISTING_DNS_AND_INGRESS_UNCHANGED"
+      ],
+      "finish_point": {
+        "acceptance_test": "Four public GETs return 200 with specified bodies and JSON predicates; status chain terminal_anchor retained; Cloudflare before/after readback proves all existing DNS and ingress preserved.",
+        "predicate": "SOLANA_RAIL_DOMAIN_BINDING_VERIFIED",
+        "verifier_entrypoint": "Public GET https://solana.stegverse.org/health, /offer, /status.json, /replay; retained Cloudflare configuration comparison in docs/evidence/solana-rail-domain-binding-20261128.json",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:68fa20a3c3306dd1774488aa1a517bc6cdd096e7be84e3a50e5e45c6173db435",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": false,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "Initial PROPOSED registration only; provider binding completed on direct principal authorization, no native WorkerCoordinator claim inferred.",
+      "unassigned_work": "Canonical acceptance/reconciliation remains.",
+      "blocker_count": "No blocking dependency; four provider checks passed."
+    },
+    "evidence_refs": [
+      "Principal-supplied CODEX__INSTRUCTIONS__SOLANA_RAIL_DOMAIN_BINDING__01, issued 2026-11-28",
+      "docs/SOLANA_RAIL_DOMAIN_BINDING_MIRROR_HANDOFF.md"
+    ],
+    "observed_at": "2026-11-29T04:53:34.419815+00:00"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY"
+}
