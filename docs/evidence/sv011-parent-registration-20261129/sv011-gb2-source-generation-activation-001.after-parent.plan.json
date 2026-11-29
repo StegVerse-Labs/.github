@@ -1,0 +1,57 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "derived_files": {
+    "control/goal-scope-seals/SV011-GB2-SOURCE-GENERATION-ACTIVATION-001.json": "sha256:707cbc228e685e6ad97b74901bc0407d8d0110a8623258c16b798183e6f5fc71",
+    "control/task-vector-index.d/SV011-GB2-SOURCE-GENERATION-ACTIVATION-001.json": "sha256:8762a659e76117ae106b83d1f94e7f352c29fb2a6bc9ee18d08de0d8fd9cd00b",
+    "control/task-vectors/SV011-GB2-SOURCE-GENERATION-ACTIVATION-001.json": "sha256:449f67ed6a41da03db71c69fc6c43ae2e3b50f8a13684d4944da2a295844a374",
+    "data/canonical-task-records/SV011-GB2-SOURCE-GENERATION-ACTIVATION-001.json": "sha256:ed674879bec87c4871d14de6c500fabb01e96b8f638136a67f9d796bc2bd9dbf",
+    "data/canonical-task-registry.json": "sha256:f890a986a88a2771d19ccfb817e7bf2483f13cbd2dcf2fc9813f54cc8b2aedf7"
+  },
+  "disposition": "ALLOW",
+  "evidence": {
+    "allocation": null,
+    "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)",
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "cosv_task_vector": "10100000110000",
+    "finish_point": {
+      "acceptance_test": "The StegCore lifecycle record shows stegverse:capability:formalism-source-generation:v1 at phase ACTIVATED, the integration evidence and activation proof stand filed in StegVerse-Labs/.github receipts/admissible-source-generation-capability/** and read back from a second surface, the capability mirror handoff state matches, and the paired close stands filed",
+      "lowest_supported_mode": "E0",
+      "predicate": "SV011_GB2_SOURCE_GENERATION_ACTIVATION_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed evidence surfaces plus the paired close"
+    },
+    "lowest_supported_mode": "E0",
+    "predecessor_registry_generation": 354,
+    "predecessor_registry_sha256": "sha256:c7bc7537320e244b84c80d8ce74054566920765005a6997eecbe14b328d6330b",
+    "registration_mode": "NEW_IDENTITY",
+    "row_equals_record": true,
+    "scope_digest": "sha256:8defab08cb372f2bf785f1e41c3ced5e86bed68c3a3ab489a3f9a8b5ee7a126b",
+    "successor_registry_generation": 355,
+    "task_id": "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001",
+    "workercoordinator_claim_request": {
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY",
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "claim_ref": null,
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "fence_ref": null,
+      "registry_generation": 355,
+      "registry_row_sha256": "sha256:ad39826f0182d3dd52d6047c001c8e60d31fc9ad9dc1ac068e6d29a0061170c2",
+      "request_grants_claim_authority": false,
+      "requested_of": "WORKERCOORDINATOR",
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "state": "REQUESTED",
+      "task_id": "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001"
+    }
+  },
+  "execution_authority_minted": false,
+  "intr_admission_minted": false,
+  "mode": "plan",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "request_id": "sv011-gb2-source-generation-activation-001",
+  "request_sha256": "sha256:1f9f7f55abfddc64363e4f2d9ccce2b98ba2febc13cd1fa850c6089b34f394ff",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}

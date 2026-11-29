@@ -1,0 +1,149 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "sv011-gb2-source-generation-activation-001",
+  "task_id": "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001",
+  "observed_registry_generation": 354,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3477",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Drive 1onrfMmROF174D1jtPGqqifhzhvxDg4dH, MD5 e1f291d43d051ebccd92f3daaea52abc",
+      "StegVerse-Labs/.github#3477"
+    ],
+    "observed_at": "2026-11-29T16:43:11Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries SV011-GB2-SOURCE-GENERATION-ACTIVATION-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+    "Distinct from ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-ACTIVATION-001 (the Labs-wide capability goal): this item is one SV-011-scoped gate leg under that umbrella, with its own discharge evidence",
+    "Distinct from its sibling leg filed in the same carriage: the two legs are independent, parallel, and jointly sufficient for the executor's gate; neither discharges the other"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001",
+    "correlation_id": "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001",
+    "root_correlation_id": "SV011-GENERATION-BUILD-001",
+    "parent_task_id": "SV011-GENERATION-BUILD-001",
+    "goal": "Carry stegverse:capability:formalism-source-generation:v1 from ADMISSIBLE to ACTIVATED through the canonical StegCore lifecycle so the local source-generation executor's second gate leg stands discharged for the SV-011 generation. The claiming lane: (1) produces the integration evidence binding the capability to the canonical runtime stegcore.steggate.evaluate_admissibility (no parallel evaluator, no second runtime); (2) runs the lifecycle transition in StegVerse-Labs/StegCore under its own gates and mints the activation proof (capability existence_hash 5d6c4976e69fa958ddacc417195a9c8604a79931fbe0689a3e469e34064690ca); (3) files integration evidence + activation proof into StegVerse-Labs/.github receipts/admissible-source-generation-capability/** in the form the capability worker validates, updating the capability mirror handoff state in the same carriage; (4) reads the proofs back from a second surface and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER, or as a NON-ALLOW in the six-field grammar. Bounds: credential authority TV/TVC; github_token_runtime_authority NONE; no repository mutation beyond the lifecycle's own surfaces and the Labs receipts/handoff updates named. Operative text: QUEUE__WORK__SV011__GB2__SOURCE__GENERATION__ACTIVATION__01 (Ecosystem KV, Drive 1onrfMmROF174D1jtPGqqifhzhvxDg4dH, MD5 e1f291d43d051ebccd92f3daaea52abc). Eligibility: any capable lane holding the StegCore lifecycle surface; first claim is the assignment. OWNER ACTS: NONE.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__SV011__GB2__SOURCE__GENERATION__ACTIVATION__01.md (Drive 1onrfMmROF174D1jtPGqqifhzhvxDg4dH, MD5 e1f291d43d051ebccd92f3daaea52abc)",
+      "Ecosystem KV SV011__GENERATION__BUILD__INVENTORY__AND__CONTRACT__01.md (Drive 1dRP8xYRMvnlixad4VdywQdnUMzdBGSZK, MD5 36720a0d15701e1abea8d541a37ee0e2)",
+      "Principal's direction 2026-11-29 10:40 CST: draft GB-3, file GB-1 and GB-2 as claimable lane work in the same act",
+      "data/canonical-task-registry.json G353",
+      "StegVerse-Labs/.github ADMISSIBLE_SOURCE_GENERATION_CAPABILITY_MIRROR_HANDOFF.md (phase ADMISSIBLE; integration evidence NONE; activation proof NONE)",
+      "StegVerse-Labs/StegCore PR #124 merged at 15d9524530bc45a9404d93c3e2d51953d8f4a156 (canonical lifecycle)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "Admissible-Existence"
+      ],
+      "repositories": [
+        "StegVerse-Labs/StegCore",
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "formalism-source-generation",
+        "steggate"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "SV011-GB1-LOCAL-MODEL-STANDING-001",
+      "ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-ACTIVATION-001"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "Capability config control/admissible-source-generation-capability.json requires activated capability + activation proof + integration evidence + runtime proof"
+    ],
+    "expected_evidence_predicates": [
+      "SOURCE_GENERATION_INTEGRATION_EVIDENCE_FILED",
+      "SOURCE_GENERATION_PHASE_ACTIVATED_IN_STEGCORE",
+      "ACTIVATION_PROOF_READ_BACK"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-Labs/.github #3477"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Carry stegverse:capability:formalism-source-generation:v1 from ADMISSIBLE to ACTIVATED through the canonical StegCore lifecycle so the local source-generation executor's second gate leg stands discharged for the SV-011 generation. The claiming lane: (1) produces the integration evidence binding the capability to the canonical runtime stegcore.steggate.evaluate_admissibility (no parallel evaluator, no second runtime); (2) runs the lifecycle transition in StegVerse-Labs/StegCore under its own gates and mints the activation proof (capability existence_hash 5d6c4976e69fa958ddacc417195a9c8604a79931fbe0689a3e469e34064690ca); (3) files integration evidence + activation proof into StegVerse-Labs/.github receipts/admissible-source-generation-capability/** in the form the capability worker validates, updating the capability mirror handoff state in the same carriage; (4) reads the proofs back from a second surface and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER, or as a NON-ALLOW in the six-field grammar. Bounds: credential authority TV/TVC; github_token_runtime_authority NONE; no repository mutation beyond the lifecycle's own surfaces and the Labs receipts/handoff updates named. Operative text: QUEUE__WORK__SV011__GB2__SOURCE__GENERATION__ACTIVATION__01 (Ecosystem KV, Drive 1onrfMmROF174D1jtPGqqifhzhvxDg4dH, MD5 e1f291d43d051ebccd92f3daaea52abc). Eligibility: any capable lane holding the StegCore lifecycle surface; first claim is the assignment. OWNER ACTS: NONE.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "Admissible-Existence"
+        ],
+        "repositories": [
+          "StegVerse-Labs/StegCore",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "formalism-source-generation",
+          "steggate"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SOURCE_GENERATION_INTEGRATION_EVIDENCE_FILED",
+        "SOURCE_GENERATION_PHASE_ACTIVATED_IN_STEGCORE",
+        "ACTIVATION_PROOF_READ_BACK"
+      ],
+      "finish_point": {
+        "acceptance_test": "The StegCore lifecycle record shows stegverse:capability:formalism-source-generation:v1 at phase ACTIVATED, the integration evidence and activation proof stand filed in StegVerse-Labs/.github receipts/admissible-source-generation-capability/** and read back from a second surface, the capability mirror handoff state matches, and the paired close stands filed",
+        "predicate": "SV011_GB2_SOURCE_GENERATION_ACTIVATION_DISCHARGED_OR_NONALLOW",
+        "verifier_entrypoint": "Independent lane readback of the filed evidence surfaces plus the paired close",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:8defab08cb372f2bf785f1e41c3ced5e86bed68c3a3ab489a3f9a8b5ee7a126b",
+    "supersedes_scope_digest": null
+  }
+}

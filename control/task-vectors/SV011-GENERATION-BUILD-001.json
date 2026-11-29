@@ -1,0 +1,40 @@
+{
+  "identity": "StegVerse-Labs/.github:task:SV011-GENERATION-BUILD-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10500000110000",
+  "evidence_refs": [
+    "Ecosystem KV SV011__GENERATION__BUILD__INVENTORY__AND__CONTRACT__01.md (Drive 1dRP8xYRMvnlixad4VdywQdnUMzdBGSZK)",
+    "control/canonical-task-registration-requests/sv011-gb1-local-model-standing-001.json",
+    "control/canonical-task-registration-requests/sv011-gb2-source-generation-activation-001.json",
+    "docs/SV011_GENERATION_BUILD_MIRROR_HANDOFF.md",
+    "ADMISSIBLE_SOURCE_GENERATION_CAPABILITY_MIRROR_HANDOFF.md",
+    "LOCAL_SOURCE_GENERATION_EXECUTOR_MIRROR_HANDOFF.md",
+    "StegVerse-Labs/.github#3195/7259452084",
+    "data/canonical-task-registry.json G353 / 149 tasks at 71f51b3e727cb1cd702f18252a947bb0b3e256e8"
+  ],
+  "observed_at": "2026-11-29T17:33:18Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 5,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED registration candidate; native claim/fence null",
+    "unassigned_work": "Five open GB-1..GB-5 stages in the operative SV011 contract",
+    "blocker_count": "No canonical blocker row minted by this registration proposal"
+  },
+  "authority_effect": "NONE"
+}

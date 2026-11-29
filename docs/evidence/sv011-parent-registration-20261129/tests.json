@@ -1,0 +1,6 @@
+{
+  "command": "python -m unittest -q tests.test_canonical_task_registration_transition tests.test_goal_scope_seal tests.test_i1_goal_registration_manifests tests.test_github_universal_governance_product_goal_request tests.test_adjacency_ruling tests.test_write_admission tests.test_pat003_claim_fence_registration",
+  "tests_run": 130,
+  "status": "PASS",
+  "scope": "Existing registration-workflow test set; local source validation only. Initial missing sparse-checkout prerequisites were materialized before this successful run."
+}

@@ -1,0 +1,57 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "derived_files": {
+    "control/goal-scope-seals/SV011-GB1-LOCAL-MODEL-STANDING-001.json": "sha256:6a90baec90093822d5006851ddd3ef5772d83381a7e98a3ded4b237790afd760",
+    "control/task-vector-index.d/SV011-GB1-LOCAL-MODEL-STANDING-001.json": "sha256:676cd3adb2bbac3ca93da03fc4938a00456930ed3764f2383706ac0063ee8f73",
+    "control/task-vectors/SV011-GB1-LOCAL-MODEL-STANDING-001.json": "sha256:8b7a65d007e7aaece5709c77021153f81cfd6b8a8767342dcb9e4b0a280f0dba",
+    "data/canonical-task-records/SV011-GB1-LOCAL-MODEL-STANDING-001.json": "sha256:046ee69b792b2599edfcfc899f0d386fcf12eee4d9bdbffd7dfcc5648dc13f47",
+    "data/canonical-task-registry.json": "sha256:2b667036fd685f029800e11924ec7d6e41c597b8c458b2c7aa09c79951a28f60"
+  },
+  "disposition": "ALLOW",
+  "evidence": {
+    "allocation": null,
+    "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)",
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "cosv_task_vector": "10100000110000",
+    "finish_point": {
+      "acceptance_test": "The runtime stands placed at an executor discovery root on a resident node with tools/run_sovereign_model.py present, an ACTIVATED evidence document for stegverse:capability:sovereign-local-model:v1 carrying its activation_proof_ref stands filed in StegVerse-Labs/.github and read back from a second surface, and the paired close stands filed",
+      "lowest_supported_mode": "E0",
+      "predicate": "SV011_GB1_LOCAL_MODEL_STANDING_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed evidence surfaces plus the paired close"
+    },
+    "lowest_supported_mode": "E0",
+    "predecessor_registry_generation": 354,
+    "predecessor_registry_sha256": "sha256:c7bc7537320e244b84c80d8ce74054566920765005a6997eecbe14b328d6330b",
+    "registration_mode": "NEW_IDENTITY",
+    "row_equals_record": true,
+    "scope_digest": "sha256:53f6700dabe278121aef54d09160c18a174f8a180b5e06e6f1a42c6a2b5737df",
+    "successor_registry_generation": 355,
+    "task_id": "SV011-GB1-LOCAL-MODEL-STANDING-001",
+    "workercoordinator_claim_request": {
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY",
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "claim_ref": null,
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "fence_ref": null,
+      "registry_generation": 355,
+      "registry_row_sha256": "sha256:bcb2cf01c36f37182c5302cfad0f1b5f597918b3a3a644ec3bc0640c003165a2",
+      "request_grants_claim_authority": false,
+      "requested_of": "WORKERCOORDINATOR",
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "state": "REQUESTED",
+      "task_id": "SV011-GB1-LOCAL-MODEL-STANDING-001"
+    }
+  },
+  "execution_authority_minted": false,
+  "intr_admission_minted": false,
+  "mode": "plan",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "request_id": "sv011-gb1-local-model-standing-001",
+  "request_sha256": "sha256:d911e0a59ce159df70804c9f1c0a1e3ac953ede70def3d8f0f8e55b985113782",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}

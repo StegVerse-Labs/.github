@@ -1,0 +1,16 @@
+[
+  {
+    "task_id": "SV011-GB1-LOCAL-MODEL-STANDING-001",
+    "disposition": "ALLOW",
+    "failed_predicate": null,
+    "detail": null,
+    "evidence": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)"
+  },
+  {
+    "task_id": "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001",
+    "disposition": "ALLOW",
+    "failed_predicate": null,
+    "detail": null,
+    "evidence": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)"
+  }
+]
