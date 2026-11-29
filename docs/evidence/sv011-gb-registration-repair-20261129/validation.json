@@ -1,0 +1,29 @@
+{
+  "base_commit": "66f16a812402a52e89dcfa07bae0edb92fec7cbe",
+  "registry_generation": 353,
+  "registry_task_count": 149,
+  "results": [
+    {
+      "task_id": "SV011-GB1-LOCAL-MODEL-STANDING-001",
+      "schema_errors": [],
+      "record_schema_errors": [],
+      "sealed_scope_valid": true,
+      "scope_digest_unchanged": "sha256:53f6700dabe278121aef54d09160c18a174f8a180b5e06e6f1a42c6a2b5737df",
+      "only_semantic_change": "sealed_scope.schema",
+      "candidate_sha256": "a946110fe26fe78ad8cf8eb75449b4301bb2859f50ccf08d6b3c1558cbb17eb9",
+      "next_predicate": "REGISTRATION_PARENT_NOT_REGISTERED",
+      "detail": "record.parent_task_id='SV011-GENERATION-BUILD-001' is not a task on data/canonical-task-registry.json; record.root_correlation_id='SV011-GENERATION-BUILD-001' is not a task on data/canonical-task-registry.json (predecessor registry generation 353)"
+    },
+    {
+      "task_id": "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001",
+      "schema_errors": [],
+      "record_schema_errors": [],
+      "sealed_scope_valid": true,
+      "scope_digest_unchanged": "sha256:8defab08cb372f2bf785f1e41c3ced5e86bed68c3a3ab489a3f9a8b5ee7a126b",
+      "only_semantic_change": "sealed_scope.schema",
+      "candidate_sha256": "4cf494c1afbfd006b1f66d649b6630a13b3ffcc158fc5377ecf619e54eea44d8",
+      "next_predicate": "REGISTRATION_PARENT_NOT_REGISTERED",
+      "detail": "record.parent_task_id='SV011-GENERATION-BUILD-001' is not a task on data/canonical-task-registry.json; record.root_correlation_id='SV011-GENERATION-BUILD-001' is not a task on data/canonical-task-registry.json (predecessor registry generation 353)"
+    }
+  ]
+}
