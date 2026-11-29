@@ -2335,3 +2335,8 @@ This repair restores collection of `test_task8_scope_matches_current_iphone_proj
 ### SKAP Vault placement hostname — 2026-11-26
 
 The principal-authorized API binding exposes [skap.stegverse.org](https://skap.stegverse.org/) through existing tunnel `8374` to `http://localhost:8812`. Configuration readback conserves all prior ingress entries; proxied CNAME, public vault health and placement-page HTTP 200 checks passed. [Handoff](docs/SKAP_HOSTNAME_BINDING_MIRROR_HANDOFF.md) and [provider evidence](docs/evidence/skap-hostname-binding-20261126.json) retain the result. This operation places no credential. Native hostname Goal/COSV registration remains unbound pending the existing request schema/identity repair; provider success does not imply a Task Registry transition.
+
+
+### SV011 GB registration recovery — 2026-11-29
+
+[Executable repair candidates and planner receipts](docs/evidence/sv011-gb-registration-repair-20261129/README.md) correct the GB1/GB2 scope-seal schema without changing their live registration requests. Both candidates pass schema/seal checks and retain the planner's missing-parent refusal at G353. Registry owner #3195 must resolve the parent before sequential native registration. The [Socials handoff](docs/SOCIAL_POSTING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) preserves its PROPOSED state, 20/20 cap, GB3 source-hash return and pending registered rollover; no activation or production discharge is claimed.

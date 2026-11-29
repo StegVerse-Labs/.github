@@ -14,3 +14,15 @@ Operative text: Ecosystem KV QUEUE__WORK__SOCIAL_POSTING__01.md
 (Drive 1mN2Vt82Vaoe2M7arPrOxAW5dZR7d218G, MD5 26075a414cfec3e3b25999a610b0c7c0) -- task, eligibility, and discharge form stand in its
 first lines. Scope digest: sha256:92910f9906bf929d242a8896d587c9141c09dbb7ee2a5a37c985226b2c5e611c.
 Pairing: StegVerse-Labs/.github#3477.
+
+## 2026-11-29 recovery: cap preserved, production conditions retained
+
+Fresh read at main 66f16a812402a52e89dcfa07bae0edb92fec7cbe: aggregate G353 / 149 tasks and Socials shard agree PROPOSED, COSV 10100000110000, claim/fence null, completion false/false. Existing Goal Prompt Count remains 20/20; no goal reset or additional execution authority is asserted. No registered rollover or Socials native checkout, production post, external customer payment, release or propagation was established.
+
+The current owner-directed GB1/GB2 generation-build inputs are registration proposals, not activation proofs. The [repair evidence package](evidence/sv011-gb-registration-repair-20261129/README.md) supplies corrected candidate bytes and executable reproduction. Both candidates pass request/record schema and scope-seal checks with unchanged sealed scope, then fail at the authentic planner predicate REGISTRATION_PARENT_NOT_REGISTERED: SV011-GENERATION-BUILD-001 is absent from the complete G353 Registry. Registry owner #3195 must resolve intended parent lineage and sequential current-generation plan/apply/verify; this package changes neither live requests nor canonical records. GB work is separate evidence and discharges no Socials predicate.
+
+GB3 original Drive 1ug0xt8CaCbUYzqB6cNMpPSKXEhnG7Lyz remains returned for absent source_hashes by ClaudeCode KV__961 (Drive 1ioswo-frpv6O1uHxasP6R5q1ZVHj3TBp). Consume an actual source-owner correction and independent readback before treating it as ready. No corrected release was observed in the scoped read; absence is not claimed globally.
+
+Lane CODEX is ChatGPT Work/Codex. The raw lane registry 37433 B / SHA256 483da59ef8d119d03e26a7e184aa16aefce6fd146e75800a8126108d36667ad8 still names home #3471 and pairing #3472; both are capped at 2500. Registered-pointer activation remains the existing maintainer's obligation, not permission to use prepared successors. Base prompt and Amendments 01/02 passed all three filed SHA256 checks. All four actionable watches remain untouched.
+
+Next admissible work: existing Registry owner resolves GB parent binding using this exact candidate package; source owner refiles GB3 with pinned consumed sources; registry maintainer completes registered rollover. For Socials, an admitted execution path or genuinely separable canonical continuation is required before further production work beyond the existing cap. Manual Work: None.
