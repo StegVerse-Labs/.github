@@ -1,0 +1,57 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "derived_files": {
+    "control/goal-scope-seals/SOLANA-RAIL-DOMAIN-BINDING-001.json": "sha256:06b3e675bbe3df01089c6d65034bd8aa78b07a20452e83f4749192546442bd10",
+    "control/task-vector-index.d/SOLANA-RAIL-DOMAIN-BINDING-001.json": "sha256:960ea7305cf447feded11cbc5931ef004723fab34763f4d766fe86ba0fe821d3",
+    "control/task-vectors/SOLANA-RAIL-DOMAIN-BINDING-001.json": "sha256:5a8cb989b9a178003c8bb4b15a78d17b57a2ef684c3205cccc48e5ff3534d102",
+    "data/canonical-task-records/SOLANA-RAIL-DOMAIN-BINDING-001.json": "sha256:f93fb0f1a975ba346a94e3815e0438f3e9ca0eee2e6c3abc8bf45321c14d08c7",
+    "data/canonical-task-registry.json": "sha256:b08634c1ab306395068a7200ff7b667b00f404364bd57112cf7644c34a8e81e4"
+  },
+  "disposition": "ALLOW",
+  "evidence": {
+    "allocation": null,
+    "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)",
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "cosv_task_vector": "10100000100000",
+    "finish_point": {
+      "acceptance_test": "Four public GETs return 200 with specified bodies and JSON predicates; status chain terminal_anchor retained; Cloudflare before/after readback proves all existing DNS and ingress preserved.",
+      "lowest_supported_mode": "E0",
+      "predicate": "SOLANA_RAIL_DOMAIN_BINDING_VERIFIED",
+      "verifier_entrypoint": "Public GET https://solana.stegverse.org/health, /offer, /status.json, /replay; retained Cloudflare configuration comparison in docs/evidence/solana-rail-domain-binding-20261128.json"
+    },
+    "lowest_supported_mode": "E0",
+    "predecessor_registry_generation": 353,
+    "predecessor_registry_sha256": "sha256:8f033b6337f9bc21f1a515663df97a2d2ad1842a62f524f646401d682f8f4370",
+    "registration_mode": "NEW_IDENTITY",
+    "row_equals_record": true,
+    "scope_digest": "sha256:68fa20a3c3306dd1774488aa1a517bc6cdd096e7be84e3a50e5e45c6173db435",
+    "successor_registry_generation": 354,
+    "task_id": "SOLANA-RAIL-DOMAIN-BINDING-001",
+    "workercoordinator_claim_request": {
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY",
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "claim_ref": null,
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "fence_ref": null,
+      "registry_generation": 354,
+      "registry_row_sha256": "sha256:81870d0b814902b817046a04288294b77a461e6074b7c72f9a3e1d717c2c45e1",
+      "request_grants_claim_authority": false,
+      "requested_of": "WORKERCOORDINATOR",
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "state": "REQUESTED",
+      "task_id": "SOLANA-RAIL-DOMAIN-BINDING-001"
+    }
+  },
+  "execution_authority_minted": false,
+  "intr_admission_minted": false,
+  "mode": "apply",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "request_id": "solana-rail-domain-binding-001",
+  "request_sha256": "sha256:3914d3aa37236d028195174b1dde3384a1d738f13aec88b07ed71b18f5436329",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}

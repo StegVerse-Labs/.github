@@ -14,3 +14,19 @@ Cloudflare zone stegverse.org 89dc31816007ab82c8e0ae5c235a32cb; account 8185a1dd
 ## Continuation
 
 Provider mutations and public verification pending. On failure retain a six-field non-ALLOW naming DNS propagation, ingress, or origin reachability precisely. Coordinator owns StegStatus row and public-origin KV follow-ons; do not perform them. Existing watches untouched. Registry owner must reconcile the requested task through its native registration path; never borrow a sibling Goal/COSV or replay successful provider writes for registration.
+
+## Actual result — 2026-11-28 22:53 America/Chicago
+
+DISCHARGED: all four technical verification predicates PASS. Proxied CNAME record 20eb815dc9e3ac232e4435fafe58d38b created at 2026-11-29T04:52:27.984711Z. Existing tunnel 8374 configuration v14 -> v15 at 04:52:28.355781Z adds only solana.stegverse.org -> http://127.0.0.1:8817 immediately before terminal 404. Cloudflare reread proves all 19 preexisting DNS records identical and entire previous configuration identical after removing the one new rule. Token, service, host settings and port untouched.
+
+Public GET readback at 04:52:59Z: /health HTTP 200 with exact service identity; /offer HTTP 200 with full-eval; /status.json HTTP 200 with kind=component-self-report, chain.verdict=MATCH; /replay HTTP 200 with verdict=MATCH. status.json chain.terminal_anchor=da4d1d76dd2bd9eb81b2d50c47a93a4de2490bafc574aec0f0763297699031ac. Full bodies, SHA256 values and provider before/after comparison retained in docs/evidence/solana-rail-domain-binding-20261128.json and its provider evidence file. Initial Python-urllib edge 403/1010 was resolved by normal Mozilla/5.0 GET; no security configuration changed. Earlier pre-binding reads returned 503 and were not discharge evidence.
+
+## Native registration reconciliation
+
+The existing manifest-directed registration path returned ALLOW for plan, apply and exact-byte verify against G353. This is a review-branch candidate, not canonical main acceptance. Derived candidate successor G354 adds SOLANA-RAIL-DOMAIN-BINDING-001 with COSV 10100000100000, state PROPOSED, completion claimed=false/validated=false and null claim/fence. Receipts in docs/evidence/solana-registration-{apply,verify}-20261128.json. Registration is state representation only; infrastructure execution was directly authorized by the principal. No native execution authority, claim or completion is asserted.
+
+Session Prompt Count 2; Goal Prompt Count 1/20. No queue claim held or to release. No manual work. No further provider writes required. Next existing-owner step: consume the filed technical discharge for canonical acceptance and coordinator-owned StegStatus/public-origin KV follow-ons, without replaying successful binding writes. Preserve all four watches and existing goal counters.
+
+Publication condition: automatic approval review rejected a direct main push because the broad shared-branch Registry/evidence mutation lacked explicit authorization. The safer disposition is a reviewable PR. Main remains G353 without this Goal until that PR is merged; the successful Cloudflare binding must not be replayed. Technical evidence remains PASS; candidate COSV/state are not canonical until merged.
+
+Review PR scope: evidence, README, handoff and registration proposal only. Derived Registry successor files were verified locally and await existing-owner registration publication; this PR does not change the aggregate Registry.
