@@ -33,11 +33,11 @@
   "evidence_refs": [
    "StegVerse-Labs/.github#3477"
   ],
-  "observed_at": "2026-11-29T17:32:12Z"
+  "observed_at": "2026-11-29T17:39:25Z"
  },
  "collision_analysis": [
-  "No canonical record carries STEGGATE-TESTER-RESTORE-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
-  "Distinct from SV011-GB2-SOURCE-GENERATION-ACTIVATION-001 (the StegCore capability lifecycle): this item restores a hosted tester endpoint, not the capability phase"
+  "Scope supersession of this same task identity: the GEN 01 request (scope_digest sha256:37799a6d3a277849ed6788690b0d5a5564935ddb64bdc02880e39e044103ac0c, pushed earlier 2026-11-29) offered restore-on-Render as a route; the principal's prohibition strikes that route. This request supersedes that scope via supersedes_scope_digest; the task_id is unchanged and no second identity is created",
+  "Distinct from SV011-GB2-SOURCE-GENERATION-ACTIVATION-001 (the StegCore capability lifecycle): this item repoints a tester endpoint and censuses a prohibited platform"
  ],
  "record": {
   "schema": "stegverse.canonical-task-record/v1",
@@ -45,12 +45,12 @@
   "correlation_id": "STEGGATE-TESTER-RESTORE-001",
   "root_correlation_id": "STEGGATE-TESTER",
   "parent_task_id": "STEGGATE-TESTER",
-  "goal": "Restore the Headless Cmd Tester's target: the StegGate service on Render (steggate-api-tp4t) stands suspended per the CODEX session exhibit and the tester fails on every run. The claiming lane determines which surface holds the service and why it is suspended, then either restores it there or repoints the tester at a live replacement endpoint serving the canonical evaluator contract (stegcore.steggate.evaluate_admissibility; no parallel evaluator), proves a green tester run read back from the tester's own output, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the bound endpoint. If restoration requires the principal's own account act, the lane files that exact act in the six-field grammar and discharges via the repoint route; the item is not returned to the principal as a question. Operative text: QUEUE__WORK__STEGGATE__TESTER__RESTORE__01 (Ecosystem KV, Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn, MD5 d0a5b229e6e46537257daf0bddf355cd). Eligibility: any capable lane holding the Render surface or a StegCore/evaluator hosting surface; first claim is the assignment. OWNER ACTS: NONE.",
+  "goal": "Repoint the Headless Cmd Tester off Render permanently. Render is prohibited for any StegVerse use (principal's determination 2026-11-29: 'Render is not supposed to be used anywhere. For anything. Ever.'); the suspended steggate-api-tp4t service is abandoned, never restored. The claiming lane binds the tester to a live endpoint on an allowed surface serving the canonical evaluator contract (stegcore.steggate.evaluate_admissibility; no parallel evaluator), proves a green tester run read back from the tester's own output, censuses the surfaces of record for any other Render reference and returns each as its own claimable removal item, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the bound endpoint and the census. Operative text: QUEUE__WORK__STEGGATE__TESTER__RESTORE__02.md GEN 02 (Ecosystem KV, Drive 1KWS37V3rxZyTBBNCvJWZWTZU6ybsFzxA, MD5 5512d266b57cd436bcc910f3d1404328), superseding GEN 01 (Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn) in the restore route. Eligibility: any capable lane holding a StegCore/evaluator hosting surface; first claim is the assignment. OWNER ACTS: NONE.",
   "coordination_state": "PROPOSED",
   "source_refs": [
-   "Ecosystem KV QUEUE__WORK__STEGGATE__TESTER__RESTORE__01.md (Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn, MD5 d0a5b229e6e46537257daf0bddf355cd)",
-   "CODEX-authenticated session exhibit relayed by the principal 2026-11-29 (nine 'needs you' items in a cycle that acquired no checkout)",
-   "Principal's direction 2026-11-29 11:30 CST: any work a lane can't do is returned back to the lanes; the lane that CAN do the work picks it up",
+   "Ecosystem KV QUEUE__WORK__STEGGATE__TESTER__RESTORE__02.md (Drive 1KWS37V3rxZyTBBNCvJWZWTZU6ybsFzxA, MD5 5512d266b57cd436bcc910f3d1404328)",
+   "Principal's determination 2026-11-29 11:38 CST: Render is not supposed to be used anywhere, for anything, ever",
+   "GEN 01 filing (Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn) stands as provenance; its restore route is struck",
    "data/canonical-task-registry.json G353"
   ],
   "targets": {
@@ -63,7 +63,7 @@
    "components": [
     "steggate",
     "headless-cmd-tester",
-    "render-service"
+    "render-prohibition"
    ]
   },
   "dependencies": [],
@@ -90,10 +90,11 @@
    "reconciliation_ref": null
   },
   "existing_evidence_refs": [
-   "Exhibit claim: steggate-api-tp4t suspended on Render; the Headless Cmd Tester fails on every run (unverified by the coordinator seat; the discharge binds to the claiming lane's own reads)"
+   "Exhibit claim: steggate-api-tp4t suspended on Render; the tester fails on every run. Under the prohibition the suspension is immaterial: the service is abandoned, not restored"
   ],
   "expected_evidence_predicates": [
-   "TESTER_GREEN_RUN_READ_BACK",
+   "TESTER_GREEN_RUN_ON_NON_RENDER_ENDPOINT",
+   "RENDER_CENSUS_IN_CLOSE",
    "BOUND_ENDPOINT_NAMED_IN_CLOSE"
   ],
   "handoff_projection_refs": [
@@ -109,7 +110,7 @@
  "sealed_scope": {
   "schema": "stegverse.dual-scope-seal/v1",
   "scope": {
-   "goal": "Restore the Headless Cmd Tester's target: the StegGate service on Render (steggate-api-tp4t) stands suspended per the CODEX session exhibit and the tester fails on every run. The claiming lane determines which surface holds the service and why it is suspended, then either restores it there or repoints the tester at a live replacement endpoint serving the canonical evaluator contract (stegcore.steggate.evaluate_admissibility; no parallel evaluator), proves a green tester run read back from the tester's own output, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the bound endpoint. If restoration requires the principal's own account act, the lane files that exact act in the six-field grammar and discharges via the repoint route; the item is not returned to the principal as a question. Operative text: QUEUE__WORK__STEGGATE__TESTER__RESTORE__01 (Ecosystem KV, Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn, MD5 d0a5b229e6e46537257daf0bddf355cd). Eligibility: any capable lane holding the Render surface or a StegCore/evaluator hosting surface; first claim is the assignment. OWNER ACTS: NONE.",
+   "goal": "Repoint the Headless Cmd Tester off Render permanently. Render is prohibited for any StegVerse use (principal's determination 2026-11-29: 'Render is not supposed to be used anywhere. For anything. Ever.'); the suspended steggate-api-tp4t service is abandoned, never restored. The claiming lane binds the tester to a live endpoint on an allowed surface serving the canonical evaluator contract (stegcore.steggate.evaluate_admissibility; no parallel evaluator), proves a green tester run read back from the tester's own output, censuses the surfaces of record for any other Render reference and returns each as its own claimable removal item, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the bound endpoint and the census. Operative text: QUEUE__WORK__STEGGATE__TESTER__RESTORE__02.md GEN 02 (Ecosystem KV, Drive 1KWS37V3rxZyTBBNCvJWZWTZU6ybsFzxA, MD5 5512d266b57cd436bcc910f3d1404328), superseding GEN 01 (Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn) in the restore route. Eligibility: any capable lane holding a StegCore/evaluator hosting surface; first claim is the assignment. OWNER ACTS: NONE.",
    "targets": {
     "organizations": [
      "StegVerse-Labs"
@@ -120,21 +121,22 @@
     "components": [
      "steggate",
      "headless-cmd-tester",
-     "render-service"
+     "render-prohibition"
     ]
    },
    "expected_evidence_predicates": [
-    "TESTER_GREEN_RUN_READ_BACK",
+    "TESTER_GREEN_RUN_ON_NON_RENDER_ENDPOINT",
+    "RENDER_CENSUS_IN_CLOSE",
     "BOUND_ENDPOINT_NAMED_IN_CLOSE"
    ],
    "finish_point": {
-    "acceptance_test": "The Headless Cmd Tester completes a run against a live StegGate endpoint, read back from the tester's own output, and the paired close names the endpoint it now binds",
+    "acceptance_test": "The Headless Cmd Tester completes a green run against a non-Render endpoint serving the canonical evaluator, read back from the tester's own output; the close names the endpoint and carries the Render census with every other Render reference removed or returned as its own item",
     "predicate": "STEGGATE_TESTER_RESTORE_DISCHARGED_OR_NONALLOW",
-    "verifier_entrypoint": "Independent lane readback of the filed surfaces plus the paired close",
+    "verifier_entrypoint": "Independent lane readback of the tester output plus the paired close",
     "lowest_supported_mode": "E0"
    }
   },
-  "scope_digest": "sha256:37799a6d3a277849ed6788690b0d5a5564935ddb64bdc02880e39e044103ac0c",
-  "supersedes_scope_digest": null
+  "scope_digest": "sha256:9054d77713af7146a436928d3f69351959c7beb48fbc2a356063e97ffcee1a14",
+  "supersedes_scope_digest": "sha256:37799a6d3a277849ed6788690b0d5a5564935ddb64bdc02880e39e044103ac0c"
  }
 }
