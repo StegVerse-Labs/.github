@@ -1,0 +1,148 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "pairing-surface-rollover-automation-001",
+ "task_id": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1KmqKJp5D9zv7sX1ebMf-a4Olf1-j_FMD",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-29T06:18:09Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries PAIRING-SURFACE-ROLLOVER-AUTOMATION-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from COORDINATOR-APPARATUS-HANDOVER-001 (the apparatus transfer itself): this item governs one recurring act of that apparatus, the pairing-surface rollover, and its notification-continuity predicate",
+  "Distinct from the registry keeper's generation cuts: a rollover changes the pairing surface, not the registry generation; the transition is registered, the cut mechanics are untouched"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+  "correlation_id": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Automate the pairing-surface rollover so notification continuity is part of the rollover itself. When the current pairing issue (StegVerse-Labs/.github) reaches 2500 comments and a successor set starts, the claiming lane performs five acts in one carriage act: (1) open the successor issue as the new pairing surface naming its predecessor and the predecessor's final comment count; (2) the successor's opening comment @mentions @StegVerse, making the principal a participant from comment #1 so comment email notifications flow for the new set from its start (defect of record 2026-11-29: the #3402 -> #3467 -> #3477 rollovers never carried his participation, and on #3477 he receives no comment notifications at all); (3) close the predecessor with a comment naming the successor; (4) update every standing pointer naming the current pairing surface (LANE_REGISTRY-indexed references, coordinator standing notes, queue/registry citations) to the successor in the same act and read each back; (5) register the rollover transition itself. Detection is the standing entry read of the current surface's comment count (state read at query time; no polling runtime, no wall-clock watch). First application: verify the principal's participation on the current surface (#3477); if absent, post the @mention cure in ordinary pairing form and read back participation. The lanes' standing rollover procedure is amended to carry the five acts and the 2500 trigger, filed paired as part of the discharge. Operative text: QUEUE__WORK__PAIRING_SURFACE_ROLLOVER_AUTOMATION__01 (Ecosystem KV, Drive 1KmqKJp5D9zv7sX1ebMf-a4Olf1-j_FMD, MD5 afcf1abef85249330c5d1cb45505e3bf). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__PAIRING_SURFACE_ROLLOVER_AUTOMATION__01.md (Drive 1KmqKJp5D9zv7sX1ebMf-a4Olf1-j_FMD, MD5 afcf1abef85249330c5d1cb45505e3bf)",
+   "Principal's direction 2026-11-29 00:16 CST: make the rollover notification task lane work, automated at the 2500-comment set transition",
+   "Defect of record 2026-11-29 00:15 CST: no comment email notifications on the current pairing set #3477; the principal is not a participant there",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "pairing-surface",
+    "rollover-procedure"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "COORDINATOR-APPARATUS-HANDOVER-001",
+   "STANDING-QUEUE-EVALUATION-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Pairing surface lineage of record: StegVerse-Labs/.github #3402 -> #3467 (2026-11-09) -> #3477 (current set)",
+   "Coordinator pairing notices on #3477 throughout 2026-11-28 (HIL Gate, market proof, prespend, hub view split filings) each read back at filing; the principal received no notification email for any of them"
+  ],
+  "expected_evidence_predicates": [
+   "ROLLOVER_SUCCESSOR_OPENED_WITH_MENTION",
+   "PREDECESSOR_CLOSED_WITH_SUCCESSOR_NAMED",
+   "POINTERS_READ_BACK_ON_SUCCESSOR",
+   "PRINCIPAL_PARTICIPATION_VERIFIED_ON_SUCCESSOR",
+   "STANDING_PROCEDURE_AMENDED_FILED_PAIRED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Automate the pairing-surface rollover so notification continuity is part of the rollover itself. When the current pairing issue (StegVerse-Labs/.github) reaches 2500 comments and a successor set starts, the claiming lane performs five acts in one carriage act: (1) open the successor issue as the new pairing surface naming its predecessor and the predecessor's final comment count; (2) the successor's opening comment @mentions @StegVerse, making the principal a participant from comment #1 so comment email notifications flow for the new set from its start (defect of record 2026-11-29: the #3402 -> #3467 -> #3477 rollovers never carried his participation, and on #3477 he receives no comment notifications at all); (3) close the predecessor with a comment naming the successor; (4) update every standing pointer naming the current pairing surface (LANE_REGISTRY-indexed references, coordinator standing notes, queue/registry citations) to the successor in the same act and read each back; (5) register the rollover transition itself. Detection is the standing entry read of the current surface's comment count (state read at query time; no polling runtime, no wall-clock watch). First application: verify the principal's participation on the current surface (#3477); if absent, post the @mention cure in ordinary pairing form and read back participation. The lanes' standing rollover procedure is amended to carry the five acts and the 2500 trigger, filed paired as part of the discharge. Operative text: QUEUE__WORK__PAIRING_SURFACE_ROLLOVER_AUTOMATION__01 (Ecosystem KV, Drive 1KmqKJp5D9zv7sX1ebMf-a4Olf1-j_FMD, MD5 afcf1abef85249330c5d1cb45505e3bf). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "pairing-surface",
+     "rollover-procedure"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "ROLLOVER_SUCCESSOR_OPENED_WITH_MENTION",
+    "PREDECESSOR_CLOSED_WITH_SUCCESSOR_NAMED",
+    "POINTERS_READ_BACK_ON_SUCCESSOR",
+    "PRINCIPAL_PARTICIPATION_VERIFIED_ON_SUCCESSOR",
+    "STANDING_PROCEDURE_AMENDED_FILED_PAIRED"
+   ],
+   "finish_point": {
+    "acceptance_test": "A successor pairing issue stands opened by a rollover whose opening comment @mentions the principal, the predecessor stands closed naming the successor and its final count, every standing pointer reads back naming the successor, the principal's participation on the successor is verifiable from the issue, and the amended standing rollover procedure stands filed paired in the Ecosystem KV",
+    "predicate": "PAIRING_SURFACE_ROLLOVER_AUTOMATION_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the successor and predecessor issues plus the pointer surfaces and the paired procedure filing",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:9d91eb4d437d4a090d83bd5686b3c2137811e6e9e16356f9529bfe0cb802f462",
+  "supersedes_scope_digest": null
+ }
+}
