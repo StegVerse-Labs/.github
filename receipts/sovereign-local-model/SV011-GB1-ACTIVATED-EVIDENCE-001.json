@@ -1,0 +1,18 @@
+{
+  "schema": "stegverse.capability-activated-evidence/v0.1",
+  "capability_id": "stegverse:capability:sovereign-local-model:v1",
+  "capability_version": "1.0.0",
+  "existence_hash": "afa989ddade267e328820d9e82da90905b3271bc62d870e7add1515453086081",
+  "phase": "ACTIVATED",
+  "activation_proof_ref": "StegVerse-Labs/.github:receipts/sovereign-local-model/SV011-GB1-ACTIVATION-PROOF-001.json",
+  "integration_evidence_refs": [
+    "StegVerse-Labs/.github:receipts/sovereign-local-model/SV011-GB1-ACTIVATION-PROOF-001.json",
+    "StegVerse-Labs/StegCore:management/admissible-existence-capability-registry.json",
+    "StegVerse-Labs/.github#60",
+    "StegVerse-Labs/.github:receipts/sovereign-local-model/SV011-GB1-ACTIVATION-EVALUATION-001.json"
+  ],
+  "activation_basis": "Runtime placed at the executor discovery root ~/.stegverse/workloads/micro-node-runtime (tools/run_sovereign_model.py present); launched in the executor's own form (loopback :11435, restricted env); weights hash verified at launch (Qwen2.5-Omni-3B-Q4_K_M.gguf, SHA-256 f08c5521bb08f95f679b8978625863f71677e368ccc872e8debad7789794ec95); live inference observed (44 prompt / 22 completion tokens, strict JSON, envelope model_hash = weights hash); teardown verified, no persistent execution.",
+  "credential_authority": "TV/TVC",
+  "github_token_runtime_authority": false,
+  "lifecycle_transition_hash": "fa8f73cb3841a2af..."
+}

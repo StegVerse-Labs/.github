@@ -1,0 +1,19 @@
+{
+  "schema": "stegverse.capability-activated-evidence/v0.1",
+  "capability_id": "stegverse:capability:formalism-source-generation:v1",
+  "capability_version": "1.0.0",
+  "existence_hash": "5d6c4976e69fa958ddacc417195a9c8604a79931fbe0689a3e469e34064690ca",
+  "phase": "ACTIVATED",
+  "activation_proof_ref": "StegVerse-Labs/.github:receipts/admissible-source-generation-capability/SV011-GB2-ACTIVATION-EVALUATION-001.json",
+  "integration_evidence_refs": [
+    "StegVerse-Labs/.github:receipts/sovereign-local-model/SV011-GB1-ACTIVATED-EVIDENCE-001.json",
+    "StegVerse-Labs/.github:receipts/admissible-source-generation-capability/SV011-GB2-ACTIVATION-EVALUATION-001.json",
+    "StegVerse-Labs/StegCore#123",
+    "StegVerse-Labs/StegCore#124"
+  ],
+  "authority_ref": "handoffs/SHWP-ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-001.json#authority",
+  "profile_ref": "handoffs/SHWP-ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-001.json#execution",
+  "activation_basis": "Canonical StegCore lifecycle evaluation (stegcore.admissible_existence.evaluate_capability_existence, run from the filed StegCore source at the principal's direction 2026-11-29): canonical disposition ALLOW, lifecycle ADVANCED, ADMISSIBLE -> ACTIVATED, transition_hash ba6cb0a018d7dc64...; dependency sovereign-local-model:v1 ACTIVATED in the same run (transition fa8f73cb3841a2af...). Remaining continuation blocker of record: RESIDENT_SOURCE_GENERATION_AND_RECURSIVE_REOBSERVATION_NOT_YET_PROVEN \u2014 clears when the first generation packet is bound into resident standing.",
+  "credential_authority": "TV/TVC",
+  "github_token_runtime_authority": false
+}
