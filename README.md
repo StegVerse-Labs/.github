@@ -2335,3 +2335,11 @@ This repair restores collection of `test_task8_scope_matches_current_iphone_proj
 ### SKAP Vault placement hostname — 2026-11-26
 
 The principal-authorized API binding exposes [skap.stegverse.org](https://skap.stegverse.org/) through existing tunnel `8374` to `http://localhost:8812`. Configuration readback conserves all prior ingress entries; proxied CNAME, public vault health and placement-page HTTP 200 checks passed. [Handoff](docs/SKAP_HOSTNAME_BINDING_MIRROR_HANDOFF.md) and [provider evidence](docs/evidence/skap-hostname-binding-20261126.json) retain the result. This operation places no credential. Native hostname Goal/COSV registration remains unbound pending the existing request schema/identity repair; provider success does not imply a Task Registry transition.
+
+### EVM rail domain bindings
+
+[Ethereum and Polygon rail binding evidence](docs/evidence/evm-rails-domain-binding-20261128.json): ethereum.stegverse.org -> 127.0.0.1:8818 and polygon.stegverse.org -> 127.0.0.1:8819 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; prior DNS and ingress, including Solana, preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
+
+### Arbitrum and BNB rail domain bindings
+
+[Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
