@@ -1,0 +1,152 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "kv-workspace-app-android-001",
+ "task_id": "KV-WORKSPACE-APP-ANDROID-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "collision_analysis": [
+  "No canonical record carries KV-WORKSPACE-APP-ANDROID-001 (G353, 149 tasks, read 2026-11-30)",
+  "No Android work of any kind exists in the record: no build, no filing, no lane item — this identity is new in fact, not only in the registry"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "KV-WORKSPACE-APP-ANDROID-001",
+  "correlation_id": "KV-WORKSPACE-APP-ANDROID-001",
+  "root_correlation_id": "KV-WORKSPACE-APP-ANDROID-001",
+  "parent_task_id": null,
+  "goal": "Build the native Android form of the KV Workspace app (a real mobile app, not the browser/PWA form) against the live kv-workspace-app service contract, to a signed AAB and installable APK produced by CI on StegVerse-Labs/kv-workspace-app, with the release signing key generated into the SKAP vault and used under the TC/TVC warrant pattern — never loose, never in the repo, never in GitHub secrets. Store submission is out of scope (no Play account stands in the record; any account or fee act is the owner's).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__KV_WORKSPACE_APP__ANDROID_BUILD__01.md (Drive 1MG_JKj5Yi-Y4ieqcu4NpNuTzwdXWE66S, MD5 44875de7d0972988716591045d3ac000)",
+   "Live service contract: kv-workspace-app service (port 8826), health verified 2026-11-30 09:28 CST, public https://mykv.stegverse.org/app",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/kv-workspace-app"
+   ],
+   "components": [
+    "kv-workspace-android-app",
+    "android-ci",
+    "skap-vault-ci-release"
+   ]
+  },
+  "dependencies": [
+   {
+    "dependency_id": "DEP-ANDROID-VAULT-BINDING",
+    "kind": "RUNTIME_PREDICATE",
+    "state": "UNRESOLVED",
+    "ref": "Extending the SKAP vault warrant bindings to the Android workflow is coordinator-node work, requested by queue item if the build reaches the signing step first; all other work proceeds"
+   }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "KV-WORKSPACE-APP-TESTFLIGHT-001",
+   "KV-PRESENTATION-STANDARD-001",
+   "PRERELEASE-PROVISIONAL-PACKAGES-001"
+  ],
+  "existing_evidence_refs": [
+   "Principal direction 2026-11-30 09:29-09:32 CST: the mobile app build (not the browser app) progresses with the build lanes doing the work"
+  ],
+  "expected_evidence_predicates": [
+   "ANDROID_CI_RUN_SUCCESS_ON_MAIN",
+   "SIGNED_AAB_AND_APK_PRODUCED",
+   "BUILD_RECORD_FILED_WITH_ARTIFACT_HASHES"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+   "docs/KV_WORKSPACE_APP_ANDROID_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+   "Ecosystem KV Drive 1MG_JKj5Yi-Y4ieqcu4NpNuTzwdXWE66S"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Build the native Android form of the KV Workspace app (a real mobile app, not the browser/PWA form) against the live kv-workspace-app service contract, to a signed AAB and installable APK produced by CI on StegVerse-Labs/kv-workspace-app, with the release signing key generated into the SKAP vault and used under the TC/TVC warrant pattern — never loose, never in the repo, never in GitHub secrets. Store submission is out of scope (no Play account stands in the record; any account or fee act is the owner's).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/kv-workspace-app"
+    ],
+    "components": [
+     "kv-workspace-android-app",
+     "android-ci",
+     "skap-vault-ci-release"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "ANDROID_CI_RUN_SUCCESS_ON_MAIN",
+    "SIGNED_AAB_AND_APK_PRODUCED",
+    "BUILD_RECORD_FILED_WITH_ARTIFACT_HASHES"
+   ],
+   "finish_point": {
+    "acceptance_test": "Green Android CI run + signed AAB/APK from that run + build record with artifact hashes filed to the Ecosystem KV",
+    "predicate": "KV_WORKSPACE_APP_ANDROID_001_DISCHARGED",
+    "verifier_entrypoint": "Claiming lane's run readback + artifact hashes recomputed from the filed build record",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:bb08395b8af9699659bda507d94f3c345f2f2352abfa5566f1d1d3b6dedea3b5",
+  "supersedes_scope_digest": null
+ },
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; draft addressed to the principal, not lane-claimable",
+   "unassigned_work": "Open per the draft filing in the Ecosystem KV",
+   "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1TnK_6iRr5eQgu_EkWWDUvJXXsqZp6eVR",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-30T08:45:00Z"
+ },
+ "authority_effect": "NONE_REGISTRATION_ONLY"
+}
