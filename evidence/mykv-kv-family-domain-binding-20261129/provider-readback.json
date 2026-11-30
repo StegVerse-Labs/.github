@@ -1,0 +1,385 @@
+{
+  "observed_at": "2026-11-30T00:07:12.327Z",
+  "dns": [
+    {
+      "name": "mykv.stegverse.org",
+      "records": [
+        {
+          "id": "22c8b7e3ab2157faea39e567a6656609",
+          "name": "mykv.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": "MyKV page routing only; existing mykv-page.service 127.0.0.1:8824; principal instruction 2026-11-29",
+          "tags": [],
+          "created_on": "2026-11-30T00:05:44.810465Z",
+          "modified_on": "2026-11-30T00:05:44.810465Z",
+          "comment_modified_on": "2026-11-30T00:05:44.810465Z"
+        }
+      ]
+    },
+    {
+      "name": "orgkv.stegverse.org",
+      "records": [
+        {
+          "id": "2b60c02f2122dbb5467d841c7b4c5830",
+          "name": "orgkv.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": "MyKV page routing only; existing mykv-page.service 127.0.0.1:8824; principal instruction 2026-11-29",
+          "tags": [],
+          "created_on": "2026-11-30T00:05:45.3934Z",
+          "modified_on": "2026-11-30T00:05:45.3934Z",
+          "comment_modified_on": "2026-11-30T00:05:45.3934Z"
+        }
+      ]
+    },
+    {
+      "name": "companykv.stegverse.org",
+      "records": [
+        {
+          "id": "c1b55ce39b4fc24fc96bf4477e454d1d",
+          "name": "companykv.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": "MyKV page routing only; existing mykv-page.service 127.0.0.1:8824; principal instruction 2026-11-29",
+          "tags": [],
+          "created_on": "2026-11-30T00:05:45.708757Z",
+          "modified_on": "2026-11-30T00:05:45.708757Z",
+          "comment_modified_on": "2026-11-30T00:05:45.708757Z"
+        }
+      ]
+    },
+    {
+      "name": "govkv.stegverse.org",
+      "records": [
+        {
+          "id": "52f30238c125f120c755263fc2bdbc0a",
+          "name": "govkv.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": "MyKV page routing only; existing mykv-page.service 127.0.0.1:8824; principal instruction 2026-11-29",
+          "tags": [],
+          "created_on": "2026-11-30T00:05:46.165876Z",
+          "modified_on": "2026-11-30T00:05:46.165876Z",
+          "comment_modified_on": "2026-11-30T00:05:46.165876Z"
+        }
+      ]
+    },
+    {
+      "name": "edukv.stegverse.org",
+      "records": [
+        {
+          "id": "d3d8b35d08133e2a2f3d905aa6006076",
+          "name": "edukv.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": "MyKV page routing only; existing mykv-page.service 127.0.0.1:8824; principal instruction 2026-11-29",
+          "tags": [],
+          "created_on": "2026-11-30T00:05:46.55269Z",
+          "modified_on": "2026-11-30T00:05:46.55269Z",
+          "comment_modified_on": "2026-11-30T00:05:46.55269Z"
+        }
+      ]
+    },
+    {
+      "name": "8374.stegverse.org",
+      "records": [
+        {
+          "id": "d8658a64b9c2c3192fb1127286892609",
+          "name": "8374.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": null,
+          "tags": [],
+          "created_on": "2026-11-18T10:32:22.209992Z",
+          "modified_on": "2026-11-18T10:32:22.209992Z"
+        }
+      ]
+    },
+    {
+      "name": "4lph4.stegverse.org",
+      "records": [
+        {
+          "id": "5b3a9226968968b305df4b3020b66e10",
+          "name": "4lph4.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": null,
+          "tags": [],
+          "created_on": "2026-11-21T09:00:14.244188Z",
+          "modified_on": "2026-11-21T09:00:14.244188Z"
+        }
+      ]
+    },
+    {
+      "name": "suites.stegverse.org",
+      "records": [
+        {
+          "id": "e999c164222da7aa334be6e99e17a62c",
+          "name": "suites.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": null,
+          "tags": [],
+          "created_on": "2026-11-22T20:30:41.165006Z",
+          "modified_on": "2026-11-22T20:30:41.165006Z"
+        }
+      ]
+    },
+    {
+      "name": "hub.stegverse.org",
+      "records": [
+        {
+          "id": "3b826061051b8e8d5950306e2ac4be66",
+          "name": "hub.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": null,
+          "tags": [],
+          "created_on": "2026-11-28T12:17:48.961888Z",
+          "modified_on": "2026-11-28T12:17:48.961888Z"
+        }
+      ]
+    }
+  ],
+  "config": {
+    "tunnel_id": "0aec1441-924f-4cb6-bcb8-b9c251511a6c",
+    "version": 18,
+    "config": {
+      "ingress": [
+        {
+          "service": "http://localhost:8796",
+          "hostname": "8374.stegverse.org",
+          "originRequest": {}
+        },
+        {
+          "service": "http://localhost:8802",
+          "hostname": "4lph4.stegverse.org"
+        },
+        {
+          "service": "http://localhost:8803",
+          "hostname": "0r10n15.stegverse.org"
+        },
+        {
+          "service": "http://localhost:8803",
+          "hostname": "0r10n15.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8804",
+          "hostname": "suites.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8805",
+          "hostname": "mailed.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8806",
+          "hostname": "legal-briefs.stegverse.com"
+        },
+        {
+          "service": "http://localhost:8812",
+          "hostname": "skap.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "socials.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "mykv.stegverse.me"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "muse.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "codex.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "chatgpt.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "claudecode.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "claudechat.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "gemini.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "grok.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "coordination.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "kimi.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "perplexity.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "copilot.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "svai.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "eos.stegverse.ai"
+        },
+        {
+          "service": "http://localhost:8796",
+          "hostname": "8374.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "onboard.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8820",
+          "hostname": "hub.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8817",
+          "hostname": "solana.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8818",
+          "hostname": "ethereum.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8819",
+          "hostname": "polygon.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8821",
+          "hostname": "arbitrum.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8822",
+          "hostname": "bnb.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8824",
+          "hostname": "mykv.stegverse.org",
+          "originRequest": {
+            "httpHostHeader": "mykv.stegverse.org"
+          }
+        },
+        {
+          "service": "http://127.0.0.1:8824",
+          "hostname": "orgkv.stegverse.org",
+          "originRequest": {
+            "httpHostHeader": "orgkv.stegverse.org"
+          }
+        },
+        {
+          "service": "http://127.0.0.1:8824",
+          "hostname": "companykv.stegverse.org",
+          "originRequest": {
+            "httpHostHeader": "companykv.stegverse.org"
+          }
+        },
+        {
+          "service": "http://127.0.0.1:8824",
+          "hostname": "govkv.stegverse.org",
+          "originRequest": {
+            "httpHostHeader": "govkv.stegverse.org"
+          }
+        },
+        {
+          "service": "http://127.0.0.1:8824",
+          "hostname": "edukv.stegverse.org",
+          "originRequest": {
+            "httpHostHeader": "edukv.stegverse.org"
+          }
+        },
+        {
+          "service": "http_status:404"
+        }
+      ],
+      "warp-routing": {
+        "enabled": false
+      }
+    },
+    "source": "cloudflare",
+    "created_at": "2026-11-30T00:05:44.050005Z"
+  },
+  "tunnel_status": "healthy"
+}
