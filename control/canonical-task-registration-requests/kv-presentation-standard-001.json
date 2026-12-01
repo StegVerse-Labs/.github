@@ -86,7 +86,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.dualscope-seal/v1",
   "scope": {
    "goal": "Land a presentation/navigation standard and KV Projection feature set for the KV Workspace app, drafted ONLY from the evidenced findings of the 2026-11-30 human-taste/social-projection research report: 3-5 labelled visible destinations, labels always visible, purpose in one line on the first screen, real content not descriptions; projection ranked private send-to-a-person first, profile/grid second, chronological finite over algorithmic, private reactions with NO public tallies, ephemeral sharing layer over a never-expiring record; infinite scroll and public counts refused. DRAFT for the principal to land or amend; no lane builds UI from the draft before it is landed.",
    "targets": {

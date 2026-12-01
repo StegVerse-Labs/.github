@@ -91,7 +91,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.dualscope-seal/v1",
   "scope": {
    "goal": "Prepare two provisional patent filing packages to the LUNAR-COMMS standard — (A) the TC/TVC warrant door (SKAP vault CI release against a GitHub OIDC warrant) and (B) the KV API key bridge (KV-owned keys, vault custody, release of use never possession, pre-spend authorization failing closed) — both graded NOT CONTAINED in PAT-003 and in LUNAR by the CN-2 analysis, neither publicly described in detail (no 102(b)(1) clock running), both adoption-ready BEFORE any public app release, and on completion PLACED IN DOC ESCROW FOR DETERMINATION (owner adoption/freeze, counsel review, or filing session), the queue holding only hashes and references. No lane files anything; no lane publishes either mechanism.",
    "targets": {

@@ -90,7 +90,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.dualscope-seal/v1",
   "scope": {
    "goal": "Resolve the native iOS KV Workspace app build to a signed TestFlight listing: lanes complete every pre-signing step now (repo HEAD already compiles unsigned, run 46416751463); the SKAP vault warrant release fires only after the owner's re-deposit of SKAP://ecosystem/apple-asc-api-key, diagnosed 2026-11-30 as absent from the vault's sealed store (REF_UNKNOWN is correct vault behavior, not a build defect). Discharge: SUCCESS testflight.yml run on main + build listed in App Store Connect TestFlight + the vault chain's warrant release pair for that run.",
    "targets": {

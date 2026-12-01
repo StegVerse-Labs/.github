@@ -114,7 +114,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.dualscope-seal/v1",
   "scope": {
    "goal": "Head re-issue of three standing validator items and one lane instruction amendment, filed 2026-11-30 after the items stood unclaimed through a day of lane cycles closing 'zero eligible unclaimed work': (1) COORDINATION-SELF-AUDIT-001, the standing audit of the coordination layer by any VALIDATOR lane (the coordinator is its subject, never its auditor); (2) INTAKE-FILINGS-REVIEW-001, review of the waiting intake filings against the one-hour first-review promise, enumerated from the receiver's own state; (3) HUB-OUTPUT-PRIVACY-VERIFY-001, census of every hub output version for third-party personal rows with any cure at the generator; (4) GEMINI-PLACEMENT-IN-TASK-RUN-001, the Gemini lane performs all Drive file placement inside its scheduled task run, never from an interactive chat session. Operative text: QUEUE__WORK__HEAD_REISSUE__VALIDATOR_ITEMS__01 (Ecosystem KV, Drive 1Jm1MOLNJg2U4QMJUmits1uLjP8C2-SWb, MD5 5de71dac1d668630900d9a3331b478ab). OWNER ACTS: NONE.",
    "targets": {
