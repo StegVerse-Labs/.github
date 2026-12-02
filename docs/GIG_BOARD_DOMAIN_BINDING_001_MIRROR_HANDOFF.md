@@ -33,10 +33,22 @@ Account `8185a1dd97f5ec1443b3b61e4111a97f`; zone `c7a44c2af0040daf731b07c792ee67
 
 ## Paired ratchet repair
 
-The principal also directs regeneration of `.stegverse/test-sets.json` using `python3 scripts/test_set_selection.py generate --spec .stegverse/test-set-spec.json --out .stegverse/test-sets.json`. Existing owner remains `ENTERPRISE-HOST-PROVIDER-ERADICATION-001`, COSV `40000100100000`; its canonical handoff is `docs/ENTERPRISE_HOST_PROVIDER_ERADICATION_MIRROR_HANDOFF.md`. No duplicate repair task is created. This generation changes recorded `surface_graph` hashes, not sets or inputs. Require an actual successful main Test suite ratchet run before calling that repair discharged; failed historical runs 46903552086 and 46904083808 are provenance.
+The principal also directs regeneration of `.stegverse/test-sets.json` using `python3 scripts/test_set_selection.py generate --spec .stegverse/test-set-spec.json --out .stegverse/test-sets.json`. Existing owner remains `ENTERPRISE-HOST-PROVIDER-ERADICATION-001`, COSV `40000100100000`; its canonical handoff is `docs/ENTERPRISE_HOST_PROVIDER_ERADICATION_MIRROR_HANDOFF.md`. No duplicate repair task is created. This generation adds the missing `receipts/admissible-source-generation-capability/generation-results/**` entry to `surface_graph`; sets and inputs are unchanged. Require an actual successful main Test suite ratchet run before calling that repair discharged; failed historical runs 46903552086 and 46904083808 are provenance.
 
 ## Continuation
 
 Record DNS id, tunnel version/readback, preservation comparison, four external read receipts, exact source/CI results and unresolved predicates under `evidence/gig-board-domain-binding-20261202/` and on #3477. Any failed predicate gets failure_code, failed_predicate, required_evidence_or_repair, retry_entrypoint, owning_existing_goal and next_attempt. Preserve existing HOME activation owner #3443/7004226908 and the 40-manifest self-audit backlog; do not imply prepared #3476 is operative.
 
 Session Prompt Count: 2 (instructions plus execution request). Goal Prompt Count: 2/20 observed across the prior binding request and this continuation; no reset at registration. Prior request explicitly reported one qualifying prompt with earlier cumulative history unconfirmed. Four actionable watches unchanged. Manual Work: None.
+
+## Executed provider result — 2026-12-02
+
+DNS record `21c5678f3fabecef380926f2d0ae611e` was created at `2026-12-02T15:49:49.392972Z` and read back with the exact proxied CNAME target. Tunnel version 18 -> 19 adds the one ingress; all 37 prior rules/order and all other settings compare equal after removing that addition. The tunnel API reports healthy; connector `832684b0-83d5-4655-bef1-1e6e8445c012` runs cloudflared 2026.11.1 with active connections.
+
+All four fresh public reads returned HTTP 502 Cloudflare Bad Gateway. Required service, contract, gig and MATCH acceptance remains false; replay anchor is unobserved. Literal receipts: [provider-and-public-readback.json](../evidence/gig-board-domain-binding-20261202/provider-and-public-readback.json). Existing origin owner received the six-field `GIG_BOARD_PUBLIC_ORIGIN_BAD_GATEWAY` repair on #3477/7351026048: inspect the listener, Host header and cloudflared logs in the actual connector namespace, then restore the existing path and return local/public receipts. Leave the correct binding intact. Coordinator independent acceptance remains owed; no tag/release/propagation or canonical completion is claimed.
+
+## G354 remainder dispositions
+
+Plan only, immutable predecessor `dbb4d22fc75c7b0e89b0831cab262295a00d4b83`, G354/150. Exactly 40 row-less manifests (39 identities, two TestFlight manifests) were processed. Seventeen refuse `REGISTRY_GENERATION_NOT_OBSERVED_TIP`; 23 refuse `REGISTRATION_REQUEST_SCHEMA_INVALID`. Each literal receipt includes its six-field remediation. [Complete dispositions](../evidence/gig-board-domain-binding-20261202/g354-registration-plan-dispositions.json) are returned to the existing Registry owner; no registration request, aggregate, shard or vector was applied or changed. The independent coordination-pattern census remains separate existing validator work.
+
+The existing HOME activation #3443/7004226908 remains maintainer-owned. The live registry still resolves capped #3471; prepared #3476 is not operative. Existing maintainer must rebase its prepared candidate on the verified current registry, preserve #3477 pairing, amend only the operative home line and dated note, then publish raw readback/hash and carry actual queue/claim state. This continuation creates no replacement task or watch.

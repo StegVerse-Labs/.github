@@ -197,3 +197,8 @@ No direct child remediation, alternate scheduler, alternate dispatcher, replacem
 
 
 Generation fence note: canonical Task Registry advanced from observed generation `150` to `151` before PR creation. This branch does not modify the registry or task record; it records only parent handoff evidence and therefore does not overwrite or reorder generation-151 coordination state.
+
+
+## Bounded test-set manifest regeneration — 2026-12-02
+
+The principal directed the existing Healer intake repair `TEST-SET-RATCHET-REPAIR` alongside `GIG-BOARD-DOMAIN-BINDING-001`, under `CODEX__INSTRUCTIONS__GIG_BOARD_BINDING_AND_RATCHET__001`. No duplicate repair identity is created. PR #3487 regenerates `.stegverse/test-sets.json` with the existing generator/spec; the sole manifest delta is the missing `receipts/admissible-source-generation-capability/generation-results/**` surface under `workers/local_source_generation_executor.py`. Test membership, inputs, baseline and skip policy are unchanged. Local selector suite: 23 tests PASS; independent regeneration is byte-equal. Exact main Test suite ratchet SUCCESS remains the discharge predicate; do not infer that result from local tests or the manifest change. Outcomes and exact CI run numbers are filed on #3477. Parent enterprise completion remains unchanged.
