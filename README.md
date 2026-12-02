@@ -2352,3 +2352,16 @@ Five product hostnames now use the existing Cloudflare tunnel and local `mykv-pa
 `GIG-BOARD-DOMAIN-BINDING-001` is registered at G354 (150 tasks), COSV `10100000111000`, canonical state `PROPOSED`. The principal directs the additions-only Cloudflare binding of `gig-board.stegverse.com` to the existing tunnel and origin `127.0.0.1:8831`. The [canonical handoff](docs/GIG_BOARD_DOMAIN_BINDING_001_MIRROR_HANDOFF.md) records current authorization, checkout, acceptance and receipts. Canonical completion requires owner reconciliation and the coordinator's independent four-endpoint readback.
 
 Binding receipts now show DNS `21c5678f3fabecef380926f2d0ae611e` and tunnel v19, preserving all 37 prior rules/settings. Four fresh public reads returned HTTP 502, so the existing origin owner has [actionable repair feedback](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7351026048); public acceptance remains open. [Literal receipts](evidence/gig-board-domain-binding-20261202/provider-and-public-readback.json) and [40 G354 plan dispositions](evidence/gig-board-domain-binding-20261202/g354-registration-plan-dispositions.json) retain replayable evidence. The paired existing Healer repair regenerates the stale test-set manifest without changing test membership or baseline; its main ratchet result is reported on #3477.
+
+## Socials public receipt reconciliation — 2026-12-02
+
+The live [public receipt RCPT-000001](https://socials.stegverse.com/receipts)
+records Facebook/Discord MATCH, LinkedIn readback pending and X OPEN.
+These are service projection records; independent platform and holder-KV
+replay, per-act release bindings and second-KV transport acceptance remain
+separate. The [canonical Socials handoff](docs/SOCIAL_POSTING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md)
+now records this evidence and the concrete returns to existing LinkedIn,
+X adapter and Registry owners. Socials remains PROPOSED at G354, with its
+20/20 cap preserved. Pairing #3477 is registered; CODEX home #3471 still
+needs its existing maintainer rollover. No new runtime authority or
+customer revenue is claimed; all four actionable watches remain unchanged.
