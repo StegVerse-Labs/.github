@@ -1,0 +1,30 @@
+{
+  "kv-workspace-app-android-001.schema-only.request.json": {
+    "bytes": 6516,
+    "sha256": "7d90fc24956865e783b435336b16683688889b431b929a6c93d4c1795d4af697"
+  },
+  "kv-workspace-app-android-001.current-generation.request.json": {
+    "bytes": 6516,
+    "sha256": "0107e7e2f8f9cd416d1dcd6f0d97b78ad7de811a9bc347d7799b2808ebe6709e"
+  },
+  "kv-workspace-app-testflight-001-gen02.schema-only.request.json": {
+    "bytes": 7288,
+    "sha256": "aae37d041dafd10ecd93240aa92c57b20a0a0f46076cfd85a93f3898eea12719"
+  },
+  "kv-workspace-app-testflight-001-gen02.diagnostic-new_identity.request.json": {
+    "bytes": 7290,
+    "sha256": "1062114acf0a58de7b36bbff3054110d91ccde4aedf111b8b91d20d37cf50fb8"
+  },
+  "kv-workspace-app-testflight-001-gen02.diagnostic-existing_identity.request.json": {
+    "bytes": 7295,
+    "sha256": "0fd2babd92dad2297f2bada810b4b293a6adebbdc4aac8096e53f3e8912bcc0a"
+  },
+  "prerelease-provisional-packages-001.schema-only.request.json": {
+    "bytes": 7711,
+    "sha256": "834976cde3e5de8ffcd5ed616d71c05b88b99a1ce60e82f60a80169b8775f34a"
+  },
+  "prerelease-provisional-packages-001.current-generation.request.json": {
+    "bytes": 7711,
+    "sha256": "70df8154fcb022b6aa29511a5025db821a6b57b07b952d1a966ad88d6798ec34"
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "base_commit": "14faacf5793e541d9b07c6d3650848ac88a26be8",
+  "generation": 354,
+  "mode": "plan",
+  "registry_mutated": false,
+  "native_registration_applied": false,
+  "scope_changes": false,
+  "testflight_mode_selected": false,
+  "native_state_fingerprint_unchanged": true,
+  "native_paths_checked": 638,
+  "results": [
+    {
+      "original": "control/canonical-task-registration-requests/kv-workspace-app-android-001.json",
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "kv-workspace-app-android-001",
+        "request_sha256": "sha256:2923b661761f2b365a08feea625e547c658ca18db60f2160e787e20e29afa07a",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "failed_predicate": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "detail": "$.sealed_scope.schema: const 'stegverse.goal-scope-seal/v1'",
+        "required_evidence_or_repair": "commit a stegverse.canonical-task-registration-request/v1 manifest under control/canonical-task-registration-requests/ (see contracts/canonical-task-registration-transition.v1.json)",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "candidate": "kv-workspace-app-android-001.schema-only.request.json",
+      "edits": [
+        "sealed_scope.schema"
+      ],
+      "request_schema_errors": [],
+      "record_and_scope_unchanged": true,
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "kv-workspace-app-android-001",
+        "request_sha256": "sha256:7d90fc24956865e783b435336b16683688889b431b929a6c93d4c1795d4af697",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "REGISTRY_GENERATION_NOT_OBSERVED_TIP",
+        "failed_predicate": "REGISTRY_GENERATION_NOT_OBSERVED_TIP",
+        "detail": "manifest observed generation 353, predecessor tip is 354",
+        "required_evidence_or_repair": "re-read data/canonical-task-registry.json on the live base and set observed_registry_generation to its generation",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "candidate": "kv-workspace-app-android-001.current-generation.request.json",
+      "edits": [
+        "sealed_scope.schema",
+        "observed_registry_generation"
+      ],
+      "request_schema_errors": [],
+      "record_and_scope_unchanged": true,
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "kv-workspace-app-android-001",
+        "request_sha256": "sha256:0107e7e2f8f9cd416d1dcd6f0d97b78ad7de811a9bc347d7799b2808ebe6709e",
+        "disposition": "ALLOW",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "evidence": {
+          "task_id": "KV-WORKSPACE-APP-ANDROID-001",
+          "cosv_task_vector": "10100000110000",
+          "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+          "predecessor_registry_generation": 354,
+          "successor_registry_generation": 355,
+          "predecessor_registry_sha256": "sha256:8f1fb16b6fcefdda7e22768ce2da5815020b4aa4aece5f3dfe97f1fd9d0be65a",
+          "row_equals_record": true,
+          "registration_mode": "NEW_IDENTITY",
+          "lowest_supported_mode": "E0",
+          "allocation": null,
+          "scope_digest": "sha256:bb08395b8af9699659bda507d94f3c345f2f2352abfa5566f1d1d3b6dedea3b5",
+          "finish_point": {
+            "acceptance_test": "Green Android CI run + signed AAB/APK from that run + build record with artifact hashes filed to the Ecosystem KV",
+            "predicate": "KV_WORKSPACE_APP_ANDROID_001_DISCHARGED",
+            "verifier_entrypoint": "Claiming lane's run readback + artifact hashes recomputed from the filed build record",
+            "lowest_supported_mode": "E0"
+          },
+          "workercoordinator_claim_request": {
+            "schema": "stegverse.workercoordinator-claim-request/v1",
+            "requested_of": "WORKERCOORDINATOR",
+            "state": "REQUESTED",
+            "task_id": "KV-WORKSPACE-APP-ANDROID-001",
+            "registry_row_sha256": "sha256:b99ae5332ae59a8f842ad9e030b9c76896e07f11bdfb33dd0352f977f1b2bc05",
+            "registry_generation": 355,
+            "canonical_allocator": "scripts/allocate_claims.py",
+            "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+            "claim_ref": null,
+            "fence_ref": null,
+            "request_grants_claim_authority": false,
+            "allocator_remains_claim_authority": true,
+            "authority_effect": "NONE_REQUEST_ONLY"
+          },
+          "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)"
+        },
+        "derived_files": {
+          "control/goal-scope-seals/KV-WORKSPACE-APP-ANDROID-001.json": "sha256:c30a2fb1be7ef2de14f43118d269abb2c7e985cc5a122e129952e63a880e2d23",
+          "control/task-vector-index.d/KV-WORKSPACE-APP-ANDROID-001.json": "sha256:aa3901b1bb67b2cd24500c2196bd73e7752e6ffa46579ee5547935481ade813d",
+          "control/task-vectors/KV-WORKSPACE-APP-ANDROID-001.json": "sha256:c67edc427d3cff0bc2d6a4279ce17bb9aac6f52cf57b5449b13c1781160e3bd9",
+          "data/canonical-task-records/KV-WORKSPACE-APP-ANDROID-001.json": "sha256:66d4a10247e9a0a0f772f8f21ca9a7eea64ced09f0c52993324197830709e3d1",
+          "data/canonical-task-registry.json": "sha256:b29802f0b4c76d470bbfc7c75bb9301125f2d4cdd5ee0b4c0a54eeb295f4bb5d"
+        }
+      }
+    },
+    {
+      "original": "control/canonical-task-registration-requests/kv-workspace-app-testflight-001-gen02.json",
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "kv-workspace-app-testflight-001-gen02",
+        "request_sha256": "sha256:ebe94b7e47de59546f1fcc651689b9ec416093184a1c3ef8c07d29e09fe57b26",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "failed_predicate": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "detail": "$.registration_mode: enum; $.sealed_scope.schema: const 'stegverse.goal-scope-seal/v1'",
+        "required_evidence_or_repair": "commit a stegverse.canonical-task-registration-request/v1 manifest under control/canonical-task-registration-requests/ (see contracts/canonical-task-registration-transition.v1.json)",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "candidate": "kv-workspace-app-testflight-001-gen02.schema-only.request.json",
+      "edits": [
+        "sealed_scope.schema"
+      ],
+      "request_schema_errors": [
+        "$.registration_mode: enum"
+      ],
+      "record_and_scope_unchanged": true,
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "kv-workspace-app-testflight-001-gen02",
+        "request_sha256": "sha256:aae37d041dafd10ecd93240aa92c57b20a0a0f46076cfd85a93f3898eea12719",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "failed_predicate": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "detail": "$.registration_mode: enum",
+        "required_evidence_or_repair": "commit a stegverse.canonical-task-registration-request/v1 manifest under control/canonical-task-registration-requests/ (see contracts/canonical-task-registration-transition.v1.json)",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "candidate": "kv-workspace-app-testflight-001-gen02.diagnostic-new_identity.request.json",
+      "edits": [
+        "sealed_scope.schema",
+        "observed_registry_generation",
+        "registration_mode: DIAGNOSTIC HYPOTHESIS ONLY"
+      ],
+      "request_schema_errors": [],
+      "record_and_scope_unchanged": true,
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "kv-workspace-app-testflight-001-gen02",
+        "request_sha256": "sha256:1062114acf0a58de7b36bbff3054110d91ccde4aedf111b8b91d20d37cf50fb8",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "GOAL_SCOPE_SUPERSEDE_ON_NEW_IDENTITY",
+        "failed_predicate": "GOAL_SCOPE_SEALED",
+        "detail": "a new identity has no prior scope to supersede",
+        "required_evidence_or_repair": "set supersedes_scope_digest null",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "candidate": "kv-workspace-app-testflight-001-gen02.diagnostic-existing_identity.request.json",
+      "edits": [
+        "sealed_scope.schema",
+        "observed_registry_generation",
+        "registration_mode: DIAGNOSTIC HYPOTHESIS ONLY"
+      ],
+      "request_schema_errors": [],
+      "record_and_scope_unchanged": true,
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "kv-workspace-app-testflight-001-gen02",
+        "request_sha256": "sha256:0fd2babd92dad2297f2bada810b4b293a6adebbdc4aac8096e53f3e8912bcc0a",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "EXISTING_IDENTITY_NOT_ADMISSIBLE",
+        "failed_predicate": "EXISTING_IDENTITY_NOT_ADMISSIBLE",
+        "detail": "data/canonical-task-records/KV-WORKSPACE-APP-TESTFLIGHT-001.json does not exist on the predecessor",
+        "required_evidence_or_repair": "register a new identity with registration_mode NEW_IDENTITY (the default)",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "original": "control/canonical-task-registration-requests/prerelease-provisional-packages-001.json",
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "prerelease-provisional-packages-001",
+        "request_sha256": "sha256:9f53bcb3ac3de7cbafc07743752abd8bd1b47f5d1c6d822056848bbeadef22d9",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "failed_predicate": "REGISTRATION_REQUEST_SCHEMA_INVALID",
+        "detail": "$.sealed_scope.schema: const 'stegverse.goal-scope-seal/v1'",
+        "required_evidence_or_repair": "commit a stegverse.canonical-task-registration-request/v1 manifest under control/canonical-task-registration-requests/ (see contracts/canonical-task-registration-transition.v1.json)",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "candidate": "prerelease-provisional-packages-001.schema-only.request.json",
+      "edits": [
+        "sealed_scope.schema"
+      ],
+      "request_schema_errors": [],
+      "record_and_scope_unchanged": true,
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "prerelease-provisional-packages-001",
+        "request_sha256": "sha256:834976cde3e5de8ffcd5ed616d71c05b88b99a1ce60e82f60a80169b8775f34a",
+        "disposition": "FAIL_CLOSED",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "failure_code": "REGISTRY_GENERATION_NOT_OBSERVED_TIP",
+        "failed_predicate": "REGISTRY_GENERATION_NOT_OBSERVED_TIP",
+        "detail": "manifest observed generation 353, predecessor tip is 354",
+        "required_evidence_or_repair": "re-read data/canonical-task-registry.json on the live base and set observed_registry_generation to its generation",
+        "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+        "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+        "next_attempt": "on the next registration request event after the repair is recorded",
+        "consequence_committed": false
+      }
+    },
+    {
+      "candidate": "prerelease-provisional-packages-001.current-generation.request.json",
+      "edits": [
+        "sealed_scope.schema",
+        "observed_registry_generation"
+      ],
+      "request_schema_errors": [],
+      "record_and_scope_unchanged": true,
+      "receipt": {
+        "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+        "transition": "CANONICAL_TASK_REGISTRATION",
+        "mode": "plan",
+        "request_id": "prerelease-provisional-packages-001",
+        "request_sha256": "sha256:70df8154fcb022b6aa29511a5025db821a6b57b07b952d1a966ad88d6798ec34",
+        "disposition": "ALLOW",
+        "authority_effect": "NONE_REGISTRATION_ONLY",
+        "workercoordinator_claim_or_fence_minted": false,
+        "intr_admission_minted": false,
+        "execution_authority_minted": false,
+        "clock_read": false,
+        "organization_ledger_appended": false,
+        "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+        "evidence": {
+          "task_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+          "cosv_task_vector": "10100000110000",
+          "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+          "predecessor_registry_generation": 354,
+          "successor_registry_generation": 355,
+          "predecessor_registry_sha256": "sha256:8f1fb16b6fcefdda7e22768ce2da5815020b4aa4aece5f3dfe97f1fd9d0be65a",
+          "row_equals_record": true,
+          "registration_mode": "NEW_IDENTITY",
+          "lowest_supported_mode": "E0",
+          "allocation": null,
+          "scope_digest": "sha256:985488468ed09fa75258dc8367aa40a85ee563e31e8b0fa079b4a09bd4839f07",
+          "finish_point": {
+            "acceptance_test": "Both packages staged with manifests and standing in Doc Escrow awaiting their named external determinations, verified from the escrow deposit receipt pairs; nothing left inside StegVerse",
+            "predicate": "PRERELEASE_PROVISIONAL_PACKAGES_001_ESCROWED",
+            "verifier_entrypoint": "Doc Escrow chain replay + package manifest hash recomputation",
+            "lowest_supported_mode": "E0"
+          },
+          "workercoordinator_claim_request": {
+            "schema": "stegverse.workercoordinator-claim-request/v1",
+            "requested_of": "WORKERCOORDINATOR",
+            "state": "REQUESTED",
+            "task_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+            "registry_row_sha256": "sha256:ab48f7a85403d8252d3fb321145d8a9fb8a87bad1f41890d58e7ee3a73ac1c39",
+            "registry_generation": 355,
+            "canonical_allocator": "scripts/allocate_claims.py",
+            "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+            "claim_ref": null,
+            "fence_ref": null,
+            "request_grants_claim_authority": false,
+            "allocator_remains_claim_authority": true,
+            "authority_effect": "NONE_REQUEST_ONLY"
+          },
+          "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)"
+        },
+        "derived_files": {
+          "control/goal-scope-seals/PRERELEASE-PROVISIONAL-PACKAGES-001.json": "sha256:10d5655a2d8218b83ba95725d9cbbeb5217bab8f5ed5320358ad98b24d8789bb",
+          "control/task-vector-index.d/PRERELEASE-PROVISIONAL-PACKAGES-001.json": "sha256:8a90787c332566054f1a340f73ddaac911db5f72ea1cc46ca46fc2e6c5e5a520",
+          "control/task-vectors/PRERELEASE-PROVISIONAL-PACKAGES-001.json": "sha256:61b43ad126f7f99185c5bac5aab955345132c7dec02e8ec77c300ec08f157bcb",
+          "data/canonical-task-records/PRERELEASE-PROVISIONAL-PACKAGES-001.json": "sha256:355059b8ee094fdb24330b69ea0bb46edfb1dd5549ae527b5dddee0dc9dfda73",
+          "data/canonical-task-registry.json": "sha256:45ac33fec1291463336f784b132a1bc65d677f473d74677517e84eca3418671d"
+        }
+      }
+    }
+  ]
+}
