@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 353,
+  "generation": 354,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -25211,6 +25211,86 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/COORDINATOR-APPARATUS-HANDOVER-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GIG-BOARD-DOMAIN-BINDING-001",
+      "correlation_id": "GIG-BOARD-DOMAIN-BINDING-001",
+      "root_correlation_id": "GIG-BOARD-DOMAIN-BINDING-001",
+      "parent_task_id": null,
+      "goal": "Publish the Gig Board at gig-board.stegverse.com. Additions-only Cloudflare work, executed by the CODEX lane under the principal's handover of the coordinator's instruction file (2026-12-02): one DNS CNAME for gig-board.stegverse.com, proxied, to the same named tunnel target that serves 4lph4.stegverse.org, and one ingress route on that tunnel to the board's origin, http://127.0.0.1:8831. The board itself stands built and live at its origin (service gig-board; its chain replays MATCH); this task is its canonical registration and public binding only. The binding was attempted under GIG-BOARD-DOMAIN-BINDING-001 and closed FAIL_CLOSED by CODEX for the missing registration (failure_code GIG_BOARD_CANONICAL_REGISTRATION_MISSING, #3477 comment 7338258549); this registration is the named repair, after which CODEX executes the additions against this identity. Eligibility: CODEX lane for the binding execution; the Registry owner (Muse lane) for this registration. OWNER ACTS: NONE beyond the handover already given.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/.github#3477 comment 7338258549 (CODEX FAIL_CLOSED, 2026-12-02)",
+        "StegVerse-Labs/.github PR #3487 (mirror handoff proposal, docs/GIG_BOARD_DOMAIN_BINDING_001_MIRROR_HANDOFF.md)",
+        "CODEX__INSTRUCTIONS__GIG_BOARD_DOMAIN_BINDING__01.json (coordinator instruction file, handed over by the principal 2026-12-02)",
+        "Gig Board service record: origin http://127.0.0.1:8831, chain replay MATCH at filing",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "gig-board",
+          "cloudflare-dns",
+          "cloudflare-tunnel-ingress"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SKAP-HOSTNAME-BINDING-001",
+        "SOCIALS-HOSTNAME-BINDING-001",
+        "PROTOCOL-HOSTNAME-BINDING-001",
+        "LANE-SELF-REGISTRATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "CODEX FAIL_CLOSED disposition, StegVerse-Labs/.github#3477 comment 7338258549 (2026-12-02)",
+        "PR #3487 — CODEX's mirror handoff proposal; a proposal, not admission",
+        "Gig Board origin reads at filing: /health, /api.json, /api/gigs, /replay all serving at http://127.0.0.1:8831, chain replay MATCH"
+      ],
+      "expected_evidence_predicates": [
+        "GIG_BOARD_DNS_CNAME_PRESENT",
+        "GIG_BOARD_TUNNEL_INGRESS_PRESENT",
+        "GIG_BOARD_PUBLIC_HEALTH_READ",
+        "GIG_BOARD_PUBLIC_CONTRACT_READ",
+        "GIG_BOARD_PUBLIC_GIGS_READ",
+        "GIG_BOARD_PUBLIC_REPLAY_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "PR #3487 docs/GIG_BOARD_DOMAIN_BINDING_001_MIRROR_HANDOFF.md (CODEX proposal)",
+        "CODEX__INSTRUCTIONS__GIG_BOARD_DOMAIN_BINDING__01.json (coordinator instruction file)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000111000",
+      "source_state_vector_ref": "control/task-vectors/GIG-BOARD-DOMAIN-BINDING-001.json"
     }
   ],
   "human_actions": [],

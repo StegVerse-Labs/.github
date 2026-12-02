@@ -18485,6 +18485,7 @@
   "workers/local_source_generation_executor.py": [
    "control/local-source-generation-executor.json",
    "receipts/admissible-source-generation-capability/**",
+   "receipts/admissible-source-generation-capability/generation-results/**",
    "receipts/local-source-generation-executor/**"
   ],
   "workers/manifest_state_transition_intr_ingress.py": [

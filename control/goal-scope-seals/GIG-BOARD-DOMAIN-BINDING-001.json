@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GIG-BOARD-DOMAIN-BINDING-001",
+  "scope": {
+    "goal": "Publish the Gig Board at gig-board.stegverse.com. Additions-only Cloudflare work, executed by the CODEX lane under the principal's handover of the coordinator's instruction file (2026-12-02): one DNS CNAME for gig-board.stegverse.com, proxied, to the same named tunnel target that serves 4lph4.stegverse.org, and one ingress route on that tunnel to the board's origin, http://127.0.0.1:8831. The board itself stands built and live at its origin (service gig-board; its chain replays MATCH); this task is its canonical registration and public binding only. The binding was attempted under GIG-BOARD-DOMAIN-BINDING-001 and closed FAIL_CLOSED by CODEX for the missing registration (failure_code GIG_BOARD_CANONICAL_REGISTRATION_MISSING, #3477 comment 7338258549); this registration is the named repair, after which CODEX executes the additions against this identity. Eligibility: CODEX lane for the binding execution; the Registry owner (Muse lane) for this registration. OWNER ACTS: NONE beyond the handover already given.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "gig-board",
+        "cloudflare-dns",
+        "cloudflare-tunnel-ingress"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "GIG_BOARD_DNS_CNAME_PRESENT",
+      "GIG_BOARD_TUNNEL_INGRESS_PRESENT",
+      "GIG_BOARD_PUBLIC_HEALTH_READ",
+      "GIG_BOARD_PUBLIC_CONTRACT_READ",
+      "GIG_BOARD_PUBLIC_GIGS_READ",
+      "GIG_BOARD_PUBLIC_REPLAY_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The four public reads pass from a public vantage: GET https://gig-board.stegverse.com/health names the gig-board service; /api.json serves the board's contract; /api/gigs lists the standing gigs including GIG-AVATAR-001; /replay reports MATCH. The additions-only bound held: no other DNS, ingress, or host change.",
+      "predicate": "GIG_BOARD_DOMAIN_BINDING_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Coordinator verification of the four public reads against the board's origin record, on the CODEX lane's discharge report",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:25173f451e22b75e902e25e0d87b2c0e9cd834e147e92f7d5acd484aa9161679",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
