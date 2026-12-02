@@ -1,0 +1,39 @@
+{
+  "schema": "stegverse.dualscope-seal/v1",
+  "task_id": "KNOWLEDGE-CHAMBER-REMAINDER-001",
+  "scope": {
+    "goal": "Complete the standing remainder of the Knowledge Chamber build (Build Lanes V2, landed at staging grade 2026-12-02) in five items: R1 live performance rows receipted into the chamber from real (non-exercise) lane discharges, carrying lane, capability, elapsed, outcome, depth class, cost, and the StegNeuro signal state of the act's path, so ratings fold from discharged work; R2 EOS's answers stood on chamber determinations (standing determinations cited as the answer base; open matters answered as open; the corpus file remains provenance only); R3 the keyless local sorter (LocalLane.sort with its receipted verifier gate) wired into the live intake surfaces, seat broker / EOS gateway first, every verdict dual-receipted with the performing model's hash; R4 suite carriage for chamber.py, ratings.py, reviewer.py, lane_engine.py, local_lane.py and stegneuro.py in the next SDK suite generation from SUITE__TEMPLATE GEN 01 with CONFORMANCE__PROOF__01.json installed in-suite; R5 the ratings signal display on the chamber presentation surface (per-row signal bar, 50% floor to 100%, square curve, plus the common-mode margin bar). Discharge: one evidence filing per item (R1-R5) to the Ecosystem KV coordination folder, paired on StegVerse-Labs/.github #3477, each naming its replayable check; a non-author validator close per item; partial discharge per item is the expected path. Operative text: QUEUE__WORK__KNOWLEDGE_CHAMBER__REMAINDER__01 (Ecosystem KV, Drive 1Z2w50tfK_bgB46Yv4-q2gbGuL_nDLlOJ, 5,082 B, MD5 88db84d5f2b4c6421d2d8f8d4a5782f0). Boundaries: no landed determination changes (the 1/3/5/10/25 tier ladder stated 'Up to 25', the dual-receipt standard, the fail-closed specialty rule, the reviewer's historical-review requirement). The authoring lane (Claude, Meta Muse) does not claim execution of its own filing. OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "SV-011"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "lane-engine",
+        "eos-residence",
+        "local-sorter",
+        "suite-carriage",
+        "ratings-display"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LIVE_PERFORMANCE_ROWS_STANDING_FROM_REAL_DISCHARGES",
+      "EOS_ANSWER_CITES_DETERMINATION_OR_NAMES_OPEN_MATTER",
+      "INTAKE_SORT_RECEIPTS_STANDING_REPLAY_MATCH",
+      "SUITE_GENERATION_CONFORMANT_PROOF_IN_SUITE",
+      "RATINGS_DISPLAY_RECOMPUTES_FROM_CHAMBER_SIGNAL"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every R-item carries a filed evidence record with its replayable check and a non-author validator close; the chamber ratings fold live rows, EOS answers cite the chamber, intake sorts at the door, and the module set stands in a conformant suite generation",
+      "predicate": "KNOWLEDGE_CHAMBER_REMAINDER_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Ecosystem KV coordination folder filings paired on StegVerse-Labs/.github #3477; chamber chain replay; suite in-suite conformance proof"
+    }
+  },
+  "scope_digest": "sha256:9f7cb3652471cc21030a3fc207cbec63047edf66c37e784335fb28d7cad9f6b1",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
