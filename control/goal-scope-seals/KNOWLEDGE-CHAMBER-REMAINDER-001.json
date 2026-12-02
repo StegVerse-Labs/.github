@@ -30,10 +30,11 @@
     "finish_point": {
       "acceptance_test": "Every R-item carries a filed evidence record with its replayable check and a non-author validator close; the chamber ratings fold live rows, EOS answers cite the chamber, intake sorts at the door, and the module set stands in a conformant suite generation",
       "predicate": "KNOWLEDGE_CHAMBER_REMAINDER_DISCHARGED_OR_NONALLOW_PER_ITEM",
-      "verifier_entrypoint": "Ecosystem KV coordination folder filings paired on StegVerse-Labs/.github #3477; chamber chain replay; suite in-suite conformance proof"
+      "verifier_entrypoint": "Ecosystem KV coordination folder filings paired on StegVerse-Labs/.github #3477; chamber chain replay; suite in-suite conformance proof",
+      "lowest_supported_mode": "E0"
     }
   },
-  "scope_digest": "sha256:9f7cb3652471cc21030a3fc207cbec63047edf66c37e784335fb28d7cad9f6b1",
+  "scope_digest": "sha256:99033d9522de1cf8d89970df3386120b321dd111320cd3a910bdcfa0d6b7f787",
   "supersedes_scope_digest": null,
   "authority_effect": "NONE_SCOPE_SEAL_ONLY"
 }
