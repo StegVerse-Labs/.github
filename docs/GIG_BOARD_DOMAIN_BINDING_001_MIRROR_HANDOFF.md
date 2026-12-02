@@ -3,7 +3,7 @@
 Date: 2026-12-02. Requested task: GIG-BOARD-DOMAIN-BINDING-001.
 State: REGISTRATION_PROPOSAL_ONLY; no canonical Goal Task ID/COSV allocated for this request.
 Registry source: main commit c12fe88dd5fb31ae527b6a59a9e1827a80d17da3; aggregate G353, 149 tasks; blob ded9a38cefba14296d02a706bb44cfcd0aa97c6e.
-Existing registration remediation owner: STEGVERSE-CANONICAL-WORK-COORDINATION-001, Registry state PROPOSED, COSV 10100000100000; owner issue #3195. This does not adopt that parent's exhausted prompt allowance or grant a claim.
+Existing registration remediation owner: STEGVERSE-CANONICAL-WORK-COORDINATION-001, Registry state PROPOSED; owner issue #3195. Historical parent handoff names COSV 10100000100000; the current aggregate parent row does not expose cosv_task_vector, so this is not a fresh Registry vector readback. This does not adopt that parent's exhausted prompt allowance or grant a claim.
 
 ## Requested result and limits
 
