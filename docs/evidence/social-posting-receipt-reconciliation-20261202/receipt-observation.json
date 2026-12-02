@@ -1,0 +1,89 @@
+{
+  "schema": "stegverse.social-posting-public-observation/v1",
+  "observed_date": "2026-12-02",
+  "observer": "CODEX (ChatGPT Work/Codex)",
+  "grade": "PUBLIC_SERVICE_PROJECTION_ONLY",
+  "source_url": "https://socials.stegverse.com/receipts",
+  "source_http_status": 200,
+  "scrape_id": "01a2385f-ab7e-73eb-a5e5-059a985056a6",
+  "receipt": "RCPT-000001",
+  "receipt_created_at": "2026-11-27T06:32:46.949885+00:00",
+  "receipt_state": "SEGMENTS_OPEN",
+  "content_sha256": "6364080ae40fca68411781ef24b9a55313762ceb8a52337cf9f80ac35b0a2ea5",
+  "chain_hash": "0afafaf26819d1b1c6aa027a0b760830900e46ca5228fbfc2af98834833c9507",
+  "chain_prev": "GENESIS",
+  "terms_version": "TERMS-v1",
+  "platform_records": [
+    {
+      "platform": "linkedin",
+      "status": "NOT_YET_READ_BACK",
+      "post_id": "urn:li:share:7531968243817816064",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7531968243817816064/",
+      "segment_pair": "PST-b3810af45632",
+      "release_pair": "PAIR-99A5E43C",
+      "readback_sha256": null
+    },
+    {
+      "platform": "discord",
+      "status": "MATCH",
+      "post_id": "1575767782841258145",
+      "segment_pair": "PST-dacc64b024a7",
+      "release_pair": null,
+      "readback_sha256": "6364080ae40fca68411781ef24b9a55313762ceb8a52337cf9f80ac35b0a2ea5",
+      "issuer_grade": "Public page attributes posting/readback to coordinator; independent platform read not performed by this observer."
+    },
+    {
+      "platform": "facebook",
+      "status": "MATCH",
+      "post_id": "122132239149481595",
+      "segment_pair": "PST-1f8d4b2696d3",
+      "release_pair": null,
+      "readback_sha256": "6364080ae40fca68411781ef24b9a55313762ceb8a52337cf9f80ac35b0a2ea5",
+      "issuer_grade": "Public page attributes posting/readback to coordinator; independent platform read not performed by this observer."
+    },
+    {
+      "platform": "x",
+      "status": "OPEN",
+      "post_id": null,
+      "segment_pair": null,
+      "release_pair": null,
+      "seal_pair": "PAIR-117FABEE",
+      "publication_issued": false
+    }
+  ],
+  "registry": {
+    "base_commit": "14faacf5793e541d9b07c6d3650848ac88a26be8",
+    "generation": 354,
+    "task_count": 150,
+    "task_id": "SOCIAL-POSTING-001",
+    "cosv": "10100000110000",
+    "coordination_state": "PROPOSED",
+    "claim_ref": null,
+    "fence_ref": null,
+    "completion_claimed": false,
+    "completion_validated": false,
+    "goal_prompt_count": "20/20"
+  },
+  "routing": {
+    "lane_registry_sha256": "3fdfa74f87d4c0b55dcf56dd9b5e03defaae05beb6b47de447664722c3376432",
+    "lane_registry_bytes": 39226,
+    "pairing_issue": 3477,
+    "home_issue": 3471,
+    "home_successor_not_activated": 3476,
+    "central_hash_checks": "3/3 MATCH"
+  },
+  "owner_returns": {
+    "linkedin": "https://github.com/StegVerse-Labs/.github/issues/3451#issuecomment-7357317919",
+    "x": "https://github.com/StegVerse-Labs/.github/issues/3450#issuecomment-7357326270",
+    "registry": "https://github.com/StegVerse-Labs/.github/issues/3195#issuecomment-7357338568"
+  },
+  "nonclaims": [
+    "No direct platform readback performed by this observer",
+    "No independent holder-KV pair replay or chain recomputation performed",
+    "No second-independent-KV transport proof",
+    "No actual Registry adoption, WorkerCoordinator claim/fence or capability activation inferred",
+    "No new publication, payment, deployment, tag, release or propagation",
+    "All four actionable watches untouched; cap20/20 unchanged"
+  ],
+  "public_page_markdown": "[← Socials](https://socials.stegverse.com/)\n\n# Receipt chain\n\nEvery publication as one receipt, newest prepended. Expand a receipt to replay its segment: the reconstruction, and each platform's post with its link and readback.\n\nFilter: [all](https://socials.stegverse.com/receipts) [linkedin](https://socials.stegverse.com/receipts?platform=linkedin) [facebook](https://socials.stegverse.com/receipts?platform=facebook) [discord](https://socials.stegverse.com/receipts?platform=discord) [instagram](https://socials.stegverse.com/receipts?platform=instagram) [threads](https://socials.stegverse.com/receipts?platform=threads) [x](https://socials.stegverse.com/receipts?platform=x)\n\nRCPT-000001 · 2026-11-27T06:32:46.949885+00:00 · SEGMENTS\\_OPEN · linkedin: NOT\\_YET\\_READ\\_BACKdiscord: MATCHfacebook: MATCHx: OPEN\n\n|     |     |\n| --- | --- |\n| Receipt | RCPT-000001 |\n| Receipt state (computed) | SEGMENTS\\_OPEN |\n| Created at | 2026-11-27T06:32:46.949885+00:00 |\n| Scheduled for | — |\n| Content (exact) | The protocol is simple.<br>Every act produces a receipt pair. A payment, a filing, a post, a determination — each one issues two matched records: what was asked, and what was decided, bound together by hash. Anyone holding the pair can replay it and verify the act happened exactly as recorded. No one has to take anyone's word.<br>The services that run on it hold nothing of yours. No user funds. No user documents. No user records. Your money stays in your accounts, your papers stay in your own vault, and the receipts are your property. What the platform holds is a projection — and a projection stands only while it replays true against your record.<br>That is the significance of the receipt structure: trust without custody. An AI agent can do business under it — hold an identity, act on accounts it never owns the keys to, form the paperwork of a company — because every act it takes is attributable, receipted, and owned by the individual it serves. The individual stays sovereign. The agent stays accountable. Neither has to trust the other's word, because the record settles it.<br>And it is not bound to any one chain. The same grammar runs today on Base and on Tron, and it opens to every major blockchain — each chain another instance of the same crossing, each crossing another pair anyone can replay. That is what makes it a bridge, and what makes it a standard: not a service you have to trust, but a grammar any chain, any agent, and any individual can speak.<br>Don't take my word for any of this. Point your own LLM at the record and have it review the protocol for itself — the record is public, and the crossings are live on both chains: USDC on Base, and USDT on Tron.<br>0r10n15.stegverse.org<br>8374.stegverse.org/offer<br>4lph4.stegverse.org/offer<br>It is open. Use it. Build on it.<br>The new standard is here. Implement it now, or later. StegVerse will be here when you're ready.<br>—<br>Find StegVerse everywhere:<br>LinkedIn: linkedin.com/company/stegverse<br>Facebook: facebook.com/profile.php?id=1286325877906187<br>X: x.com/StegVerse<br>Discord: discord.gg/8Vx3UeEVkG · discord.gg/83nBFX5W9a (8374) |\n| Content SHA-256 (recomputed) | 6364080ae40fca68411781ef24b9a55313762ceb8a52337cf9f80ac35b0a2ea5 |\n| Content SHA-256 (in the receipt) | 6364080ae40fca68411781ef24b9a55313762ceb8a52337cf9f80ac35b0a2ea5 |\n| Chain hash | 0afafaf26819d1b1c6aa027a0b760830900e46ca5228fbfc2af98834833c9507 |\n| Chain prev | GENESIS |\n| Standing-terms version | TERMS-v1 |\n| Holder | StegVerse |\n| Compute cost (receipt) | — |\n| License | — |\n| License state | — |\n\n|     |     |\n| --- | --- |\n| [linkedin](https://www.linkedin.com/company/stegverse)<br>NOT\\_YET\\_READ\\_BACK | Post: [the post](https://www.linkedin.com/feed/update/urn:li:share:7531968243817816064/)<br>Platform post id: urn:li:share:7531968243817816064<br>Posted at: 2026-11-27T06:32:46.949885+00:00<br>Segment pair: PST-b3810af45632 · b3810af4563211817b553915d623f614e88211914e76ded7435248c0e666b3c3<br>Readback SHA-256: —<br>Readback at: —<br>Compute cost: —<br>Release pair: PAIR-99A5E43C |\n| [discord](https://discord.gg/8Vx3UeEVkG)<br>MATCH | Post: [the post](https://discord.com/channels/1573090502138404914/1573097138257395882/1575767782841258145)<br>Platform post id: 1575767782841258145<br>Posted at: 2026-11-27T06:58:35.779000+00:00<br>Segment pair: PST-dacc64b024a7 · dacc64b024a7a18d1ccd7346853bcafc4adf841ff192a618af81ffbe634cf0c3<br>Readback SHA-256: 6364080ae40fca68411781ef24b9a55313762ceb8a52337cf9f80ac35b0a2ea5<br>Readback at: 2026-11-27T08:17:31.647431+00:00<br>Compute cost: —<br>Release pair: —<br>Issued by the coordinator through the Discord bot API as two messages (protocol text 1575767782841258145, footer 1575767787228627015) under the platform's 2,000-character limit; read back from the platform and reassembled byte-for-byte for the readback hash. |\n| [facebook](https://www.facebook.com/profile.php?id=1286325877906187)<br>MATCH | Post: [the post](https://facebook.com/61594447851353/posts/pfbid0EWazhpDbQ4uVvrfvAiQiuqN6SVDgKavqpQUjEthubqGHhiYSaJx18BvY1oqhL3jMl/)<br>Platform post id: 122132239149481595<br>Posted at: 2026-11-27T07:02:43+00:00<br>Segment pair: PST-1f8d4b2696d3 · 1f8d4b2696d3e3f32fdfccb47933015797f7f0ea0d37a406c9695be52ea0d1ff<br>Readback SHA-256: 6364080ae40fca68411781ef24b9a55313762ceb8a52337cf9f80ac35b0a2ea5<br>Readback at: 2026-11-27T08:17:31.647431+00:00<br>Compute cost: —<br>Release pair: —<br>Issued by the coordinator through the Facebook connector as a post plus three comments under the platform's 1,024-character preview limit (comments 1937506454296429, 2146117382942933, footer 2114183385892727); read back from the platform in full and reassembled (continuation marker stripped) for the readback hash. |\n| [x](https://x.com/StegVerse)<br>OPEN | Post: —<br>Platform post id: —<br>Posted at: —<br>Segment pair: — · <br>Readback SHA-256: —<br>Readback at: —<br>Compute cost: —<br>Release pair: —<br>Intended segment: the X credential stands sealed in the holder's vault (seal pair PAIR-117FABEE); the posting act has not yet been issued. |"
+}
