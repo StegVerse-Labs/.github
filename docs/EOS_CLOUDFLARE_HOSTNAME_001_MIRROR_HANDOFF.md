@@ -39,3 +39,12 @@ EVIDENCE: provider-and-public-readback JSON and #3477 discharge.
 REMAINDER: canonical registration/reconciliation only; no EOS runtime repair indicated by these checks. Owner retains canonical completion and non-author validation.
 Manual Work: None. No tag/release/propagation task applies to this routing-only change. All four actionable watches unchanged.
 Session Prompt Count:4 (standing-instructions prompt, initial task, repeated task, explicit exception). Goal Prompt Count:3/20 recovery coordinate, cumulative canonical count pending owner reconciliation; no parent counter reset.
+
+
+## Continuation check — 2026-12-03
+
+Fresh complete Registry read remains G355/151, with no EOS-CLOUDFLARE-HOSTNAME-001 row. PR3492 remains open/unmerged at source head0d84a0d4627dc5c40809d9c062b02237f64623a3 before this continuation; its discussion contains no review or owner return. Pairing3477 was read through805 comments/tail7370242750: the only EOS-specific filings are the original reader7367373282 and discharge7367435504; no EOS registration return is present. Escrow's later result belongs to its separate hostname work and grants no EOS identity or authority.
+
+The existing registration remainder stands: Registry owner repairs the existing instruction-envelope request and returns actual committed identity/COSV/aggregate/shard/vector/seal pointers. Consume the already-completed provider/public receipts; no repeat DNS/ingress write, additional watch, duplicate task, native claim or completion inference. No Cloudflare reads/writes or origin operations were performed in this continuation. This check does not re-date the public HTTP observations from2026-12-02.
+
+Session Prompt Count:6 (including the intervening typo and corrected Yes); Goal Prompt Count:4/20 recovery coordinate. Manual Work:None. Existing provider/source checkout remains released; all four actionable watches unchanged.
