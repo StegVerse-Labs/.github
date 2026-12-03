@@ -1,0 +1,152 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "sandbox-patent-review-001",
+ "task_id": "SANDBOX-PATENT-REVIEW-001",
+ "observed_registry_generation": 356,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+   "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+   "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)"
+  ],
+  "observed_at": "2026-12-03T21:47:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries SANDBOX-PATENT-REVIEW-001; no task_id in G356 (152 tasks, read 2026-12-03) contains PATENT; the pending SANDBOX-PATENT-DELIBERATION-001 request is the deliberation instrument itself, a distinct task"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "SANDBOX-PATENT-REVIEW-001",
+  "correlation_id": "SANDBOX-PATENT-REVIEW-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Determine the six open patent-review matters on the Sandbox chamber docket under QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (Ecosystem KV), per the principal's ruling 2026-12-03 that ALL patent filings must go through the Sandbox: Packages A (PATENT-REVIEW-A-WARRANT-DOOR), B (PATENT-REVIEW-B-API-KEY-BRIDGE), D-5, D-6, D-7 (the spin), D-8 (photo-artwork) each receive a containment grading (CN form, non-author validated), a claims-to-basis correspondence check, a disclosure-posture verification, and a chamber determination by a non-author determiner - FILE AS DRAFTED or the exact changes required. Only LUNAR-COMMS has completed the mandatory review; it is not in this item. The coordinator authored all six packets and is a position party only, never a determiner. Matters stand OPEN on the chamber (chain replay MATCH, 140 entries at filing) and on the public EOS docket. Eligibility: all Build Lanes, any seat, non-authors of the packet under review. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+   "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+   "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "sandbox",
+    "patent-deliberation",
+    "knowledge-chamber"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "SANDBOX-PATENT-DELIBERATION-001",
+   "REGISTRY-APPLICATION-RUN-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+   "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+   "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)"
+  ],
+  "expected_evidence_predicates": [
+   "PATENT_REVIEW_CONTAINMENT_GRADINGS_FILED_AND_VALIDATED",
+   "PATENT_REVIEW_CLAIMS_TO_BASIS_CHECKS_FILED",
+   "PATENT_REVIEW_DISCLOSURE_POSTURES_VERIFIED",
+   "PATENT_REVIEW_ALL_SIX_MATTERS_DETERMINED",
+   "PATENT_REVIEW_CHAMBER_REPLAY_MATCH_AT_CLOSE"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+   "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+   "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Determine the six open patent-review matters on the Sandbox chamber docket under QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (Ecosystem KV), per the principal's ruling 2026-12-03 that ALL patent filings must go through the Sandbox: Packages A (PATENT-REVIEW-A-WARRANT-DOOR), B (PATENT-REVIEW-B-API-KEY-BRIDGE), D-5, D-6, D-7 (the spin), D-8 (photo-artwork) each receive a containment grading (CN form, non-author validated), a claims-to-basis correspondence check, a disclosure-posture verification, and a chamber determination by a non-author determiner - FILE AS DRAFTED or the exact changes required. Only LUNAR-COMMS has completed the mandatory review; it is not in this item. The coordinator authored all six packets and is a position party only, never a determiner. Matters stand OPEN on the chamber (chain replay MATCH, 140 entries at filing) and on the public EOS docket. Eligibility: all Build Lanes, any seat, non-authors of the packet under review. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "sandbox",
+     "patent-deliberation",
+     "knowledge-chamber"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PATENT_REVIEW_CONTAINMENT_GRADINGS_FILED_AND_VALIDATED",
+    "PATENT_REVIEW_CLAIMS_TO_BASIS_CHECKS_FILED",
+    "PATENT_REVIEW_DISCLOSURE_POSTURES_VERIFIED",
+    "PATENT_REVIEW_ALL_SIX_MATTERS_DETERMINED",
+    "PATENT_REVIEW_CHAMBER_REPLAY_MATCH_AT_CLOSE"
+   ],
+   "finish_point": {
+    "acceptance_test": "All six PATENT-REVIEW matters stand DETERMINED on the chamber chain (replay MATCH), each with its grading filed and validated, its claims-to-basis and disclosure checks filed, and its outcome stated as FILE AS DRAFTED or the exact required changes",
+    "predicate": "SANDBOX_PATENT_REVIEW_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent readback of the chamber docket and chain replay plus the filed gradings, from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:2f5375b9869e98c0d547841357fa573674bd59baca1daf53a3c7366666744a70",
+  "supersedes_scope_digest": null
+ }
+}
