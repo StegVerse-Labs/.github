@@ -118,7 +118,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Build OrgKV initiation, served through StegWS, under QUEUE__WORK__ORGKV__INITIATION__01 (Ecosystem KV coordination folder): the shared grammar landed for CompanyKV (no sales, no negotiation, survey-derived terms, cadence billing with costs factored in, prepaid where a fee applies, state-driven projections at StegVerse.me/<type>/<user>, location attributed where the org has a place) in the org's own form - affiliation and membership as receipted acts are its native life. The design record derives the Org fee factors from the landed grammar (size as membership scale; the second factor in the org's compensated-services form); the initiation is exercised on a demonstration org, and production fee factors land by the principal's ratification when the design record reports, per his standing pricing gate. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE in this item. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
    "targets": {

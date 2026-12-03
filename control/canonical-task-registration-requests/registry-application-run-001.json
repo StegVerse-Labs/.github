@@ -112,7 +112,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Apply the 47 pending canonical registration requests to the Task Registry PER LANE under QUEUE__WORK__REGISTRY__APPLICATION__RUN__01 (Ecosystem KV): each lane applies the requests it originated, in frontier order, under the filed transition rules, validating its own generation (row present, sealed-scope digest recomputed MATCH, generation incremented once) before the next proceeds; sequence integrity is kept by naming an unapplied predecessor rather than skipping it. The coordinator seat applies nothing - the ownership role sits in the lanes per lane (principal's charge, 2026-12-03 15:27 CST). State at filing, verified: registry G356 / 152 tasks; 79 requests on file, 47 not yet in the registry. Eligibility: every Build Lane for its own requests; orphaned requests takeable by any lane. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
    "targets": {

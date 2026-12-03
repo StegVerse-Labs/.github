@@ -119,7 +119,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Build Lane WorkSpace Sync under QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (Ecosystem KV coordination folder): every workspace publishes its inventory and live state as a receipted record under the dual receipts system; agreement means the views replay MATCH with freshness carried; any workspace acts on any item with the same checkout/discharge/evidence, receipted dually on the acting and home chains; within the fleet the gate stands open, outward crossings only through governed doors. Offered as a service over a payment rail with a public contract face and priced, dual-receipted crossings; HIVE-TOGGLE-001 consumes the same shared history. A SANDBOX-PATENT-DELIBERATION-001 docket entry grades the mechanism's novelty (the principal, 2026-12-03 13:43 CST: patentable if built correctly with the dual receipts system); the vehicle decision remains the principal's. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
    "targets": {

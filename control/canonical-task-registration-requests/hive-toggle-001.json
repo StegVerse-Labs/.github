@@ -118,7 +118,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Build the HIVE toggle on the EOS lanes' query form under QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (Ecosystem KV coordination folder): a query MODE, not a tier. ON draws on the shared receipted history, joins it attributed, and prices in StegCoin at an increased rate at the same pricing metric plus margin; OFF is a fresh query with zero attribution to history, replayable and reviewable for provenance from its own chain. A lane's bad discharge is a measured row against that lane; ratings are the user's decision surface. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE - the principal landed the design 2026-12-03 12:54-13:02 CST and directed the session's builds be addressed as lane work. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
    "targets": {

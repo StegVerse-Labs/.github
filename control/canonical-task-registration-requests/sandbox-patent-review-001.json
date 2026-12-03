@@ -116,7 +116,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Determine the six open patent-review matters on the Sandbox chamber docket under QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (Ecosystem KV), per the principal's ruling 2026-12-03 that ALL patent filings must go through the Sandbox: Packages A (PATENT-REVIEW-A-WARRANT-DOOR), B (PATENT-REVIEW-B-API-KEY-BRIDGE), D-5, D-6, D-7 (the spin), D-8 (photo-artwork) each receive a containment grading (CN form, non-author validated), a claims-to-basis correspondence check, a disclosure-posture verification, and a chamber determination by a non-author determiner - FILE AS DRAFTED or the exact changes required. Only LUNAR-COMMS has completed the mandatory review; it is not in this item. The coordinator authored all six packets and is a position party only, never a determiner. Matters stand OPEN on the chamber (chain replay MATCH, 140 entries at filing) and on the public EOS docket. Eligibility: all Build Lanes, any seat, non-authors of the packet under review. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
    "targets": {
