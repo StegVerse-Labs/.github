@@ -1,0 +1,79 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+  "correlation_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+  "root_correlation_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+  "parent_task_id": null,
+  "goal": "Give the EOS app its public hostname eos.stegverse.org by adding only its proxied CNAME and exact-host ingress on the existing named Cloudflare tunnel to http://localhost:8828, preserving all existing DNS records, ingress rule values/order, tunnel settings and credentials. Reconcile the already-executed principal-authorized addition and its external DNS/health/contract/8374 no-regression receipts; do not repeat the provider change. Canonical registration records the original task, not a replacement goal.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "evidence/eos-hostname-20261202/original-instructions.json",
+    "control/canonical-task-registration-requests/EOS__CLOUDFLARE__HOSTNAME__CODEX__01.json",
+    "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504",
+    "https://github.com/StegVerse-Labs/.github/issues/3443",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7370683926"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "eos-app-public-hostname",
+      "eos-cloudflare-hostname-binding"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "GIG-BOARD-DOMAIN-BINDING-001",
+    "COORDINATOR-APPARATUS-HANDOVER-001",
+    "KNOWLEDGE-CHAMBER-REMAINDER-001"
+  ],
+  "existing_evidence_refs": [
+    "evidence/eos-hostname-20261202/provider-and-public-readback.json",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504"
+  ],
+  "expected_evidence_predicates": [
+    "EOS_PROXIED_CNAME_PRESENT",
+    "EOS_EXACT_HOST_INGRESS_LOCALHOST_8828",
+    "PRIOR_RULES_ORDER_AND_OTHER_TUNNEL_SETTINGS_PRESERVED",
+    "EOS_PUBLIC_DNS_ANSWER_PRESENT",
+    "EOS_PUBLIC_HEALTH_200_EOS_APP",
+    "EOS_PUBLIC_CONTRACT_200_EOS_APP",
+    "EXISTING_8374_PUBLIC_HEALTH_200",
+    "EOS_REGISTRATION_ROW_RECORD_VECTOR_SCOPE_SEAL_DERIVE_FROM_REQUEST"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": "evidence/eos-hostname-20261202/provider-and-public-readback.json"
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+    "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "cosv_task_vector": "10100000110010",
+  "source_state_vector_ref": "control/task-vectors/EOS-CLOUDFLARE-HOSTNAME-001.json"
+}
