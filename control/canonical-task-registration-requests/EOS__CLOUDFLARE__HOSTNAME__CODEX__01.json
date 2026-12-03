@@ -1,1 +1,176 @@
-{"constraints":["Add ONLY the eos.stegverse.org public hostname. Do not modify, reorder, or remove any existing public hostname, ingress rule, or tunnel setting.","Do not change the tunnel's token, credentials, or protocol settings.","No credential material (tokens, keys, certs) in the discharge report or any filing.","If the add cannot be performed, report the exact failed predicate (the API/dashboard response) instead of substituting a different route (no Quick Tunnel, no port forwarding, no alternate hostname)."],"discharge":{"completion_predicate":"https://eos.stegverse.org/health returns 200 with the eos-app body from a public (non-node) network path","form":"Post the verification readbacks on the pairing surface StegVerse-Labs/.github issue #3477: for each verify step, the URL, the HTTP status, and the body excerpt. State CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER."},"issued_at":"2026-12-02T22:03:00-06:00","issued_by":"Claude (Meta Muse), coordinator seat","kind":"cloudflare_tunnel_public_hostname_add","principal_direction":"Rigel, 2026-12-02 22:03 CST: provide the machine readable file for CODEX to perform the Cloudflare changes.","service_facts":{"contract":"GET /api.json on the same port serves the service's machine-readable contract","local_health":"GET http://127.0.0.1:8828/health -> 200 {\"status\": \"ok\", \"service\": \"eos-app\", \"port\": 8828, \"app_chain\": \"MATCH\", \"chamber_chain\": \"MATCH\"} (verified 2026-12-02 evening)","local_port":8828,"service":"eos-app","systemd_unit":"eos-app.service"},"summary":"Give the EOS app service its public host. The service runs on the node at port 8828 and answers locally; the EOS iOS app (TestFlight build 3) already defaults to https://eos.stegverse.org. The hostname does not exist in DNS yet. Add it as a public hostname on the named Cloudflare tunnel that already carries the ecosystem hosts, pointed at the local service. Nothing else changes.","target":{"change":{"action":"add_public_hostname","create_dns_record":true,"dns_form":"the CNAME the tunnel public-hostname flow creates (proxied through Cloudflare, same form as 8374.stegverse.org)","domain":"stegverse.org","hostname":"eos.stegverse.org","service_type":"http","service_url":"localhost:8828","subdomain":"eos"},"provider":"Cloudflare","tunnel":"the named (token-run, remotely configured) tunnel that carries 8374.stegverse.org and mykv.stegverse.org; on the node it runs as systemd unit machine-economy-cf-tunnel.service, supervised by /home/hatch/workspace/machine-economy-endpoint/cf_tunnel_supervisor.py","zone":"stegverse.org"},"task_id":"EOS-CLOUDFLARE-HOSTNAME-001","verify":[{"check":"eos.stegverse.org resolves (A via Cloudflare proxy, same as mykv.stegverse.org)","expect":"an answer record exists; before this change the name returned only the zone SOA","step":"dns"},{"expect_body_contains":"\"service\": \"eos-app\"","expect_status":200,"step":"health","url":"https://eos.stegverse.org/health"},{"expect_body_contains":"\"service\": \"eos-app\"","expect_status":200,"step":"contract","url":"https://eos.stegverse.org/api.json"},{"expect_status":200,"step":"no_regression","url":"https://8374.stegverse.org/health"}]}
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "EOS__CLOUDFLARE__HOSTNAME__CODEX__01",
+  "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+  "observed_registry_generation": 355,
+  "issue": "StegVerse-Labs/.github#3443",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "Exact ID absent from G355 aggregate and all identity surfaces; original principal-issued ID reused without resetting counters.",
+    "GIG-BOARD-DOMAIN-BINDING-001 is a different hostname/domain/service (gig-board.stegverse.com:8831); no duplicate EOS scope.",
+    "COORDINATOR-APPARATUS-HANDOVER-001 addresses operator handover, not this exact one-host binding; no apparatus ownership acquired.",
+    "KNOWLEDGE-CHAMBER-REMAINDER-001 addresses chamber/EOS answer semantics; no answer or origin content change is included.",
+    "ESCROW-CLOUDFLARE-HOSTNAME-001 is a separate existing instruction/request; this repair does not register or execute it."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+    "correlation_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+    "root_correlation_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+    "parent_task_id": null,
+    "goal": "Give the EOS app its public hostname eos.stegverse.org by adding only its proxied CNAME and exact-host ingress on the existing named Cloudflare tunnel to http://localhost:8828, preserving all existing DNS records, ingress rule values/order, tunnel settings and credentials. Reconcile the already-executed principal-authorized addition and its external DNS/health/contract/8374 no-regression receipts; do not repeat the provider change. Canonical registration records the original task, not a replacement goal.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "evidence/eos-hostname-20261202/original-instructions.json",
+      "control/canonical-task-registration-requests/EOS__CLOUDFLARE__HOSTNAME__CODEX__01.json",
+      "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md",
+      "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504",
+      "https://github.com/StegVerse-Labs/.github/issues/3443",
+      "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7370683926"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-app-public-hostname",
+        "eos-cloudflare-hostname-binding"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "GIG-BOARD-DOMAIN-BINDING-001",
+      "COORDINATOR-APPARATUS-HANDOVER-001",
+      "KNOWLEDGE-CHAMBER-REMAINDER-001"
+    ],
+    "existing_evidence_refs": [
+      "evidence/eos-hostname-20261202/provider-and-public-readback.json",
+      "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504"
+    ],
+    "expected_evidence_predicates": [
+      "EOS_PROXIED_CNAME_PRESENT",
+      "EOS_EXACT_HOST_INGRESS_LOCALHOST_8828",
+      "PRIOR_RULES_ORDER_AND_OTHER_TUNNEL_SETTINGS_PRESERVED",
+      "EOS_PUBLIC_DNS_ANSWER_PRESENT",
+      "EOS_PUBLIC_HEALTH_200_EOS_APP",
+      "EOS_PUBLIC_CONTRACT_200_EOS_APP",
+      "EXISTING_8374_PUBLIC_HEALTH_200",
+      "EOS_REGISTRATION_ROW_RECORD_VECTOR_SCOPE_SEAL_DERIVE_FROM_REQUEST"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": "evidence/eos-hostname-20261202/provider-and-public-readback.json"
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [
+      "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Give the EOS app its public hostname eos.stegverse.org by adding only its proxied CNAME and exact-host ingress on the existing named Cloudflare tunnel to http://localhost:8828, preserving all existing DNS records, ingress rule values/order, tunnel settings and credentials. Reconcile the already-executed principal-authorized addition and its external DNS/health/contract/8374 no-regression receipts; do not repeat the provider change. Canonical registration records the original task, not a replacement goal.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-app-public-hostname",
+          "eos-cloudflare-hostname-binding"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "EOS_PROXIED_CNAME_PRESENT",
+        "EOS_EXACT_HOST_INGRESS_LOCALHOST_8828",
+        "PRIOR_RULES_ORDER_AND_OTHER_TUNNEL_SETTINGS_PRESERVED",
+        "EOS_PUBLIC_DNS_ANSWER_PRESENT",
+        "EOS_PUBLIC_HEALTH_200_EOS_APP",
+        "EOS_PUBLIC_CONTRACT_200_EOS_APP",
+        "EXISTING_8374_PUBLIC_HEALTH_200",
+        "EOS_REGISTRATION_ROW_RECORD_VECTOR_SCOPE_SEAL_DERIVE_FROM_REQUEST"
+      ],
+      "finish_point": {
+        "acceptance_test": "python scripts/verify_eos_hostname_registration.py --root .",
+        "predicate": "EOS_REGISTRATION_DERIVES_AND_RETAINED_PUBLIC_BINDING_RECEIPTS_PASS",
+        "verifier_entrypoint": "python scripts/verify_eos_hostname_registration.py --root .",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:2ffbb32d92e826d73dde8022a1ef99cf36b0b1fb17980430a80d72105e94c484",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": true,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "Initial PROPOSED registration; no authentic WorkerCoordinator lease is held or minted.",
+      "archive_ready": "false: canonical completion is not claimed by registration.",
+      "unassigned_work": "One remaining canonical evidence/acceptance reconciliation; the provider addition is discharged and must not be repeated.",
+      "chat_owned_implementation": "0: provider checkout literally released in discharge7367435504; registration is owner-delegated source work, not a native assignment.",
+      "chat_owned_validation": "0: no independent validator checkout observed.",
+      "chat_owned_integration": "0: no native integration checkout held.",
+      "chat_owned_observation": "0: retained observations are time-stamped executor receipts, not an active observation job.",
+      "chat_owned_credentials": "0: no credential work required; original provider receipt credential_endpoints_called=false.",
+      "canonical_owner_installed": "true: existing Registry owner queue3443 contains this principal-directed repair in its additive task block.",
+      "thread_required": "true: canonical acceptance reconciliation remains on the existing owner/pairing records.",
+      "blocker_count": "0: corrected manifest addresses the former schema refusal; no new execution prerequisite is introduced.",
+      "evidence_complete": "false: executor public/provider evidence exists, but independent canonical completion validation is not asserted.",
+      "activated": "true: retained public DNS and eos-app /health and /api.json HTTP200 observations at2026-12-03T04:13:40-41Z.",
+      "propagated": "false: no downstream SDK/wiki propagation performed or applicable to this routing-only task."
+    },
+    "evidence_refs": [
+      "evidence/eos-hostname-20261202/original-instructions.json",
+      "control/canonical-task-registration-requests/EOS__CLOUDFLARE__HOSTNAME__CODEX__01.json",
+      "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md",
+      "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504",
+      "https://github.com/StegVerse-Labs/.github/issues/3443",
+      "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7370683926",
+      "evidence/eos-hostname-20261202/provider-and-public-readback.json",
+      "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504"
+    ],
+    "observed_at": "2026-12-03T07:12:55.941829+00:00"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "registration_mode": "NEW_IDENTITY"
+}
