@@ -38,4 +38,4 @@ DISCHARGED: exact DNS/ingress addition, preservation comparison and all4 public 
 EVIDENCE: provider-and-public-readback JSON and #3477 discharge.
 REMAINDER: canonical registration/reconciliation only; no EOS runtime repair indicated by these checks. Owner retains canonical completion and non-author validation.
 Manual Work: None. No tag/release/propagation task applies to this routing-only change. All four actionable watches unchanged.
-Session Prompt Count:3 qualifying task prompts (initial instruction, repeated instruction, authorization); earlier AGENTS.md setup counted separately if the session convention includes it. Goal Prompt Count:3/20 recovery coordinate, cumulative canonical count pending owner reconciliation; no parent counter reset.
+Session Prompt Count:4 (standing-instructions prompt, initial task, repeated task, explicit exception). Goal Prompt Count:3/20 recovery coordinate, cumulative canonical count pending owner reconciliation; no parent counter reset.
