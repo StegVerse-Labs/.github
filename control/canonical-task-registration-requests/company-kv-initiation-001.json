@@ -1,0 +1,161 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "company-kv-initiation-001",
+ "task_id": "COMPANY-KV-INITIATION-001",
+ "observed_registry_generation": 356,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__COMPANYKV__INITIATION__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's CompanyKV determinations, 2026-12-03 14:54-15:03 CST"
+  ],
+  "observed_at": "2026-12-03T21:05:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries COMPANY-KV-INITIATION-001 and no task_id in G356 (152 tasks, read 2026-12-03) contains COMPANY or INITIATION; control/canonical-task-registration-requests/ carries no other request for it"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "COMPANY-KV-INITIATION-001",
+  "correlation_id": "COMPANY-KV-INITIATION-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Build CompanyKV initiation, served through StegWS, under QUEUE__WORK__COMPANYKV__INITIATION__01 (Ecosystem KV coordination folder), in the form landed by the principal 2026-12-03: initiation is the spin (the company stands behind its location's attribution as the founding act); a market survey at the founding act (category CPM average against cost plus margin) derives the per-view rate, receipted, falling under current rates; the starting fee factors business size and the advertising compensation level, compensation directly proportional to visitor count and extended to product displays anywhere in the art; billing weekly/monthly/quarterly/annually at the company's choice, everything prepaid plus margin; no sales, no negotiation; projections at StegVerse.me/<type>/<user>, completely state driven. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE; no amounts are set by the item - every figure derives from the company's own survey. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__COMPANYKV__INITIATION__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's CompanyKV determinations, 2026-12-03 14:54-15:03 CST"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "companykv",
+    "initiation",
+    "stegws",
+    "market-survey",
+    "location-attribution"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "WORKSPACE-OFFLOAD-001",
+   "ORG-KV-INITIATION-001",
+   "LANE-WORKSPACE-SYNC-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__COMPANYKV__INITIATION__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's CompanyKV determinations, 2026-12-03 14:54-15:03 CST"
+  ],
+  "expected_evidence_predicates": [
+   "COMPANYKV_LOCATION_ATTRIBUTION_CLAIMED",
+   "COMPANYKV_MARKET_SURVEY_RECEIPTED_WITH_SOURCES",
+   "COMPANYKV_RATE_DERIVED_UNDER_CURRENT_RATES",
+   "COMPANYKV_PREPAID_BILLING_ELECTED_AND_FUNDED",
+   "COMPANYKV_SERVED_THROUGH_STEGWS_PROJECTION_STANDING",
+   "COMPANYKV_ATTRIBUTED_COMPENSATION_CROSSING_RECEIPTED",
+   "COMPANYKV_INITIATION_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__COMPANYKV__INITIATION__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's CompanyKV determinations, 2026-12-03 14:54-15:03 CST",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Build CompanyKV initiation, served through StegWS, under QUEUE__WORK__COMPANYKV__INITIATION__01 (Ecosystem KV coordination folder), in the form landed by the principal 2026-12-03: initiation is the spin (the company stands behind its location's attribution as the founding act); a market survey at the founding act (category CPM average against cost plus margin) derives the per-view rate, receipted, falling under current rates; the starting fee factors business size and the advertising compensation level, compensation directly proportional to visitor count and extended to product displays anywhere in the art; billing weekly/monthly/quarterly/annually at the company's choice, everything prepaid plus margin; no sales, no negotiation; projections at StegVerse.me/<type>/<user>, completely state driven. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE; no amounts are set by the item - every figure derives from the company's own survey. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "companykv",
+     "initiation",
+     "stegws",
+     "market-survey",
+     "location-attribution"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "COMPANYKV_LOCATION_ATTRIBUTION_CLAIMED",
+    "COMPANYKV_MARKET_SURVEY_RECEIPTED_WITH_SOURCES",
+    "COMPANYKV_RATE_DERIVED_UNDER_CURRENT_RATES",
+    "COMPANYKV_PREPAID_BILLING_ELECTED_AND_FUNDED",
+    "COMPANYKV_SERVED_THROUGH_STEGWS_PROJECTION_STANDING",
+    "COMPANYKV_ATTRIBUTED_COMPENSATION_CROSSING_RECEIPTED",
+    "COMPANYKV_INITIATION_INDEPENDENT_VERIFICATION_FILED"
+   ],
+   "finish_point": {
+    "acceptance_test": "A demonstration CompanyKV stands founded through the full landed form - founding chain replaying MATCH, survey and derived rate on its record, prepayment standing, served in StegWS with its projection standing, one attributed compensation crossing receipted - and a non-author verification stands filed",
+    "predicate": "COMPANY-KV-INITIATION_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed evidence plus live replay and search checks from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:3826740a51dd57a754b9c63df190f4cb3ed11208affbfdce02fe4587377c34e1",
+  "supersedes_scope_digest": null
+ }
+}
