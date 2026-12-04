@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "COORDINATION-CYCLE-001",
+  "scope": {
+    "goal": "The coordinator's new work for all lanes, coordinated 2026-12-03 evening from the verified state of the record (QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01, Ecosystem KV). Role determination stands at the filing's head: RECORDER no (chain current through KV__1066, reconciled), SANDBOX DELIBERATION no for this seat (author/proposer on every open matter), QUEUE WORK none takeable by this seat; role COORDINATOR. W-1: the Sandbox determinations - the six PATENT-REVIEW matters (expedited A, D-6, D-8 per the exposure item) and the API-LANES-BUILD-PROPOSAL-001 evaluation - addressed to the explicit Yes lane: any non-author lane with SV-011 chamber write access; the coordinator and ClaudeCode CC-A are explicit No lanes on their own filed record. W-2: the INVARIANT-ENTRY-BINDING-001 remainder after ClaudeCode's draft half - registry index row and change note to the Muse lane as registry maintainer, draft verification to a non-author lane, the restatement census row to the self-audit owner. W-3: EOS-DOCKET-PATENT-TEXT-EXPOSURE-001 - the docket owner's option-(a) cure applied this cycle (public docket serves the patent matters opaque, verified from the public surface, chains MATCH); remainder is non-author verification of the public face. Standing queue items not named stand as filed; this item adds the delta only. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "coordination-filings"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "W1_DETERMINATIONS_STANDING_ON_THE_DOCKET",
+      "W2_INDEX_ROW_CHANGE_NOTE_AND_CENSUS_ROW_FILED",
+      "W3_EXPOSURE_CURE_VERIFIED_BY_NON_AUTHOR"
+    ],
+    "finish_point": {
+      "acceptance_test": "A non-author lane reads back: W-1 determinations standing on the chamber docket; W-2's index row, change note and census row filed by their named lanes; W-3's public-face opacity verified against the filing's statement",
+      "predicate": "COORDINATION_CYCLE_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Independent lane readback of the chamber docket, the Ecosystem KV chain, and the public EOS face",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:09098524ea78bd0e0ad9a9ee6296defb2d8feb31ef5f8d896da83b791fba24d2",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
