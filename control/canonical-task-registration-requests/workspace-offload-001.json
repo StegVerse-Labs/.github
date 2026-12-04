@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "workspace-offload-001",
  "task_id": "WORKSPACE-OFFLOAD-001",
- "observed_registry_generation": 356,
+ "observed_registry_generation": 385,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -148,6 +148,6 @@
    }
   },
   "scope_digest": "sha256:0976e25ef26ae8aadcf2e4a921d934327034a9e2d73b7ba201ce1c4a4ca24884",
-  "supersedes_scope_digest": "sha256:0205a83951ec0ac920265c9e96e1862409bcfbecde49d4533fa60882dad9fe3d"
+  "supersedes_scope_digest": null
  }
 }
