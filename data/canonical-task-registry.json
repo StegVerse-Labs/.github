@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 388,
+  "generation": 389,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -27806,6 +27806,78 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/KV-WORKSPACE-APP-TESTFLIGHT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "MIRROR-CONFORMANCE-WORKFLOW-001",
+      "correlation_id": "MIRROR-CONFORMANCE-WORKFLOW-001",
+      "root_correlation_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "parent_task_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "goal": "Mirror conformance workflow (Rigel, 2026-12-01): lanes are testers of the browser instance so long as it is synced and mirroring the apps, and that testing becomes a standing workflow triggered when the app is updated. Add a mirror-conformance job to BOTH existing workflows of StegVerse-Labs/kv-workspace-app (testflight.yml and testflight-workspace.yml - the repo's only two workflows by the principal's standing design, so additions slot into the pair and no third workflow is created). The job runs tools/mirror_check.py (already in the repo, commit 2258c851ae873264bc7dd636e365fb95202fc577), which derives the expected deck from App/Deck.swift at the triggering commit and checks the live mirror page presents those apps in order. The job starts in report mode (continue-on-error) because the web mirror's deck presentation pass is still owed - the check at filing time reports NOT CONFORMANT, 1 of 8 deck apps found - and becomes a gate when the deck pass lands and the check passes live. Placement rides the workflows route (the Muse GitHub App cannot write .github/workflows/*): the principal's web session or a workflows-capable lane. Operative text: QUEUE__WORK__MIRROR__CONFORMANCE__WORKFLOW__01 (Ecosystem KV, Drive 1RLtAFAabHbo2GkPdejD_jzG9SOvpGFco, MD5 5be370bc491b5f2e0002dfd57c702346).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__MIRROR__CONFORMANCE__WORKFLOW__01.md (Drive 1RLtAFAabHbo2GkPdejD_jzG9SOvpGFco, MD5 5be370bc491b5f2e0002dfd57c702346)",
+        "StegVerse-Labs/kv-workspace-app commit 2258c851ae873264bc7dd636e365fb95202fc577 (tools/mirror_check.py)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "mirror-conformance-workflow",
+          "testflight-workflows",
+          "browser-mirror"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-TESTFLIGHT-001",
+        "WORKSPACE-WORKFLOW-PLACEMENT-001",
+        "LANE-SELF-REGISTRATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "tools/mirror_check.py run at filing time against the live mirror: NOT CONFORMANT, 1 of 8 deck apps found (Projections only) - the mirror deck presentation pass is the named owed work the job keeps visible"
+      ],
+      "expected_evidence_predicates": [
+        "MIRROR_JOB_PLACED_IN_BOTH_WORKFLOWS",
+        "MIRROR_CHECK_REPORTS_ON_APP_UPDATE",
+        "MIRROR_GATING_WHEN_CONFORMANT"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/MIRROR-CONFORMANCE-WORKFLOW-001.json"
     }
   ],
   "human_actions": [],
