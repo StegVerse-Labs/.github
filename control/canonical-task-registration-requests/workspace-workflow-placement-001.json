@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "workspace-workflow-placement-001",
  "task_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
- "observed_registry_generation": 353,
+ "observed_registry_generation": 376,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -106,7 +106,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Place the WorkSpace app's TestFlight workflow at .github/workflows/testflight-workspace.yml on StegVerse-Labs/kv-workspace-app main, byte-identical to the content carried in the operative filing (workflow 12,630 B, SHA-256 025b88cf2cb7cfa34b5a9549267df0ec4cfc7ac6d0992dbec383a2da9516ee68), verify by readback, then dispatch it once and report the compile verdict. Addressed to any lane holding a workflows-scoped GitHub session: the coordinator's GitHub App cannot write workflow paths (push_files git-trees POST 403, verified 2026-12-01 on this repo). The WorkSpace app code is already on main (commit 09edea7de17a8d93a120f2d79536a5cfd1764cb7) and the SKAP warrant door already accepts the second workflow. The run's upload step is expected to fail until the WorkSpace App Store Connect record exists (the principal's tap, prepared separately); the compile and archive-identity steps are the discharge evidence. Operative text: QUEUE__WORK__WORKSPACE__WORKFLOW__PLACEMENT__01 (Ecosystem KV, Drive 1e-Btms5y2Gwkubthu6AOlgeRJrKZySkN, 14,859 B, MD5 adbe38b6bedc0feb0102df010fbe9b86, anyone-reader). OWNER ACTS: NONE.",
    "targets": {

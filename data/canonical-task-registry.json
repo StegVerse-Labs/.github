@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 376,
+  "generation": 377,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -26878,6 +26878,75 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGNEURO-SIGNAL-LOCALIZATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
+      "correlation_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
+      "root_correlation_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
+      "parent_task_id": null,
+      "goal": "Place the WorkSpace app's TestFlight workflow at .github/workflows/testflight-workspace.yml on StegVerse-Labs/kv-workspace-app main, byte-identical to the content carried in the operative filing (workflow 12,630 B, SHA-256 025b88cf2cb7cfa34b5a9549267df0ec4cfc7ac6d0992dbec383a2da9516ee68), verify by readback, then dispatch it once and report the compile verdict. Addressed to any lane holding a workflows-scoped GitHub session: the coordinator's GitHub App cannot write workflow paths (push_files git-trees POST 403, verified 2026-12-01 on this repo). The WorkSpace app code is already on main (commit 09edea7de17a8d93a120f2d79536a5cfd1764cb7) and the SKAP warrant door already accepts the second workflow. The run's upload step is expected to fail until the WorkSpace App Store Connect record exists (the principal's tap, prepared separately); the compile and archive-identity steps are the discharge evidence. Operative text: QUEUE__WORK__WORKSPACE__WORKFLOW__PLACEMENT__01 (Ecosystem KV, Drive 1e-Btms5y2Gwkubthu6AOlgeRJrKZySkN, 14,859 B, MD5 adbe38b6bedc0feb0102df010fbe9b86, anyone-reader). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__WORKSPACE__WORKFLOW__PLACEMENT__01.md (Drive 1e-Btms5y2Gwkubthu6AOlgeRJrKZySkN, MD5 adbe38b6bedc0feb0102df010fbe9b86)",
+        "StegVerse-Labs/kv-workspace-app commit 09edea7de17a8d93a120f2d79536a5cfd1764cb7 (WorkSpace app code on main)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "workspace-app-testflight-workflow",
+          "workflow-placement"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGNEURO-SIGNAL-LOCALIZATION-001",
+        "RETURN-TO-LANES-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "push_files on .github/workflows/testflight-workspace.yml returned 403 Resource not accessible by integration (git trees POST), 2026-12-01, from the coordinator seat"
+      ],
+      "expected_evidence_predicates": [
+        "WORKFLOW_FILE_PLACED_BYTE_IDENTICAL",
+        "WORKSPACE_RUN_COMPILE_VERDICT_REPORTED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/WORKSPACE-WORKFLOW-PLACEMENT-001.json"
     }
   ],
   "human_actions": [],
