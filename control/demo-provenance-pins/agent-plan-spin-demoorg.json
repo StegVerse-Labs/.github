@@ -2,6 +2,8 @@
  "schema": "stegverse.demo-provenance-pin/v1",
  "demo": "AGENT__PLAN__SPIN (DemoOrg founding segment)",
  "pinned_at_utc": "2026-12-04T21:33:00Z",
+ "pin_updated_utc": "2026-12-04T21:40:00Z",
+ "pin_update_reason": "Published document advanced to GEN 04 (adds this pin's citation); chain head and bundle digests unchanged.",
  "instance": {
   "organization": "DemoOrg",
   "entity_name_in_genesis_payload": "DemoOrg AI Entity",
@@ -27,9 +29,9 @@
  "published_artifacts": {
   "pdf": {
    "url": "https://eos.stegverse.org/demos/agent-plan-spin.pdf",
-   "generation": "GEN 03",
-   "bytes": 5301,
-   "sha256": "64f60c5649bd0d4b819119bca2108289b8e4d7f3547cdb1d8f32b76d45ec5b79"
+   "generation": "GEN 04",
+   "bytes": 5558,
+   "sha256": "8085b88c6eadab093adf9da76ec2a65cbb3da1da939bdcb8e3d659edcce1b9da"
   },
   "verification_bundle": {
    "url": "https://eos.stegverse.org/demos/agent-plan-spin-bundle.zip",
