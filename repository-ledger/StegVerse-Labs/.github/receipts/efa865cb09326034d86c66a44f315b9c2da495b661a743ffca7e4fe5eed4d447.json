@@ -1,0 +1,37 @@
+{
+  "authority_effect": "NONE",
+  "evidence": {
+    "communication_id": "main-merge-transfer:StegVerse-Labs/.github@1a3a5c89e9356063e78835490810fc1947d5cd7d",
+    "disposition": "ALLOW",
+    "merge_commit": "1a3a5c89e9356063e78835490810fc1947d5cd7d",
+    "merge_kind": "FIRST_PARENT_COMMIT",
+    "parents": [
+      "62f27fc086a129f06e2f0cc0617c6ad424f1007e"
+    ],
+    "payload_sha256": "sha256:6b15fd1fb5c1d9364443f9231b3908b36d174fd6123870feecbed4d1aa8561b3",
+    "pull_request": null,
+    "pull_request_source": null,
+    "ref": "refs/heads/main",
+    "repository": "StegVerse-Labs/.github",
+    "schema": "stegverse.main-merge-transfer-evidence/v1",
+    "tree": "20956e970acfbf5370655aed21034c15536cb5c0"
+  },
+  "hb_reference": {
+    "authority_effect": "NONE",
+    "derived_from_clock": false,
+    "epoch": 574296107,
+    "frequency_hz": 100,
+    "generation": 574296107,
+    "heartbeat_id": "HB:574296107",
+    "phase_offset_ns": 0,
+    "progression_dependency": "OSCILLATOR_ONLY"
+  },
+  "predecessor_state_sha256": "sha256:6b15fd1fb5c1d9364443f9231b3908b36d174fd6123870feecbed4d1aa8561b3",
+  "previous_receipt_sha256": "sha256:53e5d592996ce0ec9da1d3d8096b3ad99b6c3ad1c1151c557918d2968ac404c6",
+  "receipt_sha256": "sha256:efa865cb09326034d86c66a44f315b9c2da495b661a743ffca7e4fe5eed4d447",
+  "repository": "StegVerse-Labs/.github",
+  "schema": "stegverse.repo-transition-receipt/v1",
+  "successor_state_sha256": "sha256:ad9071a649873164ea5aa18acfd257fbd6ccd4d8bc6f504dc804f52228ec958f",
+  "transition_class": "ORGANIZATION_MAIN_MERGE_TRANSFER",
+  "transition_id": "ORGANIZATION_MAIN_MERGE_TRANSFER:1a3a5c89e9356063e78835490810fc1947d5cd7d"
+}
