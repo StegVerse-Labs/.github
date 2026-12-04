@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 368,
+  "generation": 369,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -26279,6 +26279,74 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/GEN2-ROUTER-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-SOCIALS-KV-INSTALL-001",
+      "correlation_id": "GEN2-SOCIALS-KV-INSTALL-001",
+      "root_correlation_id": "SOCIAL-POSTING-001",
+      "parent_task_id": "SOCIAL-POSTING-001",
+      "goal": "Establish and place the Socials KV GEN 01 install (suite Socials KV, ProjectID SOCIALS-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 194CBKOhu5B8FclULsGrfpk--DBkta5AS): the product's own KV under StegVerse LLC, receipt chain bound at genesis 1 entry (RCPT-000001) anchor 0afafaf26819d1b1c6aa027a0b760830900e46ca5228fbfc2af98834833c9507, post chain 3 entries, SOCIALS-PRICE-01 of record, purchase path live with zero packs minted. Remainder: establish the product location and place. GENESIS sha256:f495fb3d0064fbb0dd7cb041c141826c8848b88900e006a8c1e8c02a087be634. Eligibility: Build Lanes Gen 1. Parent SOCIAL-POSTING-001 (G342).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "socials-kv",
+          "stegverse-com-products"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SOCIAL-POSTING-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "SOCIALS_LOCATION_ESTABLISHED",
+        "SOCIALS_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-SOCIALS-KV-INSTALL-001.json"
     }
   ],
   "human_actions": [],

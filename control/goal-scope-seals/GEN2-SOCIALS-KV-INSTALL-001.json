@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-SOCIALS-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the Socials KV GEN 01 install (suite Socials KV, ProjectID SOCIALS-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 194CBKOhu5B8FclULsGrfpk--DBkta5AS): the product's own KV under StegVerse LLC, receipt chain bound at genesis 1 entry (RCPT-000001) anchor 0afafaf26819d1b1c6aa027a0b760830900e46ca5228fbfc2af98834833c9507, post chain 3 entries, SOCIALS-PRICE-01 of record, purchase path live with zero packs minted. Remainder: establish the product location and place. GENESIS sha256:f495fb3d0064fbb0dd7cb041c141826c8848b88900e006a8c1e8c02a087be634. Eligibility: Build Lanes Gen 1. Parent SOCIAL-POSTING-001 (G342).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "socials-kv",
+        "stegverse-com-products"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SOCIALS_LOCATION_ESTABLISHED",
+      "SOCIALS_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_SOCIALS_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:a5ed0ed1a779588a8d2a4c660cc6bbf573fe20a2825b7fa65305237ccc54b3a6",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
