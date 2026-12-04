@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-ROUTER-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the Router KV GEN 01 install (suite Router KV, ProjectID ROUTER-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1Uy6nbcEJAvaQ08BXDSUKg6oOky_wm7Er): the routing layer's independent KV, chain bound at genesis 64/32 MATCH anchor 0ade26a55e914fb8d7da1f7c2cf235f93339c0120a0ab1dc9cec138bc4dc2d02, catalog by reference (4LPH4 listed, zero external sellers). Remainder: establish the router's own location and place. GENESIS sha256:bbe49556463d78d3a70d02dd12cd456a2e7eaa5e654fb086c71a6cb36bea760d. Eligibility: Build Lanes Gen 1. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "router-kv",
+        "machine-economy"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "ROUTER_LOCATION_ESTABLISHED",
+      "ROUTER_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_ROUTER_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:16fcafd2ca41e766b05ae12c563df60f1ed9cda6a949953ece9bed74288475d7",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
