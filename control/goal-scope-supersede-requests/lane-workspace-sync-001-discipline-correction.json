@@ -1,0 +1,10 @@
+{
+ "schema": "stegverse.goal-scope-supersede-request/v1",
+ "task_id": "LANE-WORKSPACE-SYNC-001",
+ "prior_scope_digest": "sha256:ee315303c0460f42ad87e29a671244c60f1c6348c61245a56985f0baf37b8ab6",
+ "successor_scope_digest": "sha256:da463b63d093b6d34d2ac3903f5be286021ea637d9143d3dabe4797b19efb18e",
+ "reason": "Scope defect identified by the Coordination lane (StegVerse-Labs/.github #3477 comment 7399344048): the workspace discipline appended to the queue filing on 2026-12-03 was not represented in the canonical completion predicates; matching workspace views alone must not establish compliance. Consumed by the Registry owner (Muse lane, registry maintainer).",
+ "source_ref": "StegVerse-Labs/.github #3477 comment 7399344048",
+ "filed_by": "Muse (registry maintainer)",
+ "observed_registry_generation": 393
+}
