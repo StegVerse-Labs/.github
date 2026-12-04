@@ -1,0 +1,42 @@
+{
+ "schema": "stegverse.demo-provenance-pin/v1",
+ "demo": "AGENT__PLAN__SPIN (DemoOrg founding segment)",
+ "pinned_at_utc": "2026-12-04T21:33:00Z",
+ "instance": {
+  "organization": "DemoOrg",
+  "entity_name_in_genesis_payload": "DemoOrg AI Entity",
+  "genesis_chain": [
+   {
+    "seq": 1,
+    "kind": "BIRTH",
+    "entry_sha256": "c2e2a8180fa12f811493d65ebc316913e37fd813468c3cc9c75c46a1aac3e2b0"
+   },
+   {
+    "seq": 2,
+    "kind": "SPIN",
+    "entry_sha256": "2e010199064c937ab51073574305e0f9eb86f65f2c300eabd7f57f5e346aebf0"
+   },
+   {
+    "seq": 3,
+    "kind": "STUDY",
+    "entry_sha256": "57404080d22824f48f0c54e4b3a7a81811b0d95046fbafc61471cf23ed3c7536"
+   }
+  ],
+  "chain_head_sha256": "57404080d22824f48f0c54e4b3a7a81811b0d95046fbafc61471cf23ed3c7536"
+ },
+ "published_artifacts": {
+  "pdf": {
+   "url": "https://eos.stegverse.org/demos/agent-plan-spin.pdf",
+   "generation": "GEN 03",
+   "bytes": 5301,
+   "sha256": "64f60c5649bd0d4b819119bca2108289b8e4d7f3547cdb1d8f32b76d45ec5b79"
+  },
+  "verification_bundle": {
+   "url": "https://eos.stegverse.org/demos/agent-plan-spin-bundle.zip",
+   "bytes": 7414,
+   "sha256": "43c8b461d4adb7db33026a6572afafb9f4a14e49e3aef79b99ddd0e7e592f813"
+  }
+ },
+ "what_this_pin_establishes": "That the chain head and artifact digests above stood in a public, timestamped commit on StegVerse-Labs/.github at the pinned time. A rewritten bundle whose digests differ from these values is not the pinned instance. Consistency inside the bundle remains checkable by any reader from the published hashing rule.",
+ "what_it_does_not_establish": "Authorship beyond the committing account, activation of any seat, completed work, or any intelligence evaluation. The seats stand NOT_INITIATED; the boundary study stands filed and open."
+}
