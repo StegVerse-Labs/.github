@@ -2,7 +2,7 @@
  "schema": "stegverse.registry-record-data-proposal/v1",
  "registry_generation_base": 393,
  "authority_effect": "NONE",
- "note": "Scope correction for LANE-WORKSPACE-SYNC-001 (Coordination lane correction, #3477 comment 7399344048): brings the Registry row and the standalone record onto the superseding sealed scope (goal + five discipline predicates). The seal change is bound by control/goal-scope-supersede-requests/lane-workspace-sync-001-discipline-correction.json; finish_point lives only in the seal and is updated there.",
+ "note": "Scope correction for LANE-WORKSPACE-SYNC-001 (ChatGPT lane correction, #3477 comment 7399344048; attribution corrected 2026-12-03 per Coordination S404, the original text having named the Coordination lane in error): brings the Registry row and the standalone record onto the superseding sealed scope (goal + five discipline predicates). The seal change is bound by control/goal-scope-supersede-requests/lane-workspace-sync-001-discipline-correction.json; finish_point lives only in the seal and is updated there.",
  "row_fields": [
   {
    "task_id": "LANE-WORKSPACE-SYNC-001",
