@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 383,
+  "generation": 384,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -27411,6 +27411,85 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/LANE-WORKSPACE-SYNC-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ORG-KV-INITIATION-001",
+      "correlation_id": "ORG-KV-INITIATION-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Build OrgKV initiation, served through StegWS, under QUEUE__WORK__ORGKV__INITIATION__01 (Ecosystem KV coordination folder): the shared grammar landed for CompanyKV (no sales, no negotiation, survey-derived terms, cadence billing with costs factored in, prepaid where a fee applies, state-driven projections at StegVerse.me/<type>/<user>, location attributed where the org has a place) in the org's own form - affiliation and membership as receipted acts are its native life. The design record derives the Org fee factors from the landed grammar (size as membership scale; the second factor in the org's compensated-services form); the initiation is exercised on a demonstration org, and production fee factors land by the principal's ratification when the design record reports, per his standing pricing gate. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE in this item. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__ORGKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 15:03 CST"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "orgkv",
+          "initiation",
+          "stegws",
+          "affiliation",
+          "membership"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001",
+        "COMPANY-KV-INITIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__ORGKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 15:03 CST"
+      ],
+      "expected_evidence_predicates": [
+        "ORGKV_DESIGN_RECORD_FILED",
+        "ORGKV_FOUNDED_MEMBERSHIP_STANDING_ON_ITS_CHAIN",
+        "ORGKV_LOCATION_ATTRIBUTED_WHERE_IT_HAS_A_PLACE",
+        "ORGKV_SERVED_THROUGH_STEGWS_PROJECTION_STANDING",
+        "ORGKV_INITIATION_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__ORGKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 15:03 CST",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ORG-KV-INITIATION-001.json"
     }
   ],
   "human_actions": [],

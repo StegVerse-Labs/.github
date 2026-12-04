@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "org-kv-initiation-001",
  "task_id": "ORG-KV-INITIATION-001",
- "observed_registry_generation": 356,
+ "observed_registry_generation": 383,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
