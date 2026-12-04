@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 375,
+  "generation": 376,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -26805,6 +26805,79 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/HEAD-REISSUE-VALIDATOR-ITEMS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
+      "correlation_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
+      "root_correlation_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
+      "parent_task_id": null,
+      "goal": "Apply the StegNeuro network-integrity grammar to the StegVerse coordination path and accumulate the transmission-failure corpus: name the path's segments (the principal's device, the coordinator seat, the Ecosystem KV coordination folder, the Canonical Task Registry, the pairing surface #3477, each lane's entry read on its own surface, lane checkout, lane close, coordinator readback), state the query-time observation that localizes a failure to each segment, accumulate any and all transmission-failure data in the record as StegNeuro development material, and grade every specimen to the segment where its signal died or CANNOT BE LOCALIZED FROM THE RECORD. Standing principle (principal, 2026-12-01): signal localization is part of everything built and every KV that gets built, and where the data supports pointing where a failure resides, the user is told in plain terms which segment is at fault - their device, their WiFi, their cellular network, the host. Operative text: QUEUE__WORK__STEGNEURO__SIGNAL_LOCALIZATION__01 (Ecosystem KV, Drive 1JzQk-8QzLrrdRzTmAX68L2MJxVt7NHh7, 5,750 B, MD5 4fc9b4a92482138da3855b08cd4ebf9a, anyone-reader). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STEGNEURO__SIGNAL_LOCALIZATION__01.md (Drive 1JzQk-8QzLrrdRzTmAX68L2MJxVt7NHh7, MD5 4fc9b4a92482138da3855b08cd4ebf9a)",
+        "STEGNEURO__NODE_DEFICIENCY__OBSERVATION__COPILOT__01.md (coordinator workspace specimen, SHA-256 7d7a58bf99b76a9f34dcdf31485c677058be77915646f790b6ab24ffecc94143)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stegneuro-signal-localization",
+          "coordination-path-census",
+          "transmission-failure-corpus"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "COORDINATION-SELF-AUDIT-001",
+        "RETURN-TO-LANES-001",
+        "NONCE-RECURRENCE-TRIPWIRE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Kimi lane closes S109/S110/S111: three consecutive same-predicate NON-ALLOW closes on registry-download SSL failure (curl exit 35)",
+        "Principal direction 2026-12-01: the StegNeuro hypothesis for Build Lane underperformance and work-extraction failures, the data-accumulation charge, and the standing-structure principle with user-facing failure attribution"
+      ],
+      "expected_evidence_predicates": [
+        "SIGNAL_SEGMENT_MAP_FILED",
+        "TRANSMISSION_FAILURE_CORPUS_FILED",
+        "SPECIMENS_GRADED_OR_NONALLOW"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGNEURO-SIGNAL-LOCALIZATION-001.json"
     }
   ],
   "human_actions": [],
