@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 387,
+  "generation": 388,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -27725,6 +27725,87 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/COMPANY-KV-INITIATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "correlation_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "root_correlation_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "parent_task_id": null,
+      "goal": "Resolve the native iOS KV Workspace app build to a signed TestFlight listing: lanes complete every pre-signing step now (repo HEAD already compiles unsigned, run 46416751463); the SKAP vault warrant release fires only after the owner's re-deposit of SKAP://ecosystem/apple-asc-api-key, diagnosed 2026-11-30 as absent from the vault's sealed store (REF_UNKNOWN is correct vault behavior, not a build defect). Discharge: SUCCESS testflight.yml run on main + build listed in App Store Connect TestFlight + the vault chain's warrant release pair for that run.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__KV_WORKSPACE_APP__TESTFLIGHT_BUILD_RESOLUTION__02.md (Drive 1AlR8exHqvM-91SYkasCVXGyILBESw8uZ, MD5 a63d435890638f639195841e32422dfb)",
+        "GEN 01 filing (provenance): Ecosystem KV Drive 15bmwOYAB_DEpxV45C4PuiVy7Td8kjSSZ",
+        "Vault diagnosis of record: coordinator readback of ~/workspace/skap-vault/state/sealed.json (8 refs, apple-asc-api-key absent), 2026-11-30 09:35 CST, carried in the GEN 02 filing",
+        "Actions run 46416751463 BUILD SUCCEEDED (unsigned) at repo HEAD 85e12a32b64500c0a0681468aae91b617d695f65",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "kv-workspace-ios-app",
+          "testflight-ci",
+          "skap-vault-ci-release"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-TESTFLIGHT-OWNER-REDEPOSIT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Owner re-deposit of the ASC API key into the SKAP vault as SKAP://ecosystem/apple-asc-api-key binding @kv-workspace-ci; all pre-signing lane work proceeds without it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-ANDROID-001",
+        "KV-PRESENTATION-STANDARD-001",
+        "PRERELEASE-PROVISIONAL-PACKAGES-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal direction 2026-11-30 09:32 CST: the mobile app build progresses with the build lanes doing the work and co-working; the principal is not an iteration surface"
+      ],
+      "expected_evidence_predicates": [
+        "TESTFLIGHT_RUN_SUCCESS_ON_MAIN",
+        "BUILD_LISTED_IN_APP_STORE_CONNECT_TESTFLIGHT",
+        "VAULT_WARRANT_RELEASE_PAIR_ON_CHAIN"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/KV_WORKSPACE_APP_TESTFLIGHT_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1AlR8exHqvM-91SYkasCVXGyILBESw8uZ"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-WORKSPACE-APP-TESTFLIGHT-001.json"
     }
   ],
   "human_actions": [],
