@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "HIVE-TOGGLE-001",
+  "scope": {
+    "goal": "Build the HIVE toggle on the EOS lanes' query form under QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (Ecosystem KV coordination folder): a query MODE, not a tier. ON draws on the shared receipted history, joins it attributed, and prices in StegCoin at an increased rate at the same pricing metric plus margin; OFF is a fresh query with zero attribution to history, replayable and reviewable for provenance from its own chain. A lane's bad discharge is a measured row against that lane; ratings are the user's decision surface. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE - the principal landed the design 2026-12-03 12:54-13:02 CST and directed the session's builds be addressed as lane work. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-lanes",
+        "lane-engine",
+        "knowledge-chamber",
+        "hive-toggle"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "HIVE_TOGGLE_LIVE_BOTH_MODES",
+      "HIVE_ON_DISCHARGE_CITES_HISTORY_AND_JOINS_IT",
+      "HIVE_ON_PRICED_STEGCOIN_INCREASED_RATE_SAME_METRIC_PLUS_MARGIN",
+      "HIVE_OFF_CHAIN_REPLAYS_ZERO_HISTORY_REFERENCES",
+      "HIVE_RATINGS_ROWS_RECORDED_PER_LANE",
+      "HIVE_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "An ON discharge citing and joining the shared history at the increased StegCoin rate (computation shown) and an OFF discharge whose own chain replays with zero history references both stand filed and independently verified",
+      "predicate": "HIVE-TOGGLE_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed evidence plus live replay and search checks from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:36ac028c5e1217590905c4fb8e0e139613a908aa29dc1e49cc611198e5359b24",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
