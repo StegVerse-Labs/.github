@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "KV-PRESENTATION-STANDARD-001",
+  "scope": {
+    "goal": "Land a presentation/navigation standard and KV Projection feature set for the KV Workspace app, drafted ONLY from the evidenced findings of the 2026-11-30 human-taste/social-projection research report: 3-5 labelled visible destinations, labels always visible, purpose in one line on the first screen, real content not descriptions; projection ranked private send-to-a-person first, profile/grid second, chronological finite over algorithmic, private reactions with NO public tallies, ephemeral sharing layer over a never-expiring record; infinite scroll and public counts refused. DRAFT for the principal to land or amend; no lane builds UI from the draft before it is landed.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/kv-workspace-app"
+      ],
+      "components": [
+        "kv-workspace-presentation-layer",
+        "kv-projection-social-face",
+        "developer-tab"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PRINCIPAL_LANDS_AMENDS_OR_REJECTS_DRAFT",
+      "NO_UI_BUILT_FROM_UNLANDED_DRAFT"
+    ],
+    "finish_point": {
+      "acceptance_test": "The principal lands, amends, or rejects the draft by a filed determination; only then do build items derive from it",
+      "predicate": "KV_PRESENTATION_STANDARD_001_DETERMINATION_FILED",
+      "verifier_entrypoint": "Coordinator readback of the filed determination on the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:a223513d02eb78b0bad40814fff47d2c46142c3fc972e4994322dfc8cd16e6d6",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
