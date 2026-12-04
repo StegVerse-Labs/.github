@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "hub-projection-at-location-001",
  "task_id": "HUB-PROJECTION-AT-LOCATION-001",
- "observed_registry_generation": 352,
+ "observed_registry_generation": 356,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
