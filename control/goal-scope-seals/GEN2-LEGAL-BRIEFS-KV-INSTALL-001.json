@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-LEGAL-BRIEFS-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the Legal Briefs KV GEN 01 install (suite Legal Briefs KV, ProjectID LEGAL-BRIEFS-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1dflHAfV0LhV6OF0ZpLv1SsuxMXyn1V3g): the StegVerse.com product's own KV under StegVerse LLC, chain bound at genesis 148/74 anchor f0b2d507a8377d6e64858d35728901d20ab0356cdbdee12c8f13f7b430221b7f, six matters AWAITING_DEPOSIT, pricing of record $6/$23/1%. Remainder: establish the product location under the LLC structure and place; funding executes only on the FUNDS and RAIL predicates changing. GENESIS sha256:13b7d5177acef84bbfac0c366431a0df674d971f1e3456e08d779ba4da991102. Eligibility: Build Lanes Gen 1. Parent BANKING-SYSTEM-001 (G327).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "legal-briefs-kv",
+        "stegverse-com-products"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LEGAL_BRIEFS_LOCATION_ESTABLISHED",
+      "LEGAL_BRIEFS_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_LEGAL_BRIEFS_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:0a4a5e4fed5cfe7c0928512839f278fbc8db3fdec48771c961208d9d394fd801",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
