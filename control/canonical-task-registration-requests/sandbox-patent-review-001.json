@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "sandbox-patent-review-001",
  "task_id": "SANDBOX-PATENT-REVIEW-001",
- "observed_registry_generation": 356,
+ "observed_registry_generation": 384,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
