@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 359,
+  "generation": 360,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -25664,6 +25664,76 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/GEN2-SANDBOX-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-SUITES-KV-INSTALL-001",
+      "correlation_id": "GEN2-SUITES-KV-INSTALL-001",
+      "root_correlation_id": "STANDING-QUEUE-EVALUATION-001",
+      "parent_task_id": "STANDING-QUEUE-EVALUATION-001",
+      "goal": "Establish and place the Suites KV GEN 01 install (suite Suites KV, ProjectID SUITES-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 1RElGSsU0D-16TCwDICuIsiNDdPns1Oyk, 13/13 stored MD5 MATCH), founding suites@stegverse.ai as the keeper of equivalence and redundancy, with the conformance census of record as its standing work list (cures owed: Build Lane suite E2b/E3/E4, Pantheon E2/E2b, disposition-proof all elements). Standing remainder: establish the suites location (label, account, Drive) and place the suite with readback; the census cures proceed as new generations under the keeper. GENESIS receipt sha256:755c232ac2db497341d3e981b892ef96eaf76d9bccaea5812dca6d6c8a6b59c2. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is STANDING-QUEUE-EVALUATION-001 (registered row, G344).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md (filed 2026-11-28)",
+        "Principal's direction, 2026-11-28 16:11 CST (build the Gen 2 location installs)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "suites-kv",
+          "suite-keeping",
+          "gen2-locations"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "GEN2-INTAKE-KV-INSTALL-001",
+        "STANDING-QUEUE-EVALUATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder ids and GENESIS hashes in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "SUITES_LOCATION_ESTABLISHED",
+        "SUITES_KV_PLACEMENT_READBACK_MATCH",
+        "SUITES_CENSUS_CURES_AS_NEW_GENERATIONS"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-SUITES-KV-INSTALL-001.json"
     }
   ],
   "human_actions": [],
