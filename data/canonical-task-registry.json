@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 373,
+  "generation": 374,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -26646,6 +26646,88 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/KV-WORKSPACE-APP-ANDROID-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "correlation_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "root_correlation_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "parent_task_id": null,
+      "goal": "Prepare two provisional patent filing packages to the LUNAR-COMMS standard — (A) the TC/TVC warrant door (SKAP vault CI release against a GitHub OIDC warrant) and (B) the KV API key bridge (KV-owned keys, vault custody, release of use never possession, pre-spend authorization failing closed) — both graded NOT CONTAINED in PAT-003 and in LUNAR by the CN-2 analysis, neither publicly described in detail (no 102(b)(1) clock running), both adoption-ready BEFORE any public app release, and on completion PLACED IN DOC ESCROW FOR DETERMINATION (owner adoption/freeze, counsel review, or filing session), the queue holding only hashes and references. No lane files anything; no lane publishes either mechanism.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PRERELEASE__PROVISIONAL__PACKAGES__01.md (Drive 1ywZU0qpLk2aDiKUDztBgewkfzdyy3euD, MD5 247e7243e0174eb0fe7179a510f65509)",
+        "CN-2 containment analysis (coordinator draft): Ecosystem KV CN2__CONTAINMENT__ANALYSIS__DRAFT__01.md (Drive 18IL3LHFaqAFmvK6n7DBwdsImgbeDJj3z, MD5 1e4967f6e34c36df9a988c5a4a02cdc6)",
+        "LUNAR-COMMS GEN 07 suite + FILING__PACKAGE__PREP__01 (the package standard this item follows)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "patent-package-warrant-door",
+          "patent-package-api-key-bridge",
+          "doc-escrow"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PATPKG-VAULT-SOURCE-PACKET",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The warrant door's operative code stands on the coordinator node; on claim, the lane files a source-packet request to the coordinator node and proceeds with the bridge package meanwhile"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-TESTFLIGHT-001",
+        "KV-WORKSPACE-APP-ANDROID-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal direction 2026-11-30 09:32 CST: any patents that need to be filed prior to releasing the app are to progress, lanes doing the work",
+        "Principal direction 2026-11-30 09:36 CST: projects are to be worked to final review status and placed in escrow for determination — legal review, owner approval, or the next step outside StegVerse"
+      ],
+      "expected_evidence_predicates": [
+        "BRIDGE_REPO_VISIBILITY_PINNED_FROM_READBACK",
+        "PACKAGE_A_STAGED_WITH_MANIFEST",
+        "PACKAGE_B_STAGED_WITH_MANIFEST",
+        "PACKAGES_IN_DOC_ESCROW_AWAITING_DETERMINATION",
+        "NO_PUBLIC_DESCRIPTION_OF_EITHER_MECHANISM"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/PRERELEASE_PROVISIONAL_PACKAGES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1ywZU0qpLk2aDiKUDztBgewkfzdyy3euD"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PRERELEASE-PROVISIONAL-PACKAGES-001.json"
     }
   ],
   "human_actions": [],
