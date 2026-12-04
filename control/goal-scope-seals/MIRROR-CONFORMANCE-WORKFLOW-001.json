@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "MIRROR-CONFORMANCE-WORKFLOW-001",
+  "scope": {
+    "goal": "Mirror conformance workflow (Rigel, 2026-12-01): lanes are testers of the browser instance so long as it is synced and mirroring the apps, and that testing becomes a standing workflow triggered when the app is updated. Add a mirror-conformance job to BOTH existing workflows of StegVerse-Labs/kv-workspace-app (testflight.yml and testflight-workspace.yml - the repo's only two workflows by the principal's standing design, so additions slot into the pair and no third workflow is created). The job runs tools/mirror_check.py (already in the repo, commit 2258c851ae873264bc7dd636e365fb95202fc577), which derives the expected deck from App/Deck.swift at the triggering commit and checks the live mirror page presents those apps in order. The job starts in report mode (continue-on-error) because the web mirror's deck presentation pass is still owed - the check at filing time reports NOT CONFORMANT, 1 of 8 deck apps found - and becomes a gate when the deck pass lands and the check passes live. Placement rides the workflows route (the Muse GitHub App cannot write .github/workflows/*): the principal's web session or a workflows-capable lane. Operative text: QUEUE__WORK__MIRROR__CONFORMANCE__WORKFLOW__01 (Ecosystem KV, Drive 1RLtAFAabHbo2GkPdejD_jzG9SOvpGFco, MD5 5be370bc491b5f2e0002dfd57c702346).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/kv-workspace-app"
+      ],
+      "components": [
+        "mirror-conformance-workflow",
+        "testflight-workflows",
+        "browser-mirror"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "MIRROR_JOB_PLACED_IN_BOTH_WORKFLOWS",
+      "MIRROR_CHECK_REPORTS_ON_APP_UPDATE",
+      "MIRROR_GATING_WHEN_CONFORMANT"
+    ],
+    "finish_point": {
+      "acceptance_test": "Both workflow files carry the mirror-conformance job on readback, an app-update or workflow_dispatch run shows the job executing and reporting the check verdict, and the gating amendment follows when the check passes live after the mirror deck pass",
+      "predicate": "MIRROR_CONFORMANCE_WORKFLOW_PLACED_AND_REPORTING",
+      "verifier_entrypoint": "Coordinator readback of the placed workflow files and the public Actions page",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:6c7e9523f9f0ce756b0ed73eeb24d922079d14cc8f183b99911e464bd0b57cbd",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

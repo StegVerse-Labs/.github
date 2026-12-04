@@ -1,0 +1,74 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "HUB-PROJECTION-AT-LOCATION-001",
+  "correlation_id": "HUB-PROJECTION-AT-LOCATION-001",
+  "root_correlation_id": "STANDING-QUEUE-EVALUATION-001",
+  "parent_task_id": "STANDING-QUEUE-EVALUATION-001",
+  "goal": "Cure the system-state hub's projection defect under QUEUE__WORK__HUB_PROJECTION_AT_LOCATION__01 (Ecosystem KV coordination folder), per the principal's determination of 2026-11-28 15:40 CST: a projection is projected from its location, wherever in the space the record is kept, and that location is not the coordinator. As built, the coordinator's generator computes the document on its own node and hands the finished document to hub.stegverse.org — a transported copy with a self-issued receipt chain. Cure: each record's projection is computed by that record's keeper from the record at its kept location (KV-sourced state computed KV-side; each service chain's view computed by its keeper); the hub reduces to display plus verification by recompute; the coordinator-handed document form is retired. Until the cure lands, the hub stands graded NON-CONFORMANT with the projection pattern. Eligibility: any lane with Site / KV / viewership competence (NATIVE-VIEWERSHIP-001 lineage); first claim is the assignment. OWNER ACTS: NONE. Registration parent is STANDING-QUEUE-EVALUATION-001 (registered row, G344), the standing-state evaluation lineage.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Principal's determination, 2026-11-28 15:40 CST (projection is projected from its kept location; that location is not the coordinator)",
+    "Projection pattern of record, 2026-11-28 04:00-04:03 CST; hub designated the primer binding, 2026-11-28 06:12 CST",
+    "As built: generate.py + serve.py on the coordinator node; hub head seq 21, generated 2026-11-28 15:26 CST, verdict PARTIAL",
+    "data/canonical-task-registry.json G352"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "system-state-hub",
+      "projection",
+      "knowledge-vault"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "NATIVE-VIEWERSHIP-001",
+    "STANDING-QUEUE-EVALUATION-001",
+    "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "BUILD__RECORD__EOS_CARD_HIL_SHAPE__01 and the hub build record (coordinator node): the generator/serve build as it stands",
+    "Hub receipts chain seq 1-21 (coordinator node receipts.jsonl): self-issued by the same hand that computes the state — the defect in evidence form"
+  ],
+  "expected_evidence_predicates": [
+    "PROJECTION_KEEPERS_ENUMERATED_PER_RECORD_CLASS",
+    "HUB_SERVES_KEEPER_COMPUTED_VIEWS_ONLY",
+    "GENERATION_PRODUCED_WITH_COORDINATOR_GENERATOR_RETIRED",
+    "PROJECTION_AT_LOCATION_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__HUB_PROJECTION_AT_LOCATION__01.md"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/HUB-PROJECTION-AT-LOCATION-001.json"
+}

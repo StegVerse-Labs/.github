@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-RAIL-4LPH4-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the 4LPH4 Rail KV GEN 01 install (suite 4LPH4 Rail KV, ProjectID RAIL-4LPH4-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1HgubHRV-8pWL9A0wkXsEkdowbnpfpdAI): the USDT TRC-20 rail's independent KV, chain bound at genesis 18/7 MATCH anchor d7abb33f7bfd75c7712b9c90bbe2a0d84123c79090d2b79971e066d1eceb3962, bound to the protocol by hash. Remainder: establish the rail's own location and place. GENESIS sha256:d33ac1c8f3f617015519b4f5589c17d8cfdef224091f9a95b7b5c73eb4c20c5a. Eligibility: Build Lanes Gen 1. Parent RAIL-HARNESS-001 (G338).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "rail-4lph4-kv",
+        "machine-economy"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "RAIL_4LPH4_LOCATION_ESTABLISHED",
+      "RAIL_4LPH4_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_RAIL_4LPH4_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:23d07ede38d880bdbc1ba1e0ef707a34eef653a92e5cd778f424ddc95956181d",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

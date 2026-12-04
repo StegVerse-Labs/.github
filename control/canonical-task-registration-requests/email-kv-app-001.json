@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "email-kv-app-001",
  "task_id": "EMAIL-KV-APP-001",
- "observed_registry_generation": 356,
+ "observed_registry_generation": 379,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,

@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EMAIL-KV-APP-001",
+  "scope": {
+    "goal": "Build the Email KV-App, the missing tenth app in the MyKV container, under QUEUE__WORK__EMAIL__KV__APP__01 (Ecosystem KV coordination folder): mail held as the member KV's own receipted content, in both decks, shipped through the lane-run TestFlight pipeline under the SKAP warrant door (Class F of WORKSPACE-OFFLOAD-001); the principal's only act is downloading and updating. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE - the principal named the gap 2026-12-03 12:42 CST and directed the session's builds be addressed as lane work. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "kv-apps",
+        "mykv-container",
+        "email-app",
+        "testflight-pipeline"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "EMAIL_APP_DESIGN_RECORD_FILED",
+      "EMAIL_APP_IN_CONTAINER_BOTH_DECKS",
+      "EMAIL_MESSAGE_STANDING_AS_KV_CONTENT_REPLAY_MATCH",
+      "EMAIL_APP_BUILD_ON_TESTFLIGHT_VIA_WARRANT_DOOR",
+      "EMAIL_APP_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The Email app stands in the container in both decks, a message stands in a member KV as receipted content with replay MATCH, a build stands on TestFlight via the warrant door, and a non-author lane's verification stands filed",
+      "predicate": "EMAIL-KV-APP_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed evidence plus live replay and search checks from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:a964e9f1150fb287c2a5c208a25e2adc9271644a9bf641854fe495d428e3eae5",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

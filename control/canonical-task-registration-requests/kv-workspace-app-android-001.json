@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "kv-workspace-app-android-001",
  "task_id": "KV-WORKSPACE-APP-ANDROID-001",
- "observed_registry_generation": 353,
+ "observed_registry_generation": 372,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -88,7 +88,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Build the native Android form of the KV Workspace app (a real mobile app, not the browser/PWA form) against the live kv-workspace-app service contract, to a signed AAB and installable APK produced by CI on StegVerse-Labs/kv-workspace-app, with the release signing key generated into the SKAP vault and used under the TC/TVC warrant pattern — never loose, never in the repo, never in GitHub secrets. Store submission is out of scope (no Play account stands in the record; any account or fee act is the owner's).",
    "targets": {

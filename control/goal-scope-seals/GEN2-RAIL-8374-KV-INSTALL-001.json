@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-RAIL-8374-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the 8374 Rail KV GEN 01 install (suite 8374 Rail KV, ProjectID RAIL-8374-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 17vVUpuhMy0KbWY3ORYaFk_sTne-HltSO): the Base USDC x402 rail's independent KV, chain bound at genesis 128/64 MATCH anchor 8015e83951ed93544f5b64d3b1ff286c89f1cf6f462548a0429048d6ca4b265c, bound to the protocol by hash. Remainder: establish the rail's own location and place; the discovery-scope cure (8374-DISCOVERY-SCOPE-CURE-001) proceeds under the handover. GENESIS sha256:7046d5556ff49d7fa449864837847ba99e56d059666901fef0941d1bdb592b17. Eligibility: Build Lanes Gen 1. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "rail-8374-kv",
+        "machine-economy"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "RAIL_8374_LOCATION_ESTABLISHED",
+      "RAIL_8374_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_RAIL_8374_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:36fdbffed9bbc7e189314c98b1633d349726d9c2ac8b62fdce77e4b71675943d",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-DOC-ESCROW-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the Doc Escrow KV GEN 01 install (suite Doc Escrow KV, ProjectID DOC-ESCROW-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1QFfaMvocIkLOFMaAQj4OlWE1QofiHC1q): the beholder's own KV under StegVerse LLC, chain bound at genesis 68/34 anchor 1e9331171367aaec5bf37f50dcab04ee6feec41033e06770594b3c05d9af4642, the GEN 03 counsel set deposit ESC-8579BC23103D of record, packages never stored with the table. Remainder: establish the product location and place. GENESIS sha256:2f980e914f53e2ee437f63b1c347c7d50d2955c02f22af639327608ca8db00d0. Eligibility: Build Lanes Gen 1. Parent BANKING-SYSTEM-001 (G327).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "doc-escrow-kv",
+        "stegverse-com-products"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "DOC_ESCROW_LOCATION_ESTABLISHED",
+      "DOC_ESCROW_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_DOC_ESCROW_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:2f1506887fed16778f521094e518d516c5624bcfca543ea2f4b6744cb7d0eeb4",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

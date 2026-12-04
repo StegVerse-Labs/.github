@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "company-kv-initiation-001",
  "task_id": "COMPANY-KV-INITIATION-001",
- "observed_registry_generation": 356,
+ "observed_registry_generation": 386,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -156,6 +156,6 @@
    }
   },
   "scope_digest": "sha256:8b0e154d1ddc069f822df837ba5884ea0947c174245e32eb6d9336c501584e8b",
-  "supersedes_scope_digest": "sha256:3826740a51dd57a754b9c63df190f4cb3ed11208affbfdce02fe4587377c34e1"
+  "supersedes_scope_digest": null
  }
 }
