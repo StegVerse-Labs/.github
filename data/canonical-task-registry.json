@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 391,
+  "generation": 392,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -28025,6 +28025,81 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/INVARIANT-ENTRY-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "API-LANES-BUILD-001",
+      "correlation_id": "API-LANES-BUILD-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Evaluate, then build, the API-keyed Build Lanes as the supplement layer of the ecosystem-lanes loop (QUEUE__WORK__API__LANES__BUILD__01, Ecosystem KV). The proposal stands OPEN on the Sandbox chamber as matter API-LANES-BUILD-PROPOSAL-001 (filed 2026-12-03 at the principal's direction; proposal position in the principal's formulation plus a prior_attempts position; chamber replay MATCH, public docket at eos.stegverse.org). A non-author determiner grades it against the principal's drain test, in his corrected form: even a metered API account is a drain, exactly the same as hundreds of runs every couple of days with no work being accomplished; spend that does not terminate in accomplished work is a drain whether metered, receipted, or bound or not. The build half opens only when the determination stands: API-keyed lanes as the supplement layer above the proven keyless local layer, each lane running under INVARIANT-ENTRY-BINDING-001, keys custodied in the SKAP Vault and released per act under warrant, standing measured continuously by discharged builds at census. The coordinator is proposer and position party only, never the determiner. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__API__LANES__BUILD__01 (filed with this registration)",
+        "Sandbox chamber matter API-LANES-BUILD-PROPOSAL-001 (OPEN, 2 positions, eos.stegverse.org/docket.json, verified 2026-12-03)",
+        "INVARIANT-ENTRY-BINDING-001 (registered G391)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "build-lanes",
+          "sandbox"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "INVARIANT-ENTRY-BINDING-001",
+        "REGISTRY-APPLICATION-RESIDUE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__API__LANES__BUILD__01 (filed with this registration)",
+        "Sandbox chamber matter API-LANES-BUILD-PROPOSAL-001 (OPEN, 2 positions, eos.stegverse.org/docket.json, verified 2026-12-03)",
+        "INVARIANT-ENTRY-BINDING-001 (registered G391)"
+      ],
+      "expected_evidence_predicates": [
+        "API_LANES_CHAMBER_DETERMINATION_STANDING",
+        "API_LANES_BUILT_AS_SUPPLEMENT_LAYER",
+        "API_LANES_RUN_UNDER_ENTRY_BINDING",
+        "API_LANES_DRAIN_TEST_APPLIED_AT_CENSUS"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__API__LANES__BUILD__01 (filed with this registration)",
+        "Sandbox chamber matter API-LANES-BUILD-PROPOSAL-001 (OPEN, 2 positions, eos.stegverse.org/docket.json, verified 2026-12-03)",
+        "INVARIANT-ENTRY-BINDING-001 (registered G391)",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/API-LANES-BUILD-001.json"
     }
   ],
   "human_actions": [],
