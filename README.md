@@ -2365,3 +2365,12 @@ The original EOS-only provider addition remains discharged: retained non-node DN
 The owner-delivered media POC routing and independent replay work is tracked in [its canonical handoff](docs/MEDIA_POC_ROUTING_AND_VERIFICATION_001_MIRROR_HANDOFF.md). Payment remains NONE until a verified paid crossing is bound. YouTube upload and later commercial development retain their stated boundaries.
 
 Media POC T1/T2 technical proof is now [filed](docs/evidence/media-poc-20261206/README.md): public hostname200, independent18-entry replay MATCH, original10 segment digests/byte counts MATCH, and unpaid Hill Country Drift play-12 delivery5/5. Canonical G395 remains PROPOSED; paymentNONE.
+
+
+## Doc Escrow public hostname
+
+The original escrow-only routing result remains in [the escrow hostname handoff](docs/ESCROW_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md). It records the prior discharge and its remaining metadata-policy condition, without claiming a new runtime result.
+
+## Registration intake residue E17
+
+[REGISTRY-APPLICATION-RESIDUE-001](docs/REGISTRY_APPLICATION_RESIDUE_MIRROR_HANDOFF.md) covers the source cleanup of the discharged CODEX escrow instruction. Its [unchanged instruction bytes](docs/instructions/ESCROW__CLOUDFLARE__HOSTNAME__CODEX__01.json) are retained outside registration intake; the instruction is historical material and must not be executed as a registration request. Canonical state remains PROPOSED, COSV 10900000110000. This change covers E17 only; the other residue items retain their original owners and completion conditions.

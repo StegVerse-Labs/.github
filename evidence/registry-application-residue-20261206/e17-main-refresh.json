@@ -1,0 +1,23 @@
+{
+  "schema": "stegverse.source-conservation-check/v1",
+  "goal_task_id": "REGISTRY-APPLICATION-RESIDUE-001",
+  "item": "E17",
+  "generation": 395,
+  "base_commit": "831fab3826c14b3c41168d5628a947b840301d77",
+  "source_predecessor": "3fbde0ecbc7c966730030377b08292005a1bb8db",
+  "archive_blob": "407f187e8158f9ced1cd76074bb5b17530923c9a",
+  "protected_paths": 800,
+  "other_intake_paths": 108,
+  "inherited_manifest_blob": "e4dde19bd82c17c4cbe017b9241150ff7f89e300",
+  "inherited_fix_pr": 3503,
+  "source_peer": 7463024286,
+  "source_peer_sha256": "9870f2e4d3e97608c7f69775fe58fc9ed2190f3eec524ee3653db881ed7d1ea4",
+  "old_ratchet_failure": {
+    "run": 47686627561,
+    "job": 146199507285,
+    "predicate": "TEST_SET_MANIFEST_STALE"
+  },
+  "native_transition": false,
+  "runtime_executed": false,
+  "authority": "NONE_COORDINATION_ONLY"
+}
