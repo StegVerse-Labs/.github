@@ -1,0 +1,7 @@
+{
+  "positive": true,
+  "payload_rejected": true,
+  "prev_rejected": true,
+  "seq_rejected": true,
+  "head_rejected": true
+}

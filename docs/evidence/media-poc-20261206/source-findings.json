@@ -1,0 +1,12 @@
+{
+  "native_hls_fallback": {
+    "finding": "Native HLS fallback does not hash or POST segment receipts; an ended event still calls complete. Full segment-verified delivery is not demonstrated by that branch.",
+    "basis": "player source else-if(video.canPlayType(...)) assigns video.src/video.play without VerifyLoader",
+    "grade": "SOURCE_PATH_OBSERVATION_NOT_DEVICE_RUNTIME_TEST",
+    "remediation": "Add destination hashing/receipts compatible with native HLS or clearly label playback-only/partial delivery; verify with an actual iPhone browser before claiming iPhone segment receipts."
+  },
+  "youtube": {
+    "standing": "inert facade; no uploaded video ID or IFrame integration runtime demonstrated"
+  },
+  "scope": "No source patch at origin; original Muse author retains implementation; task covers T1/T2 only"
+}

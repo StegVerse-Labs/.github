@@ -1,0 +1,39 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "MEDIA-POC-ROUTING-AND-VERIFICATION-001",
+  "scope": {
+    "goal": "Discharge MEDIA-POC-T1 and MEDIA-POC-T2 from the owner-delivered MEDIA_POC__HANDOFF__01: add media.stegverse.org DNS and tunnel ingress to the existing EOS origin at http://127.0.0.1:8828, preserving existing routes; independently replay the public media chain from GENESIS and hash both works' ten segment files against their MEDIA_ENTRY manifests; demonstrate one unpaid receipted play through the new hostname on the same chain; file reproducible evidence and the canonical handoff. CODEX is non-author of the media implementation. Explicit direct-owner scope; no new service, paid crossing, wallet/signing, YouTube upload, artist kit or commercial-front build is included.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "media-poc-public-hostname",
+        "media-poc-independent-replay",
+        "media-poc-segment-manifest-verification"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "MEDIA_POC_DNS_AND_INGRESS_PRESENT",
+      "MEDIA_POC_EXISTING_INGRESS_PRESERVED",
+      "MEDIA_POC_PUBLIC_PLAYER_200",
+      "MEDIA_POC_CHAIN_REPLAY_MATCH_FROM_GENESIS",
+      "MEDIA_POC_BOTH_SEGMENT_MANIFESTS_MATCH_PUBLIC_BYTES",
+      "MEDIA_POC_HOSTNAME_PLAY_ON_SAME_CHAIN",
+      "MEDIA_POC_PAYMENT_NONE_DISCLOSED",
+      "MEDIA_POC_CANONICAL_EVIDENCE_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Public media.stegverse.org/media/player returns200; a play and COMPLETE appear on the same public chain; every hash/link replays MATCH from GENESIS; both manifests' ten segment digests and byte counts match public downloads; preexisting tunnel rules preserved exactly; payment NONE is disclosed; evidence filed.",
+      "predicate": "MEDIA_POC_ROUTING_AND_INDEPENDENT_VERIFICATION_DISCHARGED",
+      "verifier_entrypoint": "docs/evidence/media-poc-20261206/README.md and verify_chain.py over captured public-chain.json; direct public file downloads against MEDIA_ENTRY segments",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:cd21cfd373433f2f038d3a373c55bc58d4cf154257586539362827a23e2a8c50",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

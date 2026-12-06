@@ -1,0 +1,128 @@
+{
+  "schema": "stegverse.media-poc.codex-close.v1",
+  "task_id": "MEDIA-POC-ROUTING-AND-VERIFICATION-001",
+  "handoff": "StegVerse-Labs/.github/docs/MEDIA_POC_ROUTING_AND_VERIFICATION_001_MIRROR_HANDOFF.md",
+  "registry_generation": 395,
+  "canonical_coordination_state": "PROPOSED",
+  "cosv": "10100000110000",
+  "registration_merge": "2d78fc118156bd3de5fe91635396f13ad27b01d1",
+  "session_prompt_count": 2,
+  "goal_prompt_count": 1,
+  "goal_prompt_cap": 20,
+  "technical_disposition": "T1_T2_FILED_WITH_BOUNDED_INDEPENDENT_MEDIA_VERIFICATION",
+  "chain_verdict": {
+    "verdict": "MATCH",
+    "entries": 18,
+    "head": "905a606298708cf748586d0da32e52fe0c819f0b288ab33bd3b18e73b7299693",
+    "errors": [],
+    "initial_nine_entries_unchanged": true,
+    "both_hostnames_same_chain": true,
+    "both_original_manifests_match_new_hostname": true,
+    "scope_note": "New source entries10/11 are included in chain replay only; their media content was not viewed or accepted by this goal."
+  },
+  "routing": {
+    "version_before": 21,
+    "version_after": 22,
+    "prior_rules_preserved": 40,
+    "new_rule_count": 41,
+    "prior_dns_records_preserved": 30,
+    "new_dns_record_count": 31,
+    "dns_id": "c11d3051695157427e3e5b351aa5bc8c",
+    "hostname": "media.stegverse.org",
+    "origin": "http://127.0.0.1:8828"
+  },
+  "browser_playback": {
+    "url": "https://media.stegverse.org/media/player",
+    "browser": "Chrome cloud browser; original served player, unmodified",
+    "entry_id": "hill-country-drift",
+    "play_id": "play-12",
+    "play_seq": 12,
+    "segment_seqs": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "complete_seq": 18,
+    "observed_video": {
+      "current_time_s": 10.069332,
+      "duration_s": 10.069332,
+      "ended": true,
+      "media_error": null,
+      "visible_frame_observed": true
+    },
+    "delivery": "COMPLETE",
+    "segments_verified": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "payment_standing": "NONE",
+    "split_micro_usdc": {
+      "StegVerse LLC": 425,
+      "Build Lanes collective": 75
+    },
+    "byte_count_display": [
+      513428,
+      542756,
+      540876,
+      526964,
+      476768
+    ],
+    "known_defect_MEDIA_POC_D1": "Fresh-page display verified with nonzero counts; original nine chain entries unchanged."
+  },
+  "scope_bounds": [
+    "Only original two works segment files verified; later two MEDIA_ENTRYs replayed as chain entries only.",
+    "Original MP4 digests remain unverified because source MP4 bytes were not exposed.",
+    "No frame-level delivery, human attention, paid crossing, artist payout, external customer revenue, YouTube runtime, native-iPhone segment verification or commercial build claimed.",
+    "No origin source edit or apparatus-wide operator handover performed."
+  ],
+  "remaining": [
+    {
+      "id": "MEDIA-POC-D2",
+      "action": "Source owner test and remediate the native-HLS branch or label its lower receipt resolution clearly; verify actual iPhone playback before asserting five segment receipts there.",
+      "owner": "Media source owner / eligible lane",
+      "manual_user_action": false
+    },
+    {
+      "id": "MEDIA-POC-T3",
+      "action": "Rigel uploads original test clips to YouTube and returns video IDs; source owner wires IFrame play/completion receipts. Current served client contains no IFrame API implementation despite face copy claiming the door is built.",
+      "owner": "Rigel upload; source owner adapter",
+      "manual_user_action": true
+    },
+    {
+      "id": "MEDIA-POC-T4",
+      "action": "Owner or explicitly authorized payer makes a real settled rail crossing through the approved wallet path; then bind rail/pair_id using media SETTLE and observe a subsequent COMPLETE SETTLED. No payer kit run.",
+      "owner": "Rigel / explicitly authorized payer",
+      "manual_user_action": true
+    },
+    {
+      "id": "CANONICAL-STATE-RECONCILIATION",
+      "action": "Existing governance/Registry owner consumes the filed technical evidence through permitted transitions; PROPOSED and completion false remain until authoritative closure.",
+      "owner": "Existing Registry/governance keeper",
+      "manual_user_action": false
+    },
+    {
+      "id": "MEDIA-POC-T5",
+      "action": "Later commercial-front design remains unbuilt and outside authorized scope.",
+      "owner": "Unassigned design phase",
+      "manual_user_action": false
+    }
+  ],
+  "claims_open": 0,
+  "claim_ref": null,
+  "fence_ref": null,
+  "projection_only": true,
+  "authority": "NONE",
+  "owner_interventions": 0,
+  "restatement_events": 0,
+  "four_actionable_watches_changed": false,
+  "capacity": {
+    "state": "SUFFICIENT_FOR_SCOPED_CLOSE",
+    "pool_balance": "NOT_EXPOSED",
+    "reset": "NOT_EXPOSED"
+  }
+}

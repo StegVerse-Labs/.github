@@ -2,12 +2,12 @@
 
 Goal Task ID: REGISTRY-APPLICATION-RESIDUE-001
 COSV ID: 10900000110000
-Canonical coordination state: PROPOSED (G394; 189 tasks).
+Canonical coordination state: PROPOSED (G395; 190 tasks, current readback).
 Canonical record: data/canonical-task-records/REGISTRY-APPLICATION-RESIDUE-001.json
 Operative queue: Ecosystem KV Drive 1nX-_igV79ZM-VkSBh9WdUCGpX6bxTmQz, QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01.
 Owner thread: StegVerse-Labs/.github #3477.
 
-## Current scoped pickup
+## P2 scoped pickup — filed/released7462723357
 CODEX source claim #3477/7462643255, cycle7462625101, reader7462638653, Session Prompt2.
 Native WorkerCoordinator claim/fence remain null; this is a coordination-class source proposal.
 The G394 aggregate and exact shard agree. The source queue's 17-item residue is the completion contract; this pickup covers E17 only and does not close the parent.
@@ -35,7 +35,7 @@ D15 SKAP-HOSTNAME request's record/identity/scope mismatch requires original-ori
 No reparenting, replacement identity, scope change, reserved act, runtime action or user relay is introduced.
 
 ## Counters and closure
-Lane cumulative SESSION and this Goal's cumulative prompt total remain UNRECONCILED; this is the first observed qualifying prompt for this Goal in the current conversation. Do not reset cumulative lineage or borrow the capped parent budget.
+Lane cumulative SESSION and this Goal's cumulative prompt total remain UNRECONCILED; two qualifying prompts for this Goal are observed in this conversation (Session Prompts2 and3). Do not reset cumulative lineage or borrow the capped parent budget.
 Claim is released only by an actual filed result with its literal anchor.
 Native state stays PROPOSED until its actual governed transition changes it.
 Manual Work: None.
@@ -47,3 +47,12 @@ Complete base/candidate trees were compared without truncation: all 796 canonica
 Machine-readable evidence: evidence/registry-application-residue-20261206/e17-source-conservation.json.
 This is branch source evidence. Default-main cleanup, peer acceptance and final exact-head CI are separate observations; none is inferred from the tree check. No registration, canonical consequence or runtime action was executed.
 The existing source-result and claim-release comments on #3477 carry the actual receipt IDs; do not infer a release from expiry or a predicted comment number.
+
+## P3 CI continuation — current truth
+OPEN7465567436, READER7465567686, sourceclaim7465567902; SessionPrompt3. G395 row/shard agree, PROPOSED/COSV10900000110000.
+Coordination S490 source acceptance7463024286 is consumed at its stated bounds: verdict3697B/SHA2569870f2e4d3e97608c7f69775fe58fc9ed2190f3eec524ee3653db881ed7d1ea4.
+Old3fbde0ec ratchet47686627561/job146199507285 failed TEST_SET_MANIFEST_STALE; required-verification146202052328 failed. Prior pending status is superseded.
+Current main831fab3826c14b3c41168d5628a947b840301d77 already includes the generated manifest repair from PR3503 merge2d78fc118156bd3de5fe91635396f13ad27b01d1. This continuation brings that main into existingPR3493, retaining its exact generated manifest, spec, test baseline and all canonical/other intake paths; it authors no second manifest repair.
+The reviewed instruction/archive/prior evidence are unchanged. Root README preserves current main plus original own additions. Current protected path count800, other intake count108. Previous G394 counts are historical.
+New exact-head CI and default-main E17 readback are separate evidence. No native admission, runtime act or parent closure is inferred. Other16 residues retain their owners.
+Canonical CI-failure disposition (copies cite this section): failure_code TEST_SET_MANIFEST_STALE; failed_predicate MANIFEST_IS_GENERATED_FROM_THE_SPEC_AT_THIS_HEAD at old3fbde0ec; required_evidence_or_repair consume current-main manifest and pass new exact-head CI; retry_entrypoint PR3493/test-suite-ratchet.yml; owning_existing_goal REGISTRY-APPLICATION-RESIDUE-001 E17 with existing selector owner unchanged; next_attempt refreshed PR head. No tests/baseline/exclusions weakened.

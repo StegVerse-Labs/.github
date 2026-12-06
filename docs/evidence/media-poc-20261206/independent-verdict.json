@@ -1,0 +1,10 @@
+{
+  "verdict": "MATCH",
+  "entries": 18,
+  "head": "905a606298708cf748586d0da32e52fe0c819f0b288ab33bd3b18e73b7299693",
+  "errors": [],
+  "initial_nine_entries_unchanged": true,
+  "both_hostnames_same_chain": true,
+  "both_original_manifests_match_new_hostname": true,
+  "scope_note": "New source entries10/11 are included in chain replay only; their media content was not viewed or accepted by this goal."
+}
