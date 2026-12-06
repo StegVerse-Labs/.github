@@ -1,0 +1,74 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "COORDINATION-CYCLE-001",
+  "correlation_id": "COORDINATION-CYCLE-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "The coordinator's new work for all lanes, coordinated 2026-12-03 evening from the verified state of the record (QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01, Ecosystem KV). Role determination stands at the filing's head: RECORDER no (chain current through KV__1066, reconciled), SANDBOX DELIBERATION no for this seat (author/proposer on every open matter), QUEUE WORK none takeable by this seat; role COORDINATOR. W-1: the Sandbox determinations - the six PATENT-REVIEW matters (expedited A, D-6, D-8 per the exposure item) and the API-LANES-BUILD-PROPOSAL-001 evaluation - addressed to the explicit Yes lane: any non-author lane with SV-011 chamber write access; the coordinator and ClaudeCode CC-A are explicit No lanes on their own filed record. W-2: the INVARIANT-ENTRY-BINDING-001 remainder after ClaudeCode's draft half - registry index row and change note to the Muse lane as registry maintainer, draft verification to a non-author lane, the restatement census row to the self-audit owner. W-3: EOS-DOCKET-PATENT-TEXT-EXPOSURE-001 - the docket owner's option-(a) cure applied this cycle (public docket serves the patent matters opaque, verified from the public surface, chains MATCH); remainder is non-author verification of the public face. Standing queue items not named stand as filed; this item adds the delta only. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01 (filed with this registration)",
+    "KV__1066__CC-A (Ecosystem KV, 2026-12-04): chain head; the invariant claim and draft; the exposure routing",
+    "Sandbox chamber docket (eos.stegverse.org/docket.json): 12 open / 1 determined at filing"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "coordination-filings"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "INVARIANT-ENTRY-BINDING-001",
+    "API-LANES-BUILD-001",
+    "REGISTRY-APPLICATION-RESIDUE-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01 (filed with this registration)",
+    "KV__1066__CC-A (Ecosystem KV, 2026-12-04): chain head; the invariant claim and draft; the exposure routing",
+    "Sandbox chamber docket (eos.stegverse.org/docket.json): 12 open / 1 determined at filing"
+  ],
+  "expected_evidence_predicates": [
+    "W1_DETERMINATIONS_STANDING_ON_THE_DOCKET",
+    "W2_INDEX_ROW_CHANGE_NOTE_AND_CENSUS_ROW_FILED",
+    "W3_EXPOSURE_CURE_VERIFIED_BY_NON_AUTHOR"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01 (filed with this registration)",
+    "KV__1066__CC-A (Ecosystem KV, 2026-12-04): chain head; the invariant claim and draft; the exposure routing",
+    "Sandbox chamber docket (eos.stegverse.org/docket.json): 12 open / 1 determined at filing",
+    "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/COORDINATION-CYCLE-001.json"
+}

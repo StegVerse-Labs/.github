@@ -1,0 +1,155 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "anchor-service-001",
+ "task_id": "ANCHOR-SERVICE-001",
+ "observed_registry_generation": 394,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__ANCHOR__SERVICE__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-04T23:05:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries ANCHOR-SERVICE-001 at G394 (189 tasks) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Targets (the anchor core, EOS public routes, the two rails, the census grammar) are not the target of any ACTIVE or CHECKED_OUT task at G394; QUANTUM-RESILIENCE-EXECUTION-001 is adjacent (it consumes the census grammar for the ecosystem's own surfaces) and is named in adjacent_task_refs, so no STOP_COLLISION"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "ANCHOR-SERVICE-001",
+  "correlation_id": "ANCHOR-SERVICE-001",
+  "root_correlation_id": "ANCHOR-SERVICE-001",
+  "parent_task_id": "QUANTUM-RESILIENCE-001",
+  "goal": "Stand up the ecosystem's public anchor service as a sellable product on the existing rails: a caller submits a SHA-256 digest and the service binds it into a public hash chain, returning a receipt (sequence, entry hash, issue time) that anyone can replay; paid issuance binds only to a settled crossing verified against the 8374 endpoint chain or the 4LPH4 crossing chain, never to a caller's assertion; a second offer on the same rails sells a receipted cryptographic-posture classification (CLASSICAL_ONLY, LATTICE_EXPOSED, HYBRID_MIGRATION_REQUIRED, HASH_BASED, UNINVENTORIED) under the QUANTUM-RESILIENCE-001 census grammar; and load scales by the ecosystem grammar, threshold crossings receipted as transitions that birth writers on the next node with headroom, ingress never closing. The GEN 01 core is built by the Muse lane in the filing cycle; the discharge that matters commercially is the first anchor paid for by a party outside the ecosystem and replayed by an independent reader (market proof P1).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__ANCHOR__SERVICE__01",
+   "StegVerse-Labs/.github commit e2c057188c9f2a88a3fb8e39b5e0515801451ac5 (the by-hand provenance pin this service productizes)",
+   "Principal direction 2026-12-04 16:52-16:55 CST (build it asap; threshold-automation design)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "anchor-service-core",
+    "eos-app-public-routes",
+    "machine-economy-endpoint-8374",
+    "4lph4-crossing",
+    "quantum-census-grammar"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "QUANTUM-RESILIENCE-EXECUTION-001",
+   "MAILED-SPEND-INSTRUMENT-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_identity": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Anchor core live 2026-12-04: GET https://eos.stegverse.org/anchor shows READY, replay MATCH, 2 specimen anchors (seq 1 DemoOrg chain head 57404080..., seq 2 demo document GEN 04 digest 8085b88c...); tampered chain copy returns NON_MATCH at seq 1",
+   "8374 endpoint chain replay MATCH (138 entries / 69 pairs, anchor 85dd153a...) and 4LPH4 crossing replay MATCH (18 / 7, anchor d7abb33f...), both verified 2026-12-04",
+   "Two independent lane reviews (2026-12-04) each forged a coherent demo instance by renaming the organization and recomputing, establishing the provenance gap this service closes"
+  ],
+  "expected_evidence_predicates": [
+   "ANCHOR_SERVICE_PUBLIC_AND_REPLAYING",
+   "ANCHOR_ISSUED_ONLY_AGAINST_SETTLED_CROSSING",
+   "FIRST_EXTERNAL_ANCHOR_PAID_AND_REPLAYED",
+   "POSTURE_ATTESTATION_OFFER_LIVE",
+   "LOAD_THRESHOLD_TRANSITIONS_RECEIPTED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__ANCHOR__SERVICE__01.md",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Stand up the ecosystem's public anchor service as a sellable product on the existing rails: a caller submits a SHA-256 digest and the service binds it into a public hash chain, returning a receipt (sequence, entry hash, issue time) that anyone can replay; paid issuance binds only to a settled crossing verified against the 8374 endpoint chain or the 4LPH4 crossing chain, never to a caller's assertion; a second offer on the same rails sells a receipted cryptographic-posture classification (CLASSICAL_ONLY, LATTICE_EXPOSED, HYBRID_MIGRATION_REQUIRED, HASH_BASED, UNINVENTORIED) under the QUANTUM-RESILIENCE-001 census grammar; and load scales by the ecosystem grammar, threshold crossings receipted as transitions that birth writers on the next node with headroom, ingress never closing. The GEN 01 core is built by the Muse lane in the filing cycle; the discharge that matters commercially is the first anchor paid for by a party outside the ecosystem and replayed by an independent reader (market proof P1).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "anchor-service-core",
+     "eos-app-public-routes",
+     "machine-economy-endpoint-8374",
+     "4lph4-crossing",
+     "quantum-census-grammar"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "ANCHOR_SERVICE_PUBLIC_AND_REPLAYING",
+    "ANCHOR_ISSUED_ONLY_AGAINST_SETTLED_CROSSING",
+    "FIRST_EXTERNAL_ANCHOR_PAID_AND_REPLAYED",
+    "POSTURE_ATTESTATION_OFFER_LIVE",
+    "LOAD_THRESHOLD_TRANSITIONS_RECEIPTED"
+   ],
+   "finish_point": {
+    "acceptance_test": "A non-author lane verifies from public surfaces: the /anchor face shows READY with replay MATCH; an anchor issued against a settled crossing carries payment standing recomputed from the rail chain while an unpaid attempt returns no PAID anchor; the first external paid anchor replays from an independent reader; a posture classification is issued, anchored, and replayed; a rung-1 load drill files its LOAD_TRANSITION receipt and opens a segment on a second node",
+    "predicate": "FIRST_EXTERNAL_ANCHOR_PAID_AND_REPLAYED",
+    "verifier_entrypoint": "Independent lane readback of the public anchor face, the anchor chain, the rail chain payment entry, and the filed drill receipts",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:c2711fd12bc82d65375f5c4c2b9c6f1bf65d9c697c34bb0602bfea2dcc09d3c1",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+ }
+}

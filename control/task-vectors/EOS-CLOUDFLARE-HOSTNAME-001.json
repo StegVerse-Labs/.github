@@ -1,0 +1,51 @@
+{
+  "identity": "StegVerse-Labs/.github:task:EOS-CLOUDFLARE-HOSTNAME-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110010",
+  "evidence_refs": [
+    "evidence/eos-hostname-20261202/original-instructions.json",
+    "control/canonical-task-registration-requests/EOS__CLOUDFLARE__HOSTNAME__CODEX__01.json",
+    "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504",
+    "https://github.com/StegVerse-Labs/.github/issues/3443",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7370683926",
+    "evidence/eos-hostname-20261202/provider-and-public-readback.json",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504"
+  ],
+  "observed_at": "2026-12-03T07:12:55.941829+00:00",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": true,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "Initial PROPOSED registration; no authentic WorkerCoordinator lease is held or minted.",
+    "archive_ready": "false: canonical completion is not claimed by registration.",
+    "unassigned_work": "One remaining canonical evidence/acceptance reconciliation; the provider addition is discharged and must not be repeated.",
+    "chat_owned_implementation": "0: provider checkout literally released in discharge7367435504; registration is owner-delegated source work, not a native assignment.",
+    "chat_owned_validation": "0: no independent validator checkout observed.",
+    "chat_owned_integration": "0: no native integration checkout held.",
+    "chat_owned_observation": "0: retained observations are time-stamped executor receipts, not an active observation job.",
+    "chat_owned_credentials": "0: no credential work required; original provider receipt credential_endpoints_called=false.",
+    "canonical_owner_installed": "true: existing Registry owner queue3443 contains this principal-directed repair in its additive task block.",
+    "thread_required": "true: canonical acceptance reconciliation remains on the existing owner/pairing records.",
+    "blocker_count": "0: corrected manifest addresses the former schema refusal; no new execution prerequisite is introduced.",
+    "evidence_complete": "false: executor public/provider evidence exists, but independent canonical completion validation is not asserted.",
+    "activated": "true: retained public DNS and eos-app /health and /api.json HTTP200 observations at2026-12-03T04:13:40-41Z.",
+    "propagated": "false: no downstream SDK/wiki propagation performed or applicable to this routing-only task."
+  },
+  "authority_effect": "NONE"
+}

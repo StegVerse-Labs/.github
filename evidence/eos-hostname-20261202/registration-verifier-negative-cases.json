@@ -1,0 +1,15 @@
+{
+  "classification": "LOCAL_INPUT_FALSIFICATION",
+  "network_requests": 0,
+  "provider_mutations": 0,
+  "cases": {
+    "retained_success": "ALLOW",
+    "altered_original": "FAIL_CLOSED: ORIGINAL_INSTRUCTION_BYTES_PRESERVED",
+    "forged_health_503": "FAIL_CLOSED: ORIGINAL_EXECUTOR_RECEIPT_BYTES_PRESERVED",
+    "altered_dns_target": "FAIL_CLOSED: ORIGINAL_EXECUTOR_RECEIPT_BYTES_PRESERVED",
+    "duplicate_registry_row": "FAIL_CLOSED: EXACTLY_ONE_CANONICAL_ROW",
+    "forged_native_claim": "FAIL_CLOSED: ROW_EQUALS_RECORD",
+    "manual_vector": "FAIL_CLOSED: VECTOR_DERIVES_FROM_EXACT_METRICS",
+    "altered_scope": "FAIL_CLOSED: SCOPE_SEAL_MATCH"
+  }
+}

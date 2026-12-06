@@ -2354,6 +2354,17 @@ Five product hostnames now use the existing Cloudflare tunnel and local `mykv-pa
 Binding receipts now show DNS `21c5678f3fabecef380926f2d0ae611e` and tunnel v19, preserving all 37 prior rules/settings. Four fresh public reads returned HTTP 502, so the existing origin owner has [actionable repair feedback](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7351026048); public acceptance remains open. [Literal receipts](evidence/gig-board-domain-binding-20261202/provider-and-public-readback.json) and [40 G354 plan dispositions](evidence/gig-board-domain-binding-20261202/g354-registration-plan-dispositions.json) retain replayable evidence. The paired existing Healer repair regenerates the stale test-set manifest without changing test membership or baseline; its main ratchet result is reported on #3477.
 
 
+## EOS public hostname and registration repair — 2026-12-03
+
+`EOS-CLOUDFLARE-HOSTNAME-001` is derived through the native registration transition at G356/152, COSV `10100000110010`, initial canonical state `PROPOSED`, completion flags false and no native claim/fence. [PR3492](https://github.com/StegVerse-Labs/.github/pull/3492) carries the repaired request, exact-byte original directions, derived record/vector/index/scope seal, native ALLOW receipts and [canonical EOS handoff](docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md). Main readback and the PR merge record establish publication. Native registration tests pass130/130; collision/scope checks and retained-executor-evidence verification pass. The existing Registry-owner queue3443 retains the principal-directed task in its body after the comment cap refused a new comment.
+
+The original EOS-only provider addition remains discharged: retained non-node DNS, EOS /health and /api.json, and existing8374 /health checks all passed200 at2026-12-03T04:13:40-41Z; all38 prior rules/order and other tunnel settings were preserved. [Exact original provider/public receipts](evidence/eos-hostname-20261202/provider-and-public-readback.json) are unchanged. This registration repair performs zero Cloudflare changes and does not claim fresh public or independent validation.
+
+
 ## Doc Escrow public hostname
 
-The principal-authorized escrow-only routing exception, verification contract, and results are tracked in [the escrow hostname handoff](docs/ESCROW_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md) and pairing issue [#3477](https://github.com/StegVerse-Labs/.github/issues/3477). The requested identifier is pending canonical Registry owner reconciliation; this documentation grants no canonical identity, admission, or runtime authority.
+The original escrow-only routing result remains in [the escrow hostname handoff](docs/ESCROW_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md). It records the prior discharge and its remaining metadata-policy condition, without claiming a new runtime result.
+
+## Registration intake residue E17
+
+[REGISTRY-APPLICATION-RESIDUE-001](docs/REGISTRY_APPLICATION_RESIDUE_MIRROR_HANDOFF.md) covers the source cleanup of the discharged CODEX escrow instruction. Its [unchanged instruction bytes](docs/instructions/ESCROW__CLOUDFLARE__HOSTNAME__CODEX__01.json) are retained outside registration intake; the instruction is historical material and must not be executed as a registration request. Canonical state remains PROPOSED, COSV 10900000110000. This change covers E17 only; the other residue items retain their original owners and completion conditions.

@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "sandbox-patent-deliberation-001",
  "task_id": "SANDBOX-PATENT-DELIBERATION-001",
- "observed_registry_generation": 353,
+ "observed_registry_generation": 377,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -111,7 +111,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "The Sandbox (SV-011, the determination chamber) deliberates over new patents arising from the current build and prioritizes any patents deemed necessary for public release of anything. Docket, from the CN-2 containment analysis (2026-11-30, GEN 02 correction filed) and the record since: D-1 KV API key bridge (NOT CONTAINED; vehicle NEW PROVISIONAL; publicly disclosed in full 2026-11-30, StegVerse-org/StegVerse-SDK commit 06433c9b; presumptive rank RELEASE-NECESSARY, first); D-2 TC/TVC warrant door, SKAP ci-release (NOT CONTAINED; vehicle NEW PROVISIONAL; mechanism publicly described in the public kv-workspace-app workflow, implementation undisclosed; presumptive rank RELEASE-NECESSARY, second); D-3 StegNeuro (built 2026-12-01; containment UNDETERMINED; this deliberation precedes its pending suite carriage); D-4 KV Projections GEN 17 (PARTIALLY CONTAINED; HOLD as nonprovisional continuation material, deadline 2027-11-14; publicly demonstrated 2026-11-29); D-5 WorkSpace necessity / EOS birth / split fee GEN 16 (PARTIALLY CONTAINED; owner's call, informed by this deliberation). Discharge: a determination record per docket entry (CONSENSUS / MORE INFO REQUIRED / NOT FEASIBLE / HOLD) filed to the Ecosystem KV coordination folder and paired on StegVerse-Labs/.github #3477; each CONSENSUS-provisional determination mints its drafting-and-filing task into the queue in priority order in the same cycle. Operative text: QUEUE__WORK__SANDBOX__PATENT__DELIBERATION__01 (Ecosystem KV, Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy, 4,136 B, MD5 c0a35bdd7f83ec46d8ffae560552c50b). The gate served (principal, 2026-12-01): nothing ships publicly ahead of the patents that cover it, at minimum patent-pending standing; tester invitations are a public-release act under the same gate. OWNER ACTS: NONE.",
    "targets": {

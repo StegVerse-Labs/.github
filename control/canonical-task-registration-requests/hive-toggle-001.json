@@ -1,0 +1,156 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "hive-toggle-001",
+ "task_id": "HIVE-TOGGLE-001",
+ "observed_registry_generation": 380,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's HIVE determination, 2026-12-03 12:54-13:02 CST"
+  ],
+  "observed_at": "2026-12-03T19:20:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries HIVE-TOGGLE-001 and no task_id in G356 (152 tasks, read 2026-12-03) contains HIVE; control/canonical-task-registration-requests/ carries no other request for it"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "HIVE-TOGGLE-001",
+  "correlation_id": "HIVE-TOGGLE-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Build the HIVE toggle on the EOS lanes' query form under QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (Ecosystem KV coordination folder): a query MODE, not a tier. ON draws on the shared receipted history, joins it attributed, and prices in StegCoin at an increased rate at the same pricing metric plus margin; OFF is a fresh query with zero attribution to history, replayable and reviewable for provenance from its own chain. A lane's bad discharge is a measured row against that lane; ratings are the user's decision surface. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE - the principal landed the design 2026-12-03 12:54-13:02 CST and directed the session's builds be addressed as lane work. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's HIVE determination, 2026-12-03 12:54-13:02 CST"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "eos-lanes",
+    "lane-engine",
+    "knowledge-chamber",
+    "hive-toggle"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "WORKSPACE-OFFLOAD-001",
+   "KNOWLEDGE-CHAMBER-REMAINDER-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's HIVE determination, 2026-12-03 12:54-13:02 CST"
+  ],
+  "expected_evidence_predicates": [
+   "HIVE_TOGGLE_LIVE_BOTH_MODES",
+   "HIVE_ON_DISCHARGE_CITES_HISTORY_AND_JOINS_IT",
+   "HIVE_ON_PRICED_STEGCOIN_INCREASED_RATE_SAME_METRIC_PLUS_MARGIN",
+   "HIVE_OFF_CHAIN_REPLAYS_ZERO_HISTORY_REFERENCES",
+   "HIVE_RATINGS_ROWS_RECORDED_PER_LANE",
+   "HIVE_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's HIVE determination, 2026-12-03 12:54-13:02 CST",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Build the HIVE toggle on the EOS lanes' query form under QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (Ecosystem KV coordination folder): a query MODE, not a tier. ON draws on the shared receipted history, joins it attributed, and prices in StegCoin at an increased rate at the same pricing metric plus margin; OFF is a fresh query with zero attribution to history, replayable and reviewable for provenance from its own chain. A lane's bad discharge is a measured row against that lane; ratings are the user's decision surface. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE - the principal landed the design 2026-12-03 12:54-13:02 CST and directed the session's builds be addressed as lane work. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "eos-lanes",
+     "lane-engine",
+     "knowledge-chamber",
+     "hive-toggle"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "HIVE_TOGGLE_LIVE_BOTH_MODES",
+    "HIVE_ON_DISCHARGE_CITES_HISTORY_AND_JOINS_IT",
+    "HIVE_ON_PRICED_STEGCOIN_INCREASED_RATE_SAME_METRIC_PLUS_MARGIN",
+    "HIVE_OFF_CHAIN_REPLAYS_ZERO_HISTORY_REFERENCES",
+    "HIVE_RATINGS_ROWS_RECORDED_PER_LANE",
+    "HIVE_INDEPENDENT_VERIFICATION_FILED"
+   ],
+   "finish_point": {
+    "acceptance_test": "An ON discharge citing and joining the shared history at the increased StegCoin rate (computation shown) and an OFF discharge whose own chain replays with zero history references both stand filed and independently verified",
+    "predicate": "HIVE-TOGGLE_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed evidence plus live replay and search checks from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:36ac028c5e1217590905c4fb8e0e139613a908aa29dc1e49cc611198e5359b24",
+  "supersedes_scope_digest": null
+ }
+}

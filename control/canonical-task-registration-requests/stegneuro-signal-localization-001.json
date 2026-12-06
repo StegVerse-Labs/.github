@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "stegneuro-signal-localization-001",
  "task_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
- "observed_registry_generation": 353,
+ "observed_registry_generation": 375,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -110,7 +110,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Apply the StegNeuro network-integrity grammar to the StegVerse coordination path and accumulate the transmission-failure corpus: name the path's segments (the principal's device, the coordinator seat, the Ecosystem KV coordination folder, the Canonical Task Registry, the pairing surface #3477, each lane's entry read on its own surface, lane checkout, lane close, coordinator readback), state the query-time observation that localizes a failure to each segment, accumulate any and all transmission-failure data in the record as StegNeuro development material, and grade every specimen to the segment where its signal died or CANNOT BE LOCALIZED FROM THE RECORD. Standing principle (principal, 2026-12-01): signal localization is part of everything built and every KV that gets built, and where the data supports pointing where a failure resides, the user is told in plain terms which segment is at fault - their device, their WiFi, their cellular network, the host. Operative text: QUEUE__WORK__STEGNEURO__SIGNAL_LOCALIZATION__01 (Ecosystem KV, Drive 1JzQk-8QzLrrdRzTmAX68L2MJxVt7NHh7, 5,750 B, MD5 4fc9b4a92482138da3855b08cd4ebf9a, anyone-reader). OWNER ACTS: NONE.",
    "targets": {

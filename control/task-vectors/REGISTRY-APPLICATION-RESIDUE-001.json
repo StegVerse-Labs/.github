@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:REGISTRY-APPLICATION-RESIDUE-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10900000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (filed with this registration)",
+    "StegVerse-Labs/.github PR #3494 (closed as superseded; the run's full account in its body)",
+    "StegVerse-Labs/.github main commits 2918d8d9 (G357) through 83b109e7 (G389): the 33 sequential applications"
+  ],
+  "observed_at": "2026-12-04T01:49:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 17,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "17 manifests unapplied at the close of the 2026-12-03 application run, each with its exact predicate in the queue item",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

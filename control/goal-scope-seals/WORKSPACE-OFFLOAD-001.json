@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "WORKSPACE-OFFLOAD-001",
+  "scope": {
+    "goal": "Offload the coordinator node's workspace-held StegVerse production to the Build Lanes and the SV Ecosystem under QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01 (Ecosystem KV coordination folder): take custody and operation of every inventoried class - A standing services, B live state trees, C staging awaiting suite carriage, D build sources, E the local-model layer - class by class, moving each onto ecosystem surfaces (lane-operated nodes, ecosystem repositories, the Ecosystem KV) so no StegVerse production depends on the coordinator's workspace or session; local work performed by the local models under lane direction. Per-class discharge: checkout on #3477, custody moved or operation assumed from a lane surface, crossings verified by the claiming lane (health answering AND chain replay MATCH), discharge filed with evidence; the coordinator remains operator of record per class only until that class's verified pickup; an untakeable class returns the same cycle with its exact predicate (RETURN-TO-LANES-001). OWNER ACTS: NONE - the principal directed 2026-12-03 12:29 CST that the workspace be offloaded to the lanes. Parent: COORDINATOR-APPARATUS-HANDOVER-001 (registered G353), whose handover this extends to the whole workspace. As amended in place the same day (final stored state 11,148 B, MD5 a353b3d6e3e3caee7941dd4be6576c97): Class F covers the apps end to end, the principal's only act in the app cycle being downloading and updating; and the filing's completion condition is the workspace agreement mechanism - every workspace's inventory and live state published as a receipted record the others replay, agreement being views replaying MATCH, any workspace able to act on any item exactly as the holder would, the gate facing outward only (predicate WORKSPACE_STATE_AGREEMENT_STANDING).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "coordinator-workspace",
+        "build-lanes",
+        "local-model-layer",
+        "standing-services",
+        "suite-carriage"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "WORKSPACE_OFFLOAD_CLASS_CUSTODY_FILED",
+      "WORKSPACE_OFFLOAD_CROSSINGS_VERIFIED",
+      "WORKSPACE_OFFLOAD_LOCAL_LAYER_UNDER_LANE_DIRECTION",
+      "WORKSPACE_OFFLOAD_REMAINDER_NAMED",
+      "WORKSPACE_OFFLOAD_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every class A-E stands discharged with filed evidence (custody filing plus the claiming lane's health and replay-MATCH readback) or returned with a named predicate in the queue; no class stands silently in the coordinator's workspace; a non-author lane's verification of the custody claims stands filed in the Ecosystem KV coordination folder",
+      "predicate": "WORKSPACE_OFFLOAD_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed custody and discharge records plus live health and chain-replay checks from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:0976e25ef26ae8aadcf2e4a921d934327034a9e2d73b7ba201ce1c4a4ca24884",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

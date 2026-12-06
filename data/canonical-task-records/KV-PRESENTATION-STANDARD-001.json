@@ -1,0 +1,77 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "KV-PRESENTATION-STANDARD-001",
+  "correlation_id": "KV-PRESENTATION-STANDARD-001",
+  "root_correlation_id": "KV-PRESENTATION-STANDARD-001",
+  "parent_task_id": null,
+  "goal": "Land a presentation/navigation standard and KV Projection feature set for the KV Workspace app, drafted ONLY from the evidenced findings of the 2026-11-30 human-taste/social-projection research report: 3-5 labelled visible destinations, labels always visible, purpose in one line on the first screen, real content not descriptions; projection ranked private send-to-a-person first, profile/grid second, chronological finite over algorithmic, private reactions with NO public tallies, ephemeral sharing layer over a never-expiring record; infinite scroll and public counts refused. DRAFT for the principal to land or amend; no lane builds UI from the draft before it is landed.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV DRAFT__KV__PRESENTATION_STANDARD_AND_PROJECTION_FEATURE_SET__01.md (Drive 1TnK_6iRr5eQgu_EkWWDUvJXXsqZp6eVR, MD5 045ce994032bdd28a98164bdfdaf9407)",
+    "Research report: ~/workspace/research_notes/kv-app-human-taste-and-social-projection-20261130-0752/report.md (coordinator-local path; findings graded Strong/Moderate/Weak-convention)",
+    "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/kv-workspace-app"
+    ],
+    "components": [
+      "kv-workspace-presentation-layer",
+      "kv-projection-social-face",
+      "developer-tab"
+    ]
+  },
+  "dependencies": [
+    {
+      "dependency_id": "DEP-KV-PRESENTATION-PRINCIPAL-DETERMINATION",
+      "kind": "RUNTIME_PREDICATE",
+      "state": "UNRESOLVED",
+      "ref": "The draft is addressed to the principal to land or amend; no build derives from it before landing"
+    }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "KV-WORKSPACE-APP-TESTFLIGHT-001"
+  ],
+  "existing_evidence_refs": [
+    "Principal direction 2026-11-30 01:52 CST: develop the presentation/navigation layer IAW what is most amenable to human tastes for this type of app; the KV Projection takes the best parts of any other social app",
+    "Principal direction 2026-11-30 01:56 CST: developer tab reflective of the Apple Developer space (design discussion, framed in the draft for landing)"
+  ],
+  "expected_evidence_predicates": [
+    "PRINCIPAL_LANDS_AMENDS_OR_REJECTS_DRAFT",
+    "NO_UI_BUILT_FROM_UNLANDED_DRAFT"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+    "docs/KV_PRESENTATION_STANDARD_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+    "Ecosystem KV Drive 1TnK_6iRr5eQgu_EkWWDUvJXXsqZp6eVR"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/KV-PRESENTATION-STANDARD-001.json"
+}

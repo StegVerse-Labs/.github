@@ -1,0 +1,79 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "KV-WORKSPACE-APP-ANDROID-001",
+  "correlation_id": "KV-WORKSPACE-APP-ANDROID-001",
+  "root_correlation_id": "KV-WORKSPACE-APP-ANDROID-001",
+  "parent_task_id": null,
+  "goal": "Build the native Android form of the KV Workspace app (a real mobile app, not the browser/PWA form) against the live kv-workspace-app service contract, to a signed AAB and installable APK produced by CI on StegVerse-Labs/kv-workspace-app, with the release signing key generated into the SKAP vault and used under the TC/TVC warrant pattern — never loose, never in the repo, never in GitHub secrets. Store submission is out of scope (no Play account stands in the record; any account or fee act is the owner's).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__KV_WORKSPACE_APP__ANDROID_BUILD__01.md (Drive 1MG_JKj5Yi-Y4ieqcu4NpNuTzwdXWE66S, MD5 44875de7d0972988716591045d3ac000)",
+    "Live service contract: kv-workspace-app service (port 8826), health verified 2026-11-30 09:28 CST, public https://mykv.stegverse.org/app",
+    "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/kv-workspace-app"
+    ],
+    "components": [
+      "kv-workspace-android-app",
+      "android-ci",
+      "skap-vault-ci-release"
+    ]
+  },
+  "dependencies": [
+    {
+      "dependency_id": "DEP-ANDROID-VAULT-BINDING",
+      "kind": "RUNTIME_PREDICATE",
+      "state": "UNRESOLVED",
+      "ref": "Extending the SKAP vault warrant bindings to the Android workflow is coordinator-node work, requested by queue item if the build reaches the signing step first; all other work proceeds"
+    }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "KV-WORKSPACE-APP-TESTFLIGHT-001",
+    "KV-PRESENTATION-STANDARD-001",
+    "PRERELEASE-PROVISIONAL-PACKAGES-001"
+  ],
+  "existing_evidence_refs": [
+    "Principal direction 2026-11-30 09:29-09:32 CST: the mobile app build (not the browser app) progresses with the build lanes doing the work"
+  ],
+  "expected_evidence_predicates": [
+    "ANDROID_CI_RUN_SUCCESS_ON_MAIN",
+    "SIGNED_AAB_AND_APK_PRODUCED",
+    "BUILD_RECORD_FILED_WITH_ARTIFACT_HASHES"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+    "docs/KV_WORKSPACE_APP_ANDROID_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+    "Ecosystem KV Drive 1MG_JKj5Yi-Y4ieqcu4NpNuTzwdXWE66S"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/KV-WORKSPACE-APP-ANDROID-001.json"
+}

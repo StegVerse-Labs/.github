@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "KV-WORKSPACE-APP-ANDROID-001",
+  "scope": {
+    "goal": "Build the native Android form of the KV Workspace app (a real mobile app, not the browser/PWA form) against the live kv-workspace-app service contract, to a signed AAB and installable APK produced by CI on StegVerse-Labs/kv-workspace-app, with the release signing key generated into the SKAP vault and used under the TC/TVC warrant pattern — never loose, never in the repo, never in GitHub secrets. Store submission is out of scope (no Play account stands in the record; any account or fee act is the owner's).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/kv-workspace-app"
+      ],
+      "components": [
+        "kv-workspace-android-app",
+        "android-ci",
+        "skap-vault-ci-release"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "ANDROID_CI_RUN_SUCCESS_ON_MAIN",
+      "SIGNED_AAB_AND_APK_PRODUCED",
+      "BUILD_RECORD_FILED_WITH_ARTIFACT_HASHES"
+    ],
+    "finish_point": {
+      "acceptance_test": "Green Android CI run + signed AAB/APK from that run + build record with artifact hashes filed to the Ecosystem KV",
+      "predicate": "KV_WORKSPACE_APP_ANDROID_001_DISCHARGED",
+      "verifier_entrypoint": "Claiming lane's run readback + artifact hashes recomputed from the filed build record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:bb08395b8af9699659bda507d94f3c345f2f2352abfa5566f1d1d3b6dedea3b5",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

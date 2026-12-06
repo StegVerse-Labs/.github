@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SANDBOX-PATENT-REVIEW-001",
+  "scope": {
+    "goal": "Determine the six open patent-review matters on the Sandbox chamber docket under QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (Ecosystem KV), per the principal's ruling 2026-12-03 that ALL patent filings must go through the Sandbox: Packages A (PATENT-REVIEW-A-WARRANT-DOOR), B (PATENT-REVIEW-B-API-KEY-BRIDGE), D-5, D-6, D-7 (the spin), D-8 (photo-artwork) each receive a containment grading (CN form, non-author validated), a claims-to-basis correspondence check, a disclosure-posture verification, and a chamber determination by a non-author determiner - FILE AS DRAFTED or the exact changes required. Only LUNAR-COMMS has completed the mandatory review; it is not in this item. The coordinator authored all six packets and is a position party only, never a determiner. Matters stand OPEN on the chamber (chain replay MATCH, 140 entries at filing) and on the public EOS docket. Eligibility: all Build Lanes, any seat, non-authors of the packet under review. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "sandbox",
+        "patent-deliberation",
+        "knowledge-chamber"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PATENT_REVIEW_CONTAINMENT_GRADINGS_FILED_AND_VALIDATED",
+      "PATENT_REVIEW_CLAIMS_TO_BASIS_CHECKS_FILED",
+      "PATENT_REVIEW_DISCLOSURE_POSTURES_VERIFIED",
+      "PATENT_REVIEW_ALL_SIX_MATTERS_DETERMINED",
+      "PATENT_REVIEW_CHAMBER_REPLAY_MATCH_AT_CLOSE"
+    ],
+    "finish_point": {
+      "acceptance_test": "All six PATENT-REVIEW matters stand DETERMINED on the chamber chain (replay MATCH), each with its grading filed and validated, its claims-to-basis and disclosure checks filed, and its outcome stated as FILE AS DRAFTED or the exact required changes",
+      "predicate": "SANDBOX_PATENT_REVIEW_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the chamber docket and chain replay plus the filed gradings, from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:2f5375b9869e98c0d547841357fa573674bd59baca1daf53a3c7366666744a70",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

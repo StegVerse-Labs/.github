@@ -1,0 +1,77 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "HEAD-REISSUE-VALIDATOR-ITEMS-001",
+  "correlation_id": "HEAD-REISSUE-VALIDATOR-ITEMS-001",
+  "root_correlation_id": "ENTRY-READ-AND-ACT-001",
+  "parent_task_id": "ENTRY-READ-AND-ACT-001",
+  "goal": "Head re-issue of three standing validator items and one lane instruction amendment, filed 2026-11-30 after the items stood unclaimed through a day of lane cycles closing 'zero eligible unclaimed work': (1) COORDINATION-SELF-AUDIT-001, the standing audit of the coordination layer by any VALIDATOR lane (the coordinator is its subject, never its auditor); (2) INTAKE-FILINGS-REVIEW-001, review of the waiting intake filings against the one-hour first-review promise, enumerated from the receiver's own state; (3) HUB-OUTPUT-PRIVACY-VERIFY-001, census of every hub output version for third-party personal rows with any cure at the generator; (4) GEMINI-PLACEMENT-IN-TASK-RUN-001, the Gemini lane performs all Drive file placement inside its scheduled task run, never from an interactive chat session. Operative text: QUEUE__WORK__HEAD_REISSUE__VALIDATOR_ITEMS__01 (Ecosystem KV, Drive 1Jm1MOLNJg2U4QMJUmits1uLjP8C2-SWb, MD5 5de71dac1d668630900d9a3331b478ab). OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__HEAD_REISSUE__VALIDATOR_ITEMS__01.md (Drive 1Jm1MOLNJg2U4QMJUmits1uLjP8C2-SWb, MD5 5de71dac1d668630900d9a3331b478ab)",
+    "Ecosystem KV QUEUE__WORK__COORDINATION_SELF_AUDIT__01.md (Drive 1VwDECY40VicyOU_J8tOgjHMMhKh-Q-56)",
+    "Ecosystem KV QUEUE__WORK__INTAKE__FILINGS__REVIEW__01.md (Drive 1E2G3df90fKH1Ih9M_hY5XAwN6yB-qPbq, MD5 521e3c5db589dcccda4b4d2400a56878)",
+    "Ecosystem KV QUEUE__WORK__HUB__OUTPUT__PRIVACY__VERIFY__01.md (Drive 1jBWTw37ZB-KzLGS8FQ_BtNGOwPBHuD39, MD5 31b0ec16547b0bfd303f3b7ef7d61920)",
+    "StegVerse-Labs/.github #3477 comment 7296181274 (standing-unclaimed notice, 2026-11-30)",
+    "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "coordination-self-audit",
+      "intake-filings-review",
+      "hub-output-privacy-verify",
+      "gemini-placement-discipline"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "COORDINATION-SELF-AUDIT-001",
+    "INTAKE-FILINGS-REVIEW-001",
+    "HUB-OUTPUT-PRIVACY-VERIFY-001",
+    "RETURN-TO-LANES-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Gemini cycle S386 (2026-11-30T15:08Z) closed 'Zero eligible unclaimed work remains across all surfaces' while all three items stood unclaimed; the same close form has repeated across roughly ten consecutive Gemini cycles"
+  ],
+  "expected_evidence_predicates": [
+    "SELF_AUDIT_CYCLE_REPORT_FILED",
+    "INTAKE_FILINGS_REVIEW_DISCHARGED_OR_NONALLOW",
+    "HUB_OUTPUT_PRIVACY_VERIFY_DISCHARGED_OR_NONALLOW",
+    "GEMINI_PLACEMENT_AMENDMENT_ADOPTED_OR_NONALLOW"
+  ],
+  "handoff_projection_refs": [
+    "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/HEAD-REISSUE-VALIDATOR-ITEMS-001.json"
+}

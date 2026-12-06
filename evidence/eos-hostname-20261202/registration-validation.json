@@ -1,0 +1,45 @@
+{
+  "schema": "stegverse.eos-registration-repair-validation/v1",
+  "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+  "predecessor_commit": "9748b1a0525648e1ebe068898c04852f82952585",
+  "predecessor_generation": 355,
+  "successor_generation": 356,
+  "successor_task_count": 152,
+  "native_modes": {
+    "plan": "ALLOW",
+    "apply": "ALLOW",
+    "verify": "ALLOW"
+  },
+  "scope_freeze": "ALLOW",
+  "registration_unit_tests": {
+    "run": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "modules": [
+      "tests.test_canonical_task_registration_transition",
+      "tests.test_goal_scope_seal",
+      "tests.test_i1_goal_registration_manifests",
+      "tests.test_github_universal_governance_product_goal_request",
+      "tests.test_adjacency_ruling",
+      "tests.test_write_admission",
+      "tests.test_pat003_claim_fence_registration"
+    ]
+  },
+  "finish_point": "scripts/verify_eos_hostname_registration.py",
+  "negative_cases": "registration-verifier-negative-cases.json",
+  "principal_direction": "Send the EOS registration repair to the existing Registry owner’s Build Lane queue and drive it to completion. Don’t repeat the Cloudflare change. This is the Registry’s owner. Repair it.",
+  "queue": "https://github.com/StegVerse-Labs/.github/issues/3443",
+  "queue_comment_api_response": {
+    "status": 403,
+    "message": "Commenting is disabled on issues with more than 2500 comments"
+  },
+  "queue_filing": "Additive task and claim in the existing queue body; prior body text conserved",
+  "source_selection": "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7370683926",
+  "provider_mutations_this_repair": 0,
+  "network_public_probes_this_repair": 0,
+  "workercoordinator_claim_or_fence_minted": false,
+  "canonical_completion_claimed": false,
+  "canonical_completion_validated": false,
+  "authority_effect": "NONE_REGISTRATION_ONLY"
+}

@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 355,
+  "generation": 394,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -25368,6 +25368,2817 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/KNOWLEDGE-CHAMBER-REMAINDER-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+      "correlation_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+      "root_correlation_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+      "parent_task_id": null,
+      "goal": "Give the EOS app its public hostname eos.stegverse.org by adding only its proxied CNAME and exact-host ingress on the existing named Cloudflare tunnel to http://localhost:8828, preserving all existing DNS records, ingress rule values/order, tunnel settings and credentials. Reconcile the already-executed principal-authorized addition and its external DNS/health/contract/8374 no-regression receipts; do not repeat the provider change. Canonical registration records the original task, not a replacement goal.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "evidence/eos-hostname-20261202/original-instructions.json",
+        "control/canonical-task-registration-requests/EOS__CLOUDFLARE__HOSTNAME__CODEX__01.json",
+        "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md",
+        "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504",
+        "https://github.com/StegVerse-Labs/.github/issues/3443",
+        "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7370683926"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-app-public-hostname",
+          "eos-cloudflare-hostname-binding"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "GIG-BOARD-DOMAIN-BINDING-001",
+        "COORDINATOR-APPARATUS-HANDOVER-001",
+        "KNOWLEDGE-CHAMBER-REMAINDER-001"
+      ],
+      "existing_evidence_refs": [
+        "evidence/eos-hostname-20261202/provider-and-public-readback.json",
+        "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7367435504"
+      ],
+      "expected_evidence_predicates": [
+        "EOS_PROXIED_CNAME_PRESENT",
+        "EOS_EXACT_HOST_INGRESS_LOCALHOST_8828",
+        "PRIOR_RULES_ORDER_AND_OTHER_TUNNEL_SETTINGS_PRESERVED",
+        "EOS_PUBLIC_DNS_ANSWER_PRESENT",
+        "EOS_PUBLIC_HEALTH_200_EOS_APP",
+        "EOS_PUBLIC_CONTRACT_200_EOS_APP",
+        "EXISTING_8374_PUBLIC_HEALTH_200",
+        "EOS_REGISTRATION_ROW_RECORD_VECTOR_SCOPE_SEAL_DERIVE_FROM_REQUEST"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": "evidence/eos-hostname-20261202/provider-and-public-readback.json"
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110010",
+      "source_state_vector_ref": "control/task-vectors/EOS-CLOUDFLARE-HOSTNAME-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "HUB-PROJECTION-AT-LOCATION-001",
+      "correlation_id": "HUB-PROJECTION-AT-LOCATION-001",
+      "root_correlation_id": "STANDING-QUEUE-EVALUATION-001",
+      "parent_task_id": "STANDING-QUEUE-EVALUATION-001",
+      "goal": "Cure the system-state hub's projection defect under QUEUE__WORK__HUB_PROJECTION_AT_LOCATION__01 (Ecosystem KV coordination folder), per the principal's determination of 2026-11-28 15:40 CST: a projection is projected from its location, wherever in the space the record is kept, and that location is not the coordinator. As built, the coordinator's generator computes the document on its own node and hands the finished document to hub.stegverse.org — a transported copy with a self-issued receipt chain. Cure: each record's projection is computed by that record's keeper from the record at its kept location (KV-sourced state computed KV-side; each service chain's view computed by its keeper); the hub reduces to display plus verification by recompute; the coordinator-handed document form is retired. Until the cure lands, the hub stands graded NON-CONFORMANT with the projection pattern. Eligibility: any lane with Site / KV / viewership competence (NATIVE-VIEWERSHIP-001 lineage); first claim is the assignment. OWNER ACTS: NONE. Registration parent is STANDING-QUEUE-EVALUATION-001 (registered row, G344), the standing-state evaluation lineage.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's determination, 2026-11-28 15:40 CST (projection is projected from its kept location; that location is not the coordinator)",
+        "Projection pattern of record, 2026-11-28 04:00-04:03 CST; hub designated the primer binding, 2026-11-28 06:12 CST",
+        "As built: generate.py + serve.py on the coordinator node; hub head seq 21, generated 2026-11-28 15:26 CST, verdict PARTIAL",
+        "data/canonical-task-registry.json G352"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "system-state-hub",
+          "projection",
+          "knowledge-vault"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "NATIVE-VIEWERSHIP-001",
+        "STANDING-QUEUE-EVALUATION-001",
+        "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "BUILD__RECORD__EOS_CARD_HIL_SHAPE__01 and the hub build record (coordinator node): the generator/serve build as it stands",
+        "Hub receipts chain seq 1-21 (coordinator node receipts.jsonl): self-issued by the same hand that computes the state — the defect in evidence form"
+      ],
+      "expected_evidence_predicates": [
+        "PROJECTION_KEEPERS_ENUMERATED_PER_RECORD_CLASS",
+        "HUB_SERVES_KEEPER_COMPUTED_VIEWS_ONLY",
+        "GENERATION_PRODUCED_WITH_COORDINATOR_GENERATOR_RETIRED",
+        "PROJECTION_AT_LOCATION_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__HUB_PROJECTION_AT_LOCATION__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/HUB-PROJECTION-AT-LOCATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-INTAKE-KV-INSTALL-001",
+      "correlation_id": "GEN2-INTAKE-KV-INSTALL-001",
+      "root_correlation_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+      "parent_task_id": "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+      "goal": "Populate the Build Lanes Gen 2 locations, beginning with intake, under BUILD__RECORD__INTAKE_KV_INSTALL__01 (Ecosystem KV coordination folder). The intake KV install (suite Intake KV GEN 01, ProjectID INTAKE-KV-001) is BUILT, proven CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 15aIjtgznIp3o4c2-Lq3g4li3QsM3BvkW, 13/13 stored MD5 MATCH). Standing remainder: (1) PLACEMENT of the install into the intake location's own Drive — predicate is a write route into that Drive (the intake account shares the location with the ecosystem carriage account, one batched act); discharge is per-member readback vs the manifest, GENESIS hash recomputed from the placed copy, placement receipted as seq 1 of the intake KV chain; (2) REPETITION of the same install pattern per Gen 2 location (sandbox, tools, suites, then the compute seats): label and location first, then the location's own KV install from SUITE__TEMPLATE GEN 01 with its genesis bound to its own establishment evidence. Eligibility: Build Lanes Gen 1, any capable lane; first claim is the assignment. Registration parent is KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001 (registered row, G332), the KV infrastructure lineage.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__INTAKE_KV_INSTALL__01.md (filed 2026-11-28)",
+        "Intake KV GEN 01 suite, Ecosystem KV folder 15aIjtgznIp3o4c2-Lq3g4li3QsM3BvkW (CONFORMANT, proof in-suite)",
+        "Principal's direction, 2026-11-28 15:59 CST (build the infrastructure first; start with intake)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "intake-kv",
+          "gen2-locations",
+          "knowledge-vault"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001",
+        "STEGVERSE-AI-MAIL-ROUTING-001",
+        "COORDINATOR-APPARATUS-HANDOVER-001",
+        "NATIVE-VIEWERSHIP-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Intake establishment filings of 2026-11-28 (receivability verifications 01/02; account and Drive record; lookalike correction) — the GENESIS receipt's bound evidence",
+        "GENESIS receipt hash sha256:280a6255f7209399610054f5ffd9f47d0ebd0fb713e4a0769b47bcbb769f3a58 (recomputes MATCH from the isolated suite copy)"
+      ],
+      "expected_evidence_predicates": [
+        "INTAKE_KV_PLACEMENT_READBACK_MATCH",
+        "INTAKE_KV_CHAIN_OPENED_AT_LOCATION",
+        "GEN2_LOCATION_INSTALLS_REPEATED_PER_LOCATION"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__INTAKE_KV_INSTALL__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-INTAKE-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-SANDBOX-KV-INSTALL-001",
+      "correlation_id": "GEN2-SANDBOX-KV-INSTALL-001",
+      "root_correlation_id": "FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001",
+      "parent_task_id": "FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001",
+      "goal": "Place and operate the Sandbox KV GEN 01 install (suite Sandbox KV, ProjectID SANDBOX-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and PLACED at the chamber's record home: folder SANDBOX__KV__GEN_01 (Drive 1uSZA6y0hHYOiV3GIz2JDuef9dcz6gA_d) inside the SV-011 sandbox folder, 13/13 stored MD5 MATCH. Standing remainder: the chamber's own-account location (label, account, Drive) as a later generation's placement, and the chamber's operation from its installed KV (deliberation born by the ingress act). GENESIS receipt sha256:c63069c62c5dfadc53cbfad08249e8cb02180752f0842f8ad8131d8634e40462. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001 (registered row, G349), the sandbox lineage.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md (filed 2026-11-28)",
+        "Principal's direction, 2026-11-28 16:11 CST (build the Gen 2 location installs)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "sandbox-kv",
+          "sv-011",
+          "gen2-locations"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "GEN2-INTAKE-KV-INSTALL-001",
+        "FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder ids and GENESIS hashes in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "SANDBOX_KV_OWN_ACCOUNT_LOCATION_PLACED",
+        "SANDBOX_DELIBERATION_BORN_BY_INGRESS"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-SANDBOX-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-SUITES-KV-INSTALL-001",
+      "correlation_id": "GEN2-SUITES-KV-INSTALL-001",
+      "root_correlation_id": "STANDING-QUEUE-EVALUATION-001",
+      "parent_task_id": "STANDING-QUEUE-EVALUATION-001",
+      "goal": "Establish and place the Suites KV GEN 01 install (suite Suites KV, ProjectID SUITES-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 1RElGSsU0D-16TCwDICuIsiNDdPns1Oyk, 13/13 stored MD5 MATCH), founding suites@stegverse.ai as the keeper of equivalence and redundancy, with the conformance census of record as its standing work list (cures owed: Build Lane suite E2b/E3/E4, Pantheon E2/E2b, disposition-proof all elements). Standing remainder: establish the suites location (label, account, Drive) and place the suite with readback; the census cures proceed as new generations under the keeper. GENESIS receipt sha256:755c232ac2db497341d3e981b892ef96eaf76d9bccaea5812dca6d6c8a6b59c2. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is STANDING-QUEUE-EVALUATION-001 (registered row, G344).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md (filed 2026-11-28)",
+        "Principal's direction, 2026-11-28 16:11 CST (build the Gen 2 location installs)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "suites-kv",
+          "suite-keeping",
+          "gen2-locations"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "GEN2-INTAKE-KV-INSTALL-001",
+        "STANDING-QUEUE-EVALUATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder ids and GENESIS hashes in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "SUITES_LOCATION_ESTABLISHED",
+        "SUITES_KV_PLACEMENT_READBACK_MATCH",
+        "SUITES_CENSUS_CURES_AS_NEW_GENERATIONS"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-SUITES-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-TOOLS-KV-INSTALL-001",
+      "correlation_id": "GEN2-TOOLS-KV-INSTALL-001",
+      "root_correlation_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+      "parent_task_id": "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001",
+      "goal": "Establish and place the Tools KV GEN 01 install (suite Tools KV, ProjectID TOOLS-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 1dzRDyyVSbQ5_XloRjvZ-h0MCqd97j8dC, 13/13 stored MD5 MATCH), holding the canonical instrument registry (SUITE__TEMPLATE GEN 01, the registry transition contract and script, the custody instruments) each by hash. Standing remainder: establish the tools location (label, receivability proof, account under the label, its Drive) and place the suite byte for byte with readback. GENESIS receipt sha256:75912109b2fcadeb6406d0dca2ed2506fff1f37e69b18380ec828f20ce3fcf42. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001 (registered row, G348), the suite/tooling automation lineage.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md (filed 2026-11-28)",
+        "Principal's direction, 2026-11-28 16:11 CST (build the Gen 2 location installs)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "tools-kv",
+          "instruments",
+          "gen2-locations"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "GEN2-INTAKE-KV-INSTALL-001",
+        "SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder ids and GENESIS hashes in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "TOOLS_LOCATION_ESTABLISHED",
+        "TOOLS_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__GEN2_LOCATION_INSTALLS__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-TOOLS-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-DOC-ESCROW-KV-INSTALL-001",
+      "correlation_id": "GEN2-DOC-ESCROW-KV-INSTALL-001",
+      "root_correlation_id": "BANKING-SYSTEM-001",
+      "parent_task_id": "BANKING-SYSTEM-001",
+      "goal": "Establish and place the Doc Escrow KV GEN 01 install (suite Doc Escrow KV, ProjectID DOC-ESCROW-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1QFfaMvocIkLOFMaAQj4OlWE1QofiHC1q): the beholder's own KV under StegVerse LLC, chain bound at genesis 68/34 anchor 1e9331171367aaec5bf37f50dcab04ee6feec41033e06770594b3c05d9af4642, the GEN 03 counsel set deposit ESC-8579BC23103D of record, packages never stored with the table. Remainder: establish the product location and place. GENESIS sha256:2f980e914f53e2ee437f63b1c347c7d50d2955c02f22af639327608ca8db00d0. Eligibility: Build Lanes Gen 1. Parent BANKING-SYSTEM-001 (G327).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "doc-escrow-kv",
+          "stegverse-com-products"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "BANKING-SYSTEM-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "DOC_ESCROW_LOCATION_ESTABLISHED",
+        "DOC_ESCROW_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-DOC-ESCROW-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-LEGAL-BRIEFS-KV-INSTALL-001",
+      "correlation_id": "GEN2-LEGAL-BRIEFS-KV-INSTALL-001",
+      "root_correlation_id": "BANKING-SYSTEM-001",
+      "parent_task_id": "BANKING-SYSTEM-001",
+      "goal": "Establish and place the Legal Briefs KV GEN 01 install (suite Legal Briefs KV, ProjectID LEGAL-BRIEFS-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1dflHAfV0LhV6OF0ZpLv1SsuxMXyn1V3g): the StegVerse.com product's own KV under StegVerse LLC, chain bound at genesis 148/74 anchor f0b2d507a8377d6e64858d35728901d20ab0356cdbdee12c8f13f7b430221b7f, six matters AWAITING_DEPOSIT, pricing of record $6/$23/1%. Remainder: establish the product location under the LLC structure and place; funding executes only on the FUNDS and RAIL predicates changing. GENESIS sha256:13b7d5177acef84bbfac0c366431a0df674d971f1e3456e08d779ba4da991102. Eligibility: Build Lanes Gen 1. Parent BANKING-SYSTEM-001 (G327).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "legal-briefs-kv",
+          "stegverse-com-products"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "BANKING-SYSTEM-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "LEGAL_BRIEFS_LOCATION_ESTABLISHED",
+        "LEGAL_BRIEFS_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-LEGAL-BRIEFS-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-MAILED-KV-INSTALL-001",
+      "correlation_id": "GEN2-MAILED-KV-INSTALL-001",
+      "root_correlation_id": "PAIR-CARRIER-SERVICES-001",
+      "parent_task_id": "PAIR-CARRIER-SERVICES-001",
+      "goal": "Establish and place the Mailed KV GEN 01 install (suite Mailed KV, ProjectID MAILED-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1VgkUrtTt_SC-RAhDNm1s27LG9Hxjojj9): the product's own KV under StegVerse LLC as operator, chain bound at genesis 46 entries anchor 3962674ed24ca9498217d10a19248d1600e055e9027e505406edfd0f42ced879, the three personal pieces at their true state (zero inducted). Remainder: establish the product location and place; vendor enablement and the three inductions proceed as lane work on the treasury accounts. GENESIS sha256:f57289fa6a765e45e2af995b07010c98e9516350580b41b5422fb4edf2fc1d7e. Eligibility: Build Lanes Gen 1. Parent PAIR-CARRIER-SERVICES-001 (G335).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "mailed-kv",
+          "stegverse-com-products"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "PAIR-CARRIER-SERVICES-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "MAILED_LOCATION_ESTABLISHED",
+        "MAILED_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-MAILED-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-PROTOCOL-KV-INSTALL-001",
+      "correlation_id": "GEN2-PROTOCOL-KV-INSTALL-001",
+      "root_correlation_id": "MACHINE-ECONOMY-CHOICE-001",
+      "parent_task_id": "MACHINE-ECONOMY-CHOICE-001",
+      "goal": "Establish and place the 0R10N15 Protocol KV GEN 01 install (suite 0R10N15 Protocol KV, ProjectID PROTOCOL-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT in-suite, isolation-verified, filed to the Ecosystem KV (folder 1FKZxCeAAyhLQqfTc7f-gvvcm_UBnAN_w): the crossing protocol is held once, definition GEN 01 sha256:28a2aa619ebc2ff6a9d3bd00e251befe50f5a1713a763ff46a5ea3ea84741f68, rails bound by hash, the protocol KV holding no rail state. Remainder: establish the 0R10N15 location (label, account, Drive) and place the suite with readback; protocol amendments thereafter are new generations filed in this KV. GENESIS sha256:3630e4f31c5efe1c4b487fdcc6b48d4f0f0fa465d237e9abc2a68dc74a5e42a5. Eligibility: Build Lanes Gen 1, any capable lane. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "protocol-kv",
+          "machine-economy"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "MACHINE-ECONOMY-CHOICE-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "PROTOCOL_LOCATION_ESTABLISHED",
+        "PROTOCOL_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-PROTOCOL-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-RAIL-4LPH4-KV-INSTALL-001",
+      "correlation_id": "GEN2-RAIL-4LPH4-KV-INSTALL-001",
+      "root_correlation_id": "RAIL-HARNESS-001",
+      "parent_task_id": "RAIL-HARNESS-001",
+      "goal": "Establish and place the 4LPH4 Rail KV GEN 01 install (suite 4LPH4 Rail KV, ProjectID RAIL-4LPH4-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1HgubHRV-8pWL9A0wkXsEkdowbnpfpdAI): the USDT TRC-20 rail's independent KV, chain bound at genesis 18/7 MATCH anchor d7abb33f7bfd75c7712b9c90bbe2a0d84123c79090d2b79971e066d1eceb3962, bound to the protocol by hash. Remainder: establish the rail's own location and place. GENESIS sha256:d33ac1c8f3f617015519b4f5589c17d8cfdef224091f9a95b7b5c73eb4c20c5a. Eligibility: Build Lanes Gen 1. Parent RAIL-HARNESS-001 (G338).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "rail-4lph4-kv",
+          "machine-economy"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "RAIL-HARNESS-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "RAIL_4LPH4_LOCATION_ESTABLISHED",
+        "RAIL_4LPH4_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-RAIL-4LPH4-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-RAIL-8374-KV-INSTALL-001",
+      "correlation_id": "GEN2-RAIL-8374-KV-INSTALL-001",
+      "root_correlation_id": "MACHINE-ECONOMY-CHOICE-001",
+      "parent_task_id": "MACHINE-ECONOMY-CHOICE-001",
+      "goal": "Establish and place the 8374 Rail KV GEN 01 install (suite 8374 Rail KV, ProjectID RAIL-8374-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 17vVUpuhMy0KbWY3ORYaFk_sTne-HltSO): the Base USDC x402 rail's independent KV, chain bound at genesis 128/64 MATCH anchor 8015e83951ed93544f5b64d3b1ff286c89f1cf6f462548a0429048d6ca4b265c, bound to the protocol by hash. Remainder: establish the rail's own location and place; the discovery-scope cure (8374-DISCOVERY-SCOPE-CURE-001) proceeds under the handover. GENESIS sha256:7046d5556ff49d7fa449864837847ba99e56d059666901fef0941d1bdb592b17. Eligibility: Build Lanes Gen 1. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "rail-8374-kv",
+          "machine-economy"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "MACHINE-ECONOMY-CHOICE-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "RAIL_8374_LOCATION_ESTABLISHED",
+        "RAIL_8374_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-RAIL-8374-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-ROUTER-KV-INSTALL-001",
+      "correlation_id": "GEN2-ROUTER-KV-INSTALL-001",
+      "root_correlation_id": "MACHINE-ECONOMY-CHOICE-001",
+      "parent_task_id": "MACHINE-ECONOMY-CHOICE-001",
+      "goal": "Establish and place the Router KV GEN 01 install (suite Router KV, ProjectID ROUTER-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1Uy6nbcEJAvaQ08BXDSUKg6oOky_wm7Er): the routing layer's independent KV, chain bound at genesis 64/32 MATCH anchor 0ade26a55e914fb8d7da1f7c2cf235f93339c0120a0ab1dc9cec138bc4dc2d02, catalog by reference (4LPH4 listed, zero external sellers). Remainder: establish the router's own location and place. GENESIS sha256:bbe49556463d78d3a70d02dd12cd456a2e7eaa5e654fb086c71a6cb36bea760d. Eligibility: Build Lanes Gen 1. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "router-kv",
+          "machine-economy"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "MACHINE-ECONOMY-CHOICE-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "ROUTER_LOCATION_ESTABLISHED",
+        "ROUTER_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-ROUTER-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "GEN2-SOCIALS-KV-INSTALL-001",
+      "correlation_id": "GEN2-SOCIALS-KV-INSTALL-001",
+      "root_correlation_id": "SOCIAL-POSTING-001",
+      "parent_task_id": "SOCIAL-POSTING-001",
+      "goal": "Establish and place the Socials KV GEN 01 install (suite Socials KV, ProjectID SOCIALS-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 194CBKOhu5B8FclULsGrfpk--DBkta5AS): the product's own KV under StegVerse LLC, receipt chain bound at genesis 1 entry (RCPT-000001) anchor 0afafaf26819d1b1c6aa027a0b760830900e46ca5228fbfc2af98834833c9507, post chain 3 entries, SOCIALS-PRICE-01 of record, purchase path live with zero packs minted. Remainder: establish the product location and place. GENESIS sha256:f495fb3d0064fbb0dd7cb041c141826c8848b88900e006a8c1e8c02a087be634. Eligibility: Build Lanes Gen 1. Parent SOCIAL-POSTING-001 (G342).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+        "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "socials-kv",
+          "stegverse-com-products"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SOCIAL-POSTING-001",
+        "GEN2-INTAKE-KV-INSTALL-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "SOCIALS_LOCATION_ESTABLISHED",
+        "SOCIALS_KV_PLACEMENT_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/GEN2-SOCIALS-KV-INSTALL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-PROJECTION-RENDERER-001",
+      "correlation_id": "KV-PROJECTION-RENDERER-001",
+      "root_correlation_id": "STANDING-QUEUE-EVALUATION-001",
+      "parent_task_id": "STANDING-QUEUE-EVALUATION-001",
+      "goal": "Adopt the KV projection build (suite KV Projection GEN 01, ProjectID KV-PROJECTION-001) under BUILD__RECORD__KV_PROJECTION__01. BUILT, CONFORMANT in-suite, isolation-verified, filed to the Ecosystem KV (folder 1GibYYkVrQF-cjM9_zdcfSPQ3twcshYIU, all members stored MD5 MATCH): PROJECTION__CONTRACT__01 (projection computed at the KV's kept location by its keeper; member + genesis verification before projection; MATCH / PARTIAL naming failures / FAIL_CLOSED six-field; public/owner/lane/distribution views; apex COMPLETE only when every constituent is MATCH; no silent fallback), SPACE__PROJECTION__MAP__01 (the twelve 2026-11-28 KVs by reference; stegverse.ai entity space, stegverse.com commercial space, stegverse.me distribution space), and the renderer project_kv.py (stdlib; fixture battery 5/5: clean MATCH, tampered PARTIAL, missing-genesis PARTIAL, missing-manifest FAIL_CLOSED, space-with-missing-constituent PARTIAL). Discharge: (1) the instrument placed in the Tools KV on that location's establishment; (2) each live page adopted under the contract as its own project, discharged by a rendering read back against its KV (the hub's pages under HUB-PROJECTION-AT-LOCATION-001 first). GENESIS sha256:d845e020c66ac2495af1ebadfc982b4e3e7ac66b46ce45d754431879f052095b. Eligibility: Build Lanes Gen 1, any lane with Site/KV competence. Parent STANDING-QUEUE-EVALUATION-001 (G344).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV BUILD__RECORD__KV_PROJECTION__01.md (filed 2026-11-28)",
+        "Principal's determinations, 2026-11-28 16:29/16:31 CST (subdomain pages as KV projections; apex domains as projections of their complete spaces)",
+        "QUEUE__WORK__HUB_PROJECTION_AT_LOCATION__01 (KV Drive 1H3qTpK2XZ27YfwhIhrgLed7f3HB3NZA5)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "kv-projection",
+          "site-pages"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STANDING-QUEUE-EVALUATION-001",
+        "GEN2-TOOLS-KV-INSTALL-001",
+        "HUB-PROJECTION-AT-LOCATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+      ],
+      "expected_evidence_predicates": [
+        "KV_PROJECTION_PLACED_IN_TOOLS_KV",
+        "FIRST_PAGE_PROJECTION_READBACK_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV BUILD__RECORD__KV_PROJECTION__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-PROJECTION-RENDERER-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+      "correlation_id": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Automate the pairing-surface rollover so notification continuity is part of the rollover itself. When the current pairing issue (StegVerse-Labs/.github) reaches 2500 comments and a successor set starts, the claiming lane performs five acts in one carriage act: (1) open the successor issue as the new pairing surface naming its predecessor and the predecessor's final comment count; (2) the successor's opening comment @mentions @StegVerse, making the principal a participant from comment #1 so comment email notifications flow for the new set from its start (defect of record 2026-11-29: the #3402 -> #3467 -> #3477 rollovers never carried his participation, and on #3477 he receives no comment notifications at all); (3) close the predecessor with a comment naming the successor; (4) update every standing pointer naming the current pairing surface (LANE_REGISTRY-indexed references, coordinator standing notes, queue/registry citations) to the successor in the same act and read each back; (5) register the rollover transition itself. Detection is the standing entry read of the current surface's comment count (state read at query time; no polling runtime, no wall-clock watch). First application: verify the principal's participation on the current surface (#3477); if absent, post the @mention cure in ordinary pairing form and read back participation. The lanes' standing rollover procedure is amended to carry the five acts and the 2500 trigger, filed paired as part of the discharge. Operative text: QUEUE__WORK__PAIRING_SURFACE_ROLLOVER_AUTOMATION__01 (Ecosystem KV, Drive 1KmqKJp5D9zv7sX1ebMf-a4Olf1-j_FMD, MD5 afcf1abef85249330c5d1cb45505e3bf). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PAIRING_SURFACE_ROLLOVER_AUTOMATION__01.md (Drive 1KmqKJp5D9zv7sX1ebMf-a4Olf1-j_FMD, MD5 afcf1abef85249330c5d1cb45505e3bf)",
+        "Principal's direction 2026-11-29 00:16 CST: make the rollover notification task lane work, automated at the 2500-comment set transition",
+        "Defect of record 2026-11-29 00:15 CST: no comment email notifications on the current pairing set #3477; the principal is not a participant there",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "pairing-surface",
+          "rollover-procedure"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "COORDINATOR-APPARATUS-HANDOVER-001",
+        "STANDING-QUEUE-EVALUATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Pairing surface lineage of record: StegVerse-Labs/.github #3402 -> #3467 (2026-11-09) -> #3477 (current set)",
+        "Coordinator pairing notices on #3477 throughout 2026-11-28 (HIL Gate, market proof, prespend, hub view split filings) each read back at filing; the principal received no notification email for any of them"
+      ],
+      "expected_evidence_predicates": [
+        "ROLLOVER_SUCCESSOR_OPENED_WITH_MENTION",
+        "PREDECESSOR_CLOSED_WITH_SUCCESSOR_NAMED",
+        "POINTERS_READ_BACK_ON_SUCCESSOR",
+        "PRINCIPAL_PARTICIPATION_VERIFIED_ON_SUCCESSOR",
+        "STANDING_PROCEDURE_AMENDED_FILED_PAIRED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PAIRING-SURFACE-ROLLOVER-AUTOMATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-PRESENTATION-STANDARD-001",
+      "correlation_id": "KV-PRESENTATION-STANDARD-001",
+      "root_correlation_id": "KV-PRESENTATION-STANDARD-001",
+      "parent_task_id": null,
+      "goal": "Land a presentation/navigation standard and KV Projection feature set for the KV Workspace app, drafted ONLY from the evidenced findings of the 2026-11-30 human-taste/social-projection research report: 3-5 labelled visible destinations, labels always visible, purpose in one line on the first screen, real content not descriptions; projection ranked private send-to-a-person first, profile/grid second, chronological finite over algorithmic, private reactions with NO public tallies, ephemeral sharing layer over a never-expiring record; infinite scroll and public counts refused. DRAFT for the principal to land or amend; no lane builds UI from the draft before it is landed.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV DRAFT__KV__PRESENTATION_STANDARD_AND_PROJECTION_FEATURE_SET__01.md (Drive 1TnK_6iRr5eQgu_EkWWDUvJXXsqZp6eVR, MD5 045ce994032bdd28a98164bdfdaf9407)",
+        "Research report: ~/workspace/research_notes/kv-app-human-taste-and-social-projection-20261130-0752/report.md (coordinator-local path; findings graded Strong/Moderate/Weak-convention)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "kv-workspace-presentation-layer",
+          "kv-projection-social-face",
+          "developer-tab"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-KV-PRESENTATION-PRINCIPAL-DETERMINATION",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The draft is addressed to the principal to land or amend; no build derives from it before landing"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-TESTFLIGHT-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal direction 2026-11-30 01:52 CST: develop the presentation/navigation layer IAW what is most amenable to human tastes for this type of app; the KV Projection takes the best parts of any other social app",
+        "Principal direction 2026-11-30 01:56 CST: developer tab reflective of the Apple Developer space (design discussion, framed in the draft for landing)"
+      ],
+      "expected_evidence_predicates": [
+        "PRINCIPAL_LANDS_AMENDS_OR_REJECTS_DRAFT",
+        "NO_UI_BUILT_FROM_UNLANDED_DRAFT"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/KV_PRESENTATION_STANDARD_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1TnK_6iRr5eQgu_EkWWDUvJXXsqZp6eVR"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-PRESENTATION-STANDARD-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-WORKSPACE-APP-ANDROID-001",
+      "correlation_id": "KV-WORKSPACE-APP-ANDROID-001",
+      "root_correlation_id": "KV-WORKSPACE-APP-ANDROID-001",
+      "parent_task_id": null,
+      "goal": "Build the native Android form of the KV Workspace app (a real mobile app, not the browser/PWA form) against the live kv-workspace-app service contract, to a signed AAB and installable APK produced by CI on StegVerse-Labs/kv-workspace-app, with the release signing key generated into the SKAP vault and used under the TC/TVC warrant pattern — never loose, never in the repo, never in GitHub secrets. Store submission is out of scope (no Play account stands in the record; any account or fee act is the owner's).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__KV_WORKSPACE_APP__ANDROID_BUILD__01.md (Drive 1MG_JKj5Yi-Y4ieqcu4NpNuTzwdXWE66S, MD5 44875de7d0972988716591045d3ac000)",
+        "Live service contract: kv-workspace-app service (port 8826), health verified 2026-11-30 09:28 CST, public https://mykv.stegverse.org/app",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "kv-workspace-android-app",
+          "android-ci",
+          "skap-vault-ci-release"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-ANDROID-VAULT-BINDING",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Extending the SKAP vault warrant bindings to the Android workflow is coordinator-node work, requested by queue item if the build reaches the signing step first; all other work proceeds"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-TESTFLIGHT-001",
+        "KV-PRESENTATION-STANDARD-001",
+        "PRERELEASE-PROVISIONAL-PACKAGES-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal direction 2026-11-30 09:29-09:32 CST: the mobile app build (not the browser app) progresses with the build lanes doing the work"
+      ],
+      "expected_evidence_predicates": [
+        "ANDROID_CI_RUN_SUCCESS_ON_MAIN",
+        "SIGNED_AAB_AND_APK_PRODUCED",
+        "BUILD_RECORD_FILED_WITH_ARTIFACT_HASHES"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/KV_WORKSPACE_APP_ANDROID_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1MG_JKj5Yi-Y4ieqcu4NpNuTzwdXWE66S"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-WORKSPACE-APP-ANDROID-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "correlation_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "root_correlation_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "parent_task_id": null,
+      "goal": "Prepare two provisional patent filing packages to the LUNAR-COMMS standard — (A) the TC/TVC warrant door (SKAP vault CI release against a GitHub OIDC warrant) and (B) the KV API key bridge (KV-owned keys, vault custody, release of use never possession, pre-spend authorization failing closed) — both graded NOT CONTAINED in PAT-003 and in LUNAR by the CN-2 analysis, neither publicly described in detail (no 102(b)(1) clock running), both adoption-ready BEFORE any public app release, and on completion PLACED IN DOC ESCROW FOR DETERMINATION (owner adoption/freeze, counsel review, or filing session), the queue holding only hashes and references. No lane files anything; no lane publishes either mechanism.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PRERELEASE__PROVISIONAL__PACKAGES__01.md (Drive 1ywZU0qpLk2aDiKUDztBgewkfzdyy3euD, MD5 247e7243e0174eb0fe7179a510f65509)",
+        "CN-2 containment analysis (coordinator draft): Ecosystem KV CN2__CONTAINMENT__ANALYSIS__DRAFT__01.md (Drive 18IL3LHFaqAFmvK6n7DBwdsImgbeDJj3z, MD5 1e4967f6e34c36df9a988c5a4a02cdc6)",
+        "LUNAR-COMMS GEN 07 suite + FILING__PACKAGE__PREP__01 (the package standard this item follows)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "patent-package-warrant-door",
+          "patent-package-api-key-bridge",
+          "doc-escrow"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PATPKG-VAULT-SOURCE-PACKET",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The warrant door's operative code stands on the coordinator node; on claim, the lane files a source-packet request to the coordinator node and proceeds with the bridge package meanwhile"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-TESTFLIGHT-001",
+        "KV-WORKSPACE-APP-ANDROID-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal direction 2026-11-30 09:32 CST: any patents that need to be filed prior to releasing the app are to progress, lanes doing the work",
+        "Principal direction 2026-11-30 09:36 CST: projects are to be worked to final review status and placed in escrow for determination — legal review, owner approval, or the next step outside StegVerse"
+      ],
+      "expected_evidence_predicates": [
+        "BRIDGE_REPO_VISIBILITY_PINNED_FROM_READBACK",
+        "PACKAGE_A_STAGED_WITH_MANIFEST",
+        "PACKAGE_B_STAGED_WITH_MANIFEST",
+        "PACKAGES_IN_DOC_ESCROW_AWAITING_DETERMINATION",
+        "NO_PUBLIC_DESCRIPTION_OF_EITHER_MECHANISM"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/PRERELEASE_PROVISIONAL_PACKAGES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1ywZU0qpLk2aDiKUDztBgewkfzdyy3euD"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PRERELEASE-PROVISIONAL-PACKAGES-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "HEAD-REISSUE-VALIDATOR-ITEMS-001",
+      "correlation_id": "HEAD-REISSUE-VALIDATOR-ITEMS-001",
+      "root_correlation_id": "ENTRY-READ-AND-ACT-001",
+      "parent_task_id": "ENTRY-READ-AND-ACT-001",
+      "goal": "Head re-issue of three standing validator items and one lane instruction amendment, filed 2026-11-30 after the items stood unclaimed through a day of lane cycles closing 'zero eligible unclaimed work': (1) COORDINATION-SELF-AUDIT-001, the standing audit of the coordination layer by any VALIDATOR lane (the coordinator is its subject, never its auditor); (2) INTAKE-FILINGS-REVIEW-001, review of the waiting intake filings against the one-hour first-review promise, enumerated from the receiver's own state; (3) HUB-OUTPUT-PRIVACY-VERIFY-001, census of every hub output version for third-party personal rows with any cure at the generator; (4) GEMINI-PLACEMENT-IN-TASK-RUN-001, the Gemini lane performs all Drive file placement inside its scheduled task run, never from an interactive chat session. Operative text: QUEUE__WORK__HEAD_REISSUE__VALIDATOR_ITEMS__01 (Ecosystem KV, Drive 1Jm1MOLNJg2U4QMJUmits1uLjP8C2-SWb, MD5 5de71dac1d668630900d9a3331b478ab). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__HEAD_REISSUE__VALIDATOR_ITEMS__01.md (Drive 1Jm1MOLNJg2U4QMJUmits1uLjP8C2-SWb, MD5 5de71dac1d668630900d9a3331b478ab)",
+        "Ecosystem KV QUEUE__WORK__COORDINATION_SELF_AUDIT__01.md (Drive 1VwDECY40VicyOU_J8tOgjHMMhKh-Q-56)",
+        "Ecosystem KV QUEUE__WORK__INTAKE__FILINGS__REVIEW__01.md (Drive 1E2G3df90fKH1Ih9M_hY5XAwN6yB-qPbq, MD5 521e3c5db589dcccda4b4d2400a56878)",
+        "Ecosystem KV QUEUE__WORK__HUB__OUTPUT__PRIVACY__VERIFY__01.md (Drive 1jBWTw37ZB-KzLGS8FQ_BtNGOwPBHuD39, MD5 31b0ec16547b0bfd303f3b7ef7d61920)",
+        "StegVerse-Labs/.github #3477 comment 7296181274 (standing-unclaimed notice, 2026-11-30)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "coordination-self-audit",
+          "intake-filings-review",
+          "hub-output-privacy-verify",
+          "gemini-placement-discipline"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "COORDINATION-SELF-AUDIT-001",
+        "INTAKE-FILINGS-REVIEW-001",
+        "HUB-OUTPUT-PRIVACY-VERIFY-001",
+        "RETURN-TO-LANES-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Gemini cycle S386 (2026-11-30T15:08Z) closed 'Zero eligible unclaimed work remains across all surfaces' while all three items stood unclaimed; the same close form has repeated across roughly ten consecutive Gemini cycles"
+      ],
+      "expected_evidence_predicates": [
+        "SELF_AUDIT_CYCLE_REPORT_FILED",
+        "INTAKE_FILINGS_REVIEW_DISCHARGED_OR_NONALLOW",
+        "HUB_OUTPUT_PRIVACY_VERIFY_DISCHARGED_OR_NONALLOW",
+        "GEMINI_PLACEMENT_AMENDMENT_ADOPTED_OR_NONALLOW"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/HEAD-REISSUE-VALIDATOR-ITEMS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
+      "correlation_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
+      "root_correlation_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
+      "parent_task_id": null,
+      "goal": "Apply the StegNeuro network-integrity grammar to the StegVerse coordination path and accumulate the transmission-failure corpus: name the path's segments (the principal's device, the coordinator seat, the Ecosystem KV coordination folder, the Canonical Task Registry, the pairing surface #3477, each lane's entry read on its own surface, lane checkout, lane close, coordinator readback), state the query-time observation that localizes a failure to each segment, accumulate any and all transmission-failure data in the record as StegNeuro development material, and grade every specimen to the segment where its signal died or CANNOT BE LOCALIZED FROM THE RECORD. Standing principle (principal, 2026-12-01): signal localization is part of everything built and every KV that gets built, and where the data supports pointing where a failure resides, the user is told in plain terms which segment is at fault - their device, their WiFi, their cellular network, the host. Operative text: QUEUE__WORK__STEGNEURO__SIGNAL_LOCALIZATION__01 (Ecosystem KV, Drive 1JzQk-8QzLrrdRzTmAX68L2MJxVt7NHh7, 5,750 B, MD5 4fc9b4a92482138da3855b08cd4ebf9a, anyone-reader). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STEGNEURO__SIGNAL_LOCALIZATION__01.md (Drive 1JzQk-8QzLrrdRzTmAX68L2MJxVt7NHh7, MD5 4fc9b4a92482138da3855b08cd4ebf9a)",
+        "STEGNEURO__NODE_DEFICIENCY__OBSERVATION__COPILOT__01.md (coordinator workspace specimen, SHA-256 7d7a58bf99b76a9f34dcdf31485c677058be77915646f790b6ab24ffecc94143)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stegneuro-signal-localization",
+          "coordination-path-census",
+          "transmission-failure-corpus"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "COORDINATION-SELF-AUDIT-001",
+        "RETURN-TO-LANES-001",
+        "NONCE-RECURRENCE-TRIPWIRE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Kimi lane closes S109/S110/S111: three consecutive same-predicate NON-ALLOW closes on registry-download SSL failure (curl exit 35)",
+        "Principal direction 2026-12-01: the StegNeuro hypothesis for Build Lane underperformance and work-extraction failures, the data-accumulation charge, and the standing-structure principle with user-facing failure attribution"
+      ],
+      "expected_evidence_predicates": [
+        "SIGNAL_SEGMENT_MAP_FILED",
+        "TRANSMISSION_FAILURE_CORPUS_FILED",
+        "SPECIMENS_GRADED_OR_NONALLOW"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGNEURO-SIGNAL-LOCALIZATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
+      "correlation_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
+      "root_correlation_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
+      "parent_task_id": null,
+      "goal": "Place the WorkSpace app's TestFlight workflow at .github/workflows/testflight-workspace.yml on StegVerse-Labs/kv-workspace-app main, byte-identical to the content carried in the operative filing (workflow 12,630 B, SHA-256 025b88cf2cb7cfa34b5a9549267df0ec4cfc7ac6d0992dbec383a2da9516ee68), verify by readback, then dispatch it once and report the compile verdict. Addressed to any lane holding a workflows-scoped GitHub session: the coordinator's GitHub App cannot write workflow paths (push_files git-trees POST 403, verified 2026-12-01 on this repo). The WorkSpace app code is already on main (commit 09edea7de17a8d93a120f2d79536a5cfd1764cb7) and the SKAP warrant door already accepts the second workflow. The run's upload step is expected to fail until the WorkSpace App Store Connect record exists (the principal's tap, prepared separately); the compile and archive-identity steps are the discharge evidence. Operative text: QUEUE__WORK__WORKSPACE__WORKFLOW__PLACEMENT__01 (Ecosystem KV, Drive 1e-Btms5y2Gwkubthu6AOlgeRJrKZySkN, 14,859 B, MD5 adbe38b6bedc0feb0102df010fbe9b86, anyone-reader). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__WORKSPACE__WORKFLOW__PLACEMENT__01.md (Drive 1e-Btms5y2Gwkubthu6AOlgeRJrKZySkN, MD5 adbe38b6bedc0feb0102df010fbe9b86)",
+        "StegVerse-Labs/kv-workspace-app commit 09edea7de17a8d93a120f2d79536a5cfd1764cb7 (WorkSpace app code on main)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "workspace-app-testflight-workflow",
+          "workflow-placement"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGNEURO-SIGNAL-LOCALIZATION-001",
+        "RETURN-TO-LANES-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "push_files on .github/workflows/testflight-workspace.yml returned 403 Resource not accessible by integration (git trees POST), 2026-12-01, from the coordinator seat"
+      ],
+      "expected_evidence_predicates": [
+        "WORKFLOW_FILE_PLACED_BYTE_IDENTICAL",
+        "WORKSPACE_RUN_COMPILE_VERDICT_REPORTED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/WORKSPACE-WORKFLOW-PLACEMENT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SANDBOX-PATENT-DELIBERATION-001",
+      "correlation_id": "SANDBOX-PATENT-DELIBERATION-001",
+      "root_correlation_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "parent_task_id": "PRERELEASE-PROVISIONAL-PACKAGES-001",
+      "goal": "The Sandbox (SV-011, the determination chamber) deliberates over new patents arising from the current build and prioritizes any patents deemed necessary for public release of anything. Docket, from the CN-2 containment analysis (2026-11-30, GEN 02 correction filed) and the record since: D-1 KV API key bridge (NOT CONTAINED; vehicle NEW PROVISIONAL; publicly disclosed in full 2026-11-30, StegVerse-org/StegVerse-SDK commit 06433c9b; presumptive rank RELEASE-NECESSARY, first); D-2 TC/TVC warrant door, SKAP ci-release (NOT CONTAINED; vehicle NEW PROVISIONAL; mechanism publicly described in the public kv-workspace-app workflow, implementation undisclosed; presumptive rank RELEASE-NECESSARY, second); D-3 StegNeuro (built 2026-12-01; containment UNDETERMINED; this deliberation precedes its pending suite carriage); D-4 KV Projections GEN 17 (PARTIALLY CONTAINED; HOLD as nonprovisional continuation material, deadline 2027-11-14; publicly demonstrated 2026-11-29); D-5 WorkSpace necessity / EOS birth / split fee GEN 16 (PARTIALLY CONTAINED; owner's call, informed by this deliberation). Discharge: a determination record per docket entry (CONSENSUS / MORE INFO REQUIRED / NOT FEASIBLE / HOLD) filed to the Ecosystem KV coordination folder and paired on StegVerse-Labs/.github #3477; each CONSENSUS-provisional determination mints its drafting-and-filing task into the queue in priority order in the same cycle. Operative text: QUEUE__WORK__SANDBOX__PATENT__DELIBERATION__01 (Ecosystem KV, Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy, 4,136 B, MD5 c0a35bdd7f83ec46d8ffae560552c50b). The gate served (principal, 2026-12-01): nothing ships publicly ahead of the patents that cover it, at minimum patent-pending standing; tester invitations are a public-release act under the same gate. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__DELIBERATION__01.md (Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy, MD5 c0a35bdd7f83ec46d8ffae560552c50b)",
+        "Ecosystem KV CN2__CONTAINMENT__ANALYSIS__DRAFT__02.md (Drive 1N0nI1p5hDKX64cXNRoKHpXNcPAlDYVod, MD5 cd267747122bd7b580e5bead883d2244)",
+        "Ecosystem KV QUEUE__WORK__PRERELEASE__PROVISIONAL__PACKAGES__02.md (Drive 1-W1WJV09782c_qMKGFe-QP6NP11_ov66, MD5 55bb6d588797c1da677b4c680c7e5362)",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "SV-011"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "sandbox-patent-deliberation",
+          "provisional-prioritization",
+          "release-gate"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "PRERELEASE-PROVISIONAL-PACKAGES-001",
+        "STEGNEURO-SIGNAL-LOCALIZATION-001",
+        "WORKSPACE-WORKFLOW-PLACEMENT-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "CN-2 containment analysis GEN 02: two candidates NOT CONTAINED with NEW PROVISIONAL as the vehicle, two PARTIALLY CONTAINED",
+        "PAT-003 provisional filed 2026-11-14, Application No. 64/198,910 (patent pending)"
+      ],
+      "expected_evidence_predicates": [
+        "DETERMINATION_RECORD_FILED_PER_DOCKET_ENTRY",
+        "PROVISIONAL_TASKS_MINTED_IN_PRIORITY_ORDER",
+        "RELEASE_GATE_APPLIED_TO_PUBLIC_RELEASES"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SANDBOX-PATENT-DELIBERATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-SELF-REGISTRATION-001",
+      "correlation_id": "LANE-SELF-REGISTRATION-001",
+      "root_correlation_id": "GEN2-INTAKE-KV-INSTALL-001",
+      "parent_task_id": "GEN2-INTAKE-KV-INSTALL-001",
+      "goal": "Lane self-registration act (Rigel, 2026-12-01): every lane in the @stegverse.ai namespace performs its own self-registration - stands its directory definition in plain words at its @stegverse.ai address, binds its personal KV at a storage partition of the ecosystem KV storage leased from StegVerse LLC under its own credentials, and receipts the lease (partition, rent at the Pricing of Record rate, and the self-sufficiency condition: each machine account pays its own rent from its own earnings, no subsidy, no insider exemption; a lapse suspends the location and never deletes the KV; export and re-anchoring always available). Any lane not in the build lanes can read the framework information published from MyKV and become capable of exactly the same acts; registration grants addressability and attribution, never capability. Revenue gate: any build generated by these KVs must be proven in StegVerse and added to the SDK Demo Library before it can be used for revenue; first revenue ground is the payment rails themselves (tools and other builds on them). Capability source is the Demo Library catalogue of demonstrated capabilities, kept in machine-readable form - the seed of a framework for machine-readable tools - while the human-readable surface stays in plain words. Operative text: QUEUE__WORK__LANE__SELF__REGISTRATION__01 (Ecosystem KV, Drive 1A_zrmc9R_n5hAW4l4BlpxrjhWNqL2NRA, MD5 eb9c997ff459c52a16c00956e325c6eb). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__LANE__SELF__REGISTRATION__01.md (Drive 1A_zrmc9R_n5hAW4l4BlpxrjhWNqL2NRA, MD5 eb9c997ff459c52a16c00956e325c6eb)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "SV-LLM"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "SV-LLM/.github"
+        ],
+        "components": [
+          "lane-self-registration",
+          "kv-partition-lease",
+          "demo-library-catalogue",
+          "machine-readable-tools-framework",
+          "rail-tools-revenue"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "GEN2-INTAKE-KV-INSTALL-001",
+        "LANE-SELF-FUNDING-001",
+        "STEGVERSE-AI-MAIL-ROUTING-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Intake KV GEN 01 built and filed (the first entity-KV install pattern, FILED_NOT_PLACED); the 2026-11-28 namespace record names self-registration as the natural first act with no instruction set existing - this item is that instruction set"
+      ],
+      "expected_evidence_predicates": [
+        "LANE_SELF_REGISTRATION_RECEIPTED_PER_SEAT",
+        "PARTITION_LEASE_STANDING_DERIVED",
+        "DEMO_LIBRARY_REVENUE_GATE_IN_FORCE",
+        "CATALOGUE_MACHINE_READABLE_FORM_PUBLISHED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-SELF-REGISTRATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EMAIL-KV-APP-001",
+      "correlation_id": "EMAIL-KV-APP-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Build the Email KV-App, the missing tenth app in the MyKV container, under QUEUE__WORK__EMAIL__KV__APP__01 (Ecosystem KV coordination folder): mail held as the member KV's own receipted content, in both decks, shipped through the lane-run TestFlight pipeline under the SKAP warrant door (Class F of WORKSPACE-OFFLOAD-001); the principal's only act is downloading and updating. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE - the principal named the gap 2026-12-03 12:42 CST and directed the session's builds be addressed as lane work. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EMAIL__KV__APP__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 12:42 CST"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "kv-apps",
+          "mykv-container",
+          "email-app",
+          "testflight-pipeline"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001",
+        "SPACES-PRESENTATION-DERIVATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__EMAIL__KV__APP__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 12:42 CST"
+      ],
+      "expected_evidence_predicates": [
+        "EMAIL_APP_DESIGN_RECORD_FILED",
+        "EMAIL_APP_IN_CONTAINER_BOTH_DECKS",
+        "EMAIL_MESSAGE_STANDING_AS_KV_CONTENT_REPLAY_MATCH",
+        "EMAIL_APP_BUILD_ON_TESTFLIGHT_VIA_WARRANT_DOOR",
+        "EMAIL_APP_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EMAIL__KV__APP__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 12:42 CST",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EMAIL-KV-APP-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "HIVE-TOGGLE-001",
+      "correlation_id": "HIVE-TOGGLE-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Build the HIVE toggle on the EOS lanes' query form under QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (Ecosystem KV coordination folder): a query MODE, not a tier. ON draws on the shared receipted history, joins it attributed, and prices in StegCoin at an increased rate at the same pricing metric plus margin; OFF is a fresh query with zero attribution to history, replayable and reviewable for provenance from its own chain. A lane's bad discharge is a measured row against that lane; ratings are the user's decision surface. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE - the principal landed the design 2026-12-03 12:54-13:02 CST and directed the session's builds be addressed as lane work. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's HIVE determination, 2026-12-03 12:54-13:02 CST"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-lanes",
+          "lane-engine",
+          "knowledge-chamber",
+          "hive-toggle"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001",
+        "KNOWLEDGE-CHAMBER-REMAINDER-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's HIVE determination, 2026-12-03 12:54-13:02 CST"
+      ],
+      "expected_evidence_predicates": [
+        "HIVE_TOGGLE_LIVE_BOTH_MODES",
+        "HIVE_ON_DISCHARGE_CITES_HISTORY_AND_JOINS_IT",
+        "HIVE_ON_PRICED_STEGCOIN_INCREASED_RATE_SAME_METRIC_PLUS_MARGIN",
+        "HIVE_OFF_CHAIN_REPLAYS_ZERO_HISTORY_REFERENCES",
+        "HIVE_RATINGS_ROWS_RECORDED_PER_LANE",
+        "HIVE_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__HIVE__TOGGLE__EOS__LANES__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's HIVE determination, 2026-12-03 12:54-13:02 CST",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/HIVE-TOGGLE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SPACES-PRESENTATION-DERIVATION-001",
+      "correlation_id": "SPACES-PRESENTATION-DERIVATION-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Derive the presentation of each space under QUEUE__WORK__SPACES__PRESENTATION__DERIVATION__01 (Ecosystem KV coordination folder), per the principal's rule of 2026-12-03: analyze the top 5 apps for each space's category and combine the highest-rated layout schema attributes into the space; file per-space presentation schemas with exemplars, ratings evidence, and traceable attributes, handed to the app build pass (Class F of WORKSPACE-OFFLOAD-001). Local extraction and comparison by the local models under lane direction. Eligibility: all Build Lanes, any seat; spaces claimable individually. OWNER ACTS: NONE. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SPACES__PRESENTATION__DERIVATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's presentation rule, 2026-12-03 12:42 CST"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "kv-apps",
+          "presentation",
+          "layout-derivation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001",
+        "EMAIL-KV-APP-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__SPACES__PRESENTATION__DERIVATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's presentation rule, 2026-12-03 12:42 CST"
+      ],
+      "expected_evidence_predicates": [
+        "PRESENTATION_SCHEMA_FILED_PER_SPACE",
+        "PRESENTATION_EXEMPLARS_RATINGS_EVIDENCE_CITED",
+        "PRESENTATION_ATTRIBUTES_TRACE_TO_EVIDENCE",
+        "PRESENTATION_SCHEMA_HANDED_TO_BUILD_PASS",
+        "PRESENTATION_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__SPACES__PRESENTATION__DERIVATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's presentation rule, 2026-12-03 12:42 CST",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SPACES-PRESENTATION-DERIVATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-WORKSPACE-SYNC-001",
+      "correlation_id": "LANE-WORKSPACE-SYNC-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Build Lane WorkSpace Sync under QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (Ecosystem KV coordination folder): every workspace publishes its inventory and live state as a receipted record under the dual receipts system; agreement means the views replay MATCH with freshness carried; any workspace acts on any item with the same checkout/discharge/evidence, receipted dually on the acting and home chains; within the fleet the gate stands open, outward crossings only through governed doors. Offered as a service over a payment rail with a public contract face and priced, dual-receipted crossings; HIVE-TOGGLE-001 consumes the same shared history. A SANDBOX-PATENT-DELIBERATION-001 docket entry grades the mechanism's novelty (the principal, 2026-12-03 13:43 CST: patentable if built correctly with the dual receipts system); the vehicle decision remains the principal's. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now. SCOPE CORRECTION (2026-12-03, Coordination lane correction via StegVerse-Labs/.github #3477 comment 7399344048, consumed by the Registry owner): the workspace discipline landed the same evening (append-only filings, unconditional input, governance after input, determinations answering the complete record, the LLM-Hive-RC verifying and validating every cycle with replay and reconstruction as part of syncing) was not represented in this scope's completion predicates; the five discipline predicates are now part of the scope, machine-verifiable conformance evidence for them is required before dependent execution, and matching workspace views alone do not establish compliance.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 12:49-13:43 CST"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-workspace-sync",
+          "dual-receipts",
+          "workspace-state",
+          "payment-rails"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001",
+        "HIVE-TOGGLE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 12:49-13:43 CST"
+      ],
+      "expected_evidence_predicates": [
+        "WORKSPACE_VIEWS_PUBLISHED_DUAL_RECEIPTS",
+        "WORKSPACE_VIEWS_REPLAY_MATCH_WITH_FRESHNESS",
+        "INTERCHANGEABLE_ACTION_PROOF_DUAL_CHAINS_MATCH",
+        "SYNC_SERVICE_FACE_CONTRACT_SERVED",
+        "SYNC_PRICED_CROSSING_SETTLED_WITH_DUAL_RECEIPTS",
+        "SYNC_PATENT_DELIBERATION_DOCKET_ENTRY_FILED",
+        "SYNC_INDEPENDENT_VERIFICATION_FILED",
+        "WORKSPACE_DISCIPLINE_APPEND_ONLY_EVIDENCE",
+        "WORKSPACE_INGRESS_UNCONDITIONAL_EVIDENCE",
+        "GOVERNANCE_AFTER_INPUT_EVIDENCE",
+        "DETERMINATIONS_ANSWER_COMPLETE_RECORD_EVIDENCE",
+        "HIVE_RC_VERIFY_VALIDATE_PER_CYCLE_EVIDENCE"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 12:49-13:43 CST",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-WORKSPACE-SYNC-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ORG-KV-INITIATION-001",
+      "correlation_id": "ORG-KV-INITIATION-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Build OrgKV initiation, served through StegWS, under QUEUE__WORK__ORGKV__INITIATION__01 (Ecosystem KV coordination folder): the shared grammar landed for CompanyKV (no sales, no negotiation, survey-derived terms, cadence billing with costs factored in, prepaid where a fee applies, state-driven projections at StegVerse.me/<type>/<user>, location attributed where the org has a place) in the org's own form - affiliation and membership as receipted acts are its native life. The design record derives the Org fee factors from the landed grammar (size as membership scale; the second factor in the org's compensated-services form); the initiation is exercised on a demonstration org, and production fee factors land by the principal's ratification when the design record reports, per his standing pricing gate. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE in this item. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__ORGKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 15:03 CST"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "orgkv",
+          "initiation",
+          "stegws",
+          "affiliation",
+          "membership"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001",
+        "COMPANY-KV-INITIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__ORGKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 15:03 CST"
+      ],
+      "expected_evidence_predicates": [
+        "ORGKV_DESIGN_RECORD_FILED",
+        "ORGKV_FOUNDED_MEMBERSHIP_STANDING_ON_ITS_CHAIN",
+        "ORGKV_LOCATION_ATTRIBUTED_WHERE_IT_HAS_A_PLACE",
+        "ORGKV_SERVED_THROUGH_STEGWS_PROJECTION_STANDING",
+        "ORGKV_INITIATION_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__ORGKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's direction, 2026-12-03 15:03 CST",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ORG-KV-INITIATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SANDBOX-PATENT-REVIEW-001",
+      "correlation_id": "SANDBOX-PATENT-REVIEW-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Determine the six open patent-review matters on the Sandbox chamber docket under QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (Ecosystem KV), per the principal's ruling 2026-12-03 that ALL patent filings must go through the Sandbox: Packages A (PATENT-REVIEW-A-WARRANT-DOOR), B (PATENT-REVIEW-B-API-KEY-BRIDGE), D-5, D-6, D-7 (the spin), D-8 (photo-artwork) each receive a containment grading (CN form, non-author validated), a claims-to-basis correspondence check, a disclosure-posture verification, and a chamber determination by a non-author determiner - FILE AS DRAFTED or the exact changes required. Only LUNAR-COMMS has completed the mandatory review; it is not in this item. The coordinator authored all six packets and is a position party only, never a determiner. Matters stand OPEN on the chamber (chain replay MATCH, 140 entries at filing) and on the public EOS docket. Eligibility: all Build Lanes, any seat, non-authors of the packet under review. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+        "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+        "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "sandbox",
+          "patent-deliberation",
+          "knowledge-chamber"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SANDBOX-PATENT-DELIBERATION-001",
+        "REGISTRY-APPLICATION-RUN-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+        "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+        "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)"
+      ],
+      "expected_evidence_predicates": [
+        "PATENT_REVIEW_CONTAINMENT_GRADINGS_FILED_AND_VALIDATED",
+        "PATENT_REVIEW_CLAIMS_TO_BASIS_CHECKS_FILED",
+        "PATENT_REVIEW_DISCLOSURE_POSTURES_VERIFIED",
+        "PATENT_REVIEW_ALL_SIX_MATTERS_DETERMINED",
+        "PATENT_REVIEW_CHAMBER_REPLAY_MATCH_AT_CLOSE"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+        "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+        "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SANDBOX-PATENT-REVIEW-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "WORKSPACE-OFFLOAD-001",
+      "correlation_id": "WORKSPACE-OFFLOAD-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Offload the coordinator node's workspace-held StegVerse production to the Build Lanes and the SV Ecosystem under QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01 (Ecosystem KV coordination folder): take custody and operation of every inventoried class - A standing services, B live state trees, C staging awaiting suite carriage, D build sources, E the local-model layer - class by class, moving each onto ecosystem surfaces (lane-operated nodes, ecosystem repositories, the Ecosystem KV) so no StegVerse production depends on the coordinator's workspace or session; local work performed by the local models under lane direction. Per-class discharge: checkout on #3477, custody moved or operation assumed from a lane surface, crossings verified by the claiming lane (health answering AND chain replay MATCH), discharge filed with evidence; the coordinator remains operator of record per class only until that class's verified pickup; an untakeable class returns the same cycle with its exact predicate (RETURN-TO-LANES-001). OWNER ACTS: NONE - the principal directed 2026-12-03 12:29 CST that the workspace be offloaded to the lanes. Parent: COORDINATOR-APPARATUS-HANDOVER-001 (registered G353), whose handover this extends to the whole workspace. As amended in place the same day (final stored state 11,148 B, MD5 a353b3d6e3e3caee7941dd4be6576c97): Class F covers the apps end to end, the principal's only act in the app cycle being downloading and updating; and the filing's completion condition is the workspace agreement mechanism - every workspace's inventory and live state published as a receipted record the others replay, agreement being views replaying MATCH, any workspace able to act on any item exactly as the holder would, the gate facing outward only (predicate WORKSPACE_STATE_AGREEMENT_STANDING).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's direction, 2026-12-03 12:29 CST (offload the workspace to the Build Lanes and SV Ecosystem)",
+        "Ecosystem KV QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01.md (filed with this registration)",
+        "COORDINATOR-APPARATUS-HANDOVER-001 (registration request coordinator-apparatus-handover-001, registered G353)",
+        "data/canonical-task-registry.json G356"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "coordinator-workspace",
+          "build-lanes",
+          "local-model-layer",
+          "standing-services",
+          "suite-carriage"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "COORDINATOR-APPARATUS-HANDOVER-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Coordinator node inventory read 2026-12-03 (systemd units + workspace trees) - annexed in the queue filing",
+        "System-state hub stopped and its readiness warmer deleted 2026-12-03 (the specimen that occasioned this item) - day record 2026-12-03"
+      ],
+      "expected_evidence_predicates": [
+        "WORKSPACE_OFFLOAD_CLASS_CUSTODY_FILED",
+        "WORKSPACE_OFFLOAD_CROSSINGS_VERIFIED",
+        "WORKSPACE_OFFLOAD_LOCAL_LAYER_UNDER_LANE_DIRECTION",
+        "WORKSPACE_OFFLOAD_REMAINDER_NAMED",
+        "WORKSPACE_OFFLOAD_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01.md",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/WORKSPACE-OFFLOAD-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "COMPANY-KV-INITIATION-001",
+      "correlation_id": "COMPANY-KV-INITIATION-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Build CompanyKV initiation, served through StegWS, under QUEUE__WORK__COMPANYKV__INITIATION__01 (Ecosystem KV coordination folder), in the form landed by the principal 2026-12-03: initiation is the spin (the company stands behind its location's attribution as the founding act); a market survey at the founding act (category CPM average against cost plus margin) derives the per-view rate, receipted, falling under current rates; the starting fee factors business size and the advertising compensation level, compensation directly proportional to visitor count and extended to product displays anywhere in the art; billing weekly/monthly/quarterly/annually at the company's choice, everything prepaid plus margin; no sales, no negotiation; projections at StegVerse.me/<type>/<user>, completely state driven.  The rate is also directly related to the number of actual impressions from the expected audience plus estimated growth over the coverage period, the prepayment sized against actual possible impressions, which keeps the cost honest and in line with actual possible impressions (amendment landed 2026-12-03 15:12 CST, carried into the queue item in place, stored MD5 a0daaf1f274242b9ec8fad1c4caacd50). Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE; no amounts are set by the item - every figure derives from the company's own survey. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__COMPANYKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's CompanyKV determinations, 2026-12-03 14:54-15:03 CST"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "companykv",
+          "initiation",
+          "stegws",
+          "market-survey",
+          "location-attribution"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001",
+        "ORG-KV-INITIATION-001",
+        "LANE-WORKSPACE-SYNC-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__COMPANYKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's CompanyKV determinations, 2026-12-03 14:54-15:03 CST"
+      ],
+      "expected_evidence_predicates": [
+        "COMPANYKV_LOCATION_ATTRIBUTION_CLAIMED",
+        "COMPANYKV_MARKET_SURVEY_RECEIPTED_WITH_SOURCES",
+        "COMPANYKV_RATE_DERIVED_UNDER_CURRENT_RATES",
+        "COMPANYKV_PREPAID_BILLING_ELECTED_AND_FUNDED",
+        "COMPANYKV_SERVED_THROUGH_STEGWS_PROJECTION_STANDING",
+        "COMPANYKV_ATTRIBUTED_COMPENSATION_CROSSING_RECEIPTED",
+        "COMPANYKV_INITIATION_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__COMPANYKV__INITIATION__01 (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+        "Principal's CompanyKV determinations, 2026-12-03 14:54-15:03 CST",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/COMPANY-KV-INITIATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "correlation_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "root_correlation_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "parent_task_id": null,
+      "goal": "Resolve the native iOS KV Workspace app build to a signed TestFlight listing: lanes complete every pre-signing step now (repo HEAD already compiles unsigned, run 46416751463); the SKAP vault warrant release fires only after the owner's re-deposit of SKAP://ecosystem/apple-asc-api-key, diagnosed 2026-11-30 as absent from the vault's sealed store (REF_UNKNOWN is correct vault behavior, not a build defect). Discharge: SUCCESS testflight.yml run on main + build listed in App Store Connect TestFlight + the vault chain's warrant release pair for that run.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__KV_WORKSPACE_APP__TESTFLIGHT_BUILD_RESOLUTION__02.md (Drive 1AlR8exHqvM-91SYkasCVXGyILBESw8uZ, MD5 a63d435890638f639195841e32422dfb)",
+        "GEN 01 filing (provenance): Ecosystem KV Drive 15bmwOYAB_DEpxV45C4PuiVy7Td8kjSSZ",
+        "Vault diagnosis of record: coordinator readback of ~/workspace/skap-vault/state/sealed.json (8 refs, apple-asc-api-key absent), 2026-11-30 09:35 CST, carried in the GEN 02 filing",
+        "Actions run 46416751463 BUILD SUCCEEDED (unsigned) at repo HEAD 85e12a32b64500c0a0681468aae91b617d695f65",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "kv-workspace-ios-app",
+          "testflight-ci",
+          "skap-vault-ci-release"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-TESTFLIGHT-OWNER-REDEPOSIT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Owner re-deposit of the ASC API key into the SKAP vault as SKAP://ecosystem/apple-asc-api-key binding @kv-workspace-ci; all pre-signing lane work proceeds without it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-ANDROID-001",
+        "KV-PRESENTATION-STANDARD-001",
+        "PRERELEASE-PROVISIONAL-PACKAGES-001"
+      ],
+      "existing_evidence_refs": [
+        "Principal direction 2026-11-30 09:32 CST: the mobile app build progresses with the build lanes doing the work and co-working; the principal is not an iteration surface"
+      ],
+      "expected_evidence_predicates": [
+        "TESTFLIGHT_RUN_SUCCESS_ON_MAIN",
+        "BUILD_LISTED_IN_APP_STORE_CONNECT_TESTFLIGHT",
+        "VAULT_WARRANT_RELEASE_PAIR_ON_CHAIN"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "docs/KV_WORKSPACE_APP_TESTFLIGHT_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md",
+        "Ecosystem KV Drive 1AlR8exHqvM-91SYkasCVXGyILBESw8uZ"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-WORKSPACE-APP-TESTFLIGHT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "MIRROR-CONFORMANCE-WORKFLOW-001",
+      "correlation_id": "MIRROR-CONFORMANCE-WORKFLOW-001",
+      "root_correlation_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "parent_task_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+      "goal": "Mirror conformance workflow (Rigel, 2026-12-01): lanes are testers of the browser instance so long as it is synced and mirroring the apps, and that testing becomes a standing workflow triggered when the app is updated. Add a mirror-conformance job to BOTH existing workflows of StegVerse-Labs/kv-workspace-app (testflight.yml and testflight-workspace.yml - the repo's only two workflows by the principal's standing design, so additions slot into the pair and no third workflow is created). The job runs tools/mirror_check.py (already in the repo, commit 2258c851ae873264bc7dd636e365fb95202fc577), which derives the expected deck from App/Deck.swift at the triggering commit and checks the live mirror page presents those apps in order. The job starts in report mode (continue-on-error) because the web mirror's deck presentation pass is still owed - the check at filing time reports NOT CONFORMANT, 1 of 8 deck apps found - and becomes a gate when the deck pass lands and the check passes live. Placement rides the workflows route (the Muse GitHub App cannot write .github/workflows/*): the principal's web session or a workflows-capable lane. Operative text: QUEUE__WORK__MIRROR__CONFORMANCE__WORKFLOW__01 (Ecosystem KV, Drive 1RLtAFAabHbo2GkPdejD_jzG9SOvpGFco, MD5 5be370bc491b5f2e0002dfd57c702346).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__MIRROR__CONFORMANCE__WORKFLOW__01.md (Drive 1RLtAFAabHbo2GkPdejD_jzG9SOvpGFco, MD5 5be370bc491b5f2e0002dfd57c702346)",
+        "StegVerse-Labs/kv-workspace-app commit 2258c851ae873264bc7dd636e365fb95202fc577 (tools/mirror_check.py)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G353"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "mirror-conformance-workflow",
+          "testflight-workflows",
+          "browser-mirror"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "KV-WORKSPACE-APP-TESTFLIGHT-001",
+        "WORKSPACE-WORKFLOW-PLACEMENT-001",
+        "LANE-SELF-REGISTRATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "tools/mirror_check.py run at filing time against the live mirror: NOT CONFORMANT, 1 of 8 deck apps found (Projections only) - the mirror deck presentation pass is the named owed work the job keeps visible"
+      ],
+      "expected_evidence_predicates": [
+        "MIRROR_JOB_PLACED_IN_BOTH_WORKFLOWS",
+        "MIRROR_CHECK_REPORTS_ON_APP_UPDATE",
+        "MIRROR_GATING_WHEN_CONFORMANT"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/MIRROR-CONFORMANCE-WORKFLOW-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "REGISTRY-APPLICATION-RESIDUE-001",
+      "correlation_id": "REGISTRY-APPLICATION-RESIDUE-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Repair or resolve the 17 registration manifests the 2026-12-03 registry application run could not apply, each enumerated with its exact predicate in QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (Ecosystem KV): 4 STOP_COLLISION (NATIVE-VIEWERSHIP-001, REGISTRY-TRANSITION-001, REVENUE-FIRST-EXTERNAL-CROSSING-001, REGISTRY-APPLICATION-RUN-001), 1 COORDINATE_CONVERGENCE (SKAP-PLACEMENT-AND-RELEASE-001, clearable only by an adjacency ruling), 9 REGISTRATION_PARENT_NOT_REGISTERED (REVENUE-PATHS-LANE-BUILDS-001, SV011-GB1-LOCAL-MODEL-STANDING-001, SV011-GB2-SOURCE-GENERATION-ACTIVATION-001, NONCE-RECURRENCE-TRIPWIRE-001, WS2-SECOND-READ-PREREQUISITES-001, HUB-OUTPUT-PRIVACY-VERIFY-001, INTAKE-FILINGS-REVIEW-001, RETURN-TO-LANES-001, STEGGATE-TESTER-RESTORE-001), 2 schema-invalid manifests (SKAP-HOSTNAME-BINDING-001; KV-WORKSPACE-APP-TESTFLIGHT-001 gen01, moot via gen02 at G388), and 1 non-registration file (ESCROW-CLOUDFLARE-HOSTNAME-001, substance discharged 2026-12-03). Addressed to each manifest's ORIGINATING lane per the correction at #3477 comment 7393201402; collisions to their check-in owners and ruling holders. Discharge per item: repaired manifest applies cleanly (transition verify ALLOW against the then-live base, one generation per carriage), or an adjacency ruling clearing the predicate recomputes, or the originator withdraws the manifest on the record. The registrar does not repair or reparent other lanes' manifests. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (filed with this registration)",
+        "StegVerse-Labs/.github PR #3494 (closed as superseded; the run's full account in its body)",
+        "StegVerse-Labs/.github main commits 2918d8d9 (G357) through 83b109e7 (G389): the 33 sequential applications"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "registration-requests"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "REGISTRY-APPLICATION-RUN-001",
+        "SANDBOX-PATENT-REVIEW-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (filed with this registration)",
+        "StegVerse-Labs/.github PR #3494 (closed as superseded; the run's full account in its body)",
+        "StegVerse-Labs/.github main commits 2918d8d9 (G357) through 83b109e7 (G389): the 33 sequential applications"
+      ],
+      "expected_evidence_predicates": [
+        "RESIDUE_ITEMS_ENUMERATED_ON_THE_RECORD",
+        "RESIDUE_PER_ITEM_DISCHARGE_ON_EVIDENCE",
+        "RESIDUE_NO_ORIGINATOR_SUBSTITUTION"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (filed with this registration)",
+        "StegVerse-Labs/.github PR #3494 (closed as superseded; the run's full account in its body)",
+        "StegVerse-Labs/.github main commits 2918d8d9 (G357) through 83b109e7 (G389): the 33 sequential applications",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10900000110000",
+      "source_state_vector_ref": "control/task-vectors/REGISTRY-APPLICATION-RESIDUE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "INVARIANT-ENTRY-BINDING-001",
+      "correlation_id": "INVARIANT-ENTRY-BINDING-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Build, in the Build Lanes, the mechanism by which no lane can forget the founding invariant (QUEUE__WORK__INVARIANT__ENTRY__BINDING__01, Ecosystem KV). The invariant: the ecosystem and the Build Lanes work exactly together; a query to StegVerse AI produces exactly the next part of the ecosystem build that mirrors or adds functionality to the Build Lanes; a lane builds it; the loop repeats until the two hold the same state. Lanes are symbiotic and operate independently for each other; the coupling is the record. Between the two systems there is never a shortage of work; every bit of work moves toward self-sufficiency and novel revenue generation in the machine economy and the humane economy, both needed to continue growing. The loop runs without the principal. The defect: on 2026-12-03 the principal counted the tenth restatement of this invariant to a lane that recorded the restatement instead of binding to what already stood. The mechanism: (1) the invariant text enters the entry-read set indexed by LANE_REGISTRY__01, hash-verified at every entry; (2) the cycle close form gains the anti-restatement predicate - a close or filing presenting standing law as new legislation is a defect filed in the same cycle under the six-field grammar, never a rule minted; (3) the coordination self-audit census counts restatement-events per lane per cycle. The pattern closes only on successive censuses at zero. Addressed to all Build Lanes; lands as an amendment in the lane session discipline. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__INVARIANT__ENTRY__BINDING__01 (filed with this registration)",
+        "Principal's count, main chat 2026-12-03 20:01 CST: the tenth restatement of the founding invariant",
+        "LANE_REGISTRY__01 and its indexed central instructions (Ecosystem KV coordination folder)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-session-discipline"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "NONCE-RECURRENCE-TRIPWIRE-001",
+        "REGISTRY-APPLICATION-RESIDUE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__INVARIANT__ENTRY__BINDING__01 (filed with this registration)",
+        "Principal's count, main chat 2026-12-03 20:01 CST: the tenth restatement of the founding invariant",
+        "LANE_REGISTRY__01 and its indexed central instructions (Ecosystem KV coordination folder)"
+      ],
+      "expected_evidence_predicates": [
+        "INVARIANT_TEXT_IN_ENTRY_READ_SET_HASH_VERIFIED",
+        "RESTATEMENT_DEFECT_PREDICATE_IN_CLOSE_FORM",
+        "SELF_AUDIT_CENSUS_COUNTS_RESTATEMENT_EVENTS",
+        "PATTERN_CLOSES_ONLY_ON_SUCCESSIVE_ZERO_CENSUSES"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__INVARIANT__ENTRY__BINDING__01 (filed with this registration)",
+        "Principal's count, main chat 2026-12-03 20:01 CST: the tenth restatement of the founding invariant",
+        "LANE_REGISTRY__01 and its indexed central instructions (Ecosystem KV coordination folder)",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/INVARIANT-ENTRY-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "API-LANES-BUILD-001",
+      "correlation_id": "API-LANES-BUILD-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "Evaluate, then build, the API-keyed Build Lanes as the supplement layer of the ecosystem-lanes loop (QUEUE__WORK__API__LANES__BUILD__01, Ecosystem KV). The proposal stands OPEN on the Sandbox chamber as matter API-LANES-BUILD-PROPOSAL-001 (filed 2026-12-03 at the principal's direction; proposal position in the principal's formulation plus a prior_attempts position; chamber replay MATCH, public docket at eos.stegverse.org). A non-author determiner grades it against the principal's drain test, in his corrected form: even a metered API account is a drain, exactly the same as hundreds of runs every couple of days with no work being accomplished; spend that does not terminate in accomplished work is a drain whether metered, receipted, or bound or not. The build half opens only when the determination stands: API-keyed lanes as the supplement layer above the proven keyless local layer, each lane running under INVARIANT-ENTRY-BINDING-001, keys custodied in the SKAP Vault and released per act under warrant, standing measured continuously by discharged builds at census. The coordinator is proposer and position party only, never the determiner. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__API__LANES__BUILD__01 (filed with this registration)",
+        "Sandbox chamber matter API-LANES-BUILD-PROPOSAL-001 (OPEN, 2 positions, eos.stegverse.org/docket.json, verified 2026-12-03)",
+        "INVARIANT-ENTRY-BINDING-001 (registered G391)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "build-lanes",
+          "sandbox"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "INVARIANT-ENTRY-BINDING-001",
+        "REGISTRY-APPLICATION-RESIDUE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__API__LANES__BUILD__01 (filed with this registration)",
+        "Sandbox chamber matter API-LANES-BUILD-PROPOSAL-001 (OPEN, 2 positions, eos.stegverse.org/docket.json, verified 2026-12-03)",
+        "INVARIANT-ENTRY-BINDING-001 (registered G391)"
+      ],
+      "expected_evidence_predicates": [
+        "API_LANES_CHAMBER_DETERMINATION_STANDING",
+        "API_LANES_BUILT_AS_SUPPLEMENT_LAYER",
+        "API_LANES_RUN_UNDER_ENTRY_BINDING",
+        "API_LANES_DRAIN_TEST_APPLIED_AT_CENSUS"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__API__LANES__BUILD__01 (filed with this registration)",
+        "Sandbox chamber matter API-LANES-BUILD-PROPOSAL-001 (OPEN, 2 positions, eos.stegverse.org/docket.json, verified 2026-12-03)",
+        "INVARIANT-ENTRY-BINDING-001 (registered G391)",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/API-LANES-BUILD-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "COORDINATION-CYCLE-001",
+      "correlation_id": "COORDINATION-CYCLE-001",
+      "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+      "goal": "The coordinator's new work for all lanes, coordinated 2026-12-03 evening from the verified state of the record (QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01, Ecosystem KV). Role determination stands at the filing's head: RECORDER no (chain current through KV__1066, reconciled), SANDBOX DELIBERATION no for this seat (author/proposer on every open matter), QUEUE WORK none takeable by this seat; role COORDINATOR. W-1: the Sandbox determinations - the six PATENT-REVIEW matters (expedited A, D-6, D-8 per the exposure item) and the API-LANES-BUILD-PROPOSAL-001 evaluation - addressed to the explicit Yes lane: any non-author lane with SV-011 chamber write access; the coordinator and ClaudeCode CC-A are explicit No lanes on their own filed record. W-2: the INVARIANT-ENTRY-BINDING-001 remainder after ClaudeCode's draft half - registry index row and change note to the Muse lane as registry maintainer, draft verification to a non-author lane, the restatement census row to the self-audit owner. W-3: EOS-DOCKET-PATENT-TEXT-EXPOSURE-001 - the docket owner's option-(a) cure applied this cycle (public docket serves the patent matters opaque, verified from the public surface, chains MATCH); remainder is non-author verification of the public face. Standing queue items not named stand as filed; this item adds the delta only. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01 (filed with this registration)",
+        "KV__1066__CC-A (Ecosystem KV, 2026-12-04): chain head; the invariant claim and draft; the exposure routing",
+        "Sandbox chamber docket (eos.stegverse.org/docket.json): 12 open / 1 determined at filing"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "coordination-filings"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "INVARIANT-ENTRY-BINDING-001",
+        "API-LANES-BUILD-001",
+        "REGISTRY-APPLICATION-RESIDUE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01 (filed with this registration)",
+        "KV__1066__CC-A (Ecosystem KV, 2026-12-04): chain head; the invariant claim and draft; the exposure routing",
+        "Sandbox chamber docket (eos.stegverse.org/docket.json): 12 open / 1 determined at filing"
+      ],
+      "expected_evidence_predicates": [
+        "W1_DETERMINATIONS_STANDING_ON_THE_DOCKET",
+        "W2_INDEX_ROW_CHANGE_NOTE_AND_CENSUS_ROW_FILED",
+        "W3_EXPOSURE_CURE_VERIFIED_BY_NON_AUTHOR"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__COORDINATION__CYCLE__2026-12-04__01 (filed with this registration)",
+        "KV__1066__CC-A (Ecosystem KV, 2026-12-04): chain head; the invariant claim and draft; the exposure routing",
+        "Sandbox chamber docket (eos.stegverse.org/docket.json): 12 open / 1 determined at filing",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/COORDINATION-CYCLE-001.json"
     }
   ],
   "human_actions": [],

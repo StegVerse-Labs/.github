@@ -1,0 +1,68 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "GEN2-DOC-ESCROW-KV-INSTALL-001",
+  "correlation_id": "GEN2-DOC-ESCROW-KV-INSTALL-001",
+  "root_correlation_id": "BANKING-SYSTEM-001",
+  "parent_task_id": "BANKING-SYSTEM-001",
+  "goal": "Establish and place the Doc Escrow KV GEN 01 install (suite Doc Escrow KV, ProjectID DOC-ESCROW-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1QFfaMvocIkLOFMaAQj4OlWE1QofiHC1q): the beholder's own KV under StegVerse LLC, chain bound at genesis 68/34 anchor 1e9331171367aaec5bf37f50dcab04ee6feec41033e06770594b3c05d9af4642, the GEN 03 counsel set deposit ESC-8579BC23103D of record, packages never stored with the table. Remainder: establish the product location and place. GENESIS sha256:2f980e914f53e2ee437f63b1c347c7d50d2955c02f22af639327608ca8db00d0. Eligibility: Build Lanes Gen 1. Parent BANKING-SYSTEM-001 (G327).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+    "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+    "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "doc-escrow-kv",
+      "stegverse-com-products"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "BANKING-SYSTEM-001",
+    "GEN2-INTAKE-KV-INSTALL-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+  ],
+  "expected_evidence_predicates": [
+    "DOC_ESCROW_LOCATION_ESTABLISHED",
+    "DOC_ESCROW_KV_PLACEMENT_READBACK_MATCH"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/GEN2-DOC-ESCROW-KV-INSTALL-001.json"
+}

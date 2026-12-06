@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-SANDBOX-KV-INSTALL-001",
+  "scope": {
+    "goal": "Place and operate the Sandbox KV GEN 01 install (suite Sandbox KV, ProjectID SANDBOX-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and PLACED at the chamber's record home: folder SANDBOX__KV__GEN_01 (Drive 1uSZA6y0hHYOiV3GIz2JDuef9dcz6gA_d) inside the SV-011 sandbox folder, 13/13 stored MD5 MATCH. Standing remainder: the chamber's own-account location (label, account, Drive) as a later generation's placement, and the chamber's operation from its installed KV (deliberation born by the ingress act). GENESIS receipt sha256:c63069c62c5dfadc53cbfad08249e8cb02180752f0842f8ad8131d8634e40462. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is FREEDOM-BOOKS-SANDBOX-REVIEW-GATE-A-001 (registered row, G349), the sandbox lineage.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "sandbox-kv",
+        "sv-011",
+        "gen2-locations"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SANDBOX_KV_OWN_ACCOUNT_LOCATION_PLACED",
+      "SANDBOX_DELIBERATION_BORN_BY_INGRESS"
+    ],
+    "finish_point": {
+      "acceptance_test": "The discharge filing for this location stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_SANDBOX_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the discharge filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:d2ece47d63350dfebed6dfa8854706f161dc0cb89e76fd6007a2da6634f63984",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

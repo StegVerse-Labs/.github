@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-MAILED-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the Mailed KV GEN 01 install (suite Mailed KV, ProjectID MAILED-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1VgkUrtTt_SC-RAhDNm1s27LG9Hxjojj9): the product's own KV under StegVerse LLC as operator, chain bound at genesis 46 entries anchor 3962674ed24ca9498217d10a19248d1600e055e9027e505406edfd0f42ced879, the three personal pieces at their true state (zero inducted). Remainder: establish the product location and place; vendor enablement and the three inductions proceed as lane work on the treasury accounts. GENESIS sha256:f57289fa6a765e45e2af995b07010c98e9516350580b41b5422fb4edf2fc1d7e. Eligibility: Build Lanes Gen 1. Parent PAIR-CARRIER-SERVICES-001 (G335).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "mailed-kv",
+        "stegverse-com-products"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "MAILED_LOCATION_ESTABLISHED",
+      "MAILED_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_MAILED_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:6efbd39e481a3543ab69a481e241bcf9c678df7b57c143796bb9c597b33f4e06",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

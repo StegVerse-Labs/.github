@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+  "scope": {
+    "goal": "Resolve the native iOS KV Workspace app build to a signed TestFlight listing: lanes complete every pre-signing step now (repo HEAD already compiles unsigned, run 46416751463); the SKAP vault warrant release fires only after the owner's re-deposit of SKAP://ecosystem/apple-asc-api-key, diagnosed 2026-11-30 as absent from the vault's sealed store (REF_UNKNOWN is correct vault behavior, not a build defect). Discharge: SUCCESS testflight.yml run on main + build listed in App Store Connect TestFlight + the vault chain's warrant release pair for that run.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/kv-workspace-app"
+      ],
+      "components": [
+        "kv-workspace-ios-app",
+        "testflight-ci",
+        "skap-vault-ci-release"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "TESTFLIGHT_RUN_SUCCESS_ON_MAIN",
+      "BUILD_LISTED_IN_APP_STORE_CONNECT_TESTFLIGHT",
+      "VAULT_WARRANT_RELEASE_PAIR_ON_CHAIN"
+    ],
+    "finish_point": {
+      "acceptance_test": "The three-part discharge in the GEN 02 queue filing verified from readbacks: green run, TestFlight listing, vault release pair",
+      "predicate": "KV_WORKSPACE_APP_TESTFLIGHT_001_DISCHARGED",
+      "verifier_entrypoint": "Claiming lane's run readback + App Store Connect TestFlight listing + SKAP vault chain replay",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:aecf11f77d4a4e0ead36475dbad9ea35138d688fd5a638add7783c282c40bb42",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

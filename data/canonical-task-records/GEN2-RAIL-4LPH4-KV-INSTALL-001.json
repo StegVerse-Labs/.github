@@ -1,0 +1,68 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "GEN2-RAIL-4LPH4-KV-INSTALL-001",
+  "correlation_id": "GEN2-RAIL-4LPH4-KV-INSTALL-001",
+  "root_correlation_id": "RAIL-HARNESS-001",
+  "parent_task_id": "RAIL-HARNESS-001",
+  "goal": "Establish and place the 4LPH4 Rail KV GEN 01 install (suite 4LPH4 Rail KV, ProjectID RAIL-4LPH4-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT, isolation-verified, filed (folder 1HgubHRV-8pWL9A0wkXsEkdowbnpfpdAI): the USDT TRC-20 rail's independent KV, chain bound at genesis 18/7 MATCH anchor d7abb33f7bfd75c7712b9c90bbe2a0d84123c79090d2b79971e066d1eceb3962, bound to the protocol by hash. Remainder: establish the rail's own location and place. GENESIS sha256:d33ac1c8f3f617015519b4f5589c17d8cfdef224091f9a95b7b5c73eb4c20c5a. Eligibility: Build Lanes Gen 1. Parent RAIL-HARNESS-001 (G338).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md (filed 2026-11-28)",
+    "Principal's determination, 2026-11-28 16:19 CST (protocol held by 0R10N15; rails independent KVs; StegVerse.com products the same structure)",
+    "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "rail-4lph4-kv",
+      "machine-economy"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "RAIL-HARNESS-001",
+    "GEN2-INTAKE-KV-INSTALL-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "The GEN 01 suite as filed (folder id and GENESIS hash in the build record)"
+  ],
+  "expected_evidence_predicates": [
+    "RAIL_4LPH4_LOCATION_ESTABLISHED",
+    "RAIL_4LPH4_KV_PLACEMENT_READBACK_MATCH"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01.md"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/GEN2-RAIL-4LPH4-KV-INSTALL-001.json"
+}

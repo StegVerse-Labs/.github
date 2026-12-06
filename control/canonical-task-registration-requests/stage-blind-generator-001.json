@@ -1,0 +1,113 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "stage-blind-generator-001",
+ "task_id": "STAGE-BLIND-GENERATOR-001",
+ "observed_registry_generation": 394,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__STAGE__BLIND__GENERATOR__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-06T14:24:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries STAGE-BLIND-GENERATOR-001 (G394, 189 tasks, read 2026-12-06 from data/canonical-task-registry.json at main) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from the production StegNode blind-generator witness discharged under ECOSYSTEM-LANES-RELATIONSHIP-BUILD-001 W-3(1): that witness covered the StegVerse-Labs/StegNode production package; this item is the SDK stage segments' own stronger test, expressly left open in their bounds"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STAGE-BLIND-GENERATOR-001",
+  "correlation_id": "STAGE-BLIND-GENERATOR-001",
+  "root_correlation_id": "STAGE-BLIND-GENERATOR-001",
+  "parent_task_id": null,
+  "goal": "Run the blind-generator test the GEN 02 stage segments leave open: a generator authored without reading the reference implementation or the packaged generator sources regenerates the StegNode from the node transition table and the combined node+app birth from the APP table, regenerated chains byte-identical to the filed crossings, replay MATCH, blindness attested in the discharge; any divergence names the exact table gap. Per QUEUE__WORK__STAGE__BLIND__GENERATOR__01 (Ecosystem KV coordination folder).",
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs",
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github",
+    "StegVerse-org/StegVerse-SDK"
+   ],
+   "components": [
+    "stage-ladder",
+    "self-build-from-tt",
+    "blind-generator"
+   ]
+  },
+  "expected_evidence_predicates": [
+   "BLIND_GENERATOR_OUTPUTS_FILED",
+   "BLIND_GENERATOR_CHAINS_BYTE_IDENTICAL",
+   "BLIND_GENERATOR_ATTESTATION_STATED",
+   "BLIND_GENERATOR_DIVERGENCE_NAMED_OR_NONE"
+  ],
+  "finish_point": {
+   "acceptance_test": "A non-author lane's blind generator, attested unread against the reference implementation and packaged generator sources, regenerates both the node chain and the combined-birth chains byte-identical to the filed crossings with replay MATCH - or names the exact table gap where the table failed to carry the trajectory",
+   "predicate": "STAGE_BLIND_GENERATOR_001_DISCHARGED_OR_NONALLOW",
+   "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+   "lowest_supported_mode": "E0"
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Run the blind-generator test the GEN 02 stage segments leave open: a generator authored without reading the reference implementation or the packaged generator sources regenerates the StegNode from the node transition table and the combined node+app birth from the APP table, regenerated chains byte-identical to the filed crossings, replay MATCH, blindness attested in the discharge; any divergence names the exact table gap. Per QUEUE__WORK__STAGE__BLIND__GENERATOR__01 (Ecosystem KV coordination folder).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs",
+     "StegVerse-org"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github",
+     "StegVerse-org/StegVerse-SDK"
+    ],
+    "components": [
+     "stage-ladder",
+     "self-build-from-tt",
+     "blind-generator"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "BLIND_GENERATOR_OUTPUTS_FILED",
+    "BLIND_GENERATOR_CHAINS_BYTE_IDENTICAL",
+    "BLIND_GENERATOR_ATTESTATION_STATED",
+    "BLIND_GENERATOR_DIVERGENCE_NAMED_OR_NONE"
+   ],
+   "finish_point": {
+    "acceptance_test": "A non-author lane's blind generator, attested unread against the reference implementation and packaged generator sources, regenerates both the node chain and the combined-birth chains byte-identical to the filed crossings with replay MATCH - or names the exact table gap where the table failed to carry the trajectory",
+    "predicate": "STAGE_BLIND_GENERATOR_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:01b0fafe38bf02ed262970037b551f71caa584e6f7a0ee2e6b0bd254b0c2fde8",
+  "supersedes_scope_digest": null
+ }
+}

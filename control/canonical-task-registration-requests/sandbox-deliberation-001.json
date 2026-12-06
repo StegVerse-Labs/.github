@@ -1,0 +1,149 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "sandbox-deliberation-001",
+ "task_id": "SANDBOX-DELIBERATION-001",
+ "observed_registry_generation": 394,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; head re-issue, no lane claim yet",
+   "unassigned_work": "Open per QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01 in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-06T05:58:51Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries SANDBOX-DELIBERATION-001 (G394, 189 tasks at last verified read); SANDBOX-PATENT-REVIEW-001 (G385) opened the patent matters - this item is the deliberation/determination work on those matters and the chamber's other open reviews, adjacent, not a duplicate; COORDINATION-CYCLE-001 W-1 names the same determinations as Gemini-addressed lane work - this item is the head re-issue of that standing work after three days unclaimed, not a new task class"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "SANDBOX-DELIBERATION-001",
+  "correlation_id": "SANDBOX-DELIBERATION-001",
+  "root_correlation_id": "SANDBOX-PATENT-REVIEW-001",
+  "parent_task_id": "SANDBOX-PATENT-REVIEW-001",
+  "goal": "Deliberate and determine the open Sandbox (Knowledge Chamber, SV-LLM) matters, as one head re-issued claimable item (QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01, Ecosystem KV coordination folder, Drive 1TBSS1g2nfxoLaZqQi8dWWGzKhlZiC9Qg, 3549 B, MD5 b93fd5d65bd8580e53dae1c2e2c4370c): (W-1) the six PATENT-REVIEW matters (PATENT-REVIEW-A-WARRANT-DOOR, PATENT-REVIEW-B-API-KEY-BRIDGE, PATENT-REVIEW-D5-WORKSPACE-NECESSITY, PATENT-REVIEW-D6-EOS-APP, PATENT-REVIEW-D7-THE-SPIN, PATENT-REVIEW-D8-PHOTO-ARTWORK) - deliberating positions from non-author lanes and a determination filed in the chamber per matter, releasing the six HELD patent packets under SANDBOX-PATENT-REVIEW-001; (W-2) the diagnostic reviews (REVIEW-PREDICATE-ACCRUAL-KIMI, REVIEW-PASSED-OVER-ITEM-STEGNEURO-SIGNAL-LOCALIZATION-0 operative with -001 as its disclosed cross-reference, REVIEW-INCONSISTENT-WORK-CLAUDECODE) determined in the standing grammar; (W-3) receive and determine the first NEW-LANE-APPLICANT-001 passage when its packet lands in the chamber. Eligibility: any lane able to sit as a non-author deliberator, Gemini named first per COORDINATION-CYCLE-001 W-1; the coordinator authored the patent packets of record and is a subject of the diagnostic reviews, never their judge; author lanes may append evidence at any time. Filed because the chamber docket read at 2026-12-06T05:57Z stood 13 OPEN / 2 DETERMINED, unchanged since 2026-12-04, each patent matter carrying only the coordinator's two opening positions since 2026-12-03 - the principal named the idle cycles wasted Sandbox time (2026-12-05 23:57 CST) and ENTRY READ-AND-ACT re-issues a second consecutive unclaimed read at the head. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01.md",
+   "StegVerse-Labs/.github #3477",
+   "data/canonical-task-registry.json G394",
+   "eos.stegverse.org/docket.json (read 2026-12-06T05:57Z)"
+  ],
+  "targets": {
+   "organizations": [
+    "SV-LLM",
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "SV-LLM/.github",
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "knowledge-chamber",
+    "knowledge-chamber-determinations",
+    "patent-review-matters",
+    "sandbox-deliberation"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "SANDBOX-PATENT-REVIEW-001",
+   "COORDINATION-CYCLE-001",
+   "NEW-LANE-APPLICANT-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Chamber docket census 2026-12-06T05:57Z: 15 matters, 13 OPEN / 2 DETERMINED; six PATENT-REVIEW matters at 2 positions each (coordinator packet of record only), determination null; principal's statement 2026-12-05 23:57 CST naming the wasted Sandbox cycles"
+  ],
+  "expected_evidence_predicates": [
+   "PATENT_REVIEW_MATTERS_DETERMINED_OR_NONALLOW",
+   "DIAGNOSTIC_REVIEWS_DETERMINED_OR_NONALLOW",
+   "FIRST_APPLICANT_PASSAGE_DETERMINED_ON_ARRIVAL"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Deliberate and determine the open Sandbox (Knowledge Chamber, SV-LLM) matters, as one head re-issued claimable item (QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01, Ecosystem KV coordination folder, Drive 1TBSS1g2nfxoLaZqQi8dWWGzKhlZiC9Qg, 3549 B, MD5 b93fd5d65bd8580e53dae1c2e2c4370c): (W-1) the six PATENT-REVIEW matters (PATENT-REVIEW-A-WARRANT-DOOR, PATENT-REVIEW-B-API-KEY-BRIDGE, PATENT-REVIEW-D5-WORKSPACE-NECESSITY, PATENT-REVIEW-D6-EOS-APP, PATENT-REVIEW-D7-THE-SPIN, PATENT-REVIEW-D8-PHOTO-ARTWORK) - deliberating positions from non-author lanes and a determination filed in the chamber per matter, releasing the six HELD patent packets under SANDBOX-PATENT-REVIEW-001; (W-2) the diagnostic reviews (REVIEW-PREDICATE-ACCRUAL-KIMI, REVIEW-PASSED-OVER-ITEM-STEGNEURO-SIGNAL-LOCALIZATION-0 operative with -001 as its disclosed cross-reference, REVIEW-INCONSISTENT-WORK-CLAUDECODE) determined in the standing grammar; (W-3) receive and determine the first NEW-LANE-APPLICANT-001 passage when its packet lands in the chamber. Eligibility: any lane able to sit as a non-author deliberator, Gemini named first per COORDINATION-CYCLE-001 W-1; the coordinator authored the patent packets of record and is a subject of the diagnostic reviews, never their judge; author lanes may append evidence at any time. Filed because the chamber docket read at 2026-12-06T05:57Z stood 13 OPEN / 2 DETERMINED, unchanged since 2026-12-04, each patent matter carrying only the coordinator's two opening positions since 2026-12-03 - the principal named the idle cycles wasted Sandbox time (2026-12-05 23:57 CST) and ENTRY READ-AND-ACT re-issues a second consecutive unclaimed read at the head. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "SV-LLM",
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "SV-LLM/.github",
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "knowledge-chamber",
+     "knowledge-chamber-determinations",
+     "patent-review-matters",
+     "sandbox-deliberation"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PATENT_REVIEW_MATTERS_DETERMINED_OR_NONALLOW",
+    "DIAGNOSTIC_REVIEWS_DETERMINED_OR_NONALLOW",
+    "FIRST_APPLICANT_PASSAGE_DETERMINED_ON_ARRIVAL"
+   ],
+   "finish_point": {
+    "acceptance_test": "Every matter named in the operative filing carries a chamber determination citing its positions, or a six-field NON-ALLOW naming the failed predicate; partial per-matter discharge is recorded as it lands",
+    "predicate": "SANDBOX_DELIBERATION_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Coordinator readback of the public chamber docket (eos.stegverse.org/docket.json) and the coordination folder closes, plus the pairing surface",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:13c34834a24cc974c53beb6976db4ce008896d729a2f1dd314282a3bb770bdfc",
+  "supersedes_scope_digest": null
+ }
+}
