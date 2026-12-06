@@ -11894,6 +11894,7 @@
   "scripts/goal_scope_seal.py": [
    ".github/workflows/canonical-task-registration-transition.yml",
    "control/goal-scope-seals/**",
+   "control/goal-scope-supersede-requests/**",
    "data/canonical-task-records/**",
    "data/canonical-task-registry.json"
   ],

@@ -1,0 +1,56 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "derived_files": {
+    "control/goal-scope-seals/MEDIA-POC-ROUTING-AND-VERIFICATION-001.json": "sha256:e824b9fdb6425885d3b8cda849e7691dca0e5dc4f855852cc1b3639d4eb23b87",
+    "control/task-vector-index.d/MEDIA-POC-ROUTING-AND-VERIFICATION-001.json": "sha256:f569c8718bfff5d56da1c59791ed05b2f405e996f613041a2d117c594837d113",
+    "control/task-vectors/MEDIA-POC-ROUTING-AND-VERIFICATION-001.json": "sha256:086409f4f84bc77eb6fd5c7a4169fa069c8d20ccfa41c13b8a826ead7db9813d",
+    "data/canonical-task-records/MEDIA-POC-ROUTING-AND-VERIFICATION-001.json": "sha256:5834d2b65a8caeeec082adba54a6781e6e5474a68e5ec398cfca65aaf1dbc63d",
+    "data/canonical-task-registry.json": "sha256:8d6a026f14c4c5743954fc7c974e70e63e5b4dcd80dc001140397f8e4ae124ce"
+  },
+  "disposition": "ALLOW",
+  "evidence": {
+    "allocation": null,
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "cosv_task_vector": "10100000110000",
+    "finish_point": {
+      "acceptance_test": "Public media.stegverse.org/media/player returns200; a play and COMPLETE appear on the same public chain; every hash/link replays MATCH from GENESIS; both manifests' ten segment digests and byte counts match public downloads; preexisting tunnel rules preserved exactly; payment NONE is disclosed; evidence filed.",
+      "lowest_supported_mode": "E0",
+      "predicate": "MEDIA_POC_ROUTING_AND_INDEPENDENT_VERIFICATION_DISCHARGED",
+      "verifier_entrypoint": "docs/evidence/media-poc-20261206/README.md and verify_chain.py over captured public-chain.json; direct public file downloads against MEDIA_ENTRY segments"
+    },
+    "lowest_supported_mode": "E0",
+    "predecessor_registry_generation": 394,
+    "predecessor_registry_sha256": "sha256:c4b85675c3a6029b53edaaab2aeaf8ef1faddf73047001b738904dca434c56a2",
+    "registration_mode": "NEW_IDENTITY",
+    "row_equals_record": true,
+    "scope_digest": "sha256:cd21cfd373433f2f038d3a373c55bc58d4cf154257586539362827a23e2a8c50",
+    "successor_registry_generation": 395,
+    "task_id": "MEDIA-POC-ROUTING-AND-VERIFICATION-001",
+    "workercoordinator_claim_request": {
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY",
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "claim_ref": null,
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "fence_ref": null,
+      "registry_generation": 395,
+      "registry_row_sha256": "sha256:70f9d6d5be7f7b62bacbf77f21937e4cc3bc889668ccb3e11da43af7d920e8ab",
+      "request_grants_claim_authority": false,
+      "requested_of": "WORKERCOORDINATOR",
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "state": "REQUESTED",
+      "task_id": "MEDIA-POC-ROUTING-AND-VERIFICATION-001"
+    }
+  },
+  "execution_authority_minted": false,
+  "intr_admission_minted": false,
+  "mode": "verify",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "request_id": "media-poc-routing-and-verification-001",
+  "request_sha256": "sha256:cc39dbd99be7895607cc1505b1a7b461074b44ac244d7d8b4e96e5d8e46c16ba",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}
