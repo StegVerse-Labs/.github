@@ -1,0 +1,147 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "mistral-lane-candidate-001",
+ "task_id": "MISTRAL-LANE-CANDIDATE-001",
+ "observed_registry_generation": 394,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim yet",
+   "unassigned_work": "Open per QUEUE__WORK__MISTRAL__LANE__CANDIDATE__01 in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing; the credential precondition stands already discharged (sealed and live-tested 2026-12-05)"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-06T01:52:39Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries MISTRAL-LANE-CANDIDATE-001 (G394, 189 tasks at last verified read); ERGO-LANE-CANDIDATE-001 (filed the same evening) admits a different provider+model pairing through a different door - adjacent, not a duplicate"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "MISTRAL-LANE-CANDIDATE-001",
+  "correlation_id": "MISTRAL-LANE-CANDIDATE-001",
+  "root_correlation_id": "LANE-SELF-REGISTRATION-001",
+  "parent_task_id": "LANE-SELF-REGISTRATION-001",
+  "goal": "Admit Mistral AI as a CANDIDATE knowledge lane: (W-1) enroll the provider+model pairing Mistral AI + Mistral Large (latest) in the Knowledge Chamber lane ratings as Unrated (the same key also unlocks the Devstral/Codestral code pairing, enrolled when first exercised); (W-2) run one bounded measured task - a non-author verification pass over one placed GEN 02 stage package (SDK PRs #598-#601) - as the lane's first performance row through the governed component door; (W-3) file the row and verdict on the coordination surfaces. The credential already stands: SKAP://ecosystem/mistral-api-key, binding @ecosystem, SEALED, value_sha256 5d8850a63135f91aecf808515ca8a9f07305c341c0abac654b47a777427a8cfe, released via enrolled component mistral-lane (ALLOW, receipted) and verified live 2026-12-05 (api.mistral.ai/v1/models HTTP 200, 51 models; bogus-key control 401); vault chain replay MATCH, 481 entries. Mistral has stood first on the principal's invite-class bench since October 2026; the principal directed the key entry in chat 2026-12-05 19:44 CST (account stegverse@gmail.com, vendor quickstart named by him) and sealed the key himself. Operative text: QUEUE__WORK__MISTRAL__LANE__CANDIDATE__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE outstanding.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__MISTRAL__LANE__CANDIDATE__01.md",
+   "StegVerse-Labs/.github #3477",
+   "data/canonical-task-registry.json G394"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs",
+    "SV-LLM"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github",
+    "SV-LLM/.github"
+   ],
+   "components": [
+    "mistral-lane-candidate",
+    "mistral-component-door",
+    "knowledge-chamber-ratings",
+    "skap-vault"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "LANE-SELF-REGISTRATION-001",
+   "ERGO-LANE-CANDIDATE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Principal's direction in chat, 2026-12-05 19:44 CST; SKAP seal readback (SKAP://ecosystem/mistral-api-key SEALED, vault chain 481 entries replay MATCH, anchor 7dca893d...); live key test via component mistral-lane (models list 200 / 51 models; bogus control 401); Mistral Studio quickstart (docs.mistral.ai) named by the principal"
+  ],
+  "expected_evidence_predicates": [
+   "MISTRAL_PAIRING_ENROLLED_UNRATED_IN_CHAMBER_RATINGS",
+   "MISTRAL_COMPONENT_RELEASE_RECEIPTED",
+   "FIRST_MEASURED_ROW_FILED_AND_PEER_VERIFIED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Admit Mistral AI as a CANDIDATE knowledge lane: (W-1) enroll the provider+model pairing Mistral AI + Mistral Large (latest) in the Knowledge Chamber lane ratings as Unrated (the same key also unlocks the Devstral/Codestral code pairing, enrolled when first exercised); (W-2) run one bounded measured task - a non-author verification pass over one placed GEN 02 stage package (SDK PRs #598-#601) - as the lane's first performance row through the governed component door; (W-3) file the row and verdict on the coordination surfaces. The credential already stands: SKAP://ecosystem/mistral-api-key, binding @ecosystem, SEALED, value_sha256 5d8850a63135f91aecf808515ca8a9f07305c341c0abac654b47a777427a8cfe, released via enrolled component mistral-lane (ALLOW, receipted) and verified live 2026-12-05 (api.mistral.ai/v1/models HTTP 200, 51 models; bogus-key control 401); vault chain replay MATCH, 481 entries. Mistral has stood first on the principal's invite-class bench since October 2026; the principal directed the key entry in chat 2026-12-05 19:44 CST (account stegverse@gmail.com, vendor quickstart named by him) and sealed the key himself. Operative text: QUEUE__WORK__MISTRAL__LANE__CANDIDATE__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE outstanding.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs",
+     "SV-LLM"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github",
+     "SV-LLM/.github"
+    ],
+    "components": [
+     "mistral-lane-candidate",
+     "mistral-component-door",
+     "knowledge-chamber-ratings",
+     "skap-vault"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "MISTRAL_PAIRING_ENROLLED_UNRATED_IN_CHAMBER_RATINGS",
+    "MISTRAL_COMPONENT_RELEASE_RECEIPTED",
+    "FIRST_MEASURED_ROW_FILED_AND_PEER_VERIFIED"
+   ],
+   "finish_point": {
+    "acceptance_test": "The pairing stands enrolled Unrated in the chamber ratings (W-1) and the first measured row stands filed and peer-verified (W-2/W-3), or a six-field NON-ALLOW names the failed predicate",
+    "predicate": "MISTRAL_LANE_CANDIDATE_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Coordinator readback of the chamber ratings surface and the coordination folder closes, plus the pairing surface",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:56da5e69649b12ea2d23b787191f1c20b15d16d85beffc00fe122f0123518a8c",
+  "supersedes_scope_digest": null
+ }
+}
