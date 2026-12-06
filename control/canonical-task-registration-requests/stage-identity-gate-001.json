@@ -1,0 +1,113 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "stage-identity-gate-001",
+ "task_id": "STAGE-IDENTITY-GATE-001",
+ "observed_registry_generation": 394,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__STAGE__IDENTITY__GATE__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-06T15:36:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries STAGE-IDENTITY-GATE-001 (G394, read 2026-12-06 from data/canonical-task-registry.json at main) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from STAGE-DIGEST-DERIVATION-001: that item specifies how table_digest derives from raw table bytes; this item is the replay-time gate that recomputes identity from the digest and birth act. The two compose; neither discharges the other"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STAGE-IDENTITY-GATE-001",
+  "correlation_id": "STAGE-IDENTITY-GATE-001",
+  "root_correlation_id": "STAGE-IDENTITY-GATE-001",
+  "parent_task_id": null,
+  "goal": "Make the identity-derivation gate explicit and uniform across the eight GEN 02 stage segments: census each packaged replay for an explicit gate recomputing sha256(table_digest | birth act) against the packaged identity (independent of regeneration byte-equality), and cure each package lacking it by a new segment generation whose replay fails on that gate itself under the coherently-resealed-wrong-identity control. The OS package is named lacking the gate by Coordination S465; the network package is named as already carrying explicit gates - verify per package from the public source, never presume. Per QUEUE__WORK__STAGE__IDENTITY__GATE__01 (Ecosystem KV coordination folder).",
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs",
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github",
+    "StegVerse-org/StegVerse-SDK"
+   ],
+   "components": [
+    "stage-ladder",
+    "identity-gate",
+    "replay-gates"
+   ]
+  },
+  "expected_evidence_predicates": [
+   "IDENTITY_GATE_CENSUS_FILED",
+   "IDENTITY_GATE_CURE_GENERATIONS_CARRIED",
+   "IDENTITY_GATE_RESEALED_CONTROL_FAILS_ON_GATE",
+   "IDENTITY_GATE_PUBLIC_BYTES_VERIFIED"
+  ],
+  "finish_point": {
+   "acceptance_test": "The gate census stands filed from the public packaged sources, and every package it found ABSENT carries a cure generation in the SDK whose replay fails on the explicit identity-derivation gate itself under the coherently-resealed-wrong-identity control, public-bytes verified - or carries a named reason a cure cannot be built",
+   "predicate": "STAGE_IDENTITY_GATE_001_DISCHARGED_OR_NONALLOW",
+   "verifier_entrypoint": "Independent lane readback of the filed census and cure records plus public-bytes replay from the lane's own position",
+   "lowest_supported_mode": "E0"
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Make the identity-derivation gate explicit and uniform across the eight GEN 02 stage segments: census each packaged replay for an explicit gate recomputing sha256(table_digest | birth act) against the packaged identity (independent of regeneration byte-equality), and cure each package lacking it by a new segment generation whose replay fails on that gate itself under the coherently-resealed-wrong-identity control. The OS package is named lacking the gate by Coordination S465; the network package is named as already carrying explicit gates - verify per package from the public source, never presume. Per QUEUE__WORK__STAGE__IDENTITY__GATE__01 (Ecosystem KV coordination folder).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs",
+     "StegVerse-org"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github",
+     "StegVerse-org/StegVerse-SDK"
+    ],
+    "components": [
+     "stage-ladder",
+     "identity-gate",
+     "replay-gates"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "IDENTITY_GATE_CENSUS_FILED",
+    "IDENTITY_GATE_CURE_GENERATIONS_CARRIED",
+    "IDENTITY_GATE_RESEALED_CONTROL_FAILS_ON_GATE",
+    "IDENTITY_GATE_PUBLIC_BYTES_VERIFIED"
+   ],
+   "finish_point": {
+    "acceptance_test": "The gate census stands filed from the public packaged sources, and every package it found ABSENT carries a cure generation in the SDK whose replay fails on the explicit identity-derivation gate itself under the coherently-resealed-wrong-identity control, public-bytes verified - or carries a named reason a cure cannot be built",
+    "predicate": "STAGE_IDENTITY_GATE_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed census and cure records plus public-bytes replay from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:02cb78f55577c15d9bf7aa52626c353533f1c21fece32a7928374f2ad5b14765",
+  "supersedes_scope_digest": null
+ }
+}
