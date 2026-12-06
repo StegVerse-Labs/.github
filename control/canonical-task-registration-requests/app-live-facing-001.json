@@ -1,0 +1,115 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "app-live-facing-001",
+ "task_id": "APP-LIVE-FACING-001",
+ "observed_registry_generation": 394,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__APP__LIVE__FACING__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-06T14:24:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries APP-LIVE-FACING-001 (G394, 189 tasks, read 2026-12-06 from data/canonical-task-registry.json at main) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from SELF_BUILD_APP_FROM_TT GEN 02 (SDK PR #589), which this item succeeds for the facing half only; GEN 02 stands preserved and unedited, and its O-1 observation is carried by STAGE-DIGEST-DERIVATION-001, not by this item"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "APP-LIVE-FACING-001",
+  "correlation_id": "APP-LIVE-FACING-001",
+  "root_correlation_id": "APP-LIVE-FACING-001",
+  "parent_task_id": null,
+  "goal": "Close the app stage's own bound: build and run the StegApp GEN 03 form deriving the Entity's face from the LIVE SV-011/crossing chain read at query time at the moment of the combined crossing (GEN 02 faced a packaged copy), the faced head proven equal to the live head by independent readback in the same act window, replay MATCH, carried as examples/self_build_app_from_tt_gen03 in the SDK Demo Library. Read-only facing; no SV-011 gate discharge claimed. Per QUEUE__WORK__APP__LIVE__FACING__01 (Ecosystem KV coordination folder).",
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs",
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github",
+    "StegVerse-org/StegVerse-SDK"
+   ],
+   "components": [
+    "stegapp",
+    "self-build-app-from-tt",
+    "live-facing",
+    "sv-011-crossing"
+   ]
+  },
+  "expected_evidence_predicates": [
+   "APP_GEN03_SEGMENT_CARRIED",
+   "APP_LIVE_HEAD_FACED_AND_READ_BACK",
+   "APP_GEN03_REPLAY_MATCH",
+   "APP_GEN03_PUBLIC_BYTES_VERIFIED"
+  ],
+  "finish_point": {
+   "acceptance_test": "The GEN 03 app segment stands carried in the SDK with public-bytes verification; its bounds state the read window and the live head faced; the packaged replay prints MATCH and the faced head equals the live SV-011/crossing head read back independently in the same act window",
+   "predicate": "APP_LIVE_FACING_001_DISCHARGED_OR_NONALLOW",
+   "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+   "lowest_supported_mode": "E0"
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Close the app stage's own bound: build and run the StegApp GEN 03 form deriving the Entity's face from the LIVE SV-011/crossing chain read at query time at the moment of the combined crossing (GEN 02 faced a packaged copy), the faced head proven equal to the live head by independent readback in the same act window, replay MATCH, carried as examples/self_build_app_from_tt_gen03 in the SDK Demo Library. Read-only facing; no SV-011 gate discharge claimed. Per QUEUE__WORK__APP__LIVE__FACING__01 (Ecosystem KV coordination folder).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs",
+     "StegVerse-org"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github",
+     "StegVerse-org/StegVerse-SDK"
+    ],
+    "components": [
+     "stegapp",
+     "self-build-app-from-tt",
+     "live-facing",
+     "sv-011-crossing"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "APP_GEN03_SEGMENT_CARRIED",
+    "APP_LIVE_HEAD_FACED_AND_READ_BACK",
+    "APP_GEN03_REPLAY_MATCH",
+    "APP_GEN03_PUBLIC_BYTES_VERIFIED"
+   ],
+   "finish_point": {
+    "acceptance_test": "The GEN 03 app segment stands carried in the SDK with public-bytes verification; its bounds state the read window and the live head faced; the packaged replay prints MATCH and the faced head equals the live SV-011/crossing head read back independently in the same act window",
+    "predicate": "APP_LIVE_FACING_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:10e2d36873692bdc2b49cad9a828331831be2346c0b1337918b379cd9f8b9ce6",
+  "supersedes_scope_digest": null
+ }
+}
