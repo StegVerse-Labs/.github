@@ -39,3 +39,11 @@ Lane cumulative SESSION and this Goal's cumulative prompt total remain UNRECONCI
 Claim is released only by an actual filed result with its literal anchor.
 Native state stays PROPOSED until its actual governed transition changes it.
 Manual Work: None.
+
+## Source result — 2026-12-06
+The E17 relocation is implemented on existing PR3493, source commit c2c41b5fd3598392dce165d01ff0a752dea3684d, after merging the then-current main c1444084bf5a8acf6b82064773bb70c4ac1d2b78 into the existing own branch. The original escrow handoff is retained.
+The instruction keeps blob407f187e8158f9ced1cd76074bb5b17530923c9a at its archival path and is absent from active request intake.
+Complete base/candidate trees were compared without truncation: all 796 canonical aggregate/shard/vector/seal/index paths and all 107 other intake paths keep their exact modes and blob IDs. Only the explicit move and own README/handoff additions differ.
+Machine-readable evidence: evidence/registry-application-residue-20261206/e17-source-conservation.json.
+This is branch source evidence. Default-main cleanup, peer acceptance and final exact-head CI are separate observations; none is inferred from the tree check. No registration, canonical consequence or runtime action was executed.
+The existing source-result and claim-release comments on #3477 carry the actual receipt IDs; do not infer a release from expiry or a predicted comment number.

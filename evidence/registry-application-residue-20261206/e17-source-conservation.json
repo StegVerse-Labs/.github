@@ -1,0 +1,44 @@
+{
+  "base_commit": "c1444084bf5a8acf6b82064773bb70c4ac1d2b78",
+  "candidate_tree": "99cb639f007ef75a398db76e486ab66e7099b6dd",
+  "changed": [
+    "README.md",
+    "control/canonical-task-registration-requests/ESCROW__CLOUDFLARE__HOSTNAME__CODEX__01.json",
+    "docs/ESCROW_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md",
+    "docs/REGISTRY_APPLICATION_RESIDUE_MIRROR_HANDOFF.md",
+    "docs/instructions/ESCROW__CLOUDFLARE__HOSTNAME__CODEX__01.json"
+  ],
+  "protected_paths_unchanged": 796,
+  "other_request_paths_unchanged": 107,
+  "archive_blob_sha": "407f187e8158f9ced1cd76074bb5b17530923c9a",
+  "classification": "source relocation only; no plan/apply/runtime",
+  "native_goal": "REGISTRY-APPLICATION-RESIDUE-001",
+  "generation": 394,
+  "source_commit": "c2c41b5fd3598392dce165d01ff0a752dea3684d",
+  "pr": 3493,
+  "source_claim": 7462643255,
+  "source_queue": {
+    "drive_id": "1nX-_igV79ZM-VkSBh9WdUCGpX6bxTmQz",
+    "sha256": "ffe0bfd03104c6b11a16b5648b2fe8a5616bda2b444f299c45cce694e3af4bef",
+    "item": "E17"
+  },
+  "source_classification": {
+    "kind": "cloudflare_tunnel_public_hostname_add",
+    "registration_schema_present": false,
+    "archived_not_executed": true
+  },
+  "parent_goal_completion": false,
+  "native_state_changed": false,
+  "merge_observed": false,
+  "runtime_executed": false,
+  "validation_scope": "Git tree conservation; exact blob identity; no fetched code execution",
+  "checks": {
+    "full_trees_not_truncated": true,
+    "changed_paths_exact_allowlist": true,
+    "archive_git_blob_same": true,
+    "active_intake_path_absent": true,
+    "all_other_request_blobs_and_modes_preserved": true,
+    "canonical_consequence_paths_preserved": true
+  },
+  "authority": "NONE_COORDINATION_ONLY"
+}
