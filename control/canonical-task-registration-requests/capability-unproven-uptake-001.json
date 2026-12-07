@@ -1,0 +1,110 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "capability-unproven-uptake-001",
+ "task_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+ "observed_registry_generation": 395,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__CAPABILITY__UNPROVEN__UPTAKE__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-07T06:09:31Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries CAPABILITY-UNPROVEN-UPTAKE-001 (registry read live at filing from data/canonical-task-registry.json at main, generation 395) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from its parent carriage QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01, under which the proofs to date were discharged one at a time as session work; this item creates no second proofs program — it registers the census GEN 09 remainder (the 16 UNPROVEN) as claimable uptake under that same carriage",
+  "Distinct from the census itself: CENSUS__CAPABILITY__GEN09 is the derivation this item acts on, not a task; the census re-derives as proofs land under this item and is not amended by the registration"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+  "correlation_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+  "root_correlation_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+  "parent_task_id": null,
+  "goal": "The CompanyKV capability census stands at GEN 09: 19 PROVEN / 16 UNPROVEN / 0 FAIL_CLOSED of 35. Under the standing rule (2026-12-05), an UNPROVEN grade is a gap that gets built if possible, and every one of the 16 carries a build proposal in the census data. The cure has run from 8 proven to 19 as session work under the parent carriage QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01, the proofs discharged one at a time; the 16 that remain stand in the census data, where an entering cycle can read them and pass. This item registers them as claimable uptake work, addressed to every entering lane. The sixteen: public-projection-faces; spaces-presentation-derivation; email-kv-app; determination-submission; companykv-initiation; orgkv-initiation; family-coowner-kv; own-substrate-install; personal-info-page; skap-entry-page; file-provider; container-content-apps; stegbrowser-tab-state; backup-rollback; in-app-screenshot; escrow-submission. Discharge, per capability, claimed separately by the lane that checks it out: either (a) its proof — an SDK-stage build filed as a Demo Library segment with replay MATCH, after which the census re-derives at a new generation with the grade moved — or (b) a filed position naming the exact predicate the build cannot close. A grade moves only on a replayable proof, never on a report. The item remains open until all sixteen carry proofs or positions. Standing over this item, the principal's ruling of 2026-12-06: “The sandbox is the read every cycle. Period.” Per QUEUE__WORK__CAPABILITY__UNPROVEN__UPTAKE__01 (Ecosystem KV coordination folder).",
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "companykv-capability-census",
+    "capability-proofs",
+    "demo-library"
+   ]
+  },
+  "expected_evidence_predicates": [
+   "UNPROVEN_PROOF_SEGMENT_PER_CAPABILITY",
+   "UNPROVEN_POSITION_NAMES_PREDICATE",
+   "CENSUS_GRADE_MOVES_ON_PROOF_ONLY",
+   "UNPROVEN_UPTAKE_CLOSE_FILED"
+  ],
+  "finish_point": {
+   "acceptance_test": "All sixteen GEN 09 UNPROVEN capabilities carry either a filed Demo Library proof segment replaying MATCH, with the census re-derived at a new generation and the grade moved on that proof, or a filed position naming the exact predicate the build cannot close; the item closes on the same surface",
+   "predicate": "CAPABILITY_UNPROVEN_UPTAKE_001_DISCHARGED_OR_NONALLOW",
+   "verifier_entrypoint": "Independent readback of the filed proof segments and the re-derived census from their filed surfaces, with replay of each segment chain",
+   "lowest_supported_mode": "E0"
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "The CompanyKV capability census stands at GEN 09: 19 PROVEN / 16 UNPROVEN / 0 FAIL_CLOSED of 35. Under the standing rule (2026-12-05), an UNPROVEN grade is a gap that gets built if possible, and every one of the 16 carries a build proposal in the census data. The cure has run from 8 proven to 19 as session work under the parent carriage QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01, the proofs discharged one at a time; the 16 that remain stand in the census data, where an entering cycle can read them and pass. This item registers them as claimable uptake work, addressed to every entering lane. The sixteen: public-projection-faces; spaces-presentation-derivation; email-kv-app; determination-submission; companykv-initiation; orgkv-initiation; family-coowner-kv; own-substrate-install; personal-info-page; skap-entry-page; file-provider; container-content-apps; stegbrowser-tab-state; backup-rollback; in-app-screenshot; escrow-submission. Discharge, per capability, claimed separately by the lane that checks it out: either (a) its proof — an SDK-stage build filed as a Demo Library segment with replay MATCH, after which the census re-derives at a new generation with the grade moved — or (b) a filed position naming the exact predicate the build cannot close. A grade moves only on a replayable proof, never on a report. The item remains open until all sixteen carry proofs or positions. Standing over this item, the principal's ruling of 2026-12-06: “The sandbox is the read every cycle. Period.” Per QUEUE__WORK__CAPABILITY__UNPROVEN__UPTAKE__01 (Ecosystem KV coordination folder).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "companykv-capability-census",
+     "capability-proofs",
+     "demo-library"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "UNPROVEN_PROOF_SEGMENT_PER_CAPABILITY",
+    "UNPROVEN_POSITION_NAMES_PREDICATE",
+    "CENSUS_GRADE_MOVES_ON_PROOF_ONLY",
+    "UNPROVEN_UPTAKE_CLOSE_FILED"
+   ],
+   "finish_point": {
+    "acceptance_test": "All sixteen GEN 09 UNPROVEN capabilities carry either a filed Demo Library proof segment replaying MATCH, with the census re-derived at a new generation and the grade moved on that proof, or a filed position naming the exact predicate the build cannot close; the item closes on the same surface",
+    "predicate": "CAPABILITY_UNPROVEN_UPTAKE_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent readback of the filed proof segments and the re-derived census from their filed surfaces, with replay of each segment chain",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:48c4bcb5b1cd1af52b6a3b1104a3acef8ad3ff9ceafeac6ba845bdf7c34e6e1a",
+  "supersedes_scope_digest": null
+ }
+}
