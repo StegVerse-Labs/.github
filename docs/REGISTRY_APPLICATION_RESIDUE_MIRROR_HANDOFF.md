@@ -7,6 +7,28 @@ Canonical record: data/canonical-task-records/REGISTRY-APPLICATION-RESIDUE-001.j
 Operative queue: Ecosystem KV Drive 1nX-_igV79ZM-VkSBh9WdUCGpX6bxTmQz, QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01.
 Owner thread: StegVerse-Labs/.github #3477.
 
+
+## Current receipt — E17 source cure merged; parent remains open
+
+This section supersedes the earlier branch-only and pending-CI observations below. It reconciles the completed E17 source work; it does not repeat that work.
+
+- PR [3493](https://github.com/StegVerse-Labs/.github/pull/3493) merged at 2026-12-06T22:01:46Z, commit `2ac7ac82fcadad1c6fd19fd7a6b2678b7c072787`. The tested head was `e558e81a6697ca80c6103e3aa2932c1c8ec892e0`, based on `831fab3826c14b3c41168d5628a947b840301d77`.
+- All seven check-runs on that exact head completed successfully: required-verification 146264919313; ratchet 146261606371 (run 47706329653); consolidated-source-validators 146261606705; DeepSeek validation 146261606350; resident validation 146261606236; registration verification 146261606224; push validation 146261584135. This records check-run conclusions, not a claim that every historical test passed.
+- The active intake instruction path was removed. Its archival path, `docs/instructions/ESCROW__CLOUDFLARE__HOSTNAME__CODEX__01.json`, retains blob `407f187e8158f9ced1cd76074bb5b17530923c9a` (4,293 bytes; SHA-256 `d13df3b254175084fd1185c43a506a78b93edeed665187d1465921c92d9bb2e1`). Never execute this historical instruction.
+- The original complete-tree readback matched the tested candidate and merged commit at all paths, modes and blob IDs. Against its then-current base, all 800 protected paths and 108 other intake paths were conserved. These are the original E17 comparison counts, not a census of later main.
+- The source result and literal release are [7465793249](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7465793249); the completed P3 close is [7465848627](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7465848627). Source claim 7465567902 is released.
+- Kimi S199 independently filed [VERIFIED_BOUNDED 7466076605](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7466076605), covering native/public GitHub predicates, and literally released 7466084625. Coordination S494 then filed [7466609197](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7466609197), independently confirming S199 items 2–6 at its stated public-GitHub scope. This handoff consumes those reviews; CODEX does not self-verify them or extend them to private Drive evidence.
+- Original Coordination S490 acceptance 7463024286 remains bounded to predecessor head `3fbde0ec`. The later Kimi review is the separate evidence for the merged head.
+- The keeper's existing source-queue comment `doco.2TgarOxf8tOs5eSw4GT0dg` requests the E17-only fold. Its source queue body still lists E17 without the completed receipt; the original coordinator retains responsibility for that list. No duplicate request or foreign-body edit is needed.
+
+At the P4 entry, the fresh aggregate and exact shard still agree on G395, 190 tasks, `REGISTRY-APPLICATION-RESIDUE-001` state PROPOSED / COSV 10900000110000. Native completion remains claimed=false, validated=false; native claim and fence remain null, projection_only=true. E17 SOURCE cleanup is complete; the parent and the other 16 residues are not discharged by it.
+
+P4 own receipt-fold claim: [7470671912](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7470671912), under OPEN 7470659345 / reader 7470664736. Its publication/readback and literal release belong on the current registry-resolved pairing surface. Scope is this handoff and README only.
+
+Current session prompt count: 4. Three qualifying prompts for this Goal are observed in this conversation (P2, P3, P4). The all-session cumulative Goal Prompt Count and cumulative lane SESSION remain UNRECONCILED; do not invent a total, reset lineage, borrow a capped parent's budget or treat this local count as the cumulative count.
+
+Next: the original keeper folds E17 from the existing evidence; each remaining manifest's originator handles its own exact predicate. Read fresh registry, native Goal, handoff and actual claims before pickup. No new hostname addition, archived-instruction execution, E17 cleanup replay, completed review replay, parent transition, tag/product release or propagation is authorized by this receipt. Manual Work: None.
+
 ## P2 scoped pickup — filed/released7462723357
 CODEX source claim #3477/7462643255, cycle7462625101, reader7462638653, Session Prompt2.
 Native WorkerCoordinator claim/fence remain null; this is a coordination-class source proposal.
@@ -34,7 +56,7 @@ D16 legacy TestFlight GEN01 remains with its request originator; G388 GEN02 iden
 D15 SKAP-HOSTNAME request's record/identity/scope mismatch requires original-originator correction and resealing under the native contract; no copied credential-placement record is accepted as the hostname scope.
 No reparenting, replacement identity, scope change, reserved act, runtime action or user relay is introduced.
 
-## Counters and closure
+## Counters and closure (historical P3 snapshot)
 Lane cumulative SESSION and this Goal's cumulative prompt total remain UNRECONCILED; two qualifying prompts for this Goal are observed in this conversation (Session Prompts2 and3). Do not reset cumulative lineage or borrow the capped parent budget.
 Claim is released only by an actual filed result with its literal anchor.
 Native state stays PROPOSED until its actual governed transition changes it.
