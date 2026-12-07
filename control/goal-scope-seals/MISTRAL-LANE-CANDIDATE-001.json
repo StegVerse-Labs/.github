@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "MISTRAL-LANE-CANDIDATE-001",
+  "scope": {
+    "goal": "Admit Mistral AI as a CANDIDATE knowledge lane: (W-1) enroll the provider+model pairing Mistral AI + Mistral Large (latest) in the Knowledge Chamber lane ratings as Unrated (the same key also unlocks the Devstral/Codestral code pairing, enrolled when first exercised); (W-2) run one bounded measured task - a non-author verification pass over one placed GEN 02 stage package (SDK PRs #598-#601) - as the lane's first performance row through the governed component door; (W-3) file the row and verdict on the coordination surfaces. The credential already stands: SKAP://ecosystem/mistral-api-key, binding @ecosystem, SEALED, value_sha256 5d8850a63135f91aecf808515ca8a9f07305c341c0abac654b47a777427a8cfe, released via enrolled component mistral-lane (ALLOW, receipted) and verified live 2026-12-05 (api.mistral.ai/v1/models HTTP 200, 51 models; bogus-key control 401); vault chain replay MATCH, 481 entries. Mistral has stood first on the principal's invite-class bench since October 2026; the principal directed the key entry in chat 2026-12-05 19:44 CST (account stegverse@gmail.com, vendor quickstart named by him) and sealed the key himself. Operative text: QUEUE__WORK__MISTRAL__LANE__CANDIDATE__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE outstanding.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "SV-LLM"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "SV-LLM/.github"
+      ],
+      "components": [
+        "mistral-lane-candidate",
+        "mistral-component-door",
+        "knowledge-chamber-ratings",
+        "skap-vault"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "MISTRAL_PAIRING_ENROLLED_UNRATED_IN_CHAMBER_RATINGS",
+      "MISTRAL_COMPONENT_RELEASE_RECEIPTED",
+      "FIRST_MEASURED_ROW_FILED_AND_PEER_VERIFIED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The pairing stands enrolled Unrated in the chamber ratings (W-1) and the first measured row stands filed and peer-verified (W-2/W-3), or a six-field NON-ALLOW names the failed predicate",
+      "predicate": "MISTRAL_LANE_CANDIDATE_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Coordinator readback of the chamber ratings surface and the coordination folder closes, plus the pairing surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:56da5e69649b12ea2d23b787191f1c20b15d16d85beffc00fe122f0123518a8c",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
