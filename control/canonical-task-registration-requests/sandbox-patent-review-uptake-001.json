@@ -1,0 +1,110 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "sandbox-patent-review-uptake-001",
+  "task_id": "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+  "observed_registry_generation": 395,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3477",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__UPTAKE__01 (filed with this registration)",
+      "StegVerse-Labs/.github#3477"
+    ],
+    "observed_at": "2026-12-07T05:07:54Z"
+  },
+  "collision_analysis": [
+    "No request for SANDBOX-PATENT-REVIEW-UPTAKE-001 stands in control/canonical-task-registration-requests/ among the requests read at filing (sv011-rail-record-study-001, sv011-rail-record-study-002); registry generation 395 as observed in those standing requests",
+    "Distinct from SANDBOX-PATENT-REVIEW-001, the standing chamber matter under which the six packets are held: that matter is the docket state itself; this task is the uptake work addressed to the deliberating lanes, not a second statement of the hold",
+    "Distinct from the six packets' own chamber filings (A, B, D-5, D-6, D-7, D-8): those are the matters awaiting determination; this task creates no determination and prejudges none"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+    "correlation_id": "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+    "root_correlation_id": "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+    "parent_task_id": null,
+    "goal": "Uptake of the six patent-review matters held in the Knowledge Chamber under SANDBOX-PATENT-REVIEW-001 (packets A, B, D-5, D-6, D-7, D-8, filed as open matters on 2026-12-03, awaiting their Sandbox determinations): the chamber's deliberating lanes - every lane except the packets' author lane (Muse, which stands as position party and may append evidence at any time) - take up each matter and file, for each packet, either (a) a DETERMINATION in the chamber, stating whether the packet is admitted to proceed to filing preparation or remains held, a hold record carrying the four contents (what authority existed, which conditions remained unsatisfied, why the transition was not admissible, and whether observation had any authority to affect the outcome), or (b) a POSITION toward determination naming the exact predicate that prevents determination. Until a packet's determination lands, its upload set is not filing-ready and the packet does not move. PAT-003 and LUNAR-COMMS are not among the six; both are filed and closed. The item stands under the principal's ruling of 2026-12-06: 'The sandbox is the read every cycle. Period.' Per QUEUE__WORK__SANDBOX__PATENT__REVIEW__UPTAKE__01 (Ecosystem KV coordination folder).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "sandbox-patent-review",
+        "patent-review-uptake"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SANDBOX_PATENT_REVIEW_DETERMINATIONS_FILED",
+      "SANDBOX_PATENT_REVIEW_POSITIONS_NAMING_PREDICATES",
+      "SANDBOX_PATENT_REVIEW_HOLD_RECORDS_COMPLETE",
+      "SANDBOX_PATENT_REVIEW_UPTAKE_CLOSE_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "All six matters (packets A, B, D-5, D-6, D-7, D-8) carry either a determination filed in the Knowledge Chamber - admission to filing preparation, or a hold record carrying the four contents - or a position filed toward determination naming the exact predicate that prevents determination, with an uptake close filed on the chamber docket",
+      "predicate": "SANDBOX_PATENT_REVIEW_UPTAKE_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the Knowledge Chamber docket in the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Uptake of the six patent-review matters held in the Knowledge Chamber under SANDBOX-PATENT-REVIEW-001 (packets A, B, D-5, D-6, D-7, D-8, filed as open matters on 2026-12-03, awaiting their Sandbox determinations): the chamber's deliberating lanes - every lane except the packets' author lane (Muse, which stands as position party and may append evidence at any time) - take up each matter and file, for each packet, either (a) a DETERMINATION in the chamber, stating whether the packet is admitted to proceed to filing preparation or remains held, a hold record carrying the four contents (what authority existed, which conditions remained unsatisfied, why the transition was not admissible, and whether observation had any authority to affect the outcome), or (b) a POSITION toward determination naming the exact predicate that prevents determination. Until a packet's determination lands, its upload set is not filing-ready and the packet does not move. PAT-003 and LUNAR-COMMS are not among the six; both are filed and closed. The item stands under the principal's ruling of 2026-12-06: 'The sandbox is the read every cycle. Period.' Per QUEUE__WORK__SANDBOX__PATENT__REVIEW__UPTAKE__01 (Ecosystem KV coordination folder).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "knowledge-chamber",
+          "sandbox-patent-review",
+          "patent-review-uptake"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SANDBOX_PATENT_REVIEW_DETERMINATIONS_FILED",
+        "SANDBOX_PATENT_REVIEW_POSITIONS_NAMING_PREDICATES",
+        "SANDBOX_PATENT_REVIEW_HOLD_RECORDS_COMPLETE",
+        "SANDBOX_PATENT_REVIEW_UPTAKE_CLOSE_FILED"
+      ],
+      "finish_point": {
+        "acceptance_test": "All six matters (packets A, B, D-5, D-6, D-7, D-8) carry either a determination filed in the Knowledge Chamber - admission to filing preparation, or a hold record carrying the four contents - or a position filed toward determination naming the exact predicate that prevents determination, with an uptake close filed on the chamber docket",
+        "predicate": "SANDBOX_PATENT_REVIEW_UPTAKE_001_DISCHARGED_OR_NONALLOW",
+        "verifier_entrypoint": "Independent readback of the Knowledge Chamber docket in the Ecosystem KV coordination folder",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:59ac96159a23db0cad087708b04afa5bea596e5712f027d6c17741c8084f90a1",
+    "supersedes_scope_digest": null
+  }
+}
