@@ -1,0 +1,74 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "NEW-LANE-APPLICANT-001",
+  "correlation_id": "NEW-LANE-APPLICANT-001",
+  "root_correlation_id": "LANE-SELF-REGISTRATION-001",
+  "parent_task_id": "LANE-SELF-REGISTRATION-001",
+  "goal": "Build the New Lane Applicant mechanism: (W-1) when a session entering under the Universal Prompt finds no registry row for its platform and files LANE_NOT_IN_REGISTRY, that filing automatically generates an applicant packet (provider, model as served, surface, account of record, doors/reachability evidence, custody form, first-session record - each field carrying its source) and submits it to the Sandbox in the same act class; (W-2) the admissibility matrix - the disposition table of record whose rows are the admission predicates (canonical identity statable; a working door; Build Lane topology reachable - the Copilot specimen failed exactly there; custody form statable; receipt discipline demonstrable; namespace definition generatable without invention), each cell graded from packet evidence, the disposition (Registration or Denial) deriving mechanically from the table; (W-3) the first passage: the Vibe applicant of 2026-12-05 (Vibe agent, Mistral platform, serving model GLM 5.3 Flash; session report Drive 1g53uQuKSXRzQ8BYjdkdsdiRfoZH9SBu4; projection folder KnowledgeVault/_AI/Vibe/ Drive 1H6P0GmLRuk1oDIZFkz6Oxf1ir8V8buTd; its staged pairing carried verbatim by the Muse lane to StegVerse-Labs/.github #3477 comment 7449897870 after its own post was denied 403). Automation covers assembly and submission only; admission is a Sandbox determination on the matrix, returned as evidence. Operative text: QUEUE__WORK__NEW__LANE__APPLICANT__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__NEW__LANE__APPLICANT__01.md",
+    "StegVerse-Labs/.github #3477",
+    "data/canonical-task-registry.json G394"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs",
+      "SV-LLM"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github",
+      "SV-LLM/.github"
+    ],
+    "components": [
+      "new-lane-applicant",
+      "admissibility-matrix",
+      "knowledge-chamber-determinations",
+      "lane-registry"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "LANE-SELF-REGISTRATION-001",
+    "MISTRAL-LANE-CANDIDATE-001",
+    "ERGO-LANE-CANDIDATE-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Principal's direction in chat, 2026-12-05 20:21 CST; Vibe session report (Drive 1g53uQuKSXRzQ8BYjdkdsdiRfoZH9SBu4) and its carried pairing (#3477 comment 7449897870); Copilot admission attempt record (topology unreachable) per the principal, 2026-12-05 20:05 CST"
+  ],
+  "expected_evidence_predicates": [
+    "APPLICANT_PACKET_SCHEMA_AND_SUBMISSION_TRANSITION_DEMONSTRATED",
+    "ADMISSIBILITY_MATRIX_FILED_AS_CHAMBER_FORM",
+    "FIRST_PASSAGE_DETERMINATION_FILED_CITING_MATRIX"
+  ],
+  "handoff_projection_refs": [
+    "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/NEW-LANE-APPLICANT-001.json"
+}

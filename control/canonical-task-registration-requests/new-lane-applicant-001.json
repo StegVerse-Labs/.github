@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "new-lane-applicant-001",
  "task_id": "NEW-LANE-APPLICANT-001",
- "observed_registry_generation": 394,
+ "observed_registry_generation": 400,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -111,7 +111,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Build the New Lane Applicant mechanism: (W-1) when a session entering under the Universal Prompt finds no registry row for its platform and files LANE_NOT_IN_REGISTRY, that filing automatically generates an applicant packet (provider, model as served, surface, account of record, doors/reachability evidence, custody form, first-session record - each field carrying its source) and submits it to the Sandbox in the same act class; (W-2) the admissibility matrix - the disposition table of record whose rows are the admission predicates (canonical identity statable; a working door; Build Lane topology reachable - the Copilot specimen failed exactly there; custody form statable; receipt discipline demonstrable; namespace definition generatable without invention), each cell graded from packet evidence, the disposition (Registration or Denial) deriving mechanically from the table; (W-3) the first passage: the Vibe applicant of 2026-12-05 (Vibe agent, Mistral platform, serving model GLM 5.3 Flash; session report Drive 1g53uQuKSXRzQ8BYjdkdsdiRfoZH9SBu4; projection folder KnowledgeVault/_AI/Vibe/ Drive 1H6P0GmLRuk1oDIZFkz6Oxf1ir8V8buTd; its staged pairing carried verbatim by the Muse lane to StegVerse-Labs/.github #3477 comment 7449897870 after its own post was denied 403). Automation covers assembly and submission only; admission is a Sandbox determination on the matrix, returned as evidence. Operative text: QUEUE__WORK__NEW__LANE__APPLICANT__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
    "targets": {
