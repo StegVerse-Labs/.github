@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "local-first-proof-001",
  "task_id": "LOCAL-FIRST-PROOF-001",
- "observed_registry_generation": 394,
+ "observed_registry_generation": 397,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -125,7 +125,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Prove the transition table admissible under AE, RTG, and GTG, local-first. Build and demonstrate the proof pipeline on its first object, the StegNode transition table GEN 02 (8 rows, under STEGOS-LANGUAGE-CONVERSION-001): local models propose formalizations, proof steps, and counterexample attacks; mechanical checkers dispose, and their verdicts replay from the record; vendor models instruct only, under a hard cap the principal sets on the item before any call (zero until set), every instruction call receipted. Each row's admissibility claim is stated in the formalisms' own terms, traced to TT, RTG, and GTG on the Admissible-Existence foundation; theorem-level dependencies are named variables, never assumed. Operative queue item: QUEUE__WORK__LOCAL__FIRST__PROOF__01 (Ecosystem KV Drive 1DrHIA2FsgZKFOQ6ACcW7HDv0wlK76hCe). Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE, and no owner spend without the ceiling. Registration parent is LANE-SELF-REGISTRATION-001, a registered row at G379, so this row carries now.",
    "targets": {
