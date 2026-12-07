@@ -1,0 +1,36 @@
+{
+  "identity": "StegVerse-Labs/.github:task:STEGOS-LANGUAGE-CONVERSION-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__STEGOS__LANGUAGE__CONVERSION__01 (Drive 1pQkXCvHTKMPStXUSuID9u-WDcRxynZXO)",
+    "Principal's direction, 2026-12-03 22:09-22:12 CST",
+    "STEGVERSE-AGENT-PLAN-001 (registration filed 2026-12-03, commit d1991c3a)",
+    "LANE-SELF-REGISTRATION-001 (registered G379)"
+  ],
+  "observed_at": "2026-12-04T04:12:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; the Muse lane's GEN 01 claim is filed with this registration",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}
