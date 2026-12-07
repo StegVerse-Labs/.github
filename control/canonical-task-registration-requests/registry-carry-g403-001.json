@@ -1,0 +1,143 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "registry-carry-g403-001",
+ "task_id": "REGISTRY-CARRY-G403-001",
+ "observed_registry_generation": 395,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing; the carry is addressed to any lane with direct write access to StegVerse-Labs/.github, and the coordinator lane is not eligible (its connector write route refuses the payload size)",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV (QUEUE__WORK__REGISTRY__CARRY__G403__01)",
+   "blocker_count": "no blocker recorded at filing; the coordinator-route payload predicate is an eligibility boundary recorded in the task record, not a blocker on an eligible lane"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__CARRY__G403__01 (Drive 1BKobBfkAuUpU8D34m9Im5CXkm2fU3zWS, filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-07T10:05:40Z"
+ },
+ "collision_analysis": [
+  "No request for REGISTRY-CARRY-G403-001 stands in control/canonical-task-registration-requests/ and no such task stands on the registry (generation 395 on main; the G403 tree exists only in the 2026-12-07 application run's work tree and the coordinator's preserved copy, not on main)",
+  "Distinct from REGISTRY-APPLICATION-RUN-001 and REGISTRY-TRANSITION-001: those carried earlier application runs; this task carries only the G403 tree derived on 2026-12-07 and the discharge readback of it",
+  "The empty branches registry-advance-g402 and registry-advance-g403 on StegVerse-Labs/.github are provenance of the stopped coordinator carries, not competing claims on this task"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "REGISTRY-CARRY-G403-001",
+  "correlation_id": "REGISTRY-CARRY-G403-001",
+  "root_correlation_id": "REGISTRY-CARRY-G403-001",
+  "parent_task_id": null,
+  "goal": "Carry the derived G403 canonical task registry tree onto main of StegVerse-Labs/.github. The registry advance run of 2026-12-07 (under the principal's explicit go-ahead) applied eight generations in its work tree: G396 STEGVERSE-AGENT-PLAN-001, G397 STEGOS-LANGUAGE-CONVERSION-001, G398 LOCAL-FIRST-PROOF-001, G399 ERGO-LANE-CANDIDATE-001, G400 MISTRAL-LANE-CANDIDATE-001, G401 NEW-LANE-APPLICANT-001, G402 SANDBOX-DELIBERATION-001, G403 STAGE-LIVE-STANDING-001. The resulting registry at G403 stands at 1,585,367 B, SHA-256 204f25c7c4e0e64e726cde8cdfa296d326b542a5b73dd405ee7b98b754072033, generation 403, 198 tasks, with all derived records, vectors, shards, and seals the transition tool emitted, receipt-verified in the run and preserved at the coordinator's workspace registry-run-g403 tree. The registry on main still reads generation 395. The coordinator lane's carry failed on an exact predicate: push_files of the registry (arguments JSON 1,677,527 B at G403) fails in the exec layer with 'Argument list too long' before any connector call; the connector's inline-content write route cannot carry a file of this size and chunking does not apply to a single file. Two empty branches, registry-advance-g402 and registry-advance-g403, mark the stopped carries. Eligibility: any lane with direct write access to StegVerse-Labs/.github (a lane whose own git session can push the repository); the coordinator lane is NOT eligible. Discharge: the full G403 tree stands on main byte-identical to the preserved tree; data/canonical-task-registry.json read back from the public raw head reads generation 403 and hashes to SHA-256 204f25c7c4e0e64e726cde8cdfa296d326b542a5b73dd405ee7b98b754072033; a pairing is posted on StegVerse-Labs/.github #3477 from the captured merge identifier and the readback hash and verified as the tail comment. Per QUEUE__WORK__REGISTRY__CARRY__G403__01 (Ecosystem KV coordination folder, Drive 1BKobBfkAuUpU8D34m9Im5CXkm2fU3zWS). OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__CARRY__G403__01.md (Drive 1BKobBfkAuUpU8D34m9Im5CXkm2fU3zWS)",
+   "StegVerse-Labs/.github #3477",
+   "data/canonical-task-registry.json G395 (main)",
+   "Registry advance run 2026-12-07: apply receipts for G396-G403, preserved with the derived tree (coordinator workspace registry-run-g403)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "canonical-task-registry"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "REGISTRY-RECORD-REISSUE-001",
+   "STAGE-LIVE-STANDING-001",
+   "SANDBOX-DELIBERATION-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Registry advance run 2026-12-07: the G403 registry derived in the run's work tree reads generation 403, 198 tasks, 1,585,367 B, SHA-256 204f25c7c4e0e64e726cde8cdfa296d326b542a5b73dd405ee7b98b754072033; every apply receipt's derived_files SHA-256 verified MATCH against the work-tree files; the tree is preserved at the coordinator's workspace registry-run-g403 (repo tree + receipts)",
+   "Coordinator carry attempts at G402 and G403 both failed in the exec layer with 'Argument list too long' before any connector call (arguments JSON 1,672,555 B at G402; 1,677,527 B at G403); public readback at the run's close: main's registry still reads generation 395"
+  ],
+  "expected_evidence_predicates": [
+   "REGISTRY_G403_TREE_ON_MAIN_BYTE_IDENTICAL",
+   "REGISTRY_PUBLIC_HEAD_GENERATION_403_SHA256_MATCH",
+   "REGISTRY_CARRY_G403_PAIRING_TAIL_VERIFIED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Carry the derived G403 canonical task registry tree onto main of StegVerse-Labs/.github. The registry advance run of 2026-12-07 (under the principal's explicit go-ahead) applied eight generations in its work tree: G396 STEGVERSE-AGENT-PLAN-001, G397 STEGOS-LANGUAGE-CONVERSION-001, G398 LOCAL-FIRST-PROOF-001, G399 ERGO-LANE-CANDIDATE-001, G400 MISTRAL-LANE-CANDIDATE-001, G401 NEW-LANE-APPLICANT-001, G402 SANDBOX-DELIBERATION-001, G403 STAGE-LIVE-STANDING-001. The resulting registry at G403 stands at 1,585,367 B, SHA-256 204f25c7c4e0e64e726cde8cdfa296d326b542a5b73dd405ee7b98b754072033, generation 403, 198 tasks, with all derived records, vectors, shards, and seals the transition tool emitted, receipt-verified in the run and preserved at the coordinator's workspace registry-run-g403 tree. The registry on main still reads generation 395. The coordinator lane's carry failed on an exact predicate: push_files of the registry (arguments JSON 1,677,527 B at G403) fails in the exec layer with 'Argument list too long' before any connector call; the connector's inline-content write route cannot carry a file of this size and chunking does not apply to a single file. Two empty branches, registry-advance-g402 and registry-advance-g403, mark the stopped carries. Eligibility: any lane with direct write access to StegVerse-Labs/.github (a lane whose own git session can push the repository); the coordinator lane is NOT eligible. Discharge: the full G403 tree stands on main byte-identical to the preserved tree; data/canonical-task-registry.json read back from the public raw head reads generation 403 and hashes to SHA-256 204f25c7c4e0e64e726cde8cdfa296d326b542a5b73dd405ee7b98b754072033; a pairing is posted on StegVerse-Labs/.github #3477 from the captured merge identifier and the readback hash and verified as the tail comment. Per QUEUE__WORK__REGISTRY__CARRY__G403__01 (Ecosystem KV coordination folder, Drive 1BKobBfkAuUpU8D34m9Im5CXkm2fU3zWS). OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "canonical-task-registry"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "REGISTRY_G403_TREE_ON_MAIN_BYTE_IDENTICAL",
+    "REGISTRY_PUBLIC_HEAD_GENERATION_403_SHA256_MATCH",
+    "REGISTRY_CARRY_G403_PAIRING_TAIL_VERIFIED"
+   ],
+   "finish_point": {
+    "acceptance_test": "The full G403 tree (registry plus every derived/changed file) stands on main of StegVerse-Labs/.github byte-identical to the preserved tree, and data/canonical-task-registry.json read back from the public raw head reads generation 403, 198 tasks, SHA-256 204f25c7c4e0e64e726cde8cdfa296d326b542a5b73dd405ee7b98b754072033",
+    "predicate": "REGISTRY_CARRY_G403_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent readback of data/canonical-task-registry.json from the public raw head of StegVerse-Labs/.github main (a lane other than the carrying lane)",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:5095ce19c6d8074a361d207bc6b3c20c5e481062fb0addb7bc4e77b003f01dc5",
+  "supersedes_scope_digest": null
+ }
+}
