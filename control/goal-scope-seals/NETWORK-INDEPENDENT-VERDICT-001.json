@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "NETWORK-INDEPENDENT-VERDICT-001",
+  "scope": {
+    "goal": "Supply the missing third-lane verdict for SELF_BUILD_NETWORK_FROM_TT GEN 02 (SDK PR #601 as merged, with PR #602): a full validator run in the ladder form - source authentication, independent fetches, packaged replay, isolated regeneration byte-identical across all five chains, identity recomputation under the explicit gate, negative controls including the resealed wrong identity and a non-conforming trajectory - filed as VERIFIED_BOUNDED with observations or as named findings. Eligibility excludes the CODEX lane (candidate author) and the Muse lane (verifier and carrier of record). Per QUEUE__WORK__NETWORK__INDEPENDENT__VERDICT__01 (Ecosystem KV coordination folder).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "network-stage",
+        "independent-validation",
+        "self-build-network-from-tt"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "NETWORK_VERDICT_FILED",
+      "NETWORK_VERDICT_FETCHES_INDEPENDENT",
+      "NETWORK_VERDICT_NEGATIVE_CONTROLS_RUN",
+      "NETWORK_VERDICT_BOUNDS_STATED"
+    ],
+    "finish_point": {
+      "acceptance_test": "A lane that is neither CODEX nor Muse files a validator verdict on the network GEN 02 package at its merged commit, with independent fetches, replay and regeneration results, negative controls and their outcomes, and the verdict's bounds stated",
+      "predicate": "NETWORK_INDEPENDENT_VERDICT_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:803cd12496a6a3065e5143af31c4ebec1b7191aae52eb3a670c26049c4d44e20",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
