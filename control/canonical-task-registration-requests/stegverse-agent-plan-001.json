@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "stegverse-agent-plan-001",
  "task_id": "STEGVERSE-AGENT-PLAN-001",
- "observed_registry_generation": 394,
+ "observed_registry_generation": 395,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
