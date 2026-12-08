@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "ERGO-LANE-CANDIDATE-001",
+  "scope": {
+    "goal": "Admit the provider+model pairing Amazon Bedrock + Amazon Ergo (amazon.ergo-1.0) as a CANDIDATE knowledge lane: (W-1) enroll the pairing in the Knowledge Chamber lane ratings as Unrated; (W-2) once the principal's Bedrock credential stands deposited in the SKAP Vault (binding @ecosystem, label bedrock-api-key), wire the governed component door (Bedrock Converse API, us.amazon.ergo-1.0 profile) and run one bounded measured task - a non-author verification pass over one placed GEN 02 stage package (SDK PRs #598-#601) - as the lane's first performance row; (W-3) file the row and verdict on the coordination surfaces. Evidence: Ergo released 2026-12-01 at re:Invent (1.1T MoE, 55B active, 1M context, GA on Bedrock); pricing $1/M input, $3/M output; Amazon's own internal tests trail Opus 5.5 (65.4 vs 85.3; long-horizon 20.5 vs 60.1) and its card names first-attempt accuracy as the weakness - candidate is NOT proposed for determination-grade seats. Operative text: QUEUE__WORK__ERGO__LANE__CANDIDATE__01 (Ecosystem KV coordination folder). OWNER ACT: the SKAP credential deposit only, when and if he chooses; W-1 does not wait on it.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "SV-LLM"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "SV-LLM/.github"
+      ],
+      "components": [
+        "ergo-lane-candidate",
+        "bedrock-converse-door",
+        "knowledge-chamber-ratings",
+        "skap-vault-deposit"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "ERGO_PAIRING_ENROLLED_UNRATED_IN_CHAMBER_RATINGS",
+      "BEDROCK_COMPONENT_RELEASE_RECEIPTED",
+      "FIRST_MEASURED_ROW_FILED_AND_PEER_VERIFIED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The pairing stands enrolled Unrated in the chamber ratings (W-1), and either the first measured row stands filed and peer-verified (W-2/W-3) or the credential precondition stands named as the only remainder",
+      "predicate": "ERGO_LANE_CANDIDATE_DISCHARGED_OR_PRECONDITION_NAMED",
+      "verifier_entrypoint": "Coordinator readback of the chamber ratings surface and the coordination folder closes, plus the pairing surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:082b52c137f785951b3c6292eceee4bcd6cff2f053246ec377f7a707335d8f09",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "ergo-lane-candidate-001",
  "task_id": "ERGO-LANE-CANDIDATE-001",
- "observed_registry_generation": 394,
+ "observed_registry_generation": 398,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -109,7 +109,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Admit the provider+model pairing Amazon Bedrock + Amazon Ergo (amazon.ergo-1.0) as a CANDIDATE knowledge lane: (W-1) enroll the pairing in the Knowledge Chamber lane ratings as Unrated; (W-2) once the principal's Bedrock credential stands deposited in the SKAP Vault (binding @ecosystem, label bedrock-api-key), wire the governed component door (Bedrock Converse API, us.amazon.ergo-1.0 profile) and run one bounded measured task - a non-author verification pass over one placed GEN 02 stage package (SDK PRs #598-#601) - as the lane's first performance row; (W-3) file the row and verdict on the coordination surfaces. Evidence: Ergo released 2026-12-01 at re:Invent (1.1T MoE, 55B active, 1M context, GA on Bedrock); pricing $1/M input, $3/M output; Amazon's own internal tests trail Opus 5.5 (65.4 vs 85.3; long-horizon 20.5 vs 60.1) and its card names first-attempt accuracy as the weakness - candidate is NOT proposed for determination-grade seats. Operative text: QUEUE__WORK__ERGO__LANE__CANDIDATE__01 (Ecosystem KV coordination folder). OWNER ACT: the SKAP credential deposit only, when and if he chooses; W-1 does not wait on it.",
    "targets": {

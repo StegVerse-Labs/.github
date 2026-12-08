@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 398,
+  "generation": 399,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -28508,6 +28508,78 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/LOCAL-FIRST-PROOF-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ERGO-LANE-CANDIDATE-001",
+      "correlation_id": "ERGO-LANE-CANDIDATE-001",
+      "root_correlation_id": "LANE-SELF-REGISTRATION-001",
+      "parent_task_id": "LANE-SELF-REGISTRATION-001",
+      "goal": "Admit the provider+model pairing Amazon Bedrock + Amazon Ergo (amazon.ergo-1.0) as a CANDIDATE knowledge lane: (W-1) enroll the pairing in the Knowledge Chamber lane ratings as Unrated; (W-2) once the principal's Bedrock credential stands deposited in the SKAP Vault (binding @ecosystem, label bedrock-api-key), wire the governed component door (Bedrock Converse API, us.amazon.ergo-1.0 profile) and run one bounded measured task - a non-author verification pass over one placed GEN 02 stage package (SDK PRs #598-#601) - as the lane's first performance row; (W-3) file the row and verdict on the coordination surfaces. Evidence: Ergo released 2026-12-01 at re:Invent (1.1T MoE, 55B active, 1M context, GA on Bedrock); pricing $1/M input, $3/M output; Amazon's own internal tests trail Opus 5.5 (65.4 vs 85.3; long-horizon 20.5 vs 60.1) and its card names first-attempt accuracy as the weakness - candidate is NOT proposed for determination-grade seats. Operative text: QUEUE__WORK__ERGO__LANE__CANDIDATE__01 (Ecosystem KV coordination folder). OWNER ACT: the SKAP credential deposit only, when and if he chooses; W-1 does not wait on it.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__ERGO__LANE__CANDIDATE__01.md",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G394"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "SV-LLM"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "SV-LLM/.github"
+        ],
+        "components": [
+          "ergo-lane-candidate",
+          "bedrock-converse-door",
+          "knowledge-chamber-ratings",
+          "skap-vault-deposit"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "LANE-SELF-REGISTRATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Principal's direction in chat, 2026-12-05 19:20 CST; AWS What's New launch posts (Ergo GA on Bedrock; AgentCore harness support); Reuters 2026-12-01; Motley Fool 2026-12-05 (pricing comparison)"
+      ],
+      "expected_evidence_predicates": [
+        "ERGO_PAIRING_ENROLLED_UNRATED_IN_CHAMBER_RATINGS",
+        "BEDROCK_COMPONENT_RELEASE_RECEIPTED",
+        "FIRST_MEASURED_ROW_FILED_AND_PEER_VERIFIED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ERGO-LANE-CANDIDATE-001.json"
     }
   ],
   "human_actions": [],
