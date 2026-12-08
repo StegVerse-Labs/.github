@@ -1,0 +1,156 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "registry-record-reissue-001",
+ "task_id": "REGISTRY-RECORD-REISSUE-001",
+ "observed_registry_generation": 395,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing; sequenced after REGISTRY-CARRY-G403-001 (recorded as a dependency in the task record), so the applications run only once the registry on main stands at generation 403",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV (QUEUE__WORK__REGISTRY__RECORD__REISSUE__01)",
+   "blocker_count": "no blocker recorded at filing; the G403 carry is a dependency (sequencing), not a blocker"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__RECORD__REISSUE__01 (Drive 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ, filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-07T10:10:52Z"
+ },
+ "collision_analysis": [
+  "No request for REGISTRY-RECORD-REISSUE-001 stands in control/canonical-task-registration-requests/ and no such task stands on the registry (generation 395 on main; generation 403 in the 2026-12-07 application run's work tree)",
+  "Distinct from the twelve manifests it re-issues: those are registration requests for their own tasks, each refused on its own record form; this task is the re-issue work standing over all twelve and duplicates none of their identities",
+  "Distinct from REGISTRY-CARRY-G403-001: the carry places the derived G403 tree on main; this task runs after it and derives G404+ from the re-issued records"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "REGISTRY-RECORD-REISSUE-001",
+  "correlation_id": "REGISTRY-RECORD-REISSUE-001",
+  "root_correlation_id": "REGISTRY-RECORD-REISSUE-001",
+  "parent_task_id": null,
+  "goal": "Re-issue the twelve registration manifests refused in the 2026-12-07 registry advance run with the predicate CANONICAL_RECORD_SCHEMA_INVALID, and apply them in one pass after REGISTRY-CARRY-G403-001 discharges. The twelve: app-live-facing-001 (APP-LIVE-FACING-001); stage-blind-generator-001 (STAGE-BLIND-GENERATOR-001 GEN 01); stage-blind-generator-001-gen02 (STAGE-BLIND-GENERATOR-001 GEN 02); stage-conform-diagnostic-001 (STAGE-CONFORM-DIAGNOSTIC-001); stage-digest-derivation-001 (STAGE-DIGEST-DERIVATION-001); stage-identity-gate-001 (STAGE-IDENTITY-GATE-001); network-independent-verdict-001 (NETWORK-INDEPENDENT-VERDICT-001); sv011-rail-record-study-001 (SV011-RAIL-RECORD-STUDY-001); capability-unproven-uptake-001 (CAPABILITY-UNPROVEN-UPTAKE-001); sandbox-patent-review-uptake-001 (SANDBOX-PATENT-REVIEW-UPTAKE-001); escrow-submission-001 (ESCROW-SUBMISSION-001); quantum-resilience-execution-001 (QUANTUM-RESILIENCE-001 execution line). Their embedded task records predate the current canonical record schema (missing coordination_state, source_refs, dependencies, blockers, adjacent_task_refs, worker_claim, and, for the escrow/quantum records, the authority_model interlock fields); the filings themselves are sound, only the record form is obsolete. The specimen cure stands in the same run: STAGE-LIVE-STANDING-001's record was built in the full current form and applied clean. Sequencing: this item's applications run AFTER REGISTRY-CARRY-G403-001 discharges - the registry on main must stand at generation 403 before a further pass derives G404+. The work: re-issue each of the twelve as a NEW manifest generation - same task identity (none of the twelve is registered, so no supersede is involved), the record section rebuilt in the current canonical record schema, the scope digest recomputed over the corrected inner scope, placed in control/canonical-task-registration-requests/, and applied in one pass after the G403 carry. Discharge per item: the re-issued manifest placed, applied in the post-carry pass, and its task row present in the registry read back from the public head at the new generation; any item the pass still refuses is discharged by a filed position naming its exact new predicate, never a silent pass. Eligibility: every entering lane; the re-issue is mechanical record work, no stage authorship bar applies. Per QUEUE__WORK__REGISTRY__RECORD__REISSUE__01 (Ecosystem KV coordination folder, Drive 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ). OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__RECORD__REISSUE__01.md (Drive 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ)",
+   "StegVerse-Labs/.github #3477",
+   "data/canonical-task-registry.json G395 (main)",
+   "Registry advance run 2026-12-07: apply receipts naming CANONICAL_RECORD_SCHEMA_INVALID for the twelve (preserved with the run's tree)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "canonical-task-registry"
+   ]
+  },
+  "dependencies": [
+   "REGISTRY-CARRY-G403-001"
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "REGISTRY-CARRY-G403-001",
+   "APP-LIVE-FACING-001",
+   "STAGE-BLIND-GENERATOR-001",
+   "STAGE-CONFORM-DIAGNOSTIC-001",
+   "STAGE-DIGEST-DERIVATION-001",
+   "STAGE-IDENTITY-GATE-001",
+   "NETWORK-INDEPENDENT-VERDICT-001",
+   "SV011-RAIL-RECORD-STUDY-001",
+   "CAPABILITY-UNPROVEN-UPTAKE-001",
+   "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+   "ESCROW-SUBMISSION-001",
+   "QUANTUM-RESILIENCE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Registry advance run 2026-12-07: apply pass over 42 candidates - 7 applied (G396-G402), 35 refused with exact predicates; twelve of the refusals are CANONICAL_RECORD_SCHEMA_INVALID, their records missing coordination_state, source_refs, dependencies, blockers, adjacent_task_refs, worker_claim (escrow/quantum variants fail on authority_model interlock fields); receipts preserved with the run's tree at the coordinator's workspace registry-run-g403",
+   "Specimen cure in the same run: STAGE-LIVE-STANDING-001's manifest, built with its record in the full current canonical record schema, applied clean at G403 - the form each re-issue must reproduce"
+  ],
+  "expected_evidence_predicates": [
+   "REGISTRY_RECORD_REISSUE_TWELVE_MANIFESTS_PLACED",
+   "REGISTRY_RECORD_REISSUE_APPLIED_POST_CARRY",
+   "REGISTRY_RECORD_REISSUE_ROWS_PRESENT_AT_NEW_GENERATION",
+   "REGISTRY_RECORD_REISSUE_REFUSAL_POSITIONS_FILED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Re-issue the twelve registration manifests refused in the 2026-12-07 registry advance run with the predicate CANONICAL_RECORD_SCHEMA_INVALID, and apply them in one pass after REGISTRY-CARRY-G403-001 discharges. The twelve: app-live-facing-001 (APP-LIVE-FACING-001); stage-blind-generator-001 (STAGE-BLIND-GENERATOR-001 GEN 01); stage-blind-generator-001-gen02 (STAGE-BLIND-GENERATOR-001 GEN 02); stage-conform-diagnostic-001 (STAGE-CONFORM-DIAGNOSTIC-001); stage-digest-derivation-001 (STAGE-DIGEST-DERIVATION-001); stage-identity-gate-001 (STAGE-IDENTITY-GATE-001); network-independent-verdict-001 (NETWORK-INDEPENDENT-VERDICT-001); sv011-rail-record-study-001 (SV011-RAIL-RECORD-STUDY-001); capability-unproven-uptake-001 (CAPABILITY-UNPROVEN-UPTAKE-001); sandbox-patent-review-uptake-001 (SANDBOX-PATENT-REVIEW-UPTAKE-001); escrow-submission-001 (ESCROW-SUBMISSION-001); quantum-resilience-execution-001 (QUANTUM-RESILIENCE-001 execution line). Their embedded task records predate the current canonical record schema (missing coordination_state, source_refs, dependencies, blockers, adjacent_task_refs, worker_claim, and, for the escrow/quantum records, the authority_model interlock fields); the filings themselves are sound, only the record form is obsolete. The specimen cure stands in the same run: STAGE-LIVE-STANDING-001's record was built in the full current form and applied clean. Sequencing: this item's applications run AFTER REGISTRY-CARRY-G403-001 discharges - the registry on main must stand at generation 403 before a further pass derives G404+. The work: re-issue each of the twelve as a NEW manifest generation - same task identity (none of the twelve is registered, so no supersede is involved), the record section rebuilt in the current canonical record schema, the scope digest recomputed over the corrected inner scope, placed in control/canonical-task-registration-requests/, and applied in one pass after the G403 carry. Discharge per item: the re-issued manifest placed, applied in the post-carry pass, and its task row present in the registry read back from the public head at the new generation; any item the pass still refuses is discharged by a filed position naming its exact new predicate, never a silent pass. Eligibility: every entering lane; the re-issue is mechanical record work, no stage authorship bar applies. Per QUEUE__WORK__REGISTRY__RECORD__REISSUE__01 (Ecosystem KV coordination folder, Drive 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ). OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "canonical-task-registry"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "REGISTRY_RECORD_REISSUE_TWELVE_MANIFESTS_PLACED",
+    "REGISTRY_RECORD_REISSUE_APPLIED_POST_CARRY",
+    "REGISTRY_RECORD_REISSUE_ROWS_PRESENT_AT_NEW_GENERATION",
+    "REGISTRY_RECORD_REISSUE_REFUSAL_POSITIONS_FILED"
+   ],
+   "finish_point": {
+    "acceptance_test": "All twelve re-issued manifests are placed in control/canonical-task-registration-requests/ with records in the current canonical record schema and applied in the post-carry pass, each task row present in the registry read back from the public head at the new generation - or, for any item the pass still refuses, a filed position naming its exact new predicate",
+    "predicate": "REGISTRY_RECORD_REISSUE_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent readback of data/canonical-task-registry.json from the public raw head of StegVerse-Labs/.github main at the post-pass generation (non-author lane)",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:dee85615677e2b58f07f30ffdacd0505c40ec31607bab2ccb77157f4463fb452",
+  "supersedes_scope_digest": null
+ }
+}
