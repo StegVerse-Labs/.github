@@ -2396,3 +2396,8 @@ Registry G405 is published after PR #3528: 200 tasks, SHA-256 `4fdbcf00d07e4339e
 ### Registry source reissue: G413 published
 
 The G404–G413 source registration chain is published: 208 tasks, 51 derived files byte-equal to the prepared source, aggregate SHA-256 `7f8f7bf5258335def020cf46151941c6243288b336c2bcca9e44c8c5832d493d`. Every registration PR passed its required checks. [The canonical reissue handoff](docs/REGISTRY_RECORD_REISSUE_MIRROR_HANDOFF.md) records the exact merges and held predicates. This is source registration only.
+
+
+## Existing Task Registry owner-return reconciliation (CODEX S13)
+
+The current G413 source preflight exposes a three-owner return cycle and an unregistered held-shard branch. The canonical [session-return handoff](docs/TASK_REGISTRY_SESSION_RETURN_ORCHESTRATION_MIRROR_HANDOFF.md) now pins the exact graph, proof and existing-owner repair path. Source validation and documentation grant no claim release, task admission, runtime completion or enforcement.
