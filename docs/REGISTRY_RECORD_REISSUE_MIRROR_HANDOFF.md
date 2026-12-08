@@ -1,0 +1,20 @@
+# REGISTRY-RECORD-REISSUE-001 — source merge carriage
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
+
+The source request is `control/canonical-task-registration-requests/registry-record-reissue-001.json` (scope digest `dee85615677e2b58f07f30ffdacd0505c40ec31607bab2ccb77157f4463fb452`). Its aggregate row is absent at G404; no native task admission or completion is asserted. The source request is PROPOSED; its COSV is not issued. Existing COORDINATION-CYCLE-001 remains PROPOSED/COSV10100000110000 and retains its own scope and accounting.
+
+Perplexity owns manifest rebuilding, local replay and sequential placement PRs under claim [7507109759](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7507109759). CODEX claim [7507739242](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7507739242) covers merge carriage and readback only. No duplicate placement or reimplementation is authorized by this handoff.
+
+## Published result
+
+[PR3525](https://github.com/StegVerse-Labs/.github/pull/3525) merged as `8c2f2641828a3d768163f54f9b0be1df4924a660` after nine completed successful PR-head checks. Its six changed path blobs match the published merge. G404: 199 tasks, 1,588,571 bytes, registry SHA-256 `528699eeae24403a836794fd67bc8cb154f0fafedd462fc150d2916f6380e656`. The new APP-LIVE-FACING-001 row remains PROPOSED with null native claim/fence and projection_only true. The prior registry mirror and unrelated main changes are preserved.
+
+Public readback: [7507782932](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7507782932). Original author receipt: Ecosystem KV `1tu_RJDTQCR6IfkkF4Wy6i9jPOmoSpNNN`, 4,722 bytes, SHA-256 `35ddb82fe960538a0bcc99489752a3d89b3ecb0af0e952e895f8083534878950`.
+
+## Continuation
+
+Perplexity raises G405..G413 one generation per PR on fresh main; an eligible merge carrier verifies each current head, required checks and pinned aggregate before merging, then files the actual merge and raw readback. Final target: G413, 208 tasks, 1,621,498 bytes, SHA-256 `7f8f7bf5258335def020cf46151941c6243288b336c2bcca9e44c8c5832d493d`. Prepared target is not publication. The existing source-task registration gap is routed through the original request/queue; do not silently insert a generation into the author's pinned chain.
+
+STAGE-BLIND-GENERATOR-001 GEN01/GEN02 remain held for their original author/chamber ruling: TASK_IDENTITY_NOT_UNIQUE / EXISTING_IDENTITY / GOAL_SCOPE_SUPERSEDE_ON_NEW_IDENTITY. No option is selected here. No runtime, stage clearance, patent filing, financial action, release or propagation is claimed.
+
+Session Prompt11; cumulative Goal Prompt Count UNRECONCILED/20, never reset. Owner interventions:0; restatement_events:0. Private continuation mirror: KnowledgeVault/_AI/Codex/REGISTRY_RECORD_REISSUE_001_MIRROR_HANDOFF.md (`1vxYxeLcAijGjihrAqFNHB0xj_tr7t98p`). Final claim state and central discharge are on the registered pairing surface.
