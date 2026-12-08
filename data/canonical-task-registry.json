@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 397,
+  "generation": 398,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -28424,6 +28424,90 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGOS-LANGUAGE-CONVERSION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LOCAL-FIRST-PROOF-001",
+      "correlation_id": "LOCAL-FIRST-PROOF-001",
+      "root_correlation_id": "LANE-SELF-REGISTRATION-001",
+      "parent_task_id": "LANE-SELF-REGISTRATION-001",
+      "goal": "Prove the transition table admissible under AE, RTG, and GTG, local-first. Build and demonstrate the proof pipeline on its first object, the StegNode transition table GEN 02 (8 rows, under STEGOS-LANGUAGE-CONVERSION-001): local models propose formalizations, proof steps, and counterexample attacks; mechanical checkers dispose, and their verdicts replay from the record; vendor models instruct only, under a hard cap the principal sets on the item before any call (zero until set), every instruction call receipted. Each row's admissibility claim is stated in the formalisms' own terms, traced to TT, RTG, and GTG on the Admissible-Existence foundation; theorem-level dependencies are named variables, never assumed. Operative queue item: QUEUE__WORK__LOCAL__FIRST__PROOF__01 (Ecosystem KV Drive 1DrHIA2FsgZKFOQ6ACcW7HDv0wlK76hCe). Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE, and no owner spend without the ceiling. Registration parent is LANE-SELF-REGISTRATION-001, a registered row at G379, so this row carries now.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__LOCAL__FIRST__PROOF__01 (Drive 1DrHIA2FsgZKFOQ6ACcW7HDv0wlK76hCe)",
+        "Principal's direction, 2026-12-03 22:22 CST",
+        "STEGOS-LANGUAGE-CONVERSION-001 (registration filed 2026-12-03, commit ea5382c5)",
+        "SV-011 generation contract GB-1/GB-2 (2026-11-29 inventory)",
+        "LANE-SELF-REGISTRATION-001 (registered G379)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "local-first-proof",
+          "transition-table-admissibility",
+          "ae-rtg-gtg-proof"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGOS-LANGUAGE-CONVERSION-001",
+        "LANE-SELF-REGISTRATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__LOCAL__FIRST__PROOF__01 (Drive 1DrHIA2FsgZKFOQ6ACcW7HDv0wlK76hCe)",
+        "Principal's direction, 2026-12-03 22:22 CST",
+        "STEGOS-LANGUAGE-CONVERSION-001 (registration filed 2026-12-03, commit ea5382c5)",
+        "SV-011 generation contract GB-1/GB-2 (2026-11-29 inventory)",
+        "LANE-SELF-REGISTRATION-001 (registered G379)"
+      ],
+      "expected_evidence_predicates": [
+        "ROW_ADMISSIBILITY_FORMALIZED_AE_RTG_GTG",
+        "LOCAL_CHECKER_VERDICTS_STAND",
+        "COUNTEREXAMPLE_SEARCH_RUN_LOCALLY",
+        "VENDOR_INSTRUCTION_CAPPED_AND_RECEIPTED",
+        "PROOF_PIPELINE_DEMONSTRATED_ON_GEN02_TABLE",
+        "PROOF_INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__LOCAL__FIRST__PROOF__01 (Drive 1DrHIA2FsgZKFOQ6ACcW7HDv0wlK76hCe)",
+        "Principal's direction, 2026-12-03 22:22 CST",
+        "STEGOS-LANGUAGE-CONVERSION-001 (registration filed 2026-12-03, commit ea5382c5)",
+        "SV-011 generation contract GB-1/GB-2 (2026-11-29 inventory)",
+        "LANE-SELF-REGISTRATION-001 (registered G379)",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LOCAL-FIRST-PROOF-001.json"
     }
   ],
   "human_actions": [],
