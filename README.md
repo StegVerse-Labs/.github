@@ -2386,3 +2386,8 @@ The existing registry carry publishes the eight derived generations in order, pr
 ## Registry record reissue — source coordination
 
 The [reissue handoff](docs/REGISTRY_RECORD_REISSUE_MIRROR_HANDOFF.md) records the published G404 registration, exact public hash, divided placement/merge ownership, and the remaining G405–G413 sequence. The conflicting generator generations retain their original ruling path. Source registration confers no native admission or runtime authority.
+
+
+### Registry source registration: G405
+
+Registry G405 is published after PR #3528: 200 tasks, SHA-256 `4fdbcf00d07e4339e1e469a3bd8d5e05b3846584bc6703f495513889623b6b83`. The six changed file blobs match the checked PR head. This is source registration only; continuation and existing bounds are recorded in [the registry reissue handoff](docs/REGISTRY_RECORD_REISSUE_MIRROR_HANDOFF.md).
