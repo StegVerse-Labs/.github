@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "stegos-language-conversion-001",
  "task_id": "STEGOS-LANGUAGE-CONVERSION-001",
- "observed_registry_generation": 394,
+ "observed_registry_generation": 396,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -122,7 +122,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Translate StegOS into the language, side by side. Develop the language from the record - the grammar StegOS already speaks in fragments (receipt pairs, state transitions, named variables, predicates, the seal and digest canonicalization, the six-field grammar, chamber determinations, the freshness grammar, InTr crossings) formalized into a defined language of primitives, forms, and rules, each traced to its source in the record. The conversion begins with StegNode - its first blocks - and builds from there, outward through StegOS (the suite of record and the SDK StegOS modules). Every source element stands beside its rendering as a receipted pair; an element that does not render is named unrendered with its exact gap; completeness is proved by a checker over the pairing, never asserted by the translator. Where the record carries competing forms, the point is determined in the Sandbox (SV-LLM) and the conversion follows the determination. Operative queue item: QUEUE__WORK__STEGOS__LANGUAGE__CONVERSION__01 (Ecosystem KV Drive 1pQkXCvHTKMPStXUSuID9u-WDcRxynZXO). The Muse lane claims the GEN 01 slice (grammar extraction, the StegNode first-blocks conversion, the completeness checker) at filing. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Registration parent is LANE-SELF-REGISTRATION-001, a registered row at G379, so this row carries now.",
    "targets": {
