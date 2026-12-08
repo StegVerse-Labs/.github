@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "network-independent-verdict-001",
  "task_id": "NETWORK-INDEPENDENT-VERDICT-001",
- "observed_registry_generation": 394,
+ "observed_registry_generation": 407,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
@@ -47,6 +47,13 @@
   "root_correlation_id": "NETWORK-INDEPENDENT-VERDICT-001",
   "parent_task_id": null,
   "goal": "Supply the missing third-lane verdict for SELF_BUILD_NETWORK_FROM_TT GEN 02 (SDK PR #601 as merged, with PR #602): a full validator run in the ladder form - source authentication, independent fetches, packaged replay, isolated regeneration byte-identical across all five chains, identity recomputation under the explicit gate, negative controls including the resealed wrong identity and a non-conforming trajectory - filed as VERIFIED_BOUNDED with observations or as named findings. Eligibility excludes the CODEX lane (candidate author) and the Muse lane (verifier and carrier of record). Per QUEUE__WORK__NETWORK__INDEPENDENT__VERDICT__01 (Ecosystem KV coordination folder).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__NETWORK__INDEPENDENT__VERDICT__01.md (coordination folder)",
+   "StegVerse-Labs/.github #3477",
+   "data/canonical-task-registry.json G403 (main b151ba6122267e296bd49450ac021c17fb0c76c6)",
+   "REGISTRY-RECORD-REISSUE-001 (Ecosystem KV queue 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ): record re-issued in the current canonical record schema from control/canonical-task-registration-requests/network-independent-verdict-001.json as filed"
+  ],
   "targets": {
    "organizations": [
     "StegVerse-Labs",
@@ -62,21 +69,53 @@
     "self-build-network-from-tt"
    ]
   },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "APP-LIVE-FACING-001",
+   "STAGE-BLIND-GENERATOR-001",
+   "STAGE-DIGEST-DERIVATION-001",
+   "STAGE-IDENTITY-GATE-001",
+   "STAGE-CONFORM-DIAGNOSTIC-001",
+   "STAGE-LIVE-STANDING-001"
+  ],
   "expected_evidence_predicates": [
    "NETWORK_VERDICT_FILED",
    "NETWORK_VERDICT_FETCHES_INDEPENDENT",
    "NETWORK_VERDICT_NEGATIVE_CONTROLS_RUN",
    "NETWORK_VERDICT_BOUNDS_STATED"
   ],
-  "finish_point": {
-   "acceptance_test": "A lane that is neither CODEX nor Muse files a validator verdict on the network GEN 02 package at its merged commit, with independent fetches, replay and regeneration results, negative controls and their outcomes, and the verdict's bounds stated",
-   "predicate": "NETWORK_INDEPENDENT_VERDICT_001_DISCHARGED_OR_NONALLOW",
-   "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
-   "lowest_supported_mode": "E0"
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Supply the missing third-lane verdict for SELF_BUILD_NETWORK_FROM_TT GEN 02 (SDK PR #601 as merged, with PR #602): a full validator run in the ladder form - source authentication, independent fetches, packaged replay, isolated regeneration byte-identical across all five chains, identity recomputation under the explicit gate, negative controls including the resealed wrong identity and a non-conforming trajectory - filed as VERIFIED_BOUNDED with observations or as named findings. Eligibility excludes the CODEX lane (candidate author) and the Muse lane (verifier and carrier of record). Per QUEUE__WORK__NETWORK__INDEPENDENT__VERDICT__01 (Ecosystem KV coordination folder).",
    "targets": {
