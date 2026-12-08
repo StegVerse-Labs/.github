@@ -2381,3 +2381,8 @@ E17's original source cleanup is merged in [PR3493](https://github.com/StegVerse
 ## Registry carry G396–G403 — source coordination
 
 The existing registry carry publishes the eight derived generations in order, preserving exact file identities and newer main registration requests. [Carry handoff](docs/REGISTRY_CARRY_G403_MIRROR_HANDOFF.md) records source pins and discharge criteria. Source registration grants no task admission, execution claim, runtime activation or stage clearance.
+
+
+## Registry record reissue — source coordination
+
+The [reissue handoff](docs/REGISTRY_RECORD_REISSUE_MIRROR_HANDOFF.md) records the published G404 registration, exact public hash, divided placement/merge ownership, and the remaining G405–G413 sequence. The conflicting generator generations retain their original ruling path. Source registration confers no native admission or runtime authority.
