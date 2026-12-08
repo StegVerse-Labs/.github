@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+  "scope": {
+    "goal": "The CompanyKV capability census stands at GEN 09: 19 PROVEN / 16 UNPROVEN / 0 FAIL_CLOSED of 35. Under the standing rule (2026-12-05), an UNPROVEN grade is a gap that gets built if possible, and every one of the 16 carries a build proposal in the census data. The cure has run from 8 proven to 19 as session work under the parent carriage QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01, the proofs discharged one at a time; the 16 that remain stand in the census data, where an entering cycle can read them and pass. This item registers them as claimable uptake work, addressed to every entering lane. The sixteen: public-projection-faces; spaces-presentation-derivation; email-kv-app; determination-submission; companykv-initiation; orgkv-initiation; family-coowner-kv; own-substrate-install; personal-info-page; skap-entry-page; file-provider; container-content-apps; stegbrowser-tab-state; backup-rollback; in-app-screenshot; escrow-submission. Discharge, per capability, claimed separately by the lane that checks it out: either (a) its proof — an SDK-stage build filed as a Demo Library segment with replay MATCH, after which the census re-derives at a new generation with the grade moved — or (b) a filed position naming the exact predicate the build cannot close. A grade moves only on a replayable proof, never on a report. The item remains open until all sixteen carry proofs or positions. Standing over this item, the principal's ruling of 2026-12-06: “The sandbox is the read every cycle. Period.” Per QUEUE__WORK__CAPABILITY__UNPROVEN__UPTAKE__01 (Ecosystem KV coordination folder).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "companykv-capability-census",
+        "capability-proofs",
+        "demo-library"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "UNPROVEN_PROOF_SEGMENT_PER_CAPABILITY",
+      "UNPROVEN_POSITION_NAMES_PREDICATE",
+      "CENSUS_GRADE_MOVES_ON_PROOF_ONLY",
+      "UNPROVEN_UPTAKE_CLOSE_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "All sixteen GEN 09 UNPROVEN capabilities carry either a filed Demo Library proof segment replaying MATCH, with the census re-derived at a new generation and the grade moved on that proof, or a filed position naming the exact predicate the build cannot close; the item closes on the same surface",
+      "predicate": "CAPABILITY_UNPROVEN_UPTAKE_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the filed proof segments and the re-derived census from their filed surfaces, with replay of each segment chain",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:48c4bcb5b1cd1af52b6a3b1104a3acef8ad3ff9ceafeac6ba845bdf7c34e6e1a",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
