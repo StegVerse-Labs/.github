@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 402,
+  "generation": 403,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -28802,6 +28802,89 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/SANDBOX-DELIBERATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STAGE-LIVE-STANDING-001",
+      "correlation_id": "STAGE-LIVE-STANDING-001",
+      "root_correlation_id": "STAGE-LIVE-STANDING-001",
+      "parent_task_id": null,
+      "goal": "Take each of the eight stages of the GEN 02 stage ladder - node, app, browser, OS, network, VM, cloud, DNS, each VERIFIED_BOUNDED as a fixture-grade derivation over packaged chains (ladder review 2026-12-06) - from fixture-grade standing to LIVE standing, one stage at a time, in ladder order where a stage depends on the ones below it. The principal named live standing as the next trajectory on 2026-12-07. Per-stage live predicates: NODE - real InTr crossings receipted on a live node and replaying end to end; APP - the app's face derived from the live SV-011 / crossing chain at query time, not from a packaged, head-verified copy (APP-LIVE-FACING-001 is the filed first slice of this predicate); BROWSER - projections opened over live chains, tab state derived from the browser's own live acts; OS - a StegOS hosting live crossings, real acts crossing under its governance and receipted on its chain; NETWORK - live mesh traffic between real nodes, crossings receipted on both sides; VM - a live instance replaced mid-life from its restore record, standings taken before the replacement still standing after, against real work not fixtures; CLOUD - a pool losing a real member, the loss localized, downstream work reading SHADOWED, the pool re-derived CURRENT from placement records; DNS - a StegDNS answering real lookups, the name reading STALE when the bound record moves and re-derived CURRENT. Eligibility: every entering lane; a stage's own author lane builds its live segment and a non-author lane verifies it. Per QUEUE__WORK__STAGE__LIVE__STANDING__01 (Ecosystem KV coordination folder, Drive 1ot058qNTVoO7LnswxX9tkyfGxZD7MiqR). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STAGE__LIVE__STANDING__01.md (Drive 1ot058qNTVoO7LnswxX9tkyfGxZD7MiqR)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G395",
+        "GEN 02 stage ladder review 2026-12-06: all eight stages VERIFIED_BOUNDED (fixture grade)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "stage-node",
+          "stage-app",
+          "stage-browser",
+          "stage-os",
+          "stage-network",
+          "stage-vm",
+          "stage-cloud",
+          "stage-dns"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "APP-LIVE-FACING-001",
+        "STAGE-BLIND-GENERATOR-001",
+        "STAGE-DIGEST-DERIVATION-001",
+        "STAGE-IDENTITY-GATE-001",
+        "STAGE-CONFORM-DIAGNOSTIC-001",
+        "NETWORK-INDEPENDENT-VERDICT-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "GEN 02 stage ladder review (2026-12-06): every stage generated from its table alone and VERIFIED_BOUNDED by a non-author lane (network's independent-verdict cure filed as NETWORK-INDEPENDENT-VERDICT-001); the DNS eight-way birth replays all seven stages below it byte-identically; no stage is proven as a running system - live standing is the one unfiled remainder the principal named as the next trajectory on 2026-12-07"
+      ],
+      "expected_evidence_predicates": [
+        "STAGE_LIVE_SEGMENTS_REPLAY_MATCH",
+        "STAGE_LIVE_STANDING_NONAUTHOR_VERIFIED",
+        "STAGE_LIVE_BLOCKING_POSITIONS_FILED",
+        "STAGE_LIVE_STANDING_TRAJECTORY_CLOSE_FILED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STAGE-LIVE-STANDING-001.json"
     }
   ],
   "human_actions": [],

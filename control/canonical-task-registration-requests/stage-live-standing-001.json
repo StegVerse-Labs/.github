@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "stage-live-standing-001",
  "task_id": "STAGE-LIVE-STANDING-001",
- "observed_registry_generation": 395,
+ "observed_registry_generation": 402,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,
