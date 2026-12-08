@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 409,
+  "generation": 410,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -29336,6 +29336,74 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/SV011-RAIL-RECORD-STUDY-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+      "correlation_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+      "root_correlation_id": "CAPABILITY-UNPROVEN-UPTAKE-001",
+      "parent_task_id": null,
+      "goal": "The CompanyKV capability census stands at GEN 09: 19 PROVEN / 16 UNPROVEN / 0 FAIL_CLOSED of 35. Under the standing rule (2026-12-05), an UNPROVEN grade is a gap that gets built if possible, and every one of the 16 carries a build proposal in the census data. The cure has run from 8 proven to 19 as session work under the parent carriage QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01, the proofs discharged one at a time; the 16 that remain stand in the census data, where an entering cycle can read them and pass. This item registers them as claimable uptake work, addressed to every entering lane. The sixteen: public-projection-faces; spaces-presentation-derivation; email-kv-app; determination-submission; companykv-initiation; orgkv-initiation; family-coowner-kv; own-substrate-install; personal-info-page; skap-entry-page; file-provider; container-content-apps; stegbrowser-tab-state; backup-rollback; in-app-screenshot; escrow-submission. Discharge, per capability, claimed separately by the lane that checks it out: either (a) its proof — an SDK-stage build filed as a Demo Library segment with replay MATCH, after which the census re-derives at a new generation with the grade moved — or (b) a filed position naming the exact predicate the build cannot close. A grade moves only on a replayable proof, never on a report. The item remains open until all sixteen carry proofs or positions. Standing over this item, the principal's ruling of 2026-12-06: “The sandbox is the read every cycle. Period.” Per QUEUE__WORK__CAPABILITY__UNPROVEN__UPTAKE__01 (Ecosystem KV coordination folder).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__CAPABILITY__UNPROVEN__UPTAKE__01.md (coordination folder)",
+        "Ecosystem KV QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01.md (coordination folder)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G403 (main b151ba6122267e296bd49450ac021c17fb0c76c6)",
+        "REGISTRY-RECORD-REISSUE-001 (Ecosystem KV queue 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ): record re-issued in the current canonical record schema from control/canonical-task-registration-requests/capability-unproven-uptake-001.json as filed"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "companykv-capability-census",
+          "capability-proofs",
+          "demo-library"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "UNPROVEN_PROOF_SEGMENT_PER_CAPABILITY",
+        "UNPROVEN_POSITION_NAMES_PREDICATE",
+        "CENSUS_GRADE_MOVES_ON_PROOF_ONLY",
+        "UNPROVEN_UPTAKE_CLOSE_FILED"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/CAPABILITY-UNPROVEN-UPTAKE-001.json"
     }
   ],
   "human_actions": [],
