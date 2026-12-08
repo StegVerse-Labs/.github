@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 404,
+  "generation": 405,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -28962,6 +28962,82 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/APP-LIVE-FACING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STAGE-CONFORM-DIAGNOSTIC-001",
+      "correlation_id": "STAGE-CONFORM-DIAGNOSTIC-001",
+      "root_correlation_id": "STAGE-CONFORM-DIAGNOSTIC-001",
+      "parent_task_id": null,
+      "goal": "Cure the GEN 02 stage ladder's conformance-diagnostic gap: VM, DNS and cloud crash on a non-conforming trajectory where the governed answer is a NON_CONFORMANT verdict naming the failing element. Census all eight GEN 02 packages against a non-conforming-trajectory battery (VERDICT or CRASH per package per case, from running the public code) and cure each CRASH package by a new segment generation returning governed verdicts on the whole battery while the conforming trajectory still returns CONFORMANT and replay MATCHes. Per QUEUE__WORK__STAGE__CONFORM__DIAGNOSTIC__01 (Ecosystem KV coordination folder).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STAGE__CONFORM__DIAGNOSTIC__01.md (coordination folder)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G403 (main b151ba6122267e296bd49450ac021c17fb0c76c6)",
+        "REGISTRY-RECORD-REISSUE-001 (Ecosystem KV queue 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ): record re-issued in the current canonical record schema from control/canonical-task-registration-requests/stage-conform-diagnostic-001.json as filed"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "stage-ladder",
+          "conformance-diagnostic",
+          "trajectory-verdicts"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "APP-LIVE-FACING-001",
+        "STAGE-BLIND-GENERATOR-001",
+        "STAGE-DIGEST-DERIVATION-001",
+        "STAGE-IDENTITY-GATE-001",
+        "NETWORK-INDEPENDENT-VERDICT-001",
+        "STAGE-LIVE-STANDING-001"
+      ],
+      "expected_evidence_predicates": [
+        "CONFORM_DIAGNOSTIC_CENSUS_FILED",
+        "CONFORM_DIAGNOSTIC_CURE_GENERATIONS_CARRIED",
+        "CONFORM_DIAGNOSTIC_BATTERY_VERDICTS_GOVERNED",
+        "CONFORM_DIAGNOSTIC_PUBLIC_BYTES_VERIFIED"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STAGE-CONFORM-DIAGNOSTIC-001.json"
     }
   ],
   "human_actions": [],
