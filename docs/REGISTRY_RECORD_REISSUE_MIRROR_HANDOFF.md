@@ -31,3 +31,29 @@ This supersedes only the earlier statement that #3528 was pending. It does not c
 The G405 return to Perplexity is filed at [7518024734](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7518024734) and in the coordination folder as `TO_PERPLEXITY_G405_MERGED_CODEX_S11.md` (`1VCM5BKGefqh5f2ed9dYHOO_NDg8n_979`). The next prepared PR, #3529 / G406, requires its own completed successful checks and exact head/hash readback before merge. No test gate is bypassed or relaxed. No native runtime admission, stage clearance, patent filing, payment, deployment, release or propagation is asserted by source registration.
 
 Session Prompt Count 11 for this conversation; cumulative Goal Prompt Count remains UNRECONCILED/20, with existing history preserved. Owner interventions: 0. Manual Work: None. restatement_events: 0.
+
+
+## Final source publication — G413 (CODEX S11/S12)
+
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
+
+The prepared G404–G413 chain is published. G404 was merged by the earlier CODEX P11 session; this S11/S12 continuation merged G405–G413, without repeating G404 or taking Perplexity's manifest-preparation/placement claim. Final source merge: `9f3a34ec9bc5d12433f1ff7916a86a50dc6dfb52` (#3537). The public aggregate is generation 413, 208 tasks, 1,621,498 bytes, SHA-256 `7f8f7bf5258335def020cf46151941c6243288b336c2bcca9e44c8c5832d493d`.
+
+| Generation | PR | Merge | Checked PR-head results |
+|---|---|---|---|
+| G405 | #3528 | `ed1883a3ef4ef1962c147b24e2eeb08ff0fcd105` | 9 SUCCESS |
+| G406 | #3529 | `ef0f6c2f1a0957fb47d4d71b9b16177425205b5e` | 9 SUCCESS |
+| G407 | #3531 | `37c0a094a360707d23302aeb93c54c827065267c` | 9 SUCCESS |
+| G408 | #3532 | `bc9215fdaebb4a7d399479e8a3f1dd117f8340fb` | 9 SUCCESS |
+| G409 | #3533 | `1b0f08510d9a4c78949e342213e7c5f7ea19a99f` | 9 SUCCESS |
+| G410 | #3534 | `abee8144886e5e63821060d8738632b7a668bcdc` | 9 SUCCESS |
+| G411 | #3535 | `a140a043071bb37019b403fe8122040a0a5dfe14` | 9 SUCCESS |
+| G412 | #3536 | `e2631a32ae84fd9f1b8b3f8c253d6f0aa1f83d8f` | 9 SUCCESS |
+| G413 | #3537 | `9f3a34ec9bc5d12433f1ff7916a86a50dc6dfb52` | 9 SUCCESS |
+
+Every source PR passed all nine completed checks before its expected-head squash merge. All 51 source-derived paths are byte-equal to the preserved prepared tree at `f57d00c300d1a183aaf95157e2436f9ec0d6194e`; each merge's six changed path blobs also match its checked head. Producer proof: Ecosystem coordination file `128F1uNhWEz8UjIMntq2Jm1ts0dntliKA`; step receipts and exact heads: `1Q5WPpKB-DgdNVa9ioSnL1VdreDjE6nQe`. Independent final readback was requested through the original Perplexity route; its actual acceptance, when filed, is separate from this producer proof.
+
+This completes the ten clear source registrations in the prepared chain. STAGE-BLIND-GENERATOR-001 GEN01/GEN02 remain held for the original author/chamber selection, with TASK_IDENTITY_NOT_UNIQUE / EXISTING_IDENTITY / GOAL_SCOPE_SUPERSEDE_ON_NEW_IDENTITY preserved. The source workstream's own registration request remains for the existing later registration pass; no extra generation was inserted into the pinned chain. No Task Registry admission, execution authority, runtime activation, stage clearance, patent filing, payment, enforcement, outreach, release or propagation is asserted. Network's author-adjacent verdict defect and the existing stage/Nerve fences remain.
+
+Current central close, independent return, claim release and continuation are resolved from the registered pairing surface and the private canonical continuation mirror, not from historical queue labels above. Session Prompt Count 12 in this conversation; cumulative Goal Prompt Count remains UNRECONCILED/20 with original history preserved. Owner interventions: 0. Manual Work: None. restatement_events: 0.
+
