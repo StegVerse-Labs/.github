@@ -1,0 +1,176 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "patent-coverage-residue-001",
+  "task_id": "PATENT-COVERAGE-RESIDUE-001",
+  "observed_registry_generation": 395,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3477",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing; sequenced after REGISTRY-CARRY-G403-001 (recorded as a dependency in the task record), so the applications run only once the registry on main stands at generation 403",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV (QUEUE__WORK__REGISTRY__RECORD__REISSUE__01)",
+      "blocker_count": "no blocker recorded at filing; the G403 carry is a dependency (sequencing), not a blocker"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__REGISTRY__RECORD__REISSUE__01 (Drive 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ, filed with this registration)",
+      "StegVerse-Labs/.github#3477"
+    ],
+    "observed_at": "2026-12-07T10:10:52Z"
+  },
+  "collision_analysis": [
+    "No request for REGISTRY-RECORD-REISSUE-001 stands in control/canonical-task-registration-requests/ and no such task stands on the registry (generation 395 on main; generation 403 in the 2026-12-07 application run's work tree)",
+    "Distinct from the twelve manifests it re-issues: those are registration requests for their own tasks, each refused on its own record form; this task is the re-issue work standing over all twelve and duplicates none of their identities",
+    "Distinct from REGISTRY-CARRY-G403-001: the carry places the derived G403 tree on main; this task runs after it and derives G404+ from the re-issued records"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "PATENT-COVERAGE-RESIDUE-001",
+    "correlation_id": "patent-coverage-residue-001",
+    "root_correlation_id": "patent-coverage-residue-001",
+    "parent_task_id": null,
+    "goal": "Cover the PAT-003 residue in filings: draft the residue packet(s) for R-1..R-14 in the standing packet form, extend the coverage census to post-2026-12-06 subject matter, and carry each packet through Sandbox review to filing under the principal's directive that everything patentable be covered.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__REGISTRY__RECORD__REISSUE__01.md (Drive 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ)",
+      "StegVerse-Labs/.github #3477",
+      "data/canonical-task-registry.json G395 (main)",
+      "Registry advance run 2026-12-07: apply receipts naming CANONICAL_RECORD_SCHEMA_INVALID for the twelve (preserved with the run's tree)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "canonical-task-registry"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "REGISTRY-CARRY-G403-001",
+      "SANDBOX-PATENT-REVIEW-UPTAKE-001"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "Registry advance run 2026-12-07: apply pass over 42 candidates - 7 applied (G396-G402), 35 refused with exact predicates; twelve of the refusals are CANONICAL_RECORD_SCHEMA_INVALID, their records missing coordination_state, source_refs, dependencies, blockers, adjacent_task_refs, worker_claim (escrow/quantum variants fail on authority_model interlock fields); receipts preserved with the run's tree at the coordinator's workspace registry-run-g403",
+      "Specimen cure in the same run: STAGE-LIVE-STANDING-001's manifest, built with its record in the full current canonical record schema, applied clean at G403 - the form each re-issue must reproduce"
+    ],
+    "expected_evidence_predicates": [
+      "REGISTRY_RECORD_REISSUE_TWELVE_MANIFESTS_PLACED",
+      "REGISTRY_RECORD_REISSUE_APPLIED_POST_CARRY",
+      "REGISTRY_RECORD_REISSUE_ROWS_PRESENT_AT_NEW_GENERATION",
+      "REGISTRY_RECORD_REISSUE_REFUSAL_POSITIONS_FILED"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-Labs/.github #3477"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "directive": "Everything that is patentable needs to be covered in a filing (principal, 2026-12-07).",
+      "source_record": "CONTAINMENT__MACHINE_LAYER__VS__PAT003__DRAFT04__01 (2026-12-06): 0 CONTAINED / 5 PARTIALLY / 1 NOT CONTAINED; residue R-1..R-14 requires distinct vehicles; PAT-003's nonprovisional (due 2027-11-14) cannot take new matter.",
+      "residue_items": [
+        "R-1",
+        "R-2",
+        "R-3",
+        "R-4",
+        "R-5",
+        "R-6",
+        "R-7",
+        "R-8",
+        "R-9",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14"
+      ],
+      "clusters": {
+        "ladder_and_generation": [
+          "R-1",
+          "R-2"
+        ],
+        "derivation_resolution_economy": [
+          "R-3",
+          "R-4",
+          "R-5",
+          "R-6",
+          "R-7"
+        ],
+        "demo_library_and_economics": [
+          "R-8",
+          "R-9"
+        ],
+        "media_play_commerce_and_settlement": [
+          "R-10",
+          "R-11",
+          "R-14"
+        ],
+        "public_anchor_service": [
+          "R-12",
+          "R-11"
+        ],
+        "three_state_execution": [
+          "R-13"
+        ]
+      },
+      "work": [
+        "W-1: draft the residue packet(s) in the standing packet form (specification, claims, drawings, ADS, manifest), the vehicle split proposed by the drafting lane across the named clusters, deposited in the Doc Escrow service state as the six packets stand.",
+        "W-2: coverage census extension: enumerate patentable subject matter built or landed after the 2026-12-06 grading (StegNeuro modes and evaluator/remediation grammar, federated anchoring, the Hive receipt discipline, anchor warrant custody mechanics, the uptake grammar) and grade each against PAT-003, the six packets, and LUNAR-COMMS; new residue joins W-1.",
+        "W-3: each packet enters Sandbox review (SANDBOX-PATENT-REVIEW) and files only after its determination lands, the standing rule for all packets. No legal determination is made by any lane; counsel review stands as already directed.",
+        "W-4: general-form review: for each family of similar-form items, review whether a general form patent stands over the family, with the mechanisms specific to each derived general form specified in the filing; the review rides W-2's census and its outcome joins W-1's drafting (a general-form packet per family that stands, or the named reason none does)."
+      ],
+      "sequencing": "Residue filings precede or accompany any open-source announcement of the stage structure (containment record section (d)); the announcement stays sequenced behind these filings.",
+      "eligibility": "Any lane with the patent-content surface and escrow access; determinations by the chamber's patent-review determiner of record. The coordinator seat is position party only on the packets, as with the six.",
+      "general_form_review": "Filings for items that are similar in form to other items are reviewed for potential general form patents, with specified mechanisms that are specific to the derived general form (principal, 2026-12-07). Families in view: the six packets (one receipted-crossing form across warrant door, API-key bridge, workspace necessity, EOS app, the spin, photo artwork); the residue clusters; StegNeuro's modes. Each family review states whether a general-form (genus) filing stands, and names the mechanisms specified for each derived form within it."
+    },
+    "scope_digest": "sha256:4db5e134c48530ebfff47627f05de2f446c9c45ff106b7996d289cc36df2bf36",
+    "supersedes_scope_digest": null
+  }
+}
