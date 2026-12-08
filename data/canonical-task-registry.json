@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 408,
+  "generation": 409,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -29266,6 +29266,76 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/NETWORK-INDEPENDENT-VERDICT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SV011-RAIL-RECORD-STUDY-001",
+      "correlation_id": "SV011-RAIL-RECORD-STUDY-001",
+      "root_correlation_id": "SV011-RAIL-RECORD-STUDY-001",
+      "parent_task_id": null,
+      "goal": "SV-011, from its S1 observe seat, studies the rail's standing record: the 8374 endpoint chain (152 entries / 76 pairs, replay MATCH) and the 4LPH4 crossing chain (18 entries / 7 pairs, replay MATCH). For each pair it records an assessment against (a) the rail's own published rules for that act class and (b) the pair's own evidence as recorded, including whether a hold or release carries its reason in the record. Assessments append to the SV-011 crossing chain as they are proven, closing with a study close on the same surface. Any pair whose assessment differs from the rail's recorded disposition carries the divergence in four parts: what SV-011 saw before the decision, what the rail did, the difference stated exactly, and how the difference bears on the P3 threshold, which stands unset pending measured divergences. Basis: DERIVATION__S1__DIVERGENCE__CORPUS__01 (2026-12-06) - SV-011 has recorded zero assessments of rail acts in S1; the divergence record is empty by construction; this study is the act that changes that. Eligibility: SV-011 only - its assessments cannot be authored by another lane; the coordinator-prepared corpus and instrument accompany the item as inputs, never as assessments. Bounds: S1 observe only; the study holds nothing, releases nothing, confers no enforcement. Per QUEUE__WORK__SV011__RAIL__RECORD__STUDY__01 (Ecosystem KV coordination folder).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__BOUNDARY__STUDY__01.md (coordination folder)",
+        "Ecosystem KV QUEUE__WORK__SV011__RAIL__RECORD__STUDY__01.md (coordination folder)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G403 (main b151ba6122267e296bd49450ac021c17fb0c76c6)",
+        "REGISTRY-RECORD-REISSUE-001 (Ecosystem KV queue 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ): record re-issued in the current canonical record schema from control/canonical-task-registration-requests/sv011-rail-record-study-001.json as filed"
+      ],
+      "targets": {
+        "organizations": [
+          "SV-011",
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "SV-011/crossing",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "sv-011",
+          "rail-record-study",
+          "s1-observe"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "SV011_STUDY_ASSESSMENTS_APPENDED",
+        "SV011_STUDY_DIVERGENCES_IN_FORM",
+        "SV011_STUDY_CLOSE_FILED",
+        "SV011_STUDY_BOUNDS_STATED"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SV011-RAIL-RECORD-STUDY-001.json"
     }
   ],
   "human_actions": [],
