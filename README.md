@@ -2376,3 +2376,8 @@ The original escrow-only routing result remains in [the escrow hostname handoff]
 [REGISTRY-APPLICATION-RESIDUE-001](docs/REGISTRY_APPLICATION_RESIDUE_MIRROR_HANDOFF.md) covers the source cleanup of the discharged CODEX escrow instruction. Its [unchanged instruction bytes](docs/instructions/ESCROW__CLOUDFLARE__HOSTNAME__CODEX__01.json) are retained outside registration intake; the instruction is historical material and must not be executed as a registration request. Canonical state remains PROPOSED, COSV 10900000110000. This change covers E17 only; the other residue items retain their original owners and completion conditions.
 
 E17's original source cleanup is merged in [PR3493](https://github.com/StegVerse-Labs/.github/pull/3493), commit `2ac7ac82fcadad1c6fd19fd7a6b2678b7c072787`, with seven successful exact-head checks. The [current handoff receipt](docs/REGISTRY_APPLICATION_RESIDUE_MIRROR_HANDOFF.md#current-receipt--e17-source-cure-merged-parent-remains-open) carries the later bounded Kimi and Coordination reviews, original claim release, and keeper-fold route. This closes the E17 source cleanup only; the parent remains PROPOSED and the other 16 residues retain their owners.
+
+
+## Registry carry G396–G403 — source coordination
+
+The existing registry carry publishes the eight derived generations in order, preserving exact file identities and newer main registration requests. [Carry handoff](docs/REGISTRY_CARRY_G403_MIRROR_HANDOFF.md) records source pins and discharge criteria. Source registration grants no task admission, execution claim, runtime activation or stage clearance.
