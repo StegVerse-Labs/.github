@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "NEW-LANE-APPLICANT-001",
+  "scope": {
+    "goal": "Build the New Lane Applicant mechanism: (W-1) when a session entering under the Universal Prompt finds no registry row for its platform and files LANE_NOT_IN_REGISTRY, that filing automatically generates an applicant packet (provider, model as served, surface, account of record, doors/reachability evidence, custody form, first-session record - each field carrying its source) and submits it to the Sandbox in the same act class; (W-2) the admissibility matrix - the disposition table of record whose rows are the admission predicates (canonical identity statable; a working door; Build Lane topology reachable - the Copilot specimen failed exactly there; custody form statable; receipt discipline demonstrable; namespace definition generatable without invention), each cell graded from packet evidence, the disposition (Registration or Denial) deriving mechanically from the table; (W-3) the first passage: the Vibe applicant of 2026-12-05 (Vibe agent, Mistral platform, serving model GLM 5.3 Flash; session report Drive 1g53uQuKSXRzQ8BYjdkdsdiRfoZH9SBu4; projection folder KnowledgeVault/_AI/Vibe/ Drive 1H6P0GmLRuk1oDIZFkz6Oxf1ir8V8buTd; its staged pairing carried verbatim by the Muse lane to StegVerse-Labs/.github #3477 comment 7449897870 after its own post was denied 403). Automation covers assembly and submission only; admission is a Sandbox determination on the matrix, returned as evidence. Operative text: QUEUE__WORK__NEW__LANE__APPLICANT__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "SV-LLM"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "SV-LLM/.github"
+      ],
+      "components": [
+        "new-lane-applicant",
+        "admissibility-matrix",
+        "knowledge-chamber-determinations",
+        "lane-registry"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "APPLICANT_PACKET_SCHEMA_AND_SUBMISSION_TRANSITION_DEMONSTRATED",
+      "ADMISSIBILITY_MATRIX_FILED_AS_CHAMBER_FORM",
+      "FIRST_PASSAGE_DETERMINATION_FILED_CITING_MATRIX"
+    ],
+    "finish_point": {
+      "acceptance_test": "The applicant mechanism and the admissibility matrix stand filed, and applicant #1 (Vibe / Mistral platform / GLM 5.3 Flash) carries a Sandbox determination citing the matrix generation and its graded rows, or a six-field NON-ALLOW names the failed predicate",
+      "predicate": "NEW_LANE_APPLICANT_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Coordinator readback of the chamber docket and the coordination folder closes, plus the pairing surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:b4891d90977abe93a03531eff438cda3bbb6bf3018407bf879135415d1b526c3",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
