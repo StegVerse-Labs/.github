@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-DIGEST-DERIVATION-001",
+  "scope": {
+    "goal": "Cure O-1 DIGEST_SEMANTICS_BOUND ladder-wide: specify the derivation of table_digest from raw packaged table bytes for all eight GEN 02 stage segments (node, app, browser, OS, VM, DNS, cloud, network) and prove it with a stdlib checker whose recomputation from public bytes MATCHes every declared pin, the recomputation performed or verified by a lane other than the specification's author. Segments are never edited in place; an irreproducible pin is a named defect cured by a new segment generation. Per QUEUE__WORK__STAGE__DIGEST__DERIVATION__01 (Ecosystem KV coordination folder).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "stage-ladder",
+        "table-digest",
+        "digest-derivation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "DIGEST_DERIVATION_SPEC_FILED",
+      "DIGEST_CHECKER_FILED",
+      "DIGEST_RECOMPUTATION_MATCH_EIGHT_SEGMENTS",
+      "DIGEST_DEFECTS_NAMED_OR_NONE"
+    ],
+    "finish_point": {
+      "acceptance_test": "The derivation specification stands filed, and an independent recomputation from the public packaged tables MATCHes the declared table_digest pin on all eight GEN 02 stage segments - or names the exact segment whose pin cannot be reproduced, as a defect for a new generation",
+      "predicate": "STAGE_DIGEST_DERIVATION_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:2f4a2a888d2ee1aea53670fece274d630c3132ec5a3b15b781fbe553970a0891",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

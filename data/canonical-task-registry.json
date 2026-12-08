@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 405,
+  "generation": 406,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -29038,6 +29038,82 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STAGE-CONFORM-DIAGNOSTIC-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STAGE-DIGEST-DERIVATION-001",
+      "correlation_id": "STAGE-DIGEST-DERIVATION-001",
+      "root_correlation_id": "STAGE-DIGEST-DERIVATION-001",
+      "parent_task_id": null,
+      "goal": "Cure O-1 DIGEST_SEMANTICS_BOUND ladder-wide: specify the derivation of table_digest from raw packaged table bytes for all eight GEN 02 stage segments (node, app, browser, OS, VM, DNS, cloud, network) and prove it with a stdlib checker whose recomputation from public bytes MATCHes every declared pin, the recomputation performed or verified by a lane other than the specification's author. Segments are never edited in place; an irreproducible pin is a named defect cured by a new segment generation. Per QUEUE__WORK__STAGE__DIGEST__DERIVATION__01 (Ecosystem KV coordination folder).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STAGE__DIGEST__DERIVATION__01.md (coordination folder)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G403 (main b151ba6122267e296bd49450ac021c17fb0c76c6)",
+        "REGISTRY-RECORD-REISSUE-001 (Ecosystem KV queue 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ): record re-issued in the current canonical record schema from control/canonical-task-registration-requests/stage-digest-derivation-001.json as filed"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "stage-ladder",
+          "table-digest",
+          "digest-derivation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "APP-LIVE-FACING-001",
+        "STAGE-BLIND-GENERATOR-001",
+        "STAGE-IDENTITY-GATE-001",
+        "STAGE-CONFORM-DIAGNOSTIC-001",
+        "NETWORK-INDEPENDENT-VERDICT-001",
+        "STAGE-LIVE-STANDING-001"
+      ],
+      "expected_evidence_predicates": [
+        "DIGEST_DERIVATION_SPEC_FILED",
+        "DIGEST_CHECKER_FILED",
+        "DIGEST_RECOMPUTATION_MATCH_EIGHT_SEGMENTS",
+        "DIGEST_DEFECTS_NAMED_OR_NONE"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STAGE-DIGEST-DERIVATION-001.json"
     }
   ],
   "human_actions": [],
