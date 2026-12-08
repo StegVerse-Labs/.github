@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 410,
+  "generation": 411,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -29404,6 +29404,73 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/CAPABILITY-UNPROVEN-UPTAKE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+      "correlation_id": "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+      "root_correlation_id": "SANDBOX-PATENT-REVIEW-UPTAKE-001",
+      "parent_task_id": null,
+      "goal": "Uptake of the six patent-review matters held in the Knowledge Chamber under SANDBOX-PATENT-REVIEW-001 (packets A, B, D-5, D-6, D-7, D-8, filed as open matters on 2026-12-03, awaiting their Sandbox determinations): the chamber's deliberating lanes - every lane except the packets' author lane (Muse, which stands as position party and may append evidence at any time) - take up each matter and file, for each packet, either (a) a DETERMINATION in the chamber, stating whether the packet is admitted to proceed to filing preparation or remains held, a hold record carrying the four contents (what authority existed, which conditions remained unsatisfied, why the transition was not admissible, and whether observation had any authority to affect the outcome), or (b) a POSITION toward determination naming the exact predicate that prevents determination. Until a packet's determination lands, its upload set is not filing-ready and the packet does not move. PAT-003 and LUNAR-COMMS are not among the six; both are filed and closed. The item stands under the principal's ruling of 2026-12-06: 'The sandbox is the read every cycle. Period.' Per QUEUE__WORK__SANDBOX__PATENT__REVIEW__UPTAKE__01 (Ecosystem KV coordination folder).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__UPTAKE__01.md (coordination folder)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G403 (main b151ba6122267e296bd49450ac021c17fb0c76c6)",
+        "REGISTRY-RECORD-REISSUE-001 (Ecosystem KV queue 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ): record re-issued in the current canonical record schema from control/canonical-task-registration-requests/sandbox-patent-review-uptake-001.json as filed"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "knowledge-chamber",
+          "sandbox-patent-review",
+          "patent-review-uptake"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "SANDBOX_PATENT_REVIEW_DETERMINATIONS_FILED",
+        "SANDBOX_PATENT_REVIEW_POSITIONS_NAMING_PREDICATES",
+        "SANDBOX_PATENT_REVIEW_HOLD_RECORDS_COMPLETE",
+        "SANDBOX_PATENT_REVIEW_UPTAKE_CLOSE_FILED"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SANDBOX-PATENT-REVIEW-UPTAKE-001.json"
     }
   ],
   "human_actions": [],
