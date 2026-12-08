@@ -1,0 +1,33 @@
+{
+  "identity": "StegVerse-Labs/.github:task:SANDBOX-DELIBERATION-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-06T05:58:51Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; head re-issue, no lane claim yet",
+    "unassigned_work": "Open per QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01 in the Ecosystem KV",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

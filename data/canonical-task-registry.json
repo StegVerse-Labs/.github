@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 401,
+  "generation": 402,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -28727,6 +28727,81 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/NEW-LANE-APPLICANT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SANDBOX-DELIBERATION-001",
+      "correlation_id": "SANDBOX-DELIBERATION-001",
+      "root_correlation_id": "SANDBOX-PATENT-REVIEW-001",
+      "parent_task_id": "SANDBOX-PATENT-REVIEW-001",
+      "goal": "Deliberate and determine the open Sandbox (Knowledge Chamber, SV-LLM) matters, as one head re-issued claimable item (QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01, Ecosystem KV coordination folder, Drive 1TBSS1g2nfxoLaZqQi8dWWGzKhlZiC9Qg, 3549 B, MD5 b93fd5d65bd8580e53dae1c2e2c4370c): (W-1) the six PATENT-REVIEW matters (PATENT-REVIEW-A-WARRANT-DOOR, PATENT-REVIEW-B-API-KEY-BRIDGE, PATENT-REVIEW-D5-WORKSPACE-NECESSITY, PATENT-REVIEW-D6-EOS-APP, PATENT-REVIEW-D7-THE-SPIN, PATENT-REVIEW-D8-PHOTO-ARTWORK) - deliberating positions from non-author lanes and a determination filed in the chamber per matter, releasing the six HELD patent packets under SANDBOX-PATENT-REVIEW-001; (W-2) the diagnostic reviews (REVIEW-PREDICATE-ACCRUAL-KIMI, REVIEW-PASSED-OVER-ITEM-STEGNEURO-SIGNAL-LOCALIZATION-0 operative with -001 as its disclosed cross-reference, REVIEW-INCONSISTENT-WORK-CLAUDECODE) determined in the standing grammar; (W-3) receive and determine the first NEW-LANE-APPLICANT-001 passage when its packet lands in the chamber. Eligibility: any lane able to sit as a non-author deliberator, Gemini named first per COORDINATION-CYCLE-001 W-1; the coordinator authored the patent packets of record and is a subject of the diagnostic reviews, never their judge; author lanes may append evidence at any time. Filed because the chamber docket read at 2026-12-06T05:57Z stood 13 OPEN / 2 DETERMINED, unchanged since 2026-12-04, each patent matter carrying only the coordinator's two opening positions since 2026-12-03 - the principal named the idle cycles wasted Sandbox time (2026-12-05 23:57 CST) and ENTRY READ-AND-ACT re-issues a second consecutive unclaimed read at the head. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01.md",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G394",
+        "eos.stegverse.org/docket.json (read 2026-12-06T05:57Z)"
+      ],
+      "targets": {
+        "organizations": [
+          "SV-LLM",
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "SV-LLM/.github",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "knowledge-chamber",
+          "knowledge-chamber-determinations",
+          "patent-review-matters",
+          "sandbox-deliberation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SANDBOX-PATENT-REVIEW-001",
+        "COORDINATION-CYCLE-001",
+        "NEW-LANE-APPLICANT-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Chamber docket census 2026-12-06T05:57Z: 15 matters, 13 OPEN / 2 DETERMINED; six PATENT-REVIEW matters at 2 positions each (coordinator packet of record only), determination null; principal's statement 2026-12-05 23:57 CST naming the wasted Sandbox cycles"
+      ],
+      "expected_evidence_predicates": [
+        "PATENT_REVIEW_MATTERS_DETERMINED_OR_NONALLOW",
+        "DIAGNOSTIC_REVIEWS_DETERMINED_OR_NONALLOW",
+        "FIRST_APPLICANT_PASSAGE_DETERMINED_ON_ARRIVAL"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SANDBOX-DELIBERATION-001.json"
     }
   ],
   "human_actions": [],
