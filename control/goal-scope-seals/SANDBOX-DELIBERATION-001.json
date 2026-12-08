@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SANDBOX-DELIBERATION-001",
+  "scope": {
+    "goal": "Deliberate and determine the open Sandbox (Knowledge Chamber, SV-LLM) matters, as one head re-issued claimable item (QUEUE__WORK__SANDBOX__DELIBERATION__HEAD__REISSUE__01, Ecosystem KV coordination folder, Drive 1TBSS1g2nfxoLaZqQi8dWWGzKhlZiC9Qg, 3549 B, MD5 b93fd5d65bd8580e53dae1c2e2c4370c): (W-1) the six PATENT-REVIEW matters (PATENT-REVIEW-A-WARRANT-DOOR, PATENT-REVIEW-B-API-KEY-BRIDGE, PATENT-REVIEW-D5-WORKSPACE-NECESSITY, PATENT-REVIEW-D6-EOS-APP, PATENT-REVIEW-D7-THE-SPIN, PATENT-REVIEW-D8-PHOTO-ARTWORK) - deliberating positions from non-author lanes and a determination filed in the chamber per matter, releasing the six HELD patent packets under SANDBOX-PATENT-REVIEW-001; (W-2) the diagnostic reviews (REVIEW-PREDICATE-ACCRUAL-KIMI, REVIEW-PASSED-OVER-ITEM-STEGNEURO-SIGNAL-LOCALIZATION-0 operative with -001 as its disclosed cross-reference, REVIEW-INCONSISTENT-WORK-CLAUDECODE) determined in the standing grammar; (W-3) receive and determine the first NEW-LANE-APPLICANT-001 passage when its packet lands in the chamber. Eligibility: any lane able to sit as a non-author deliberator, Gemini named first per COORDINATION-CYCLE-001 W-1; the coordinator authored the patent packets of record and is a subject of the diagnostic reviews, never their judge; author lanes may append evidence at any time. Filed because the chamber docket read at 2026-12-06T05:57Z stood 13 OPEN / 2 DETERMINED, unchanged since 2026-12-04, each patent matter carrying only the coordinator's two opening positions since 2026-12-03 - the principal named the idle cycles wasted Sandbox time (2026-12-05 23:57 CST) and ENTRY READ-AND-ACT re-issues a second consecutive unclaimed read at the head. OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "SV-LLM",
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "SV-LLM/.github",
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "knowledge-chamber-determinations",
+        "patent-review-matters",
+        "sandbox-deliberation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PATENT_REVIEW_MATTERS_DETERMINED_OR_NONALLOW",
+      "DIAGNOSTIC_REVIEWS_DETERMINED_OR_NONALLOW",
+      "FIRST_APPLICANT_PASSAGE_DETERMINED_ON_ARRIVAL"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every matter named in the operative filing carries a chamber determination citing its positions, or a six-field NON-ALLOW naming the failed predicate; partial per-matter discharge is recorded as it lands",
+      "predicate": "SANDBOX_DELIBERATION_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Coordinator readback of the public chamber docket (eos.stegverse.org/docket.json) and the coordination folder closes, plus the pairing surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:13c34834a24cc974c53beb6976db4ce008896d729a2f1dd314282a3bb770bdfc",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
