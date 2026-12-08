@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 403,
+  "generation": 404,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -28885,6 +28885,83 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STAGE-LIVE-STANDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "APP-LIVE-FACING-001",
+      "correlation_id": "APP-LIVE-FACING-001",
+      "root_correlation_id": "APP-LIVE-FACING-001",
+      "parent_task_id": null,
+      "goal": "Close the app stage's own bound: build and run the StegApp GEN 03 form deriving the Entity's face from the LIVE SV-011/crossing chain read at query time at the moment of the combined crossing (GEN 02 faced a packaged copy), the faced head proven equal to the live head by independent readback in the same act window, replay MATCH, carried as examples/self_build_app_from_tt_gen03 in the SDK Demo Library. Read-only facing; no SV-011 gate discharge claimed. Per QUEUE__WORK__APP__LIVE__FACING__01 (Ecosystem KV coordination folder).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__APP__LIVE__FACING__01.md (coordination folder)",
+        "StegVerse-Labs/.github #3477",
+        "data/canonical-task-registry.json G403 (main b151ba6122267e296bd49450ac021c17fb0c76c6)",
+        "REGISTRY-RECORD-REISSUE-001 (Ecosystem KV queue 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ): record re-issued in the current canonical record schema from control/canonical-task-registration-requests/app-live-facing-001.json as filed"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "stegapp",
+          "self-build-app-from-tt",
+          "live-facing",
+          "sv-011-crossing"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STAGE-BLIND-GENERATOR-001",
+        "STAGE-DIGEST-DERIVATION-001",
+        "STAGE-IDENTITY-GATE-001",
+        "STAGE-CONFORM-DIAGNOSTIC-001",
+        "NETWORK-INDEPENDENT-VERDICT-001",
+        "STAGE-LIVE-STANDING-001"
+      ],
+      "expected_evidence_predicates": [
+        "APP_GEN03_SEGMENT_CARRIED",
+        "APP_LIVE_HEAD_FACED_AND_READ_BACK",
+        "APP_GEN03_REPLAY_MATCH",
+        "APP_GEN03_PUBLIC_BYTES_VERIFIED"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/APP-LIVE-FACING-001.json"
     }
   ],
   "human_actions": [],

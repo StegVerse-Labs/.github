@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "APP-LIVE-FACING-001",
+  "scope": {
+    "goal": "Close the app stage's own bound: build and run the StegApp GEN 03 form deriving the Entity's face from the LIVE SV-011/crossing chain read at query time at the moment of the combined crossing (GEN 02 faced a packaged copy), the faced head proven equal to the live head by independent readback in the same act window, replay MATCH, carried as examples/self_build_app_from_tt_gen03 in the SDK Demo Library. Read-only facing; no SV-011 gate discharge claimed. Per QUEUE__WORK__APP__LIVE__FACING__01 (Ecosystem KV coordination folder).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "stegapp",
+        "self-build-app-from-tt",
+        "live-facing",
+        "sv-011-crossing"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "APP_GEN03_SEGMENT_CARRIED",
+      "APP_LIVE_HEAD_FACED_AND_READ_BACK",
+      "APP_GEN03_REPLAY_MATCH",
+      "APP_GEN03_PUBLIC_BYTES_VERIFIED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The GEN 03 app segment stands carried in the SDK with public-bytes verification; its bounds state the read window and the live head faced; the packaged replay prints MATCH and the faced head equals the live SV-011/crossing head read back independently in the same act window",
+      "predicate": "APP_LIVE_FACING_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:10e2d36873692bdc2b49cad9a828331831be2346c0b1337918b379cd9f8b9ce6",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
