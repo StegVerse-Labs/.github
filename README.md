@@ -14,6 +14,10 @@ Validation on main `6b13c3a749b2940d6142644196a8302823c1f45a`: 41 tests and 3 su
 
 Start at [Task Registration Guide](docs/TASK_REGISTRATION_GUIDE.md). The canonical Task Registry owns identity and coordination; a worker admission review is not task registration, a WorkerCoordinator claim, or a governed execution authorization.
 
+## Forensic evidence and replay reference pilot
+
+`DFIR-EVIDENCE-REPLAY-PILOT-001` registers a bounded offline three-fixture intake/replay/scoring pilot, separate from production network detectors and the completed volatile-memory acquisition contract. [Canonical handoff](docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md). Registration is proposal-only; no runtime claim or admission is inferred.
+
 ## Real governance assessment sample (#3393)
 
 Registered as `REAL-GOVERNANCE-ASSESSMENT-SAMPLE-001` (COSV 10500000110000, PROPOSED, registration only) by StegVerse-Labs/.github#3412. Canonical handoff: [docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md](docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md). The report is consolidated revision 2 at https://github.com/StegVerse-Labs/.github/issues/3396#issuecomment-6502814562; source-use, independent acceptance and public publication remain pending with their owning lanes.
