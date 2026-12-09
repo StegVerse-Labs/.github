@@ -1,0 +1,71 @@
+{
+  "adjacent_task_refs": [
+    "STAGE-LIVE-OS-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "interlock_intr_required_for_governed_ingress_egress": true,
+    "master_records_reality_authority": false,
+    "source_state_proves_execution": false,
+    "task_registry_mints_execution_authority": false,
+    "worker_claim_authority": "WORKERCOORDINATOR"
+  },
+  "blockers": [],
+  "completion": {
+    "claimed": false,
+    "reconciliation_ref": null,
+    "validated": false
+  },
+  "coordination_state": "PROPOSED",
+  "correlation_id": "STAGE-LIVE-DNS-001",
+  "dependencies": [],
+  "existing_evidence_refs": [
+    "GEN 02 stage ladder review (2026-12-06): the stage generated from its table alone and VERIFIED_BOUNDED by a non-author lane (fixture grade); no live standing - D-1 posture of record: DNS BLOCKED (STAGE-PACKAGE-REVIEW-001, D-1); gates CR-1..CR-6 bind; the D-1 DNS posture is the operative hold on the standing Tiggleman invitation - this item lifts no hold; determinations do that, on this item's evidence"
+  ],
+  "expected_evidence_predicates": [
+    "STAGE_LIVE_SEGMENT_ON_OWN_CHAIN",
+    "STAGE_CHAIN_REPLAY_MATCH",
+    "STAGE_NONAUTHOR_VERIFICATION_FILED"
+  ],
+  "goal": "Give the DNS stage package LIVE STANDING as a child of STAGE-LIVE-STANDING-001: a StegDNS answering real lookups, the name reading STALE when the bound record moves and re-derived CURRENT - a live segment on the DNS stage's own chain, replaying MATCH, verified by a non-author lane (Gemini first, Coordination second). First sub-item (D-1 posture BLOCKED): file the position naming the exact blocking predicate from the stage package's own record and the D-1 bounds, converting the block into claimable cure work; then cure it and take the live segment act, or discharge by that position alone under the parent standard's second form. Eligibility: any lane holding the Cloudflare door for DNS record acts (the determined door for this stage's live acts); ClaudeCode or CODEX for position and staging work. Per QUEUE__WORK__STAGE__LIVE__DNS__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+  "handoff_projection_refs": [
+    "StegVerse-Labs/.github #3477"
+  ],
+  "parent_task_id": "STAGE-LIVE-STANDING-001",
+  "root_correlation_id": "STAGE-LIVE-STANDING-001",
+  "schema": "stegverse.canonical-task-record/v1",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__STAGE__LIVE__DNS__01.md (Drive 1icaqZQM2XYDVye6tcDxwi8rbCEvi12tY)",
+    "Ecosystem KV QUEUE__WORK__STAGE__LIVE__STANDING__PRIORITY__01.md (Drive 19azXUP_U_oS_AD9nTAXD_vsV77vjFRgG)",
+    "StegVerse-Labs/.github #3477",
+    "STAGE-LIVE-STANDING-001 (parent; applied at registry G403)",
+    "GEN 02 stage ladder review 2026-12-06: all eight stages VERIFIED_BOUNDED (fixture grade); STAGE-PACKAGE-REVIEW-001 D-1 postures"
+  ],
+  "systemic_incident_ref": null,
+  "targets": {
+    "components": [
+      "stage-dns"
+    ],
+    "organizations": [
+      "StegVerse-Labs",
+      "StegVerse-org"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github",
+      "StegVerse-org/StegVerse-SDK"
+    ]
+  },
+  "task_id": "STAGE-LIVE-DNS-001",
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/STAGE-LIVE-DNS-001.json"
+}
