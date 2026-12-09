@@ -10399,7 +10399,8 @@
   ".stegverse/transition-ledger/emit.py": [
    ".stegverse/transition-ledger/contract.json",
    "org-kernel/kernel.py",
-   "resident-runtime/ledger_store.py"
+   "resident-runtime/ledger_store.py",
+   "tools/record_searchability_cures/gen03/searchability_cures.py"
   ],
   "control/resident-execution-request.d/consume-canonical-work-coordination-bootstrap.legacy.py": [
    "control/canonical-work-runtime-profile.json",
