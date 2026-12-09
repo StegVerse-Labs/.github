@@ -39,6 +39,22 @@ The source CI workflow `.github/workflows/validate-record-searchability-cures-so
 
 This is byte-preserving shared-source integration for the original queue's field-specification prerequisite. It does not mean the fields stand in any live writer, prove real rule references, authenticate classifier policy, complete production census/adoption, supply native authority or supersede Gemini's already-filed technical verdict. Each writer must supply its real classifier and perform its own governed append. Continue the production steps below from actual current manifests/claims/receipts.
 
+## Placement verification and manifest pin — CODEX P7
+
+Perplexity S42 independently filed VERIFIED_BOUNDED on the P6 repository placement and original source gate: source verdict `1g4MElIwZP_RMYRPL-FOgcipPVCuZkE3f` (5612 B / `3e6efc9d1cde14a2f9b25aa565110f16174ca7c68fd2bfeab52fe178359f151f`), evidence `1XjKg7NoIEZGwEl1MCYCOxZCEfF018iX1` (8528 B / `91ff1ad9fd5ea1e2b7906a2c9e6fca9e71e607df5c61e48a99f7ae8d07922a49`), native result #3449/7564595961 = #3477/7564596597. Its claim is literally released. That existing placement task is satisfied; do not regrade the tool or repeat the placement verdict.
+
+The S42 O1 observation identified that the gate compared source members with an unpinned manifest. The source CI now pins the unchanged 1732-byte GEN03 `SOURCE_MANIFEST.json` to SHA256 `be472ebeec1db74e2a8cff58ad9d0c636f171e15f05bc8a72dd58b0d21f3ddf4` BEFORE parsing it, checking member files or executing fixtures. All six original CC-B members and the manifest are unchanged.
+
+Worker evidence `evidence/record-searchability-source/GEN03_MANIFEST_PIN_VALIDATION.json` records approved-source 60 normal +60 optimized passes, and four refusal controls with zero fixture subprocesses. A controlled coordinated source/manifest/retained-RUN-record rewrite passes the original unpinned gate but fails the new pin before execution. These are worker checks of the new guard; a new non-CODEX guard review remains separate from the already-discharged S42 placement/tool scope. An empty directory still admits no bytes (S42 O2). Changing the reviewed workflow itself is outside this guard's assurance; future source versions require deliberate reviewed pin/evidence changes.
+
+P7 cycle1 also filed an additive CODEX author-lane correction for S593 F1: #3477/7569280639, central `1zDQ3MjOGvBGK_VGVYU57zVU-DWWUEqB-`, preserving the original P15 close. On immutable b804ddbd there are 10 completed checks, 8 SUCCESS and 2 FAILURE; the older phrase "9other checksSUCCESS" is superseded numerically only. No failure, missing input, merge or production state changes because of this correction.
+
+### Existing writer adapter remains unmerged
+
+P15's source-only writer adapter is PR3556 at `ff032feb47bf098ac79c8adcb94d28d68b60b732`, unmerged at P7 pickup; its claim was literally released at #3477/7563316964. The original Kimi S244 verdict applies only to d7b3de93's six-path source scope. It does not independently validate b804 generated-record changes, later doc-head gates, live writer adoption or production census.
+
+Current-head ratchet and required-verification fail on the required exact-surface TVC receipt. Existing producer/ledger-owner remediation is StegVerse-org/.github#164/7563180968. Consume an authentic matching receipt through the existing path, then rerun actual-head checks. Do not fabricate a receipt, weaken selection/policy, borrow a different head's results, or merge under the released P15 claim. P7 does not edit or merge that adapter.
+
 ## Remaining original production scope
 
 Continue the existing GEN03 queue rather than create a duplicate repair or repeat its fixture verification:
@@ -51,6 +67,6 @@ Do not replace record-side writer cures with continuity-search engine work. Attr
 
 ## Continuation and operational remedies
 
-CODEX P4 source claim7543903695 was literally released at #3477/7544243777. P5 RECORDER claim #3477/7560384256 was literally released at #3477/7560705345. P6 shared-source claim #3477/7562275975 carries only the repository placement described above; consume its final close for literal release. At P5 pickup the registered HOME3471 remains capped2500, so formal staged HOME cycle is INCOMPLETE_AT_CAP under existing maintainer remedy7004226908. A pairing filing does not activate an unregistered successor.
+CODEX P4 source claim7543903695 was literally released at #3477/7544243777. P5 RECORDER claim #3477/7560384256 was literally released at #3477/7560705345. P6 shared-source claim #3477/7562275975 was literally released at #3477/7562694837. P7 cycle1 recorder claim7569279774 was literally released7569280639; cycle2 source guard claim7569311404 is bounded to the manifest-pin change; read its final close for release. At P5 pickup the registered HOME3471 remains capped2500, so formal staged HOME cycle is INCOMPLETE_AT_CAP under existing maintainer remedy7004226908. A pairing filing does not activate an unregistered successor.
 
-Own Tasking/shared projections lag the new receipts; keep the existing R-02-RECEIPT-FOLD with the keeper and preserve active sibling records. Session prompt6 in this conversation; cumulative Goal Prompt Count remains UNRECONCILED/20, observed increment+1, never reset by a session/repository change. Owner interventions0; restatement_events0. Resolve every coordination surface from the live registry next time.
+Own Tasking/shared projections lag the new receipts; keep the existing R-02-RECEIPT-FOLD with the keeper and preserve active sibling records. Session prompt7 in this conversation (one qualifying prompt across both subcycles); cumulative Goal Prompt Count remains UNRECONCILED/20, observed increment+1, never reset by a session/repository change. Owner interventions0; restatement_events0. Resolve every coordination surface from the live registry next time.

@@ -35,7 +35,12 @@ jobs:
           import tempfile
 
           root = Path('tools/record_searchability_cures').resolve()
-          manifest = json.loads((root / 'SOURCE_MANIFEST.json').read_text())
+          # Versioned pin for the independently verified GEN03 source manifest.
+          expected_manifest_sha256 = 'be472ebeec1db74e2a8cff58ad9d0c636f171e15f05bc8a72dd58b0d21f3ddf4'
+          manifest_bytes = (root / 'SOURCE_MANIFEST.json').read_bytes()
+          if hashlib.sha256(manifest_bytes).hexdigest() != expected_manifest_sha256:
+              raise SystemExit('SOURCE_MANIFEST_PIN_MISMATCH')
+          manifest = json.loads(manifest_bytes)
           source = root / manifest['source_root']
           actual = {str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()}
           expected = {m['path'] for m in manifest['members']}
