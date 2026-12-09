@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "DFIR-EVIDENCE-REPLAY-PILOT-001",
+  "scope": {
+    "goal": "Implement a bounded offline three-fixture forensic evidence intake and deterministic replay reference pilot: one network capture, one host/log artifact, and one disk/file artifact with source and rights provenance, SHA-256/byte-count binding, exact finding locators, separate expected observations, measured scoring and negative controls. Preserve original bytes and unknown acquisition provenance; distinguish observations from interpretations. No production detectors, collector acquisition, hosted training integration, new runtime, subscription, release certification or legal-admissibility claim.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "dfir-fixture-evidence-intake",
+        "dfir-reference-parser-replay",
+        "dfir-fixture-scorecard"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "THREE_FIXTURE_SOURCE_PROVENANCE_AND_DIGESTS_BOUND",
+      "FINDINGS_HAVE_RESOLVABLE_EVIDENCE_LOCATORS",
+      "DETERMINISTIC_REPLAY_EQUAL",
+      "GROUND_TRUTH_SCORING_BOUNDED_AND_REPORTED",
+      "NEGATIVE_CONTROLS_FAIL_OR_ABSTAIN_EXPLICITLY",
+      "README_HANDOFF_AND_NONAUTHOR_REVIEW_PATH_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Run python -m unittest tests.test_dfir_fixture_pilot and python scripts/dfir_fixture_pilot.py run --manifest data/dfir-pilot/manifest.json --expected data/dfir-pilot/expected.json; require three fixture results, digest and evidence locator validation, deterministic replay equality, a bounded scorecard and retained negative controls. Independent reviewer reproduces the same pinned outputs; registry promotion remains separate.",
+      "predicate": "DFIR_THREE_FIXTURE_REFERENCE_PILOT_REPLAY_PASS",
+      "verifier_entrypoint": "scripts/dfir_fixture_pilot.py and tests/test_dfir_fixture_pilot.py at the filed source commit, with data/dfir-pilot/README.md",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:beb43b4883b09a5cab951f6947240c07b16c5a795d1b34487d9761dc132fc417",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
