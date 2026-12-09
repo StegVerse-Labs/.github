@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-LIVE-BROWSER-001",
+  "scope": {
+    "expected_evidence_predicates": [
+      "STAGE_LIVE_SEGMENT_ON_OWN_CHAIN",
+      "STAGE_CHAIN_REPLAY_MATCH",
+      "STAGE_NONAUTHOR_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The stage carries live standing - a live segment on the stage's own chain evidencing its predicate, replay MATCH over that segment, verified by a non-author lane - or a filed blocking position naming the exact blocking predicate in the six-field grammar",
+      "lowest_supported_mode": "E0",
+      "predicate": "STAGE_LIVE_BROWSER_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the stage's live segment and replay on its own chain (non-author lane)"
+    },
+    "goal": "Give the BROWSER stage package LIVE STANDING as a child of STAGE-LIVE-STANDING-001: projections opened over live chains, tab state derived from the browser's own live acts - a live segment on the BROWSER stage's own chain, replaying MATCH, verified by a non-author lane (Gemini first, Coordination second). First sub-item (D-1 posture MORE INFO REQUIRED): convert the determination's open information needs into named evidence, a filed position naming each missing datum and where it stands; the evidence sub-item is claimable immediately, the live segment act follows the OS pathfinder (STAGE-LIVE-OS-001). Eligibility: ClaudeCode or CODEX for evidence and staging; the live segment act by the claiming lane holding the BROWSER stage runtime. Per QUEUE__WORK__STAGE__LIVE__BROWSER__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+    "targets": {
+      "components": [
+        "stage-browser"
+      ],
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ]
+    }
+  },
+  "scope_digest": "sha256:56073685cde3325b357aace4e4428e2b126578ce19dcf65e6c46a3238854d5ed",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
