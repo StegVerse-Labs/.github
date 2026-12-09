@@ -9,8 +9,8 @@
   ],
   "files": {
     ".stegverse/transition-ledger/emit.py": {
-      "blob": "30444f5d7ca07c9d0233de1e0a577f7c28011322",
-      "sha256": "sha256:056b602281a21975f286fd0d919c3b63dacb14d1f41db7a4e56127eee7277eac"
+      "blob": "c7a1f5246d48f678dd1d256b37ae48c7ae9f4187",
+      "sha256": "sha256:3cda8ddc9b5db4187e5258832e450ead7cda31fb759e48ebfa38805cabcb76e8"
     },
     "data/admission-scenarios/classes.jsonl": {
       "blob": "f652469a5e83971986d1fb1480eaf80a6ab96311",
