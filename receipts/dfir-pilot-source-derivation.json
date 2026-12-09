@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.dfir-fixture-derivation/v1",
+  "authority_effect": "NONE",
+  "disposition": "PASS",
+  "download_requested": false,
+  "fixtures": [
+    {
+      "fixture_id": "network-control",
+      "source_sha256": "2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb",
+      "source_bytes": 56180821,
+      "derived_sha256": "e61b933532585d8cf3d62e846d855733542184a802b5f56c6286586f60ca3c3b",
+      "derived_bytes": 540,
+      "byte_equal_to_committed_fixture": true
+    },
+    {
+      "fixture_id": "host-secure",
+      "source_sha256": "63a0f1928b15e52f178db52c33e2aaaf7f75046a62149e01a0ead42262bf4c49",
+      "source_bytes": 1741837,
+      "derived_sha256": "1b74eadf6e753111ad292b51e4b916ed6f739fe7280ffacbea90c8bf667947ff",
+      "derived_bytes": 1850,
+      "byte_equal_to_committed_fixture": true
+    },
+    {
+      "fixture_id": "file-email",
+      "source_sha256": "94d84f69f39eb418be16085426a1719e01f696568c37e7523f4254f5ece2807d",
+      "source_bytes": 475856,
+      "derived_sha256": "ea0e6d4665e6bf6816de9f31c5f014ab5eb7894541c681dd01dae6112951545d",
+      "derived_bytes": 24,
+      "byte_equal_to_committed_fixture": true
+    }
+  ],
+  "source_authentication_boundary": "TLS_AND_RETRIEVED_DIGEST;ONLY_NITROBA_HAS_SEPARATELY_PUBLISHED_SHA256"
+}

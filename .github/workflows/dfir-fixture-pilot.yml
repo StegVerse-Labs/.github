@@ -1,0 +1,55 @@
+name: DFIR fixture evidence and replay - source validation
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/dfir_fixture_pilot.py'
+      - 'scripts/prepare_dfir_fixtures.py'
+      - 'tests/test_dfir_fixture_pilot.py'
+      - 'data/dfir-pilot/**'
+      - 'docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md'
+      - '.github/workflows/dfir-fixture-pilot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/dfir_fixture_pilot.py'
+      - 'scripts/prepare_dfir_fixtures.py'
+      - 'tests/test_dfir_fixture_pilot.py'
+      - 'data/dfir-pilot/**'
+      - 'docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md'
+      - '.github/workflows/dfir-fixture-pilot.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Evidence boundaries and negative controls
+        run: python -m unittest -v tests.test_dfir_fixture_pilot
+      - name: Normal and optimized independent process replay
+        run: |
+          python scripts/dfir_fixture_pilot.py run --manifest data/dfir-pilot/manifest.json --expected data/dfir-pilot/expected.json --out /tmp/dfir-normal.json
+          python -O scripts/dfir_fixture_pilot.py run --manifest data/dfir-pilot/manifest.json --expected data/dfir-pilot/expected.json --out /tmp/dfir-optimized.json
+          python - <<'PY'
+          import json
+          a = json.load(open('/tmp/dfir-normal.json'))
+          b = json.load(open('/tmp/dfir-optimized.json'))
+          if a['disposition'] != 'PASS' or b['disposition'] != 'PASS' or a['deterministic_result'] != b['deterministic_result'] or a['result_sha256'] != b['result_sha256']:
+              raise SystemExit('DFIR fixture replay diverged')
+          print(a['result_sha256'], a['deterministic_result']['scorecard'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dfir-fixture-reference-results
+          path: /tmp/dfir-*.json
+          if-no-files-found: error
