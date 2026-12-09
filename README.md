@@ -2423,3 +2423,7 @@ CC-B's immutable GEN03 and the separate CODEX classifier candidate now have Gemi
 ### Shared field source for record writers
 
 The unchanged, independently fixture-verified CC-B GEN03 source is available at [tools/record_searchability_cures](tools/record_searchability_cures/README.md), with its six original files, source hashes and a deterministic CI check. Writers can pin this versioned source while completing the existing record-side cures queue. Repository placement and fixture success do not install a live writer or complete the all-chain census.
+
+### Source manifest pin
+
+The record-searchability source CI now pins the approved GEN03 manifest before parsing it. Worker checks show that approved fixtures still pass and coordinated manifest/member/retained-fixture rewrites are refused before execution. The original CC-B source and manifest remain unchanged. The [canonical handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) records Perplexity's earlier bounded placement verification, the new guard's review status, and the unmerged writer adapter's existing TVC receipt requirement.
