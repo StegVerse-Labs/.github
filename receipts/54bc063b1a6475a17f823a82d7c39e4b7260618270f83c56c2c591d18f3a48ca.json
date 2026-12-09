@@ -1,0 +1,39 @@
+{
+  "authority_effect": "NONE",
+  "boundary_evidence": {
+    "communication_id": "main-merge-transfer:StegVerse-Labs/.github@58f3b825863d2bf89c9dad5901450691a9a65d7a",
+    "disposition": "ALLOW",
+    "merge_commit": "58f3b825863d2bf89c9dad5901450691a9a65d7a",
+    "operation": "ORGANIZATION_MAIN_MERGE_TRANSFER",
+    "profile_id": "main-merge-transfer",
+    "repository": "StegVerse-Labs/.github"
+  },
+  "canonical_state_transition_receipt_sha256": null,
+  "custody_authority_basis": "PRE_EXISTING_MATERIALIZATION_UNAUTHENTICATED; LOCATION_CHECK_IS_ANOMALY_DETECTION_ONLY",
+  "custody_generation": 0,
+  "hb_reference": {
+    "authority_effect": "NONE",
+    "derived_from_clock": false,
+    "epoch": 574296107,
+    "frequency_hz": 100,
+    "generation": 574296107,
+    "heartbeat_id": "HB:574296107",
+    "phase_offset_ns": 0,
+    "progression_dependency": "OSCILLATOR_ONLY"
+  },
+  "observed_at": "HB:574296107",
+  "org_transition_class": "REPO_STATE_PROPAGATION",
+  "organization": "StegVerse-Labs",
+  "predecessor_org_state_sha256": "sha256:7d0bae6969626da99cba8c1d8a304bf83b14b4f991d9f6567914fc42d6e65bce",
+  "previous_receipt_sha256": "sha256:85a2487be3f094d62a6c3526bf0f74a6e40c2595d24f36126bd6c4195a81ba20",
+  "receipt_sha256": "sha256:54bc063b1a6475a17f823a82d7c39e4b7260618270f83c56c2c591d18f3a48ca",
+  "repo_receipt_sha256": "sha256:5957fb99bb2243ddd835a4d5dc419b84efcd4f5c21dc0110f74dfa7c09c28743",
+  "repo_transition_id": "ORGANIZATION_MAIN_MERGE_TRANSFER:58f3b825863d2bf89c9dad5901450691a9a65d7a",
+  "schema": "stegverse.organization-transition-receipt/v1",
+  "source_receipt_schema": "stegverse.repo-transition-receipt/v1",
+  "source_repository": "StegVerse-Labs/.github",
+  "source_transition_id": "ORGANIZATION_MAIN_MERGE_TRANSFER:58f3b825863d2bf89c9dad5901450691a9a65d7a",
+  "source_transition_sha256": "sha256:5957fb99bb2243ddd835a4d5dc419b84efcd4f5c21dc0110f74dfa7c09c28743",
+  "subject_or_correlation_id": null,
+  "successor_org_state_sha256": "sha256:5b71df27ff2faf9bbd3c3543e2212372b6509509a628c62c30aec389c0449f7a"
+}
