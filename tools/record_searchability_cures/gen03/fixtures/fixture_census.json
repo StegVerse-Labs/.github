@@ -1,0 +1,177 @@
+{
+ "chain": "fix",
+ "entries_in_a_class": 10,
+ "entries_read": 12,
+ "open": 10,
+ "pairs": {
+  "FIX-PAIR-01": {
+   "governing_rule": "LACKING"
+  },
+  "FIX-PAIR-02": {
+   "governing_rule": "LACKING"
+  },
+  "FIX-PAIR-03": {
+   "governing_rule": "LACKING",
+   "reopening_condition": "OK"
+  },
+  "FIX-PAIR-04": {
+   "governing_rule": "LACKING",
+   "reopening_condition": "OK"
+  },
+  "FIX-PAIR-05": {
+   "back_reference": "LACKING",
+   "governing_rule": "LACKING"
+  }
+ },
+ "pairs_lacking": {
+  "back_reference": [
+   "FIX-PAIR-05"
+  ],
+  "governing_rule": [
+   "FIX-PAIR-01",
+   "FIX-PAIR-02",
+   "FIX-PAIR-03",
+   "FIX-PAIR-04",
+   "FIX-PAIR-05"
+  ],
+  "reopening_condition": []
+ },
+ "rows": [
+  {
+   "classes": [
+    "governed"
+   ],
+   "fields": {
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-01",
+   "ref": 1
+  },
+  {
+   "classes": [
+    "governed"
+   ],
+   "fields": {
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-01",
+   "ref": 2
+  },
+  {
+   "classes": [
+    "governed"
+   ],
+   "fields": {
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-02",
+   "ref": 3
+  },
+  {
+   "classes": [
+    "governed"
+   ],
+   "fields": {
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-02",
+   "ref": 4
+  },
+  {
+   "classes": [
+    "governed"
+   ],
+   "fields": {
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-03",
+   "ref": 5
+  },
+  {
+   "classes": [
+    "governed",
+    "indeterminate"
+   ],
+   "fields": {
+    "governing_rule": "CURED_BY fix#11",
+    "reopening_condition": "CURED_BY fix#11"
+   },
+   "pair": "FIX-PAIR-03",
+   "ref": 6
+  },
+  {
+   "classes": [
+    "governed"
+   ],
+   "fields": {
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-04",
+   "ref": 7
+  },
+  {
+   "classes": [
+    "governed",
+    "indeterminate"
+   ],
+   "fields": {
+    "governing_rule": "LACKING",
+    "reopening_condition": "CURED_WEAK_BY fix#12"
+   },
+   "pair": "FIX-PAIR-04",
+   "ref": 8
+  },
+  {
+   "classes": [
+    "governed"
+   ],
+   "fields": {
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-05",
+   "ref": 9
+  },
+  {
+   "classes": [
+    "governed",
+    "settlement"
+   ],
+   "fields": {
+    "back_reference": "LACKING",
+    "governing_rule": "LACKING"
+   },
+   "pair": "FIX-PAIR-05",
+   "ref": 10
+  }
+ ],
+ "totals": {
+  "back_reference": {
+   "cured": 0,
+   "invalid": 0,
+   "lacking": 1,
+   "present": 0,
+   "required": 1,
+   "under_alias": 0,
+   "weak": 0
+  },
+  "governing_rule": {
+   "cured": 1,
+   "invalid": 0,
+   "lacking": 9,
+   "present": 0,
+   "required": 10,
+   "under_alias": 0,
+   "weak": 0
+  },
+  "reopening_condition": {
+   "cured": 2,
+   "invalid": 0,
+   "lacking": 0,
+   "present": 0,
+   "required": 2,
+   "under_alias": 0,
+   "weak": 0
+  }
+ },
+ "update_state": "IN_PROGRESS"
+}

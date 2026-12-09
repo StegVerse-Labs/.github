@@ -1,0 +1,61 @@
+name: Validate shared record-searchability source
+
+on:
+  pull_request:
+    paths:
+      - tools/record_searchability_cures/**
+      - .github/workflows/validate-record-searchability-cures-source.yml
+  push:
+    branches: [main]
+    paths:
+      - tools/record_searchability_cures/**
+      - .github/workflows/validate-record-searchability-cures-source.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check exact source members and preserved fixture output
+        run: |
+          python -I -B - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+
+          root = Path('tools/record_searchability_cures').resolve()
+          manifest = json.loads((root / 'SOURCE_MANIFEST.json').read_text())
+          source = root / manifest['source_root']
+          actual = {str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()}
+          expected = {m['path'] for m in manifest['members']}
+          if actual != expected:
+              raise SystemExit('SOURCE_MEMBER_SET_MISMATCH')
+          for member in manifest['members']:
+              data = (source / member['path']).read_bytes()
+              if len(data) != member['bytes'] or hashlib.sha256(data).hexdigest() != member['sha256']:
+                  raise SystemExit('SOURCE_MEMBER_HASH_MISMATCH:' + member['path'])
+          with tempfile.TemporaryDirectory() as temporary:
+              for name, flags in [('normal', []), ('optimized', ['-O'])]:
+                  out = Path(temporary) / name
+                  subprocess.run([sys.executable, '-I', '-B', *flags,
+                                  str(source / 'exercise_cures.py'), str(out)], check=True, timeout=30)
+                  record = json.loads((out / 'RUN__RECORD.json').read_text())
+                  if record['cases'] != 60 or record['passed'] != 60:
+                      raise SystemExit('FIXTURE_CASE_COUNT_MISMATCH:' + name)
+                  for fixture in ('RUN__RECORD.json', 'fixture_chain.jsonl', 'fixture_census.json'):
+                      if (out / fixture).read_bytes() != (source / 'fixtures' / fixture).read_bytes():
+                          raise SystemExit('FIXTURE_BYTES_MISMATCH:' + name + ':' + fixture)
+          print('SHARED_SEARCHABILITY_SOURCE_EXACT_FIXTURES_60_NORMAL_60_OPTIMIZED_PASS')
+          print('FIXTURE_ONLY_AUTHORITY_NONE_NO_LIVE_WRITER_OR_CENSUS')
+          PY

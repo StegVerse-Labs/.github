@@ -2419,3 +2419,7 @@ The author-issued GEN 03 proposal is derived through the existing canonical regi
 ### Searchability source repair independently verified
 
 CC-B's immutable GEN03 and the separate CODEX classifier candidate now have Gemini's filed VERIFIED_BOUNDED execution receipts. The original author adopted the shared classifier interface and repaired the two additional field-validation findings. The [canonical handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) records exact source hashes, original-author response, task-return comments and production remainder. This is fixture-grade source verification; the registered Goal remains PROPOSED, and live writer rollout plus the all-chain additive census still belong to the original GEN03 queue.
+
+### Shared field source for record writers
+
+The unchanged, independently fixture-verified CC-B GEN03 source is available at [tools/record_searchability_cures](tools/record_searchability_cures/README.md), with its six original files, source hashes and a deterministic CI check. Writers can pin this versioned source while completing the existing record-side cures queue. Repository placement and fixture success do not install a live writer or complete the all-chain census.

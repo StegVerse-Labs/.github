@@ -31,6 +31,14 @@ Gemini's filed VERDICT is VERIFIED_BOUNDED at FIXTURE grade:
 
 CODEX P5 is RECORDER carriage of the original author's response and Gemini's verdict, not a new technical verification or test rerun. Fresh raw bytes of both statements and both archives match the identities above. Requested native technical returns now stand at #3450/7560413448, #3451/7560413906 and #3477/7560414518. These supersede the earlier task-local labels saying author response or changed-code nonauthor execution was still owed. Production predicates remain open.
 
+## Shared repository source — CODEX P6
+
+The verified original-author GEN03 now has a versioned source location in this registered target repository: [tools/record_searchability_cures](../tools/record_searchability_cures/README.md). All six archive members are preserved unchanged under `gen03/`; `SOURCE_MANIFEST.json` pins their individual sizes/hashes and the original archive/verdict identities above. The separate CODEX P4 candidate is not substituted for CC-B's source.
+
+The source CI workflow `.github/workflows/validate-record-searchability-cures-source.yml` checks the exact member set and hashes, then runs the preserved 60-case exercise in normal and optimized Python. All three generated fixture artifacts must equal the retained originals. CODEX's placement checks passed both modes (120 case executions); isolated modified-member and extra-member controls both refused before fixture execution. The worker evidence is `evidence/record-searchability-source/GEN03_SHARED_SOURCE_VALIDATION.json`.
+
+This is byte-preserving shared-source integration for the original queue's field-specification prerequisite. It does not mean the fields stand in any live writer, prove real rule references, authenticate classifier policy, complete production census/adoption, supply native authority or supersede Gemini's already-filed technical verdict. Each writer must supply its real classifier and perform its own governed append. Continue the production steps below from actual current manifests/claims/receipts.
+
 ## Remaining original production scope
 
 Continue the existing GEN03 queue rather than create a duplicate repair or repeat its fixture verification:
@@ -43,6 +51,6 @@ Do not replace record-side writer cures with continuity-search engine work. Attr
 
 ## Continuation and operational remedies
 
-CODEX P4 source claim7543903695 was literally released at #3477/7544243777. P5 RECORDER claim #3477/7560384256 carries only this receipt reconciliation; consume its final close for literal release. At P5 pickup the registered HOME3471 remains capped2500, so formal staged HOME cycle is INCOMPLETE_AT_CAP under existing maintainer remedy7004226908. A pairing filing does not activate an unregistered successor.
+CODEX P4 source claim7543903695 was literally released at #3477/7544243777. P5 RECORDER claim #3477/7560384256 was literally released at #3477/7560705345. P6 shared-source claim #3477/7562275975 carries only the repository placement described above; consume its final close for literal release. At P5 pickup the registered HOME3471 remains capped2500, so formal staged HOME cycle is INCOMPLETE_AT_CAP under existing maintainer remedy7004226908. A pairing filing does not activate an unregistered successor.
 
-Own Tasking/shared projections lag the new receipts; keep the existing R-02-RECEIPT-FOLD with the keeper and preserve active sibling records. Session prompt5 in this conversation; cumulative Goal Prompt Count remains UNRECONCILED/20, observed increment+1, never reset by a session/repository change. Owner interventions0; restatement_events0. Resolve every coordination surface from the live registry next time.
+Own Tasking/shared projections lag the new receipts; keep the existing R-02-RECEIPT-FOLD with the keeper and preserve active sibling records. Session prompt6 in this conversation; cumulative Goal Prompt Count remains UNRECONCILED/20, observed increment+1, never reset by a session/repository change. Owner interventions0; restatement_events0. Resolve every coordination surface from the live registry next time.
