@@ -2415,3 +2415,7 @@ The current G413 source preflight exposes a three-owner return cycle and an unre
 ## Record searchability cures registration (GEN 03)
 
 The author-issued GEN 03 proposal is derived through the existing canonical registration transition, with its sealed scope preserved. See [the registration mirror handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) and [the source ALLOW receipt](evidence/record-searchability-registration/GEN03_G422_ALLOW.json). The proposed Goal covers settlement back-references, governing-rule references and reopening conditions across ecosystem chains. Registration supplies no native execution claim, writer/census completion, or runtime authority.
+
+### Searchability classifier repair candidate
+
+Registration was merged in #3549; current native goal remains PROPOSED. The [canonical handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) now records the independent GEN02 finding and separate CODEX candidate. Candidate author controls pass 64 fixture cases in normal and optimized Python. Original-author response and changed-package nonauthor execution remain required; no production census or live authority is claimed.
