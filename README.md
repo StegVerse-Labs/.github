@@ -2401,3 +2401,8 @@ The G404–G413 source registration chain is published: 208 tasks, 51 derived fi
 ## Existing Task Registry owner-return reconciliation (CODEX S13)
 
 The current G413 source preflight exposes a three-owner return cycle and an unregistered held-shard branch. The canonical [session-return handoff](docs/TASK_REGISTRY_SESSION_RETURN_ORCHESTRATION_MIRROR_HANDOFF.md) now pins the exact graph, proof and existing-owner repair path. Source validation and documentation grant no claim release, task admission, runtime completion or enforcement.
+
+
+## Stage live-standing source-registration handoff
+
+[STAGE-LIVE-STANDING-001 handoff](docs/STAGE_LIVE_STANDING_MIRROR_HANDOFF.md) records the exact eight-request scope, preparation/merge ownership, first public OS carry, remaining source steps and resume checks. Registration remains separate from native claim, runtime execution and live standing. Read the actual Task Registry and current filed receipt before continuing.
