@@ -1,0 +1,17 @@
+Sep 22 03:39:32 localpits sudo:    root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/yum install epel-release
+Sep 22 03:39:32 localpits sudo: pam_unix(sudo:session): session opened for user root by root(uid=0)
+Sep 22 03:41:58 localpits sudo: pam_unix(sudo:session): session closed for user root
+Sep 22 03:42:56 localpits sudo:    root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/rpm -v --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro
+Sep 22 03:42:56 localpits sudo: pam_unix(sudo:session): session opened for user root by root(uid=0)
+Sep 22 03:43:02 localpits sudo: pam_unix(sudo:session): session closed for user root
+Sep 22 03:44:10 localpits sudo:    root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/rpm -Uvh http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
+Sep 22 03:44:10 localpits sudo: pam_unix(sudo:session): session opened for user root by root(uid=0)
+Sep 22 03:44:11 localpits sudo: pam_unix(sudo:session): session closed for user root
+Sep 22 03:44:25 localpits sudo:    root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/yum install exfat-utils fuse-exfat
+Sep 22 03:44:25 localpits sudo: pam_unix(sudo:session): session opened for user root by root(uid=0)
+Sep 22 03:44:50 localpits sudo: pam_unix(sudo:session): session closed for user root
+Sep 22 03:48:19 localpits sudo:    root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/mkdir /media/USB/dns-pits
+Sep 22 03:48:19 localpits sudo: pam_unix(sudo:session): session opened for user root by root(uid=0)
+Sep 22 03:48:19 localpits sudo: pam_unix(sudo:session): session closed for user root
+Sep 22 03:48:38 localpits sudo:    root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/cp -r /var/log /media/USB/dns-pits
+Sep 22 03:48:38 localpits sudo: pam_unix(sudo:session): session opened for user root by root(uid=0)

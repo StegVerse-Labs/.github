@@ -16,7 +16,7 @@ Start at [Task Registration Guide](docs/TASK_REGISTRATION_GUIDE.md). The canonic
 
 ## Forensic evidence and replay reference pilot
 
-`DFIR-EVIDENCE-REPLAY-PILOT-001` registers a bounded offline three-fixture intake/replay/scoring pilot, separate from production network detectors and the completed volatile-memory acquisition contract. [Canonical handoff](docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md). Registration is proposal-only; no runtime claim or admission is inferred.
+`DFIR-EVIDENCE-REPLAY-PILOT-001` registers a bounded offline three-fixture intake/replay/scoring pilot, separate from production network detectors and the completed volatile-memory acquisition contract. [Canonical handoff](docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md). Registration is proposal-only; no runtime claim or admission is inferred. The [three-fixture pilot](data/dfir-pilot/README.md) provides pinned public evidence, exact finding locators, replay and a bounded scorecard; run `python -m unittest tests.test_dfir_fixture_pilot` for its evidence-boundary checks.
 
 ## Real governance assessment sample (#3393)
 
