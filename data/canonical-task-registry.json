@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 421,
+  "generation": 422,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30207,6 +30207,79 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STAGE-LIVE-DNS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "RECORD-SEARCHABILITY-CURES-001",
+      "correlation_id": "RECORD-SEARCHABILITY-CURES-001",
+      "root_correlation_id": "RECORD-SEARCHABILITY-CURES-001",
+      "parent_task_id": null,
+      "goal": "Place the record-side cures that make receipt-chain search capable, as located by Zhoran 'Kel's 2026-12-08 elaboration of the two docket entries: (1) settlement-class entries carry an explicit back-reference field naming the attempt(s) they settle; (2) every governed entry carries its governing-rule reference (dated artifact, identifier and date) or records the rule as absent - the indeterminate gap named, never silent; (3) indeterminate entries carry their reopening condition on their face as a structured field. Prospective on all protocol chains, and RETROSPECTIVELY OVER EVERY CHAIN standing in the ecosystem record (8374, 4LPH4, anchor, router, Legal Briefs, Mailed, Doc Escrow, chamber, media, socials, SKAP, EOS, SV-011 read-only census) - every chain updated to the same detail, per the principal's direction of 2026-12-08 22:49 CST - by additive cure entries only, never edits. Per QUEUE__WORK__RECORD__SEARCHABILITY__CURES__03 (GEN 03, Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__RECORD__SEARCHABILITY__CURES__03.md (GEN 03)",
+        "StegVerse-Labs/.github #3477",
+        "Zhoran 'Kel DM 2026-12-08: dated-rule lookup vs later-settlement back-reference as two different searches; indeterminate entries carrying their reopening condition"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-Labs/continuity-search"
+        ],
+        "components": [
+          "record-searchability",
+          "8374-chain",
+          "4lph4-chain",
+          "anchor-chain",
+          "accounting-engine"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SV011-RAIL-RECORD-STUDY-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Accounting engine first run (2026-12-08): the rule-absent indeterminate class measured population-wide across the 8374 and 4LPH4 chains; the two settlement pairs listed by name (pairs 50 and 51, 8374 chain, 198 entries / 99 pairs at verification)",
+        "Anchor chain stands at 32 entries (head c2ff9608b8143bbe70aa566d613d06788617e3ff729573e5429c59802e08cf3e) and is a member of the census population under GEN 02 (principal's ruling 2026-12-08 22:34 CST)"
+      ],
+      "expected_evidence_predicates": [
+        "CURE_FIELDS_SPECIFIED_AND_LANDED_IN_WRITERS",
+        "EXISTING_POPULATION_CENSUS_FILED",
+        "NONAUTHOR_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/RECORD-SEARCHABILITY-CURES-001.json"
     }
   ],
   "human_actions": [],
