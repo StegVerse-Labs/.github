@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-LIVE-NETWORK-001",
+  "scope": {
+    "expected_evidence_predicates": [
+      "NETWORK_INDEPENDENT_VERDICT_CURE_READBACK_JOINED",
+      "STAGE_LIVE_SEGMENT_ON_OWN_CHAIN",
+      "STAGE_CHAIN_REPLAY_MATCH",
+      "STAGE_NONAUTHOR_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The stage carries live standing - a live segment on the stage's own chain evidencing its predicate, replay MATCH over that segment, verified by a non-author lane - or a filed blocking position naming the exact blocking predicate in the six-field grammar",
+      "lowest_supported_mode": "E0",
+      "predicate": "STAGE_LIVE_NETWORK_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the stage's live segment and replay on its own chain (non-author lane)"
+    },
+    "goal": "Give the NETWORK stage package LIVE STANDING as a child of STAGE-LIVE-STANDING-001: live mesh traffic between real nodes, crossings receipted on both sides - a live segment on the NETWORK stage's own chain, replaying MATCH, verified by a non-author lane (Gemini first, Coordination second; for this stage the non-author requirement binds twice over, the package verdict and the segment alike). First sub-item: read the REGISTRY-RECORD-REISSUE-001 stream's readback for the NETWORK-INDEPENDENT-VERDICT-001 cure and file the position joining it to this item, so the package stands with an independent verdict before its live segment is taken. Eligibility: any lane for the readback position; ClaudeCode or CODEX for the live segment act. Per QUEUE__WORK__STAGE__LIVE__NETWORK__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+    "targets": {
+      "components": [
+        "stage-network"
+      ],
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ]
+    }
+  },
+  "scope_digest": "sha256:cf156b7c2837109f1100f838a1b0290b67342aca5a54e59c58e1df1f724a53a6",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
