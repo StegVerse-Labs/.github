@@ -1685,6 +1685,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_dfir_fixture_pilot.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_dfir_fixture_pilot.py"
+   ],
+   "tests": [
+    "tests/test_dfir_fixture_pilot.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_dispatch_hb_epoch_gate.py",
    "inputs": [],
    "surfaces": [
@@ -12230,6 +12242,9 @@
   "scripts/preflight_gadi_resident_execution.py": [
    "control/resident-execution-request.d/gadi-resident-execution-001.json"
   ],
+  "scripts/prepare_dfir_fixtures.py": [
+   "scripts/dfir_fixture_pilot.py"
+  ],
   "scripts/prepare_erl_active_research_intr_runtime_source.py": [
    "scripts/install_erl_active_research_universal_intr_route.py",
    "scripts/install_erl_device_kv_prior_lineage.py",
@@ -13913,6 +13928,11 @@
    "control/process-worker-adapters.d/device-kv-skap-roundtrip-001.json",
    "scripts/continue_device_kv_skap_from_tvc_custody.py",
    "workers/run_device_kv_skap_roundtrip_worker.py"
+  ],
+  "tests/test_dfir_fixture_pilot.py": [
+   "data/dfir-pilot/**",
+   "scripts/dfir_fixture_pilot.py",
+   "scripts/prepare_dfir_fixtures.py"
   ],
   "tests/test_dispatch_hb_epoch_gate.py": [
    ".github/workflows/**",
