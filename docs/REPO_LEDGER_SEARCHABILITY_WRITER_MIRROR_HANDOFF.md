@@ -1,0 +1,37 @@
+# RECORD-SEARCHABILITY-CURES-001 — repository writer source slice
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
+
+Native Goal: `RECORD-SEARCHABILITY-CURES-001`, PROPOSED, COSV `10100000110000`
+at G423/main `c4d68040148b4160cd42a1fef8663b81d5068217`. Native claim/fence
+remain null; source integration creates no execution authority.
+
+CODEX P15 claim `7562427125` owns only the repository writer's opt-in metadata
+integration, focused regression checks and these component docs. Expiry:
+2026-12-09 14:00 America/Chicago or earlier filing/release. CODEX P6 claim
+`7562275975` retains the original shared GEN03 placement, CI and parent docs.
+
+The original GEN03 queue is Drive `18LC8ST45aeI7sqioQ5i3eL58gumG7hgX`,
+SHA256 `dcd3dee86e7ccbceee2d8f9cbeb1d4b5e97d70f9fccdab4aa4d6bac178a47b9e`.
+Dependency: original CC-B archive `1krXz-gB4bIewZgRDJABlMv44rZocxtXh`,
+15468 B / `d7d835afb4413b00709394efa7cbe901c506e6638af3720624efc7d9512dba53`;
+module SHA256 `23e168205bfb11a7e8a62ece80e71d159004bf359604df0c57928a6d7de25fe8`.
+It is independently fixture-verified already; no new independent grade is claimed.
+
+Work in progress: preserve legacy wire bytes and epoch/request/CAS guards;
+validate explicit metadata before store access; include it in receipt hashing and
+retry identity. Source tests, placement and native check results will be filed
+before closing this slice. A candidate or fixture output is not live adoption.
+The full original writer/all-chain/additive-cure/non-author predicates remain open.
+
+P13 is superseded and not resumed. Counters: this thread prompt15; cumulative
+Goal prompts UNRECONCILED/20, no reset. Required user action: None.
+
+## Actual implementation and local verification
+
+Opt-in API/CLI integration is implemented in the existing repository writer; no shared CC-B source file is modified. Supplied metadata uses explicit governed/settlement/indeterminate classification, is validated before store access and bound into digest/exact-retry identity. Omitted input retains legacy behavior; supplied null/false is refused. Source absence/hash mismatch fails closed. A legacy receipt cannot be relabeled by an exact retry.
+
+Local author checks: 26 tests PASS normal and optimized Python, including the eight new integration methods. Full local suite: 27 tests, one environment ERROR in the existing multiprocessing.Manager socket setup (PermissionError/EOFError); the other 26 pass. No test skip or exclusion is committed. Native CI must run the complete suite, including that concurrency test, and its actual result must be filed. Pytest is absent locally and no new dependency was installed.
+
+This integrates with P6 source PR3555/head a7f65558303659d3016ddbde2c817ff6602710a5. The public source PR must use the actual merged dependency as its base; no P6 merge or shared-source credit is claimed here. Parent remains PROPOSED; live adoption/census/independent production evidence remain original work.
+
+Dependency subsequently verified on public main: PR3555 merged as `b1091fc6826a698c5b0c51379df5c16fe80cb276`, source14886B/SHA25623e168205bfb11a7e8a62ece80e71d159004bf359604df0c57928a6d7de25fe8; P6 literally released its source claim at7562694837. Actual adapter placement/checks/merge and terminal receipt are filed on the registry-resolved pairing surface; do not infer them from this source document alone.

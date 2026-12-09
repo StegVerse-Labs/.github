@@ -2423,3 +2423,8 @@ CC-B's immutable GEN03 and the separate CODEX classifier candidate now have Gemi
 ### Shared field source for record writers
 
 The unchanged, independently fixture-verified CC-B GEN03 source is available at [tools/record_searchability_cures](tools/record_searchability_cures/README.md), with its six original files, source hashes and a deterministic CI check. Writers can pin this versioned source while completing the existing record-side cures queue. Repository placement and fixture success do not install a live writer or complete the all-chain census.
+
+
+## Repository-ledger searchability writer source
+
+The [writer component handoff](docs/REPO_LEDGER_SEARCHABILITY_WRITER_MIRROR_HANDOFF.md) and [adapter README](docs/record_searchability_repo_writer/README.md) describe opt-in GEN03 metadata validation and digest/retry binding in the existing repository writer. This source prerequisite preserves legacy callers; it supplies no live writer invocation, caller migration, census or native authority.

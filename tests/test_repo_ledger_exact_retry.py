@@ -63,7 +63,8 @@ class LedgerCase(unittest.TestCase):
         args.update(kwargs)
         return emit.append(transition_id, "TEST_CLASS", args["predecessor"], args["successor"],
                            args["evidence"], args["authority_effect"], hb_epoch=E0 + epoch,
-                           store=self.store, idempotent_on=args.get("idempotent_on"))
+                           store=self.store, idempotent_on=args.get("idempotent_on"),
+                           searchability=args.get("searchability", emit._ABSENT))
 
     def three(self):
         return [self.append("T-" + str(n), 10 + n) for n in range(3)]
@@ -252,6 +253,128 @@ class CompareAndSwapRaceTests(LedgerCase):
         self.assertEqual(len(digests), 1)
         self.assertEqual(self.receipt_count(), 1)
         self.assertEqual(self.head()["receipt_sha256"], digests.pop())
+
+
+class SearchabilityWriterCase(LedgerCase):
+    """Opt-in adapter checks against the real repository writer and pinned source.
+
+    These use isolated temporary stores, never the designated live ledger ref.
+    They exercise writer integration, not a repeat grade of CC-B's fixture suite.
+    """
+
+    def metadata(self):
+        return {"entry_class": ["governed"],
+                "governing_rule": {"status": "ABSENT", "gap": "fixture caller holds no dated rule"}}
+
+    def test_fields_bound_and_caller_snapshot_preserved(self):
+        meta = self.metadata()
+        meta.update(entry_class=["governed", "settlement", "indeterminate"],
+                    back_reference=[{"chain": "fixture", "ref": 4, "hash": BEFORE}],
+                    reopening_condition={"evidence": ["dated rule receipt"], "reopens": "fixture question"})
+        expected = json.loads(json.dumps(meta))
+        r = self.append("META", 1, searchability=meta)
+        meta["governing_rule"]["gap"] = "caller mutated after return"
+        for key, value in expected.items():
+            self.assertEqual(r[key], value)
+        self.assertEqual(emit.sha({k: v for k, v in r.items() if k != "receipt_sha256"}), r["receipt_sha256"])
+        stored = emit.node(self.store, r["receipt_sha256"])
+        self.assertEqual(stored["governing_rule"], expected["governing_rule"])
+
+    def test_bad_supplied_metadata_never_opens_store(self):
+        class NeverOpen:
+            def initialize(self):
+                raise AssertionError("invalid metadata reached store initialization")
+        rule = self.metadata()["governing_rule"]
+        bad = [None, False, [], {}, {"entry_class": []},
+               {"entry_class": ["unknown"], "governing_rule": rule},
+               {"entry_class": ["governed", "governed"], "governing_rule": rule},
+               {"entry_class": ["settlement"], "back_reference": [{"chain": "fixture", "ref": 1}]},
+               {"entry_class": ["governed"]},
+               {"entry_class": ["governed", "settlement"], "governing_rule": rule},
+               {"entry_class": ["governed", "indeterminate"], "governing_rule": rule},
+               {"entry_class": ["governed", "settlement"], "governing_rule": rule,
+                "back_reference": [{"chain": "fixture", "ref": True}]},
+               {"entry_class": ["governed", "indeterminate"], "governing_rule": rule,
+                "reopening_condition": {"evidence": [], "reopens": "fixture"}},
+               {"entry_class": ["governed"], "governing_rule": rule, "reopening_condition": None},
+               {"entry_class": ["governed"], "governing_rule": rule, "receipt_sha256": BEFORE},
+               {"entry_class": ["governed"], "governing_rule": [{"artifact_id": "fixture-rule", "date": "2026-12-09", "hash": None}]}]
+        for value in bad:
+            with self.subTest(metadata=value), self.assertRaises(emit.RepoLedgerSearchabilityRefused):
+                emit.append("BAD", "TEST_CLASS", BEFORE, AFTER, hb_epoch=E0,
+                            store=NeverOpen(), searchability=value)
+
+    def test_source_missing_or_tampered_refuses_before_store(self):
+        from unittest.mock import patch
+        class NeverOpen:
+            def initialize(self):
+                raise AssertionError("unverified dependency reached store")
+        target = self.root / "missing-validator.py"
+        with patch.object(emit, "SEARCHABILITY_SOURCE", target):
+            with self.assertRaises(emit.RepoLedgerSearchabilityRefused) as cm:
+                emit.append("MISSING", "TEST_CLASS", BEFORE, AFTER, hb_epoch=E0,
+                            store=NeverOpen(), searchability=self.metadata())
+            self.assertEqual(cm.exception.refusal["failure_code"], "SEARCHABILITY_SHARED_SOURCE_UNAVAILABLE")
+            target.write_text("this must not be compiled or executed")
+            with self.assertRaises(emit.RepoLedgerSearchabilityRefused) as cm:
+                emit.append("TAMPER", "TEST_CLASS", BEFORE, AFTER, hb_epoch=E0,
+                            store=NeverOpen(), searchability=self.metadata())
+            self.assertEqual(cm.exception.refusal["failure_code"], "SEARCHABILITY_SHARED_SOURCE_HASH_MISMATCH")
+
+    def test_exact_retry_binds_metadata_and_does_not_reappend(self):
+        r = self.append("RETRY-META", 1, idempotent_on=IDENTITY, searchability=self.metadata())
+        again = self.append("RETRY-META", 9, idempotent_on=IDENTITY, searchability=self.metadata())
+        self.assertEqual(again, r)
+        changed = self.metadata()
+        changed["governing_rule"]["gap"] = "different intended metadata"
+        for kwargs in ({"searchability": changed}, {}):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(ValueError, "ledger_receipt_collision"):
+                self.append("RETRY-META", 10, idempotent_on=IDENTITY, **kwargs)
+        self.assertEqual(self.receipt_count(), 1)
+
+    def test_metadata_cannot_relabel_a_legacy_exact_retry(self):
+        self.append("LEGACY", 1, idempotent_on=IDENTITY)
+        with self.assertRaisesRegex(ValueError, "ledger_receipt_collision"):
+            self.append("LEGACY", 2, idempotent_on=IDENTITY, searchability=self.metadata())
+        self.assertEqual(self.receipt_count(), 1)
+
+    def test_legacy_wire_fields_stay_unchanged(self):
+        r = self.append("OLD", 1)
+        self.assertFalse(set(emit.SEARCHABILITY_KEYS) & set(r))
+        self.assertEqual(emit.node(self.store, r["receipt_sha256"]), r)
+
+    def test_epoch_refusal_still_precedes_metadata_and_store(self):
+        class NeverOpen:
+            def initialize(self):
+                raise AssertionError("absent epoch reached store")
+        with self.assertRaises(emit.RepoLedgerEpochRefused):
+            emit.append("NO-EPOCH", "TEST_CLASS", BEFORE, AFTER,
+                        store=NeverOpen(), searchability={})
+
+    def test_cli_binds_fields_and_reports_six_field_refusal(self):
+        args = [sys.executable, "-I", "-B", str(EMIT), "--transition-id", "CLI-META",
+                "--transition-class", "TEST_CLASS", "--predecessor-state-sha256", BEFORE,
+                "--successor-state-sha256", AFTER, "--hb-epoch", str(E0)]
+        env = dict(os.environ, STEGVERSE_REPO_LEDGER_ROOT=str(self.root / "cli"))
+        good = subprocess.run(args + ["--searchability-json", json.dumps(self.metadata())],
+                              env=env, text=True, capture_output=True)
+        self.assertEqual(good.returncode, 0, good.stderr)
+        r = json.loads(good.stdout)
+        self.assertEqual(r["governing_rule"], self.metadata()["governing_rule"])
+        untouched = self.root / "refused-cli"
+        env["STEGVERSE_REPO_LEDGER_ROOT"] = str(untouched)
+        for invalid in ("{}", "null", "false"):
+            bad = subprocess.run(args + ["--searchability-json", invalid], env=env,
+                                 text=True, capture_output=True)
+            self.assertNotEqual(bad.returncode, 0, bad.stderr)
+            refusal = json.loads(bad.stdout)
+            self.assertEqual(refusal["disposition"], "FAIL_CLOSED")
+            self.assertEqual(refusal["owning_existing_goal"], "RECORD-SEARCHABILITY-CURES-001")
+            for key in ("failure_code", "failed_predicate", "required_evidence_or_repair",
+                        "retry_entrypoint", "owning_existing_goal", "next_attempt"):
+                self.assertTrue(refusal[key])
+            self.assertFalse(refusal["consequence_committed"])
+            self.assertFalse(untouched.exists())
 
 
 if __name__ == "__main__":

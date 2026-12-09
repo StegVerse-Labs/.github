@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse,hashlib,importlib.util,json,os,re
+import argparse,hashlib,importlib.util,json,os,re,types
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];C=json.loads((ROOT/".stegverse/transition-ledger/contract.json").read_text())
 # The heartbeat is the ecosystem's time base; the kernel owns its derivation so
@@ -81,9 +81,47 @@ def recorded(target,head,transition_id,transition_class):
   if found is None and receipt.get("transition_id")==transition_id and receipt.get("transition_class")==transition_class:found=receipt
  return found
 _ABSENT=object()
+SEARCHABILITY_SOURCE=ROOT/"tools/record_searchability_cures/gen03/searchability_cures.py"
+SEARCHABILITY_SOURCE_SHA256="23e168205bfb11a7e8a62ece80e71d159004bf359604df0c57928a6d7de25fe8"
+SEARCHABILITY_KEYS=("entry_class","back_reference","governing_rule","reopening_condition")
+class RepoLedgerSearchabilityRefused(ValueError):
+ """Opt-in metadata refused before any ledger store is opened or initialized."""
+ def __init__(self,code,detail):
+  super().__init__(code+": "+detail)
+  self.refusal={"disposition":"FAIL_CLOSED","failure_code":code,"failed_predicate":"REPOSITORY_SEARCHABILITY_METADATA_VALID","detail":detail,"required_evidence_or_repair":"supply explicit governed entry_class and valid fields under the pinned CC-B GEN03 contract; install the unchanged shared source when absent","retry_entrypoint":".stegverse/transition-ledger/emit.py::append(searchability=) or --searchability-json","owning_existing_goal":"RECORD-SEARCHABILITY-CURES-001","next_attempt":"retry the same intended append after repairing the named input or source; no store was opened","consequence_committed":False,"authority_effect":"NONE_REFUSAL_ONLY"}
+def searchability_metadata(value):
+ """Validate and snapshot explicit caller metadata; absent input is legacy mode.
+
+ No class is guessed from transition_class. The opt-in path requires governed
+ and permits the caller to explicitly add settlement/indeterminate. The original
+ immutable shared validator defines field contents; this adapter defines only
+ the writer envelope. Verified bytes, rather than a second file read, execute.
+ """
+ if value is _ABSENT:return {}
+ def refuse(detail):raise RepoLedgerSearchabilityRefused("SEARCHABILITY_FIELDS_INVALID",detail)
+ if not isinstance(value,dict):refuse("metadata must be an object")
+ if set(value)-set(SEARCHABILITY_KEYS):refuse("unknown metadata keys")
+ classes=value.get("entry_class")
+ if (not isinstance(classes,list) or not classes
+     or any(not isinstance(c,str) or c not in ("governed","settlement","indeterminate") for c in classes)
+     or len(set(classes))!=len(classes) or "governed" not in classes):
+  refuse("entry_class must explicitly include governed and contain only unique supported classes")
+ try:snapshot=json.loads(canon(value))
+ except (TypeError,ValueError,RecursionError,OverflowError):refuse("metadata must be finite JSON")
+ try:source=SEARCHABILITY_SOURCE.read_bytes()
+ except OSError:raise RepoLedgerSearchabilityRefused("SEARCHABILITY_SHARED_SOURCE_UNAVAILABLE","pinned shared GEN03 source not readable") from None
+ if hashlib.sha256(source).hexdigest()!=SEARCHABILITY_SOURCE_SHA256:
+  raise RepoLedgerSearchabilityRefused("SEARCHABILITY_SHARED_SOURCE_HASH_MISMATCH","shared GEN03 bytes do not match their pinned identity")
+ shared=types.ModuleType("repository_searchability_cures_gen03");shared.__file__=str(SEARCHABILITY_SOURCE)
+ exec(compile(source,str(SEARCHABILITY_SOURCE),"exec"),shared.__dict__)
+ ok,problems=shared.validate_entry(snapshot)
+ for name in snapshot:
+  if name!="entry_class":problems+=shared.validate_field(name,snapshot[name])[1]
+ if not ok or problems:refuse(",".join(sorted(set(problems))))
+ return snapshot
 EPOCH_RETRY_ENTRYPOINT=".stegverse/transition-ledger/emit.py::append (hb_epoch=, or --hb-epoch)"
 RepoLedgerEpochRefused=kernel.SuppliedEpochRefused
-def append(transition_id,transition_class,predecessor_state_sha256,successor_state_sha256,evidence=None,authority_effect="NONE",hb_epoch=None,store=None,idempotent_on=None):
+def append(transition_id,transition_class,predecessor_state_sha256,successor_state_sha256,evidence=None,authority_effect="NONE",hb_epoch=None,store=None,idempotent_on=None,searchability=_ABSENT):
  """Append one repository transition receipt through the substrate transaction.
 
  With `idempotent_on` (a tuple of evidence keys, possibly empty) a transition
@@ -111,6 +149,7 @@ def append(transition_id,transition_class,predecessor_state_sha256,successor_sta
  # in a request run the receipt binds the verified committed request (row 1).
  kernel.refuse_caller_committed_request(evidence,"evidence")
  bound=kernel.committed_request(hb_epoch)
+ fields=searchability_metadata(searchability)
  target=store or repository_store();target.initialize()
  for _attempt in range(128):
   expected_head=target.get(ledger_store.HEAD_KEY)
@@ -122,11 +161,13 @@ def append(transition_id,transition_class,predecessor_state_sha256,successor_sta
    if (prior.get("predecessor_state_sha256")!=predecessor_state_sha256
        or prior.get("successor_state_sha256")!=successor_state_sha256
        or prior.get("authority_effect")!=authority_effect
+       or {k:prior[k] for k in SEARCHABILITY_KEYS if k in prior}!=fields
        or any(theirs.get(k,_ABSENT)!=mine.get(k,_ABSENT) for k in idempotent_on)):
     raise ValueError("ledger_receipt_collision")
    return prior
   b={"schema":"stegverse.repo-transition-receipt/v1","repository":C["repository"],"transition_id":transition_id,"transition_class":transition_class,"predecessor_state_sha256":predecessor_state_sha256,"successor_state_sha256":successor_state_sha256,"evidence":evidence if evidence is not None else {},"authority_effect":authority_effect,"hb_reference":ref,"previous_receipt_sha256":prev}
   if bound is not None:b[kernel.COMMITTED_REQUEST_KEY]=bound
+  b.update(fields)
   dg=sha(b);r={**b,"receipt_sha256":dg};key=ledger_store.receipt_key(dg)
   new_head={"repository":C["repository"],"receipt_sha256":dg,"receipt_path":target.locator(key)}
   try: published=target.append_transaction(key,r,expected_head,new_head)
@@ -161,11 +202,23 @@ def cli_epoch(text,retry_entrypoint):
  code,detail=failure
  return None,{"disposition":"FAIL_CLOSED","failure_code":code,"failed_predicate":kernel.HB_EPOCH_PREDICATE,"detail":detail,"required_evidence_or_repair":"pass --hb-epoch as the carrier supplied it: ASCII digits with value >= "+str(kernel.HB_ANCHOR_EPOCH)+"; it is never coerced","retry_entrypoint":retry_entrypoint+" (--hb-epoch)","owning_existing_goal":kernel.HB_EPOCH_OWNING_EXISTING_GOAL,"next_attempt":"run again with the supplied epoch; nothing was appended or written","consequence_committed":False,"authority_effect":"NONE_REFUSAL_ONLY"}
 
+def cli_searchability(text):
+ """Keep the kernel's typed CLI refusal and attribute this argument to its goal."""
+ if text is None:return _ABSENT
+ try:return kernel.cli_json_text(text,"--searchability-json",retry_entrypoint=".stegverse/transition-ledger/emit.py")
+ except kernel.CliInputRefused as exc:
+  exc.record["owning_existing_goal"]="RECORD-SEARCHABILITY-CURES-001"
+  raise
+
 def main():
- p=argparse.ArgumentParser();p.add_argument("--transition-id",required=True);p.add_argument("--transition-class",required=True);p.add_argument("--predecessor-state-sha256",required=True);p.add_argument("--successor-state-sha256",required=True);p.add_argument("--evidence-json",default="{}");p.add_argument("--authority-effect",default="NONE");p.add_argument("--hb-epoch",type=str,default=None,help="carrier-supplied heartbeat epoch, ASCII digits >= 32; required, never coerced");p.add_argument("--idempotent-on",default=None,help="comma-separated evidence keys: an exact retry returns the recorded receipt");a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--transition-id",required=True);p.add_argument("--transition-class",required=True);p.add_argument("--predecessor-state-sha256",required=True);p.add_argument("--successor-state-sha256",required=True);p.add_argument("--evidence-json",default="{}");p.add_argument("--authority-effect",default="NONE");p.add_argument("--hb-epoch",type=str,default=None,help="carrier-supplied heartbeat epoch, ASCII digits >= 32; required, never coerced");p.add_argument("--idempotent-on",default=None,help="comma-separated evidence keys: an exact retry returns the recorded receipt")
+ p.add_argument("--searchability-json",default=None,help="optional explicit entry_class and CC-B GEN03 fields, validated before store access")
+ a=p.parse_args()
  hb_epoch,refused=cli_epoch(a.hb_epoch,".stegverse/transition-ledger/emit.py")
  if refused is not None:print(json.dumps(refused,sort_keys=True));raise SystemExit(1)
- try:r=append(a.transition_id,a.transition_class,a.predecessor_state_sha256,a.successor_state_sha256,kernel.cli_json_text(a.evidence_json,"--evidence-json",retry_entrypoint=".stegverse/transition-ledger/emit.py"),a.authority_effect,hb_epoch,idempotent_on=None if a.idempotent_on is None else tuple(k for k in a.idempotent_on.split(",") if k))
+ try:r=append(a.transition_id,a.transition_class,a.predecessor_state_sha256,a.successor_state_sha256,kernel.cli_json_text(a.evidence_json,"--evidence-json",retry_entrypoint=".stegverse/transition-ledger/emit.py"),a.authority_effect,hb_epoch,idempotent_on=None if a.idempotent_on is None else tuple(k for k in a.idempotent_on.split(",") if k),searchability=cli_searchability(a.searchability_json))
+ except RepoLedgerSearchabilityRefused as exc:
+  print(json.dumps(exc.refusal,sort_keys=True));raise SystemExit(1)
  except RepoLedgerChainBreak as exc:
   print(json.dumps(chain_break_refusal(exc),sort_keys=True));raise SystemExit(1)
  print(json.dumps(r,sort_keys=True))
