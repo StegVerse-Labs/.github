@@ -2406,3 +2406,8 @@ The current G413 source preflight exposes a three-owner return cycle and an unre
 ## Stage live-standing source-registration handoff
 
 [STAGE-LIVE-STANDING-001 handoff](docs/STAGE_LIVE_STANDING_MIRROR_HANDOFF.md) records the exact eight-request scope, preparation/merge ownership, first public OS carry, remaining source steps and resume checks. Registration remains separate from native claim, runtime execution and live standing. Read the actual Task Registry and current filed receipt before continuing.
+
+
+## Record searchability cures registration (GEN 03)
+
+The author-issued GEN 03 proposal is derived through the existing canonical registration transition, with its sealed scope preserved. See [the registration mirror handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) and [the source ALLOW receipt](evidence/record-searchability-registration/GEN03_G422_ALLOW.json). The proposed Goal covers settlement back-references, governing-rule references and reopening conditions across ecosystem chains. Registration supplies no native execution claim, writer/census completion, or runtime authority.

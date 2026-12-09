@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "RECORD-SEARCHABILITY-CURES-001",
+  "scope": {
+    "goal": "Place the record-side cures that make receipt-chain search capable, as located by Zhoran 'Kel's 2026-12-08 elaboration of the two docket entries: (1) settlement-class entries carry an explicit back-reference field naming the attempt(s) they settle; (2) every governed entry carries its governing-rule reference (dated artifact, identifier and date) or records the rule as absent - the indeterminate gap named, never silent; (3) indeterminate entries carry their reopening condition on their face as a structured field. Prospective on all protocol chains, and RETROSPECTIVELY OVER EVERY CHAIN standing in the ecosystem record (8374, 4LPH4, anchor, router, Legal Briefs, Mailed, Doc Escrow, chamber, media, socials, SKAP, EOS, SV-011 read-only census) - every chain updated to the same detail, per the principal's direction of 2026-12-08 22:49 CST - by additive cure entries only, never edits. Per QUEUE__WORK__RECORD__SEARCHABILITY__CURES__03 (GEN 03, Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-Labs/continuity-search"
+      ],
+      "components": [
+        "record-searchability",
+        "8374-chain",
+        "4lph4-chain",
+        "anchor-chain",
+        "accounting-engine"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "CURE_FIELDS_SPECIFIED_AND_LANDED_IN_WRITERS",
+      "EXISTING_POPULATION_CENSUS_FILED",
+      "NONAUTHOR_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The three fields stand in the entry writers of the named chains; a census over every chain in the ecosystem record names every entry lacking each field, with additive cure entries landed population by population (pairs 50 and 51 first) and a per-chain update state stated; a non-author lane verifies - or a filed blocking position names the exact blocking predicate in the six-field grammar",
+      "predicate": "RECORD_SEARCHABILITY_CURES_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of writer outputs and the census filing (non-author lane)",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:a244be4e460aa3381ededb8630a5f8046c5d90e319670f710175a7ac8bfcf403",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
