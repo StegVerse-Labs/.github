@@ -1,0 +1,146 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "conversions-determinations-2026-12-10-001",
+ "task_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; items unclaimed",
+   "unassigned_work": "Open per the operative queue filing in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-10T06:52:01Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries CONVERSIONS-DETERMINATIONS-2026-12-10-001 at the observed generation (G423, 218 tasks). The stage cures existed before only as task recommendations inside D-1's determination text (STAGE-CONFORM-DIAGNOSTIC-001, APP-LIVE-FACING-001 named there, never registered as tasks); this request registers the conversions filing itself, not a duplicate of any stage package or determination."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+  "correlation_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+  "root_correlation_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+  "parent_task_id": null,
+  "goal": "Discharge the ten claimable items minted by the determinations of 2026-12-10: the corrective determination on STAGE-PACKAGE-RECORD-CORRECTION-001 (D-1's stage verdicts on STAGE-PACKAGE-REVIEW-001 stand as corrected) and the determination on SANDBOX-ITEM-002 (S0 precondition). Items: CURE-NODE-001 (evidence named in P-1); CURE-BROWSER-001 (evidence named in P-3); CURE-APP-001 (APP-LIVE-FACING-001; cure QUERY_TIME_LIVE_CHAIN_BINDING_NOT_EVIDENCED, P-2); CURE-NETWORK-001 (STAGE-CONFORM-DIAGNOSTIC-001 element (i), conform crash, P-5); CURE-NETWORK-002 (P-5 elements (ii) independent-verdict acceptance and (iii) remediation authority named; verdict element eligible only to a lane other than the stage package's author); CURE-VM-001 (CONFORM_PATH_CRASH, P-6); CURE-CLOUD-001 (CONFORM_PATH_CRASH, P-7); CURE-DNS-001 (CONFORM_PATH_CRASH plus dependency mapping, P-8; D-1's fence stands: outreach to Tiggleman held, internal work only); INFO-STEGNEURO-001 (evidence named in P-12); S0-COST-BASIS-001 (per-entity cost basis measured from receipted spend records, sources cited per figure, non-author verification). OS carries no item (CLEARED FOR TESTING under D-1's bounds). SANDBOX-ITEM-003 carries no item (its conversion is an evidence condition in its determination). Discharge per item: a filed result in the Ecosystem KV coordination folder naming the item id and the evidence produced or cure landed, noticed on StegVerse-Labs/.github #3507 and paired on #3477; a cure item discharges only on a re-review or validator readback naming its predicate DISCHARGED. Operative text: QUEUE__WORK__CONVERSIONS__DETERMINATIONS_2026-12-10__01.md (Ecosystem KV, Drive 1n-H5McMroA8E7-NKQBHnpb0Aa3Q7uxQX, 3,927 B, MD5 d50a9b9b041e9599a29de647b17c73b4). OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__CONVERSIONS__DETERMINATIONS_2026-12-10__01.md (Drive 1n-H5McMroA8E7-NKQBHnpb0Aa3Q7uxQX, MD5 d50a9b9b041e9599a29de647b17c73b4)",
+   "Ecosystem KV DETERMINATIONS__SANDBOX_ITEMS_002_003__CLAUDE__2026-12-10.md (Drive 15EUpIegv7WEMt9pKBLkkKI8-z6eowWdX, MD5 a7a9563e60b51bf7fb4c8aba2220cded)",
+   "data/canonical-task-registry.json G423"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "stage-cures",
+    "sandbox-determinations",
+    "cost-basis",
+    "gate-2"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "THE-BOOK-PRODUCTION-001",
+   "PATENT-PACKET-CURES-001",
+   "DETERMINATION-CONVERSION-AT-CLOSE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Corrective determination on STAGE-PACKAGE-RECORD-CORRECTION-001 (chamber chain, determined 2026-12-10; chain 545 entries, replay MATCH)",
+   "Determinations on SANDBOX-ITEM-002 and SANDBOX-ITEM-003 recorded in SANDBOX__INDEX__CURRENT.json (50,773 B, MD5 6076d157364d3140ba89e2377083865c)"
+  ],
+  "expected_evidence_predicates": [
+   "CURE_ITEM_DISCHARGED_PER_REREVIEW",
+   "EVIDENCE_ITEM_FILED_AND_REREVIEWED",
+   "S0_COST_BASIS_FILED_AND_VERIFIED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Discharge the ten claimable items minted by the determinations of 2026-12-10: the corrective determination on STAGE-PACKAGE-RECORD-CORRECTION-001 (D-1's stage verdicts on STAGE-PACKAGE-REVIEW-001 stand as corrected) and the determination on SANDBOX-ITEM-002 (S0 precondition). Items: CURE-NODE-001 (evidence named in P-1); CURE-BROWSER-001 (evidence named in P-3); CURE-APP-001 (APP-LIVE-FACING-001; cure QUERY_TIME_LIVE_CHAIN_BINDING_NOT_EVIDENCED, P-2); CURE-NETWORK-001 (STAGE-CONFORM-DIAGNOSTIC-001 element (i), conform crash, P-5); CURE-NETWORK-002 (P-5 elements (ii) independent-verdict acceptance and (iii) remediation authority named; verdict element eligible only to a lane other than the stage package's author); CURE-VM-001 (CONFORM_PATH_CRASH, P-6); CURE-CLOUD-001 (CONFORM_PATH_CRASH, P-7); CURE-DNS-001 (CONFORM_PATH_CRASH plus dependency mapping, P-8; D-1's fence stands: outreach to Tiggleman held, internal work only); INFO-STEGNEURO-001 (evidence named in P-12); S0-COST-BASIS-001 (per-entity cost basis measured from receipted spend records, sources cited per figure, non-author verification). OS carries no item (CLEARED FOR TESTING under D-1's bounds). SANDBOX-ITEM-003 carries no item (its conversion is an evidence condition in its determination). Discharge per item: a filed result in the Ecosystem KV coordination folder naming the item id and the evidence produced or cure landed, noticed on StegVerse-Labs/.github #3507 and paired on #3477; a cure item discharges only on a re-review or validator readback naming its predicate DISCHARGED. Operative text: QUEUE__WORK__CONVERSIONS__DETERMINATIONS_2026-12-10__01.md (Ecosystem KV, Drive 1n-H5McMroA8E7-NKQBHnpb0Aa3Q7uxQX, 3,927 B, MD5 d50a9b9b041e9599a29de647b17c73b4). OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "stage-cures",
+     "sandbox-determinations",
+     "cost-basis",
+     "gate-2"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "CURE_ITEM_DISCHARGED_PER_REREVIEW",
+    "EVIDENCE_ITEM_FILED_AND_REREVIEWED",
+    "S0_COST_BASIS_FILED_AND_VERIFIED"
+   ],
+   "finish_point": {
+    "acceptance_test": "Every item in the conversions filing carries a filed discharge (or a six-field NON-ALLOW) and the close stands filed paired",
+    "predicate": "ALL_CONVERSION_ITEMS_DISCHARGED_OR_NONALLOW_PER_ITEM",
+    "verifier_entrypoint": "Coordinator readback of the filed discharges on the Ecosystem KV coordination folder plus the queue and pairing surfaces",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:1b77f32cdf8edc8eb155c71ae94054d140fd133a0fb5da9494d465cd469cb103",
+  "supersedes_scope_digest": null
+ }
+}
