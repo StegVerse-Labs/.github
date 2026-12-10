@@ -1,6 +1,6 @@
 ## Pairing surface rollover automation — proposed handoff
 
-[PAIRING-SURFACE-ROLLOVER-AUTOMATION-001 mirror handoff](docs/PAIRING_SURFACE_ROLLOVER_AUTOMATION_MIRROR_HANDOFF.md) records the superseded scope, prepared successor, workflow installation condition and fixture acceptance plan. Documentation only; no rollover, admission, deployment or release is asserted.
+[PAIRING-SURFACE-ROLLOVER-AUTOMATION-001 mirror handoff](docs/PAIRING_SURFACE_ROLLOVER_AUTOMATION_MIRROR_HANDOFF.md) records the superseded scope, prepared successor, workflow installation condition and fixture acceptance plan. Documentation only; no rollover, admission, deployment or release is asserted. **Do not run the current script live:** [released offline negative controls](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7592458203) document a parse failure and recovery defects; the handoff now records the exact evidence and repaired-implementation acceptance gate.
 
 ## System division — owner statement
 
