@@ -1,3 +1,7 @@
+## Pairing surface rollover automation — proposed handoff
+
+[PAIRING-SURFACE-ROLLOVER-AUTOMATION-001 mirror handoff](docs/PAIRING_SURFACE_ROLLOVER_AUTOMATION_MIRROR_HANDOFF.md) records the superseded scope, prepared successor, workflow installation condition and fixture acceptance plan. Documentation only; no rollover, admission, deployment or release is asserted.
+
 ## System division — owner statement
 
 The [system-division record](docs/SYSTEM_DIVISION.md) documents the roles of StegGovernance, manifests, InTr, StegCore and Organization ingress. Governance applies to the data carried by the manifest. InTr transfers between Organizations; each Organization admits at its own ingress under established rules. StegCore applies those rules and records the application. Matched receipts in both Organizations evidence continuity. Tags and published releases identify the SDK of record.
