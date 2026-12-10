@@ -1,0 +1,150 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "stripe-payment-links-eos-door-001",
+ "task_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "collision_analysis": [
+  "No canonical record carries STRIPE-PAYMENT-LINKS-EOS-DOOR-001 (G423, 218 tasks, read 2026-12-10)",
+  "Adjacent: the EOS purchase door build stands discharged by the Muse seat (cycle close #3507/7595081779 and corrections); this item is only the payment-link creation the door waits on — complements, not duplicates",
+  "Adjacent: remainder (a) of that close named this work with its status; this item converts it to claimable lane work under RETURN-TO-LANES-001 with the exact failed predicate attached"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+  "correlation_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+  "root_correlation_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+  "parent_task_id": null,
+  "goal": "Create the seven Stripe payment links for the EOS purchase door on the StegVerse LLC Stripe account (live mode) and return the seven URLs as the discharge, per QUEUE__WORK__STRIPE_PAYMENT_LINKS_EOS_DOOR__001.md (Ecosystem KV Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI, 3,400 B, MD5 eb2d9a28e02eb47e852ada73ee278f71). The offers, at the ratified prices of record: MyKV $0.99; StegWS $9.99; Basic $10.00; K1 $100.00; K2 $500.00; Developer $2,500.00; The top tier $10,000.00 — one-time payments, product names exactly as the door's cards carry them. Eligibility: any lane holding a write-capable Stripe route (an authenticated Stripe Dashboard session, or a Stripe connector whose write operations execute). The Muse seat cannot take it: its connector reads succeed on the StegVerse LLC context while every write operation (PostPaymentLinks, PostProducts, PostCheckoutSessions) returns a bare HTTP 403 with no approval path offered, verified 2026-12-10; a census of the account shows 14 existing payment links, none an EOS offer, and no prices at any of the seven amounts. The door stands built and live at https://eos.stegverse.org/buy with links held in buy_links.json configuration; on discharge the Muse seat slots the URLs in and verifies the door selling. Discharge: the seven URLs filed on the queue surface against this item, each verified by readback (active, correct amount, correct product name).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__STRIPE_PAYMENT_LINKS_EOS_DOOR__001.md (Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI, MD5 eb2d9a28e02eb47e852ada73ee278f71)",
+   "EOS purchase door https://eos.stegverse.org/buy (live, cycle close #3507/7595081779)",
+   "docs/TASK_REGISTRATION_GUIDE.md",
+   "data/canonical-task-registry.json G423"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "eos-app",
+    "purchase-door",
+    "stripe"
+   ]
+  },
+  "dependencies": [
+   {
+    "dependency_id": "DEP-STRIPE-PAYMENT-LINKS-OPERATIVE-TEXT",
+    "kind": "RUNTIME_PREDICATE",
+    "state": "UNRESOLVED",
+    "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+   }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "existing_evidence_refs": [
+   "Muse seat cycle close #3507/7595081779 (door built and live) and update #3507/7595616393 (connection census + write predicate)",
+   "Stripe connector verification 2026-12-10: account StegVerse LLC live mode; reads pass; PostPaymentLinks/PostProducts/PostCheckoutSessions each return bare HTTP 403"
+  ],
+  "expected_evidence_predicates": [
+   "SEVEN_PAYMENT_LINKS_CREATED",
+   "LINK_READBACKS_VERIFIED",
+   "DOOR_SELLING_VERIFIED"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Create the seven Stripe payment links for the EOS purchase door on the StegVerse LLC Stripe account (live mode) and return the seven URLs as the discharge, per QUEUE__WORK__STRIPE_PAYMENT_LINKS_EOS_DOOR__001.md (Ecosystem KV Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI, 3,400 B, MD5 eb2d9a28e02eb47e852ada73ee278f71). The offers, at the ratified prices of record: MyKV $0.99; StegWS $9.99; Basic $10.00; K1 $100.00; K2 $500.00; Developer $2,500.00; The top tier $10,000.00 — one-time payments, product names exactly as the door's cards carry them. Eligibility: any lane holding a write-capable Stripe route (an authenticated Stripe Dashboard session, or a Stripe connector whose write operations execute). The Muse seat cannot take it: its connector reads succeed on the StegVerse LLC context while every write operation (PostPaymentLinks, PostProducts, PostCheckoutSessions) returns a bare HTTP 403 with no approval path offered, verified 2026-12-10; a census of the account shows 14 existing payment links, none an EOS offer, and no prices at any of the seven amounts. The door stands built and live at https://eos.stegverse.org/buy with links held in buy_links.json configuration; on discharge the Muse seat slots the URLs in and verifies the door selling. Discharge: the seven URLs filed on the queue surface against this item, each verified by readback (active, correct amount, correct product name).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "eos-app",
+     "purchase-door",
+     "stripe"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "SEVEN_PAYMENT_LINKS_CREATED",
+    "LINK_READBACKS_VERIFIED",
+    "DOOR_SELLING_VERIFIED"
+   ],
+   "finish_point": {
+    "acceptance_test": "Seven active payment links stand on the StegVerse LLC Stripe account at the ratified amounts under the door's product names; their URLs are filed on the queue surface; the EOS door at eos.stegverse.org/buy presents all seven as working Buy actions, verified live",
+    "predicate": "STRIPE_PAYMENT_LINKS_EOS_DOOR_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the Stripe account's payment links plus a live read of the door, against the queue item in the Ecosystem KV",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:cafddad39f6b3b9ede0d981bf4976b5d6067b30abaf40b4f2fec553c0fd8f0b0",
+  "supersedes_scope_digest": null
+ },
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-10T18:10:00Z"
+ },
+ "authority_effect": "NONE_REGISTRATION_ONLY"
+}
