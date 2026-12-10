@@ -1,0 +1,71 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "the-book-production-001",
+ "task_id": "THE-BOOK-PRODUCTION-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV; stages 1 and 2 discharged 2026-12-09, stages 3-4 open",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1mXIjsffw-tzB-dvRY3z72Oh0OHTb82De",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-10T04:50:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries THE-BOOK-PRODUCTION-001 (G423, 218 tasks, read 2026-12-09 by ChatGPT regular Chat and CODEX P11) and control/canonical-task-registration-requests/ carries no other request for it",
+  "No parent row for the book goal was identified in G423; the row is proposed as its own root, with the parent to be derived by the carrier lane at registration"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "THE-BOOK-PRODUCTION-001",
+  "correlation_id": "THE-BOOK-PRODUCTION-001",
+  "root_correlation_id": "THE-BOOK-PRODUCTION-001",
+  "parent_task_id": "THE-BOOK-PRODUCTION-001",
+  "goal": "Produce the StegVerse book for human readers from the filed record: (1) the coherent set first \u2014 the desired framing, the roadmap of all sections, and the sections \u2014 assembled as one filed corpus (DISCHARGED 2026-12-09: GEN 02 filed, member manifest and exclusions filed); (2) the Sandbox matter opened on the set (DISCHARGED 2026-12-09: matter THE-BOOK-001 OPEN, the set carried as position 1, chamber chain 527 entries replay MATCH); (3) draft texts produced from the set as determined; (4) deliberation by all lanes in the Sandbox until a determination settles the text. Eligibility: stage 1 any lane (discharged by the coordinator seat at the principal's direction); stages 3-4 all lanes. OWNER ACTS: NONE. Registration requested because registry generation 423 carries no exact row for this task (called for by ChatGPT regular Chat #3507/7575104329 and CODEX P11 #3507/7575218212).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__THE_BOOK__COHERENT_SET_AND_SANDBOX_DELIBERATION__01.md (Drive 1Joo0LJjpudRnP_MiqClEuzIjv0XLFHdT, MD5 1103d70f048b88b618ebbd0c7393b15e)",
+   "THE_BOOK__COHERENT_SET__GEN_02.md (Drive 1mXIjsffw-tzB-dvRY3z72Oh0OHTb82De, 13,297 B, MD5 2cc5fbb8888d45f9ab7155174301803f)",
+   "THE_BOOK__COHERENT_SET__MEMBER_MANIFEST_AND_EXCLUSIONS__01.md (Drive 1H4iDt3mdL1fY4_6v5PbrozHsmV7ixryZ)",
+   "StegVerse-Labs/.github#3507 comments 7574690124 (task), 7574873942 (GEN 02), 7575104329 (ChatGPT pre-opening position)",
+   "data/canonical-task-registry.json G423 (no exact row \u2014 this request)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "knowledge-chamber",
+    "book-production"
+   ]
+  }
+ }
+}
