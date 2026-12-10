@@ -1,0 +1,158 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "lane-selection-weights-001",
+ "task_id": "LANE-SELECTION-WEIGHTS-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "collision_analysis": [
+  "No canonical record carries LANE-SELECTION-WEIGHTS-001 (G423, 218 tasks, read 2026-12-10)",
+  "Adjacent: NONCE-RECURRENCE-TRIPWIRE-001 files the accrual defect; this item makes that filing bind the next selection -- complements, not duplicates",
+  "Adjacent: ENTRY-READ-AND-ACT-001 governs entry defaults (read and act); this item governs what the selector weighs once acting -- complements",
+  "Adjacent: the Copilot lane structural build classifies tasks by measured performance inside that lane's own queue; this item is the general selection discipline for all lanes and does not absorb that build"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "LANE-SELECTION-WEIGHTS-001",
+  "correlation_id": "LANE-SELECTION-WEIGHTS-001",
+  "root_correlation_id": "LANE-SELECTION-WEIGHTS-001",
+  "parent_task_id": null,
+  "goal": "Wire the chamber's measured weights into the lane cycle's selection discipline, per AUDIT__LANE_USE__01 (filed 2026-12-10 at the principal's direction): the SELECTOR stage's filed inputs (LANE_SESSION_PROMPT__AMENDMENT__STAGED_CYCLE__01, SHA-256 e99aef17724ad650660f00d47a6f6d28d3535885b3231087951176a1298d16aa) are the reader's digest and the standing goal priorities only -- measured performance, chamber ratings, capability weights, and cost are not selection inputs anywhere in the filed discipline, while LANE_SESSION__AMENDMENT__02 already measures performance after the fact and states that NONCE accrual is a defect of the distribution decision, not the lane. The item's four acts: (1) an amendment candidate adding the chamber weights for the capability an item needs (depth grade with sample count, rate where populated, cost class, the lane's own Amendment-02 accounting) to the selector's inputs, the filed selection naming the weights relied on; (2) failure classes bind selection -- a suspended grade or a NONCE accrual under one failed predicate at a capability class removes that class from the lane's candidate set until its record changes; (3) populate the rate axis -- timed completions filed at every cycle close in the chamber's performance-row form until every sitting lane carries a rate at n>=2 or stands explicitly unrated (the axis stands at n=0 fleet-wide at the audit); (4) recorded unavailability exits candidate sets at selection time, not at determination time. Adoption of the amendment candidate is a non-author act. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__LANE_SELECTION_WEIGHTS__001.md, Drive 1_h6Y2HLKX2fHxFVZ90FdT6EzqicQvBLQ, MD5 f4f529c44d7fbb52f6d2b13a2a03ff3b); the audit stands beside it (AUDIT__LANE_USE__01.md, Drive 1yDkBAFKIjBa8pvZRXel3apjeAHBufXml, MD5 d52cc8314416ba442a4b6a0d7dbc1560). Discharge: the amendment candidate filed and indexed; the first three selections filed under its form, each citing the weights relied on; a chamber read showing the rate axis populated or explicitly unrated per sitting lane; a settlement-form close on the queue surface.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__LANE_SELECTION_WEIGHTS__001.md (Drive 1_h6Y2HLKX2fHxFVZ90FdT6EzqicQvBLQ, MD5 f4f529c44d7fbb52f6d2b13a2a03ff3b)",
+   "Ecosystem KV AUDIT__LANE_USE__01.md (Drive 1yDkBAFKIjBa8pvZRXel3apjeAHBufXml, MD5 d52cc8314416ba442a4b6a0d7dbc1560)",
+   "docs/TASK_REGISTRATION_GUIDE.md",
+   "data/canonical-task-registry.json G423"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-session-discipline",
+    "selector-stage",
+    "chamber-ratings",
+    "canonical-task-registry"
+   ]
+  },
+  "dependencies": [
+   {
+    "dependency_id": "DEP-LANE-SELECTION-WEIGHTS-OPERATIVE-TEXT",
+    "kind": "RUNTIME_PREDICATE",
+    "state": "UNRESOLVED",
+    "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+   }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "NONCE-RECURRENCE-TRIPWIRE-001",
+   "ENTRY-READ-AND-ACT-001"
+  ],
+  "existing_evidence_refs": [
+   "Principal direction 2026-12-10 09:17 CST: prepare the lane-use audit; the principal's observation that the weighted models are not used effectively in their roles and the wiring was believed already done",
+   "AUDIT__LANE_USE__01 findings: selector inputs verified from hash-verified filed texts; ratings projection shows rate n=0 fleet-wide; determinations of 2026-12-10 give the given-vs-landed census (STAGE-PACKAGE positions 15/12/4/1 across four seats, none from CODEX/Gemini/Perplexity on that matter; ITEM-003 R1 filings NON-ALLOW from four lanes)"
+  ],
+  "expected_evidence_predicates": [
+   "AMENDMENT_CANDIDATE_FILED",
+   "SELECTION_CITES_WEIGHTS",
+   "RATE_AXIS_POPULATED_OR_UNRATED"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV Drive 1_h6Y2HLKX2fHxFVZ90FdT6EzqicQvBLQ",
+   "Ecosystem KV Drive 1yDkBAFKIjBa8pvZRXel3apjeAHBufXml"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Wire the chamber's measured weights into the lane cycle's selection discipline, per AUDIT__LANE_USE__01 (filed 2026-12-10 at the principal's direction): the SELECTOR stage's filed inputs (LANE_SESSION_PROMPT__AMENDMENT__STAGED_CYCLE__01, SHA-256 e99aef17724ad650660f00d47a6f6d28d3535885b3231087951176a1298d16aa) are the reader's digest and the standing goal priorities only -- measured performance, chamber ratings, capability weights, and cost are not selection inputs anywhere in the filed discipline, while LANE_SESSION__AMENDMENT__02 already measures performance after the fact and states that NONCE accrual is a defect of the distribution decision, not the lane. The item's four acts: (1) an amendment candidate adding the chamber weights for the capability an item needs (depth grade with sample count, rate where populated, cost class, the lane's own Amendment-02 accounting) to the selector's inputs, the filed selection naming the weights relied on; (2) failure classes bind selection -- a suspended grade or a NONCE accrual under one failed predicate at a capability class removes that class from the lane's candidate set until its record changes; (3) populate the rate axis -- timed completions filed at every cycle close in the chamber's performance-row form until every sitting lane carries a rate at n>=2 or stands explicitly unrated (the axis stands at n=0 fleet-wide at the audit); (4) recorded unavailability exits candidate sets at selection time, not at determination time. Adoption of the amendment candidate is a non-author act. The operative text is the queue item in the Ecosystem KV (QUEUE__WORK__LANE_SELECTION_WEIGHTS__001.md, Drive 1_h6Y2HLKX2fHxFVZ90FdT6EzqicQvBLQ, MD5 f4f529c44d7fbb52f6d2b13a2a03ff3b); the audit stands beside it (AUDIT__LANE_USE__01.md, Drive 1yDkBAFKIjBa8pvZRXel3apjeAHBufXml, MD5 d52cc8314416ba442a4b6a0d7dbc1560). Discharge: the amendment candidate filed and indexed; the first three selections filed under its form, each citing the weights relied on; a chamber read showing the rate axis populated or explicitly unrated per sitting lane; a settlement-form close on the queue surface.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "lane-session-discipline",
+     "selector-stage",
+     "chamber-ratings",
+     "canonical-task-registry"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "AMENDMENT_CANDIDATE_FILED",
+    "SELECTION_CITES_WEIGHTS",
+    "RATE_AXIS_POPULATED_OR_UNRATED"
+   ],
+   "finish_point": {
+    "acceptance_test": "The amendment candidate stands filed in the coordination record and indexed for the registry's next generation; the first three selections filed under its form each cite the weights relied on (or file that none could be cited); a chamber read shows the rate axis at n>=2 per sitting lane or each lane explicitly unrated; the item's close stands in settlement form on the queue surface",
+    "predicate": "LANE_SELECTION_WEIGHTS_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the filed candidate, the three selections, and the chamber fold, from the Ecosystem KV coordination folder plus the canonical record",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:13b9e1d288ff57841cc2bd24c2f1d5bcb8e98a47208495d44f356be644ba05c3",
+  "supersedes_scope_digest": null
+ },
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1_h6Y2HLKX2fHxFVZ90FdT6EzqicQvBLQ",
+   "Ecosystem KV Drive 1yDkBAFKIjBa8pvZRXel3apjeAHBufXml",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-10T15:30:00Z"
+ },
+ "authority_effect": "NONE_REGISTRATION_ONLY"
+}
