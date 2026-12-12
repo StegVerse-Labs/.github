@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 423,
+  "generation": 424,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30351,6 +30351,46 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/DFIR-EVIDENCE-REPLAY-PILOT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STAGE-BLIND-GENERATOR-001",
+      "correlation_id": "STAGE-BLIND-GENERATOR-001",
+      "root_correlation_id": "STAGE-BLIND-GENERATOR-001",
+      "parent_task_id": null,
+      "goal": "Run the blind-generator test the GEN 02 stage segments leave open, extended at GEN 02 to the whole ladder: a generator authored without reading the reference implementation or the packaged generator sources regenerates, in ladder order, the StegNode from the node table (W-1), the combined node+app birth (W-2), the browser three-way combined birth (W-3), and the remaining stages' combined births (W-4: OS, network, VM, cloud, DNS); every regenerated chain byte-identical to the filed crossings, replay MATCH, blindness attested in the discharge; any divergence names the exact table gap. Per QUEUE__WORK__STAGE__BLIND__GENERATOR__01 GEN 02 (Ecosystem KV coordination folder).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "stage-ladder",
+          "self-build-from-tt",
+          "self-build-app-from-tt",
+          "self-build-browser-from-tt",
+          "blind-generator"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "BLIND_GENERATOR_OUTPUTS_FILED",
+        "BLIND_GENERATOR_CHAINS_BYTE_IDENTICAL",
+        "BLIND_GENERATOR_ATTESTATION_STATED",
+        "BLIND_GENERATOR_DIVERGENCE_NAMED_OR_NONE",
+        "BLIND_GENERATOR_BROWSER_CHAINS_BYTE_IDENTICAL"
+      ],
+      "finish_point": {
+        "acceptance_test": "A non-author lane's blind generator, attested unread against the reference implementation and packaged generator sources, regenerates the node chain, the combined-birth chains, and the browser three-way chains byte-identical to the filed crossings with replay MATCH at each work line W-1 through W-4 - or names the exact table gap where a table failed to carry its trajectory",
+        "predicate": "STAGE_BLIND_GENERATOR_001_DISCHARGED_OR_NONALLOW",
+        "verifier_entrypoint": "Independent lane readback of the filed discharge records plus public-bytes replay from the lane's own position",
+        "lowest_supported_mode": "E0"
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STAGE-BLIND-GENERATOR-001.json"
     }
   ],
   "human_actions": [],
