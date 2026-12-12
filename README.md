@@ -14,6 +14,10 @@ Validation on main `6b13c3a749b2940d6142644196a8302823c1f45a`: 41 tests and 3 su
 
 Start at [Task Registration Guide](docs/TASK_REGISTRATION_GUIDE.md). The canonical Task Registry owns identity and coordination; a worker admission review is not task registration, a WorkerCoordinator claim, or a governed execution authorization.
 
+## Cloudflare KV distribution registration proposal
+
+The [Cloudflare KV distribution handoff](docs/CLOUDFLARE_KV_DISTRIBUTION_001_MIRROR_HANDOFF.md) records the six-host `stegverse.me` scope, the live preflight and the required readbacks for the proposed `CLOUDFLARE-KV-DISTRIBUTION-001` task. Registry adoption and Cloudflare execution are pending. [Muse queue #3507](https://github.com/StegVerse-Labs/.github/issues/3507).
+
 ## Forensic evidence and replay reference pilot
 
 `DFIR-EVIDENCE-REPLAY-PILOT-001` registers a bounded offline three-fixture intake/replay/scoring pilot, separate from production network detectors and the completed volatile-memory acquisition contract. [Canonical handoff](docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md). Registration is proposal-only; no runtime claim or admission is inferred. The [three-fixture pilot](data/dfir-pilot/README.md) provides pinned public evidence, exact finding locators, replay and a bounded scorecard; run `python -m unittest tests.test_dfir_fixture_pilot` for its evidence-boundary checks.
