@@ -1,0 +1,98 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "cc-a-carriage-three-positions-001",
+  "task_id": "CC-A-CARRIAGE-THREE-POSITIONS-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 1,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Open per the queue filing in the Ecosystem KV coordination folder (see evidence_refs)",
+      "blocker_count": "the filing seat read of the carriage-request document was safety-flagged 2026-12-11; carriage halted at that seat"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__CC_A_CARRIAGE_THREE_POSITIONS__01 (Drive 1N7jEM1D9kUNqziNbQEma4rhD3xXUXi4g, 2,306 B, MD5 5781ccc8ad30c456247dc15b600d0bd1)",
+      "Carriage request of record: Drive 1-NWpzhP_VYu-m5rpJ8s56HV--_iFiSf8 (2,490 B)",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-12T17:18:35Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries CC-A-CARRIAGE-THREE-POSITIONS-001 (G424, 219 tasks, read 2026-12-12 from data/canonical-task-registry.json at main)"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "CC-A-CARRIAGE-THREE-POSITIONS-001",
+    "correlation_id": "CC-A-CARRIAGE-THREE-POSITIONS-001",
+    "root_correlation_id": "CC-A-CARRIAGE-THREE-POSITIONS-001",
+    "parent_task_id": null,
+    "goal": "Carry three chamber positions authored by the CC-A lane verbatim from their Drive sources onto the Sandbox chamber (two onto THE-BOOK-001, one onto BUILD-LANES-AS-BUILT-001), under CC-A attribution, byte-verified against the hashes in the carriage request of record (Drive 1-NWpzhP_VYu-m5rpJ8s56HV--_iFiSf8). The coordinator seat cannot carry them: its read of the carriage-request document was safety-flagged on 2026-12-11 and the carriage halted; remediation is requested through the work queue. Per QUEUE__WORK__CC_A_CARRIAGE_THREE_POSITIONS__01 (Ecosystem KV coordination folder, Drive 1N7jEM1D9kUNqziNbQEma4rhD3xXUXi4g).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "sandbox-carriage"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "CCA_POSITIONS_CARRIED_VERBATIM_BYTE_EQUAL",
+      "CHAMBER_DOCKET_COUNTS_READBACK",
+      "CARRIAGE_RECEIPT_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The three positions read back on the chamber docket (THE-BOOK-001 +2, BUILD-LANES-AS-BUILT-001 +1), each byte hash EQUAL to the request stated hash, and a carriage receipt stands filed; CC-A position 03 on THE-BOOK-001 (already at chamber seq 531) is not re-carried",
+      "predicate": "CC_A_CARRIAGE_THREE_POSITIONS_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the chamber docket, the coordination folder, and the registry surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Carry three chamber positions authored by the CC-A lane verbatim from their Drive sources onto the Sandbox chamber (two onto THE-BOOK-001, one onto BUILD-LANES-AS-BUILT-001), under CC-A attribution, byte-verified against the hashes in the carriage request of record (Drive 1-NWpzhP_VYu-m5rpJ8s56HV--_iFiSf8). The coordinator seat cannot carry them: its read of the carriage-request document was safety-flagged on 2026-12-11 and the carriage halted; remediation is requested through the work queue. Per QUEUE__WORK__CC_A_CARRIAGE_THREE_POSITIONS__01 (Ecosystem KV coordination folder, Drive 1N7jEM1D9kUNqziNbQEma4rhD3xXUXi4g).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "knowledge-chamber",
+          "sandbox-carriage"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "CCA_POSITIONS_CARRIED_VERBATIM_BYTE_EQUAL",
+        "CHAMBER_DOCKET_COUNTS_READBACK",
+        "CARRIAGE_RECEIPT_FILED"
+      ]
+    },
+    "scope_digest": "sha256:a7cc2a1bba82e915871b25df2510c8873db4f55739f8ade81fce7012713c8679"
+  }
+}
