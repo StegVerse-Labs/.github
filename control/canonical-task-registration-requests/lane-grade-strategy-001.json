@@ -1,0 +1,29 @@
+{
+  "registration_id": "LANE-GRADE-STRATEGY-001",
+  "kind": "canonical_task_registration_request",
+  "authority": "NONE_REGISTRATION_ONLY",
+  "observed_registry_generation": 424,
+  "record": {
+    "task_id": "LANE-GRADE-STRATEGY-001",
+    "title": "Every lane develops its GRADE strategy: grading standards + graphics representing the pinned grade value",
+    "state": "PROPOSED",
+    "eligibility": "every lane holding a KV"
+  },
+  "sealed_scope": {
+    "scope": {
+      "task_id": "LANE-GRADE-STRATEGY-001",
+      "work": "Each lane develops its own GRADE strategy: grading standards for the facts it presents, and a graphic system whose marks represent the pinned grade value (the degree of verification), easily recognized on every face its work appears on.",
+      "eligibility": "every lane holding a KV; each lane discharges its own strategy only",
+      "deliverable": "strategy document + graphic specimens (one mark per grade value, the mandatory no-grade gap mark, the as_of aging treatment) filed to the Ecosystem KV coordination folder with pairing on StegVerse-Labs/.github #3507",
+      "invariants": [
+        "grade derived never asserted",
+        "graphic encodes the pinned value per-fact",
+        "gap form mandatory",
+        "aging visible by as_of",
+        "no mark outruns its value"
+      ],
+      "authority_form": "GRADE__PIN__AND__STRATEGY__01"
+    },
+    "scope_digest": "sha256:069b3b708e36c64c74904c506f465ae91c81b0d59091e69623b9f99f38f51fb8"
+  }
+}
