@@ -1,0 +1,111 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "realestatekv-subdomain-and-record-001",
+ "task_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+ "observed_registry_generation": 424,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing",
+   "unassigned_work": "Open per QUEUE__WORK__REALESTATEKV_SUBDOMAIN_AND_RECORD__01 in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__REALESTATEKV_SUBDOMAIN_AND_RECORD__01 (Drive 19rf13WbquZS5oTJxm_XzzolooSaj0ZDh, 10,581 B, MD5 38ea24e7404af73f338d8f567325d9da)",
+   "Ecosystem KV REALESTATEKV__WORK__01 (Drive 194qycmOtbliPBfZiW-iLXPmMDSybOSii, 14,849 B, MD5 0648ec754fa5e2473b1eb3fbbb90aa8b)",
+   "StegVerse-Labs/.github#3507"
+  ]
+ },
+ "collision_analysis": [
+  "No canonical record carries REALESTATEKV-SUBDOMAIN-AND-RECORD-001 (registry generation 424 observed at filing; the RealEstateKV class enters the record with this item)",
+  "Distinct from CLOUDFLARE-KV-DISTRIBUTION-001 (the class-distribution work order, Gen 01/Gen 02): that order stands up the class subdomains uniformly; this item is the RealEstateKV class's own subdomain plus its property record form at the node and its first specimen, claimed and discharged as one item"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+  "correlation_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+  "root_correlation_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+  "parent_task_id": null,
+  "goal": "Make the RealEstateKV class live and implemented: the realestatekv.stegverse.me subdomain proxied to the StegNode origin with the full multi-segment path passed through whole; the property-KV record form implemented at the node as a query-time derivation (title-reference identity scoped by jurisdiction, address as public reference, sector as a record fact, owner information bounded to the county-public floor with owner visibility reduction to the floor, the projection as the property description, the for-sale toggle and terms as receipted owner acts, costs as dual-receipted projections); and one specimen property KV founded from public records, populated as source-named references, with its projection served at its class address. Per REALESTATEKV__WORK__01.json (Ecosystem KV coordination folder, Drive 194qycmOtbliPBfZiW-iLXPmMDSybOSii) and QUEUE__WORK__REALESTATEKV_SUBDOMAIN_AND_RECORD__01 (Drive 19rf13WbquZS5oTJxm_XzzolooSaj0ZDh).",
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "realestatekv-subdomain",
+    "stegnode-property-record-derivation",
+    "property-kv"
+   ]
+  },
+  "expected_evidence_predicates": [
+   "REALESTATEKV_SUBDOMAIN_LIVE_PASSTHROUGH_WHOLE",
+   "PROPERTY_RECORD_FORM_DERIVATION_AT_NODE",
+   "SPECIMEN_PROPERTY_POPULATED_FROM_PUBLIC_RECORDS",
+   "UNKNOWN_TITLE_REFERENCE_NODE_RESPONSE",
+   "STEGVERSE_ORG_ZONE_UNTOUCHED_READBACK"
+  ],
+  "finish_point": {
+   "acceptance_test": "The realestatekv subdomain returns the node's own unknown-KV response for an unknown title reference and serves the specimen property's derived projection at realestatekv.stegverse.me/<sector>/<title-reference> with the address preserved; the specimen's population references stand filed with named sources; the sector-agreement and address-lookup exercises read back as the work order specifies; and the stegverse.org zone reads back untouched - or the exact stop predicate (zone absent, or the multi-segment path not preservable) stands reported.",
+   "predicate": "REALESTATEKV_SUBDOMAIN_AND_RECORD_001_DISCHARGED_OR_NONALLOW",
+   "verifier_entrypoint": "Independent lane readback of the subdomain responses, the specimen projection and its population references, and the stegverse.org zone state",
+   "lowest_supported_mode": "E0"
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Make the RealEstateKV class live and implemented: the realestatekv.stegverse.me subdomain proxied to the StegNode origin with the full multi-segment path passed through whole; the property-KV record form implemented at the node as a query-time derivation (title-reference identity scoped by jurisdiction, address as public reference, sector as a record fact, owner information bounded to the county-public floor with owner visibility reduction to the floor, the projection as the property description, the for-sale toggle and terms as receipted owner acts, costs as dual-receipted projections); and one specimen property KV founded from public records, populated as source-named references, with its projection served at its class address. Per REALESTATEKV__WORK__01.json (Ecosystem KV coordination folder, Drive 194qycmOtbliPBfZiW-iLXPmMDSybOSii) and QUEUE__WORK__REALESTATEKV_SUBDOMAIN_AND_RECORD__01 (Drive 19rf13WbquZS5oTJxm_XzzolooSaj0ZDh).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "realestatekv-subdomain",
+     "stegnode-property-record-derivation",
+     "property-kv"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "REALESTATEKV_SUBDOMAIN_LIVE_PASSTHROUGH_WHOLE",
+    "PROPERTY_RECORD_FORM_DERIVATION_AT_NODE",
+    "SPECIMEN_PROPERTY_POPULATED_FROM_PUBLIC_RECORDS",
+    "UNKNOWN_TITLE_REFERENCE_NODE_RESPONSE",
+    "STEGVERSE_ORG_ZONE_UNTOUCHED_READBACK"
+   ],
+   "finish_point": {
+    "acceptance_test": "The realestatekv subdomain returns the node's own unknown-KV response for an unknown title reference and serves the specimen property's derived projection at realestatekv.stegverse.me/<sector>/<title-reference> with the address preserved; the specimen's population references stand filed with named sources; the sector-agreement and address-lookup exercises read back as the work order specifies; and the stegverse.org zone reads back untouched - or the exact stop predicate (zone absent, or the multi-segment path not preservable) stands reported.",
+    "predicate": "REALESTATEKV_SUBDOMAIN_AND_RECORD_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the subdomain responses, the specimen projection and its population references, and the stegverse.org zone state",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:e78fb0f70f08e949a4b0ec3654a372a05162392680d2ae8f8747fbd6df79f7a3",
+  "supersedes_scope_digest": null
+ }
+}
