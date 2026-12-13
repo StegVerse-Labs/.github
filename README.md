@@ -18,6 +18,10 @@ Start at [Task Registration Guide](docs/TASK_REGISTRATION_GUIDE.md). The canonic
 
 `DFIR-EVIDENCE-REPLAY-PILOT-001` registers a bounded offline three-fixture intake/replay/scoring pilot, separate from production network detectors and the completed volatile-memory acquisition contract. [Canonical handoff](docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md). Registration is proposal-only; no runtime claim or admission is inferred. The [three-fixture pilot](data/dfir-pilot/README.md) provides pinned public evidence, exact finding locators, replay and a bounded scorecard; run `python -m unittest tests.test_dfir_fixture_pilot` for its evidence-boundary checks.
 
+## StegLearn hostname registration proposal
+
+The [StegLearn subdomain handoff](docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records preflight and the proposed exact-host HTTPS redirect to Hash Check. Registration and activation are pending in [Muse queue #3507](https://github.com/StegVerse-Labs/.github/issues/3507).
+
 ## Real governance assessment sample (#3393)
 
 Registered as `REAL-GOVERNANCE-ASSESSMENT-SAMPLE-001` (COSV 10500000110000, PROPOSED, registration only) by StegVerse-Labs/.github#3412. Canonical handoff: [docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md](docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md). The report is consolidated revision 2 at https://github.com/StegVerse-Labs/.github/issues/3396#issuecomment-6502814562; source-use, independent acceptance and public publication remain pending with their owning lanes.
