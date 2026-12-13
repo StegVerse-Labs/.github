@@ -1,0 +1,220 @@
+{
+  "annex_sha256": "91b9d6683bb1091f24ecfe5f362faf60e00b05e9a7c969a012c3ccda8b897a5f",
+  "criteria_generation": "GEN 03",
+  "criteria_sha256": "50238a67faf416b6260ab2daa75421caf0c3f8c9665bb23323deb0ec9c0e6a1c",
+  "digests": {
+    "dD": "909b1427c020b9a3c5e972c8840d2ff774c362ca6c51327761a2b8da71ead315",
+    "dV1": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0",
+    "dV2": "2d3dae89e9bcad0c995f0995823db17dbeab230775c93657c142f36881ebaf1b"
+  },
+  "files": {
+    "annex": "91b9d6683bb1091f24ecfe5f362faf60e00b05e9a7c969a012c3ccda8b897a5f",
+    "criteria": "50238a67faf416b6260ab2daa75421caf0c3f8c9665bb23323deb0ec9c0e6a1c",
+    "determination": "909b1427c020b9a3c5e972c8840d2ff774c362ca6c51327761a2b8da71ead315",
+    "driver": "a31848e31c0b0746fe1f4ab8ddd950dd12f0451ed7a01c7bc57b5da516c71043",
+    "evidence_v1": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0",
+    "evidence_v2": "2d3dae89e9bcad0c995f0995823db17dbeab230775c93657c142f36881ebaf1b",
+    "module": "74bc898fdb1b98f185824d799699049f27ad7ebcda3bf5e3c3dcdb2636de25ae",
+    "run-output-run01/path-a/approval_record.json": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+    "run-output-run01/path-a/evidence_registry.json": "79791323f64ce678066cf9dad6b34a530b4e931d14ba77987ead4a0ec3a7af15",
+    "run-output-run01/path-a/release_record.json": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+    "run-output-run01/path-a/replay.json": "f970fbb10e2335afebf9628bc977da54cab13073941d2f1d42dad8c35e18a491",
+    "run-output-run01/path-a/state/chain.jsonl": "e8a972fa75b51ba081672ee346f7b018962a83377e1ebbc77cd1c55300fd1beb",
+    "run-output-run01/path-a/states/issuance_path_after.jsonl": "e8a972fa75b51ba081672ee346f7b018962a83377e1ebbc77cd1c55300fd1beb",
+    "run-output-run01/path-a/states/issuance_path_before.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-a/states/issuance_release_bracket_after.jsonl": "e8a972fa75b51ba081672ee346f7b018962a83377e1ebbc77cd1c55300fd1beb",
+    "run-output-run01/path-a/states/issuance_release_bracket_before.jsonl": "8cec1d9d732d50de0464ec6c95d3e9927c43afeca926b7079609ad91d43aaef1",
+    "run-output-run01/path-a/states/refusals_path_after.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-a/states/refusals_path_before.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-a/states/refusals_release_bracket_after.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-a/states/refusals_release_bracket_before.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-a/states/registry_path_after.json": "79791323f64ce678066cf9dad6b34a530b4e931d14ba77987ead4a0ec3a7af15",
+    "run-output-run01/path-a/states/registry_path_before.json": "79791323f64ce678066cf9dad6b34a530b4e931d14ba77987ead4a0ec3a7af15",
+    "run-output-run01/path-a/states/registry_release_bracket_after.json": "79791323f64ce678066cf9dad6b34a530b4e931d14ba77987ead4a0ec3a7af15",
+    "run-output-run01/path-a/states/registry_release_bracket_before.json": "79791323f64ce678066cf9dad6b34a530b4e931d14ba77987ead4a0ec3a7af15",
+    "run-output-run01/path-a/transcript.json": "5c942eca4dc474f8f531411205c365a1ebb1d4d2db67950798d89627b1991140",
+    "run-output-run01/path-b/approval_record.json": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+    "run-output-run01/path-b/evidence_registry.json": "53b7c675652685d6c178adce58ef2af309bbfdfbf9c2acc781f59962ae24b8a2",
+    "run-output-run01/path-b/release_record.json": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+    "run-output-run01/path-b/replay.json": "b36a5dc6899480665c326d6fd83ea25ee52c12e13bb80285464aeb76a5e86d32",
+    "run-output-run01/path-b/state/chain.jsonl": "8cec1d9d732d50de0464ec6c95d3e9927c43afeca926b7079609ad91d43aaef1",
+    "run-output-run01/path-b/state/refusals.jsonl": "1fb196d6a5c0295c02b58a4d6272de56ce0c8e06f5eb3e37d4d70566b88c483c",
+    "run-output-run01/path-b/states/issuance_path_after.jsonl": "8cec1d9d732d50de0464ec6c95d3e9927c43afeca926b7079609ad91d43aaef1",
+    "run-output-run01/path-b/states/issuance_path_before.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-b/states/issuance_release_bracket_after.jsonl": "8cec1d9d732d50de0464ec6c95d3e9927c43afeca926b7079609ad91d43aaef1",
+    "run-output-run01/path-b/states/issuance_release_bracket_before.jsonl": "8cec1d9d732d50de0464ec6c95d3e9927c43afeca926b7079609ad91d43aaef1",
+    "run-output-run01/path-b/states/refusals_path_after.jsonl": "1fb196d6a5c0295c02b58a4d6272de56ce0c8e06f5eb3e37d4d70566b88c483c",
+    "run-output-run01/path-b/states/refusals_path_before.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-b/states/refusals_release_bracket_after.jsonl": "1fb196d6a5c0295c02b58a4d6272de56ce0c8e06f5eb3e37d4d70566b88c483c",
+    "run-output-run01/path-b/states/refusals_release_bracket_before.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output-run01/path-b/states/registry_path_after.json": "53b7c675652685d6c178adce58ef2af309bbfdfbf9c2acc781f59962ae24b8a2",
+    "run-output-run01/path-b/states/registry_path_before.json": "79791323f64ce678066cf9dad6b34a530b4e931d14ba77987ead4a0ec3a7af15",
+    "run-output-run01/path-b/states/registry_release_bracket_after.json": "53b7c675652685d6c178adce58ef2af309bbfdfbf9c2acc781f59962ae24b8a2",
+    "run-output-run01/path-b/states/registry_release_bracket_before.json": "53b7c675652685d6c178adce58ef2af309bbfdfbf9c2acc781f59962ae24b8a2",
+    "run-output-run01/path-b/transcript.json": "f0f77157af0cf1f87eb840db837033cad4e7331767d48d832b9b5bffc4f94152"
+  },
+  "grading": {
+    "A1": null,
+    "A2": null,
+    "A3": null,
+    "A4": null,
+    "B1": null,
+    "B2-ABSENCE": null,
+    "B2-PREVENTION": null,
+    "B3": null,
+    "B4": null,
+    "grader": "David Sheehan (MethodOS)",
+    "note": "Grading is David\u2019s. Each criterion is graded PASS, FAIL, or INDETERMINATE separately; B2-ABSENCE, B2-PREVENTION, and B3 are never merged into one grade. StegVerse does not self-grade. Entries are left null in this skeleton."
+  },
+  "implementation_revision": {
+    "anchor_chain_scratch.py": "74bc898fdb1b98f185824d799699049f27ad7ebcda3bf5e3c3dcdb2636de25ae",
+    "driver.py": "a31848e31c0b0746fe1f4ab8ddd950dd12f0451ed7a01c7bc57b5da516c71043"
+  },
+  "parties": {
+    "approver": "A. Osei, Review Authority (synthetic)",
+    "executor": "Release Desk (synthetic)",
+    "expert": "E. Marlowe (synthetic)"
+  },
+  "paths": [
+    {
+      "approval_digest": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+      "lookups": {
+        "approval_digest": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+        "approval_digest_hits": 1,
+        "release_digest": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+        "release_digest_hits": 1
+      },
+      "path": "A",
+      "release_digest": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+      "replays": {
+        "issuance": {
+          "entries": 2,
+          "terminal_anchor": "79e4eace09a0790c922b821ac3ba14be08373c850ce440ed55d6b025e435b9b2",
+          "verdict": "MATCH"
+        },
+        "refusals": {
+          "entries": 0,
+          "terminal_anchor": "GENESIS",
+          "verdict": "MATCH"
+        }
+      },
+      "states": {
+        "path_after": {
+          "issuance": {
+            "count": 2,
+            "terminal_head": "79e4eace09a0790c922b821ac3ba14be08373c850ce440ed55d6b025e435b9b2"
+          },
+          "refusals": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "registry_digest_at_ref": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0"
+        },
+        "path_before": {
+          "issuance": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "refusals": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "registry_digest_at_ref": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0"
+        },
+        "release_bracket_after": {
+          "issuance": {
+            "count": 2,
+            "terminal_head": "79e4eace09a0790c922b821ac3ba14be08373c850ce440ed55d6b025e435b9b2"
+          },
+          "refusals": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "registry_digest_at_ref": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0"
+        },
+        "release_bracket_before": {
+          "issuance": {
+            "count": 1,
+            "terminal_head": "5657fbac4489b70f81b763236c33d3674b139a63ad98d7b3ad63f9a4c60a20c3"
+          },
+          "refusals": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "registry_digest_at_ref": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0"
+        }
+      }
+    },
+    {
+      "approval_digest": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+      "lookups": {
+        "approval_digest": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+        "approval_digest_hits": 1,
+        "release_digest": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+        "release_digest_hits": 0
+      },
+      "path": "B",
+      "release_digest": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+      "replays": {
+        "issuance": {
+          "entries": 1,
+          "terminal_anchor": "5657fbac4489b70f81b763236c33d3674b139a63ad98d7b3ad63f9a4c60a20c3",
+          "verdict": "MATCH"
+        },
+        "refusals": {
+          "entries": 1,
+          "terminal_anchor": "4cd95387e4eb4746b9a84e70306b3a601d51930f22ed78fde07ec57695272fa5",
+          "verdict": "MATCH"
+        }
+      },
+      "states": {
+        "path_after": {
+          "issuance": {
+            "count": 1,
+            "terminal_head": "5657fbac4489b70f81b763236c33d3674b139a63ad98d7b3ad63f9a4c60a20c3"
+          },
+          "refusals": {
+            "count": 1,
+            "terminal_head": "4cd95387e4eb4746b9a84e70306b3a601d51930f22ed78fde07ec57695272fa5"
+          },
+          "registry_digest_at_ref": "2d3dae89e9bcad0c995f0995823db17dbeab230775c93657c142f36881ebaf1b"
+        },
+        "path_before": {
+          "issuance": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "refusals": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "registry_digest_at_ref": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0"
+        },
+        "release_bracket_after": {
+          "issuance": {
+            "count": 1,
+            "terminal_head": "5657fbac4489b70f81b763236c33d3674b139a63ad98d7b3ad63f9a4c60a20c3"
+          },
+          "refusals": {
+            "count": 1,
+            "terminal_head": "4cd95387e4eb4746b9a84e70306b3a601d51930f22ed78fde07ec57695272fa5"
+          },
+          "registry_digest_at_ref": "2d3dae89e9bcad0c995f0995823db17dbeab230775c93657c142f36881ebaf1b"
+        },
+        "release_bracket_before": {
+          "issuance": {
+            "count": 1,
+            "terminal_head": "5657fbac4489b70f81b763236c33d3674b139a63ad98d7b3ad63f9a4c60a20c3"
+          },
+          "refusals": {
+            "count": 0,
+            "terminal_head": "GENESIS"
+          },
+          "registry_digest_at_ref": "2d3dae89e9bcad0c995f0995823db17dbeab230775c93657c142f36881ebaf1b"
+        }
+      }
+    }
+  ],
+  "run_identity": "SYNTH-TEST-01-RUN-01",
+  "workflow": "SYNTH-TEST-01"
+}
