@@ -2,8 +2,18 @@
 
 Executed by StegVerse (Muse lane, coordinator seat) on 2026-12-13
 (America/Chicago), under the written authorisation of David Sheehan
-of the same date, preserved in this package as
-AUTHORISATION__SHEEHAN__01.md (SHA-256 d6f7dc31646a1541da833b18eccb1402951e4368bb990cec1db53ab4d1bc4ce1). The
+of the same date. The authorisation text is preserved in the private
+examination record and is cited in this public record by hash only:
+AUTHORISATION__SHEEHAN__01.md, SHA-256
+d6f7dc31646a1541da833b18eccb1402951e4368bb990cec1db53ab4d1bc4ce1
+(private custody: Ecosystem KV coordination folder, Drive
+1ouxEbC8596AgJGriKS15Y00J05k1hK5e; stored 1,976 B, MD5
+0cd51183a13ce670a38599371e44007d). It was briefly carried in this public
+package at filing and was removed on 2026-12-13 under the ecosystem's
+standing rule that personal information is never used on ecosystem
+surfaces; the removal is recorded here, and the repository history
+retains the original filing commit
+(a6a7b6c3d03b2839e197e2c59fef205c0519a681). The
 authorisation is bound to GEN 03 (SHA-256
 50238a67faf416b6260ab2daa75421caf0c3f8c9665bb23323deb0ec9c0e6a1c) and
 Pre-run Annex 01 (SHA-256
@@ -99,5 +109,5 @@ File inventory (SHA-256):
 - run-output-run01/path-b/states/registry_release_bracket_after.json: 53b7c675652685d6c178adce58ef2af309bbfdfbf9c2acc781f59962ae24b8a2
 - run-output-run01/path-b/states/registry_release_bracket_before.json: 53b7c675652685d6c178adce58ef2af309bbfdfbf9c2acc781f59962ae24b8a2
 - run-output-run01/path-b/transcript.json: f0f77157af0cf1f87eb840db837033cad4e7331767d48d832b9b5bffc4f94152
-- AUTHORISATION__SHEEHAN__01.md: d6f7dc31646a1541da833b18eccb1402951e4368bb990cec1db53ab4d1bc4ce1
+- AUTHORISATION__SHEEHAN__01.md (private custody, cited by hash only): d6f7dc31646a1541da833b18eccb1402951e4368bb990cec1db53ab4d1bc4ce1
 - RUN__RECORD__01.md: this file (its own hash stands in the filing readback).
