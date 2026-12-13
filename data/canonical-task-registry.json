@@ -30489,7 +30489,7 @@
       },
       "dependencies": [
         {
-          "dependency_id": "steglearn-pages-01-archive",
+          "dependency_id": "steglearn-instructions-03-embedded-materials",
           "kind": "EVIDENCE",
           "state": "UNRESOLVED",
           "ref": "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md#source-material"
@@ -30497,9 +30497,9 @@
       ],
       "blockers": [
         {
-          "blocker_id": "STEGLEARN_SERVING_ARCHIVE_UNAVAILABLE",
-          "dependency_id": "steglearn-pages-01-archive",
-          "reason": "Exact approved source bytes have not been located. The owner can deliver the pinned archive or its accessible link."
+          "blocker_id": "STEGLEARN_SERVING_REVISION_03_PAYLOAD_TRUNCATED",
+          "dependency_id": "steglearn-instructions-03-embedded-materials",
+          "reason": "A truncation marker removes bytes from the inline handoff. Recover the complete revision 03 JSON and verify the eight embedded payloads."
         }
       ],
       "systemic_incident_ref": null,
@@ -30510,7 +30510,7 @@
         "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181"
       ],
       "expected_evidence_predicates": [
-        "STEGLEARN_SERVING_PINNED_ARCHIVE_AND_EIGHT_MEMBERS_MATCH",
+        "STEGLEARN_SERVING_REVISION_03_EIGHT_DECODED_PAYLOADS_MATCH",
         "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
         "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
         "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",

@@ -24,7 +24,7 @@ The [StegLearn subdomain handoff](docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HA
 
 ## StegLearn direct serving proposal
 
-The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md) records the eight pinned lessons, the exact-host cutover, and the acceptance checks. The [first-stage redirect receipt](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181) remains the live predecessor while the source archive and successor registration are pending.
+The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md) records the eight pinned lessons, the exact-host cutover, and the acceptance checks. The [first-stage redirect receipt](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181) remains the live predecessor while the complete revision 03 JSON and successor registration are pending.
 
 ## Real governance assessment sample (#3393)
 

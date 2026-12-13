@@ -37,7 +37,7 @@
     },
     "dependencies": [
       {
-        "dependency_id": "steglearn-pages-01-archive",
+        "dependency_id": "steglearn-instructions-03-embedded-materials",
         "kind": "EVIDENCE",
         "state": "UNRESOLVED",
         "ref": "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md#source-material"
@@ -45,9 +45,9 @@
     ],
     "blockers": [
       {
-        "blocker_id": "STEGLEARN_SERVING_ARCHIVE_UNAVAILABLE",
-        "dependency_id": "steglearn-pages-01-archive",
-        "reason": "Exact approved source bytes have not been located. The owner can deliver the pinned archive or its accessible link."
+        "blocker_id": "STEGLEARN_SERVING_REVISION_03_PAYLOAD_TRUNCATED",
+        "dependency_id": "steglearn-instructions-03-embedded-materials",
+        "reason": "A truncation marker removes bytes from the inline handoff. Recover the complete revision 03 JSON and verify the eight embedded payloads."
       }
     ],
     "systemic_incident_ref": null,
@@ -58,7 +58,7 @@
       "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181"
     ],
     "expected_evidence_predicates": [
-      "STEGLEARN_SERVING_PINNED_ARCHIVE_AND_EIGHT_MEMBERS_MATCH",
+      "STEGLEARN_SERVING_REVISION_03_EIGHT_DECODED_PAYLOADS_MATCH",
       "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
       "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
       "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",
@@ -107,7 +107,7 @@
         ]
       },
       "expected_evidence_predicates": [
-        "STEGLEARN_SERVING_PINNED_ARCHIVE_AND_EIGHT_MEMBERS_MATCH",
+        "STEGLEARN_SERVING_REVISION_03_EIGHT_DECODED_PAYLOADS_MATCH",
         "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
         "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
         "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",
@@ -120,7 +120,7 @@
         "lowest_supported_mode": "E0"
       }
     },
-    "scope_digest": "sha256:1ce403c960c3611add6723279976ffcbed5e61054f8e3efdf2294f2da4a165b4",
+    "scope_digest": "sha256:dece690377aead282ebda71c6d68f6970ff54fdfa62d7d1cf5d0e95c275e201e",
     "supersedes_scope_digest": null
   },
   "vector": {
@@ -152,7 +152,7 @@
       "chat_owned_credentials": "No credential work is claimed.",
       "canonical_owner_installed": "The existing Registry owner is the proposed registrar on #3507.",
       "thread_required": "The work order requires the paired disposition on #3507.",
-      "blocker_count": "The exact lesson archive is pending. No provider write was attempted.",
+      "blocker_count": "The complete revision 03 payload is pending. No provider write was attempted.",
       "evidence_complete": "No direct-serving acceptance results yet.",
       "activated": "Only the predecessor redirect was observed.",
       "propagated": "No direct-serving propagation observed."

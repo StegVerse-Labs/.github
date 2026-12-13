@@ -15,7 +15,7 @@
       ]
     },
     "expected_evidence_predicates": [
-      "STEGLEARN_SERVING_PINNED_ARCHIVE_AND_EIGHT_MEMBERS_MATCH",
+      "STEGLEARN_SERVING_REVISION_03_EIGHT_DECODED_PAYLOADS_MATCH",
       "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
       "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
       "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",
@@ -28,7 +28,7 @@
       "lowest_supported_mode": "E0"
     }
   },
-  "scope_digest": "sha256:1ce403c960c3611add6723279976ffcbed5e61054f8e3efdf2294f2da4a165b4",
+  "scope_digest": "sha256:dece690377aead282ebda71c6d68f6970ff54fdfa62d7d1cf5d0e95c275e201e",
   "supersedes_scope_digest": null,
   "authority_effect": "NONE_SCOPE_SEAL_ONLY"
 }
