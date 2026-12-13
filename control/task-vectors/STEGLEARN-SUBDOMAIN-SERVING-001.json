@@ -2,12 +2,12 @@
   "identity": "StegVerse-Labs/.github:task:STEGLEARN-SUBDOMAIN-SERVING-001",
   "profile": "task.v1",
   "level": "task",
-  "vector": "10100000111000",
+  "vector": "10100000110000",
   "evidence_refs": [
     "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181",
     "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md"
   ],
-  "observed_at": "2026-12-13T17:19:25.774959+00:00",
+  "observed_at": "2026-12-13T17:31:00+00:00",
   "exact_metrics": {
     "symbol_order": "LRUIVGOCMTBEAP",
     "lifecycle": "UNCLAIMED",
@@ -20,7 +20,7 @@
     "chat_owned_credentials": 0,
     "canonical_owner_installed": true,
     "thread_required": true,
-    "blocker_count": 1,
+    "blocker_count": 0,
     "evidence_complete": false,
     "activated": false,
     "propagated": false
@@ -36,7 +36,7 @@
     "chat_owned_credentials": "No credential work is claimed.",
     "canonical_owner_installed": "The existing Registry owner is the proposed registrar on #3507.",
     "thread_required": "The work order requires the paired disposition on #3507.",
-    "blocker_count": "The complete revision 03 payload is pending. No provider write was attempted.",
+    "blocker_count": "The coordinator reported the installed origin. No source archive is required for domain binding.",
     "evidence_complete": "No direct-serving acceptance results yet.",
     "activated": "Only the predecessor redirect was observed.",
     "propagated": "No direct-serving propagation observed."

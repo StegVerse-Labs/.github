@@ -4,7 +4,7 @@
   "repository": "StegVerse-Labs/.github",
   "registry_ref": "data/canonical-task-records/STEGLEARN-SUBDOMAIN-SERVING-001.json",
   "source_state_vector_ref": "control/task-vectors/STEGLEARN-SUBDOMAIN-SERVING-001.json",
-  "vector": "10100000111000",
+  "vector": "10100000110000",
   "vector_state": "EMITTED",
   "profile": "task.v1",
   "authority_effect": "NONE"
