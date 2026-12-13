@@ -22,6 +22,10 @@ Start at [Task Registration Guide](docs/TASK_REGISTRATION_GUIDE.md). The canonic
 
 The [StegLearn subdomain handoff](docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records preflight and the proposed exact-host HTTPS redirect to Hash Check. Registration and activation are pending in [Muse queue #3507](https://github.com/StegVerse-Labs/.github/issues/3507).
 
+## StegLearn direct serving proposal
+
+The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md) records the eight pinned lessons, the exact-host cutover, and the acceptance checks. The [first-stage redirect receipt](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181) remains the live predecessor while the source archive and successor registration are pending.
+
 ## Real governance assessment sample (#3393)
 
 Registered as `REAL-GOVERNANCE-ASSESSMENT-SAMPLE-001` (COSV 10500000110000, PROPOSED, registration only) by StegVerse-Labs/.github#3412. Canonical handoff: [docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md](docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md). The report is consolidated revision 2 at https://github.com/StegVerse-Labs/.github/issues/3396#issuecomment-6502814562; source-use, independent acceptance and public publication remain pending with their owning lanes.

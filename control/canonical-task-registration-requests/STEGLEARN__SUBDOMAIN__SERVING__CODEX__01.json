@@ -1,0 +1,168 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "STEGLEARN__SUBDOMAIN__SERVING__CODEX__01",
+  "task_id": "STEGLEARN-SUBDOMAIN-SERVING-001",
+  "observed_registry_generation": 425,
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "No exact successor in the G425 aggregate or shard path.",
+    "Parent is the historical proxied DNS and exact-host external 302 binding, which excludes the full face. Successor owns approved bytes and the specific cutover only.",
+    "Site orientation page is a separate route and purpose."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "STEGLEARN-SUBDOMAIN-SERVING-001",
+    "correlation_id": "STEGLEARN-SUBDOMAIN-SERVING-001",
+    "root_correlation_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+    "parent_task_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+    "goal": "Serve the eight pinned StegLearn HTML lessons directly on steglearn.stegverse.org. The root serves the Hash Check bytes with HTTP 200 and eight lesson paths serve their pinned content. Retire the predecessor external redirect by exact rule ID, preserve sibling hostnames, and pair V1-V5 and served-body hash evidence on the existing coordination surfaces.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md",
+      "control/canonical-task-registration-requests/STEGLEARN__SUBDOMAIN__SERVING__CODEX__01.json",
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181",
+      "https://github.com/StegVerse-Labs/.github/issues/3507"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "steglearn-eight-lesson-first-party-serving"
+      ]
+    },
+    "dependencies": [
+      {
+        "dependency_id": "steglearn-pages-01-archive",
+        "kind": "EVIDENCE",
+        "state": "UNRESOLVED",
+        "ref": "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md#source-material"
+      }
+    ],
+    "blockers": [
+      {
+        "blocker_id": "STEGLEARN_SERVING_ARCHIVE_UNAVAILABLE",
+        "dependency_id": "steglearn-pages-01-archive",
+        "reason": "Exact approved source bytes have not been located. The owner can deliver the pinned archive or its accessible link."
+      }
+    ],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "STEGLEARN-SUBDOMAIN-BINDING-001"
+    ],
+    "existing_evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181"
+    ],
+    "expected_evidence_predicates": [
+      "STEGLEARN_SERVING_PINNED_ARCHIVE_AND_EIGHT_MEMBERS_MATCH",
+      "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
+      "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
+      "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",
+      "STEGLEARN_SERVING_PAIRED_RECEIPT_READBACK"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [
+      "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Serve the eight pinned StegLearn HTML lessons directly on steglearn.stegverse.org. The root serves the Hash Check bytes with HTTP 200 and eight lesson paths serve their pinned content. Retire the predecessor external redirect by exact rule ID, preserve sibling hostnames, and pair V1-V5 and served-body hash evidence on the existing coordination surfaces.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "steglearn-eight-lesson-first-party-serving"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "STEGLEARN_SERVING_PINNED_ARCHIVE_AND_EIGHT_MEMBERS_MATCH",
+        "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
+        "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
+        "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",
+        "STEGLEARN_SERVING_PAIRED_RECEIPT_READBACK"
+      ],
+      "finish_point": {
+        "acceptance_test": "V1–V5 exact HTTPS response and raw SHA-256 checks, sibling comparisons, and paired evidence readback.",
+        "predicate": "STEGLEARN_FIRST_PARTY_EIGHT_LESSONS_V1_V5_AND_PAIRED_RECEIPT",
+        "verifier_entrypoint": "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md#cutover",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:1ce403c960c3611add6723279976ffcbed5e61054f8e3efdf2294f2da4a165b4",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 1,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED source registration with no issued claim or fence.",
+      "archive_ready": "Activation and independent validation are pending.",
+      "unassigned_work": "One direct-serving cutover package remains.",
+      "chat_owned_implementation": "No active implementation claim.",
+      "chat_owned_validation": "No active validation claim.",
+      "chat_owned_integration": "No active integration claim.",
+      "chat_owned_observation": "Preflight is recorded; no active observation claim.",
+      "chat_owned_credentials": "No credential work is claimed.",
+      "canonical_owner_installed": "The existing Registry owner is the proposed registrar on #3507.",
+      "thread_required": "The work order requires the paired disposition on #3507.",
+      "blocker_count": "The exact lesson archive is pending. No provider write was attempted.",
+      "evidence_complete": "No direct-serving acceptance results yet.",
+      "activated": "Only the predecessor redirect was observed.",
+      "propagated": "No direct-serving propagation observed."
+    },
+    "evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181",
+      "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md"
+    ],
+    "observed_at": "2026-12-13T17:19:25.774959+00:00"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "registration_mode": "NEW_IDENTITY"
+}

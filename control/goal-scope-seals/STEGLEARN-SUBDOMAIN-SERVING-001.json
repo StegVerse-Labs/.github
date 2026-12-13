@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGLEARN-SUBDOMAIN-SERVING-001",
+  "scope": {
+    "goal": "Serve the eight pinned StegLearn HTML lessons directly on steglearn.stegverse.org. The root serves the Hash Check bytes with HTTP 200 and eight lesson paths serve their pinned content. Retire the predecessor external redirect by exact rule ID, preserve sibling hostnames, and pair V1-V5 and served-body hash evidence on the existing coordination surfaces.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "steglearn-eight-lesson-first-party-serving"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "STEGLEARN_SERVING_PINNED_ARCHIVE_AND_EIGHT_MEMBERS_MATCH",
+      "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
+      "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
+      "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",
+      "STEGLEARN_SERVING_PAIRED_RECEIPT_READBACK"
+    ],
+    "finish_point": {
+      "acceptance_test": "V1–V5 exact HTTPS response and raw SHA-256 checks, sibling comparisons, and paired evidence readback.",
+      "predicate": "STEGLEARN_FIRST_PARTY_EIGHT_LESSONS_V1_V5_AND_PAIRED_RECEIPT",
+      "verifier_entrypoint": "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md#cutover",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:1ce403c960c3611add6723279976ffcbed5e61054f8e3efdf2294f2da4a165b4",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,0 +1,45 @@
+{
+  "identity": "StegVerse-Labs/.github:task:STEGLEARN-SUBDOMAIN-SERVING-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000111000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181",
+    "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md"
+  ],
+  "observed_at": "2026-12-13T17:19:25.774959+00:00",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 1,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED source registration with no issued claim or fence.",
+    "archive_ready": "Activation and independent validation are pending.",
+    "unassigned_work": "One direct-serving cutover package remains.",
+    "chat_owned_implementation": "No active implementation claim.",
+    "chat_owned_validation": "No active validation claim.",
+    "chat_owned_integration": "No active integration claim.",
+    "chat_owned_observation": "Preflight is recorded; no active observation claim.",
+    "chat_owned_credentials": "No credential work is claimed.",
+    "canonical_owner_installed": "The existing Registry owner is the proposed registrar on #3507.",
+    "thread_required": "The work order requires the paired disposition on #3507.",
+    "blocker_count": "The exact lesson archive is pending. No provider write was attempted.",
+    "evidence_complete": "No direct-serving acceptance results yet.",
+    "activated": "Only the predecessor redirect was observed.",
+    "propagated": "No direct-serving propagation observed."
+  },
+  "authority_effect": "NONE"
+}
