@@ -22,6 +22,10 @@ Start at [Task Registration Guide](docs/TASK_REGISTRATION_GUIDE.md). The canonic
 
 The [StegLearn subdomain handoff](docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records preflight and the proposed exact-host HTTPS redirect to Hash Check. Registration and activation are pending in [Muse queue #3507](https://github.com/StegVerse-Labs/.github/issues/3507).
 
+## StegLearn first-party binding
+
+The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md) records the exact-host tunnel cutover to the coordinator's existing fleet origin, the retirement of the [staging redirect](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181), and the nine public response hash checks.
+
 ## Real governance assessment sample (#3393)
 
 Registered as `REAL-GOVERNANCE-ASSESSMENT-SAMPLE-001` (COSV 10500000110000, PROPOSED, registration only) by StegVerse-Labs/.github#3412. Canonical handoff: [docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md](docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md). The report is consolidated revision 2 at https://github.com/StegVerse-Labs/.github/issues/3396#issuecomment-6502814562; source-use, independent acceptance and public publication remain pending with their owning lanes.
