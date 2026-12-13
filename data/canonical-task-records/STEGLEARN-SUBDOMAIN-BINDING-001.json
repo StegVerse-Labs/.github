@@ -1,0 +1,70 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+  "correlation_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+  "root_correlation_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+  "parent_task_id": null,
+  "goal": "Bind steglearn.stegverse.org to the existing public Hash Check page with a proxied DNS record and one host-exact HTTPS 302, preserving the query string from root and subpaths. Execute V1-V5, then pair the sanitized activation evidence with the Muse coordination issue. Scope excludes all other hostnames and rules, hosted page content, the later self-served face, and independent validation.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md",
+    "control/canonical-task-registration-requests/STEGLEARN__SUBDOMAIN__BINDING__CODEX__01.json",
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7670885395",
+    "https://github.com/StegVerse-Labs/.github/pull/3568"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "steglearn-hash-check-subdomain"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "existing_evidence_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7670885395",
+    "https://github.com/StegVerse-Labs/.github/pull/3568"
+  ],
+  "expected_evidence_predicates": [
+    "STEGLEARN_PROXIED_DNS_AND_PUBLIC_DOH_ANSWER",
+    "STEGLEARN_EXACT_HOST_HTTPS_302_PRESERVES_QUERY",
+    "STEGLEARN_REDIRECT_TERMINATES_AT_HASH_CHECK_200_WITH_EXERCISE",
+    "STEGLEARN_HASH_CHECK_DIRECT_200",
+    "STEGLEARN_SIBLINGS_AND_PRIOR_ZONE_OBJECTS_PRESERVED",
+    "STEGLEARN_BINDING_ONLY_AND_PAIRED_SANITIZED_RECEIPT"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+    "docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/STEGLEARN-SUBDOMAIN-BINDING-001.json"
+}

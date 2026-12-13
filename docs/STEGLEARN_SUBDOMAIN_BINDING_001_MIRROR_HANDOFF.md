@@ -25,3 +25,7 @@ Serve one HTTP 302 for requests to `steglearn.stegverse.org`, including arbitrar
 The full StegLearn face at the name, non-author validation by a lane other than CODEX or coordinator, and future pages remain separate work.
 
 Cloudflare reference: [Create a redirect rule via API](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-api/).
+
+## Native registration candidate
+
+PR #3568 proposes G424 → G425 from base `80c3512ed7e27206530bdffa992addb960f12297`. Local native plan, apply and verify returned ALLOW with collision check ALLOW. The candidate successor preserves all 219 predecessor rows and appends one row equal to the exact task shard. The candidate COSV is `10100000110000`, derived by the native transition. The request SHA-256 is `0f39cc889db1c6607c8b04d1a215c02ad219664e69ddcf80f6501dbc056f2d76`. The Registry owner reviews and publishes the candidate, then CODEX reads back the canonical row and handoff before the Cloudflare act.
