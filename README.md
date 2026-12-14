@@ -1,3 +1,7 @@
+## Stage conformance diagnostic — evidence continuity
+
+`STAGE-CONFORM-DIAGNOSTIC-001` tracks the offline GEN02 diagnostic census, successor cure generations, independent replay, and authorized SDK landing. [Mirror handoff](docs/STAGE_CONFORM_DIAGNOSTIC_MIRROR_HANDOFF.md) retains bounded VM, CLOUD and DNS review receipts and remaining landing/registration predicates. This documentation neither admits the proposed Registry task nor grants native or live-stage authority.
+
 ## System division — owner statement
 
 The [system-division record](docs/SYSTEM_DIVISION.md) documents the roles of StegGovernance, manifests, InTr, StegCore and Organization ingress. Governance applies to the data carried by the manifest. InTr transfers between Organizations; each Organization admits at its own ingress under established rules. StegCore applies those rules and records the application. Matched receipts in both Organizations evidence continuity. Tags and published releases identify the SDK of record.
