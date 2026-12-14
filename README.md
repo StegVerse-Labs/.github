@@ -30,6 +30,10 @@ The [StegLearn subdomain handoff](docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HA
 
 The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md) records the exact-host tunnel cutover to the coordinator's existing fleet origin, the retirement of the [staging redirect](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181), and the nine public response hash checks.
 
+## StegApp first-party hostname binding
+
+The [StegApp hostname handoff](docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) covers the proposed exact-host Cloudflare binding and public acceptance checks. Follow registration and deployment evidence on [Muse queue #3507](https://github.com/StegVerse-Labs/.github/issues/3507).
+
 ## Real governance assessment sample (#3393)
 
 Registered as `REAL-GOVERNANCE-ASSESSMENT-SAMPLE-001` (COSV 10500000110000, PROPOSED, registration only) by StegVerse-Labs/.github#3412. Canonical handoff: [docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md](docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md). The report is consolidated revision 2 at https://github.com/StegVerse-Labs/.github/issues/3396#issuecomment-6502814562; source-use, independent acceptance and public publication remain pending with their owning lanes.
