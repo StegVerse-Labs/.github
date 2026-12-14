@@ -1,3 +1,7 @@
+## Head re-issue — standing validator work
+
+`HEAD-REISSUE-VALIDATOR-ITEMS-001` tracks the three standing validator items and Gemini-only placement amendment. [Mirror handoff](docs/HEAD_REISSUE_VALIDATOR_ITEMS_001_MIRROR_HANDOFF.md) records the existing canonical identity, component-specific eligibility, acceptance and pickup boundaries. Documentation alone does not assign work, admit the task or certify completion.
+
 ## Stage conformance diagnostic — evidence continuity
 
 `STAGE-CONFORM-DIAGNOSTIC-001` tracks the offline GEN02 diagnostic census, successor cure generations, independent replay, and authorized SDK landing. [Mirror handoff](docs/STAGE_CONFORM_DIAGNOSTIC_MIRROR_HANDOFF.md) retains bounded VM, CLOUD and DNS review receipts and remaining landing/registration predicates. This documentation neither admits the proposed Registry task nor grants native or live-stage authority.
