@@ -32,7 +32,7 @@ The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF
 
 ## StegApp first-party hostname binding
 
-The [StegApp hostname handoff](docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) covers the proposed exact-host Cloudflare binding and public acceptance checks. Follow registration and deployment evidence on [Muse queue #3507](https://github.com/StegVerse-Labs/.github/issues/3507).
+[StegApp](https://stegapp.stegverse.org/) serves from the fleet tunnel. The [StegApp hostname handoff](docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records the DNS and ingress placement, public acceptance checks, and pending independent verification. [Activation filing](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7697304773).
 
 ## Real governance assessment sample (#3393)
 
