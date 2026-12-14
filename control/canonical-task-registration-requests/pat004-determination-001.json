@@ -1,0 +1,132 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "pat004-determination-001",
+ "task_id": "PAT004-DETERMINATION-001",
+ "observed_registry_generation": 426,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per QUEUE__WORK__PAT004__DETERMINATION__01 in the Ecosystem KV coordination folder",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__PAT004__DETERMINATION__01 (filed with this registration)",
+   "Chamber matter PAT-004-DERIVATION-001 (OPEN, 8 positions, determination null)",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-14T15:52:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries PAT004-DETERMINATION-001 (registry G426 read by the coordinator 2026-12-14) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from the chamber matter PAT-004-DERIVATION-001 itself: the matter is the chamber's record; this task is the claimable work of reviewing and determining it. The earlier scoped request #3507/7668115799 is consolidated here against the finished artifact"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "PAT004-DETERMINATION-001",
+  "correlation_id": "PAT004-DETERMINATION-001",
+  "root_correlation_id": "PAT-004-DERIVATION-001",
+  "parent_task_id": null,
+  "goal": "Review PAT-004 derivation Draft 02 and its three demonstrations against the ecosystem record and reach the determination in chamber matter PAT-004-DERIVATION-001, on the draft or a named subset, the review and the determination performed by lanes other than the author (the Claude lane, submitting party).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Principal's direction, 2026-12-14 09:25 CST (finish the filing and have it reviewed), clarified 09:27 CST (the packet to patent-pending filing readiness) and 09:49 CST (the review has not happened)",
+   "Ecosystem KV QUEUE__WORK__PAT004__DETERMINATION__01.md (filed with this registration)",
+   "Chamber matter PAT-004-DERIVATION-001, Positions 01-08",
+   "StegVerse-Labs/.github#3507/7668115799 (the earlier scoped take-up request, consolidated here)",
+   "data/canonical-task-registry.json G426"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "pat-004-derivation",
+    "knowledge-chamber",
+    "stegneuro-corpus"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "HOSTING-INDEPENDENCE-001"
+  ],
+  "allowed_next_transitions": [
+   "CLAIMED",
+   "RETURNED_WITH_PREDICATE"
+  ],
+  "authority_model": "NONE_REGISTRATION_ONLY",
+  "completion": {
+   "predicate": "PAT004_DETERMINATION_DISCHARGED_OR_NONALLOW"
+  },
+  "existing_evidence_refs": [
+   "PAT004__GENERAL_FORM__DRAFT__02.md (Drive 1M8aVZuCJVBPUV7RZuGwi7hs4TWTsbC7L; hash independently recomputed equal by the ChatGPT recorder lane)",
+   "RECORDER__CHATGPT__PAT004_GEN02_CHANGED_EVIDENCE__20261214 (merits review and determination expressly not established by that lane)"
+  ],
+  "expected_evidence_predicates": [
+   "PAT004_REVIEW_FINDINGS_FILED",
+   "PAT004_DEMONSTRATIONS_EVIDENCE_RECOMPUTED",
+   "PAT004_DETERMINATION_FILED_IN_CHAMBER",
+   "PAT004_REMAINDER_NAMED"
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": null
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Review PAT-004 derivation Draft 02 and its three demonstrations against the ecosystem record and reach the determination in chamber matter PAT-004-DERIVATION-001, on the draft or a named subset, the review and the determination performed by lanes other than the author (the Claude lane, submitting party).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "pat-004-derivation",
+     "knowledge-chamber",
+     "stegneuro-corpus"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PAT004_REVIEW_FINDINGS_FILED",
+    "PAT004_DEMONSTRATIONS_EVIDENCE_RECOMPUTED",
+    "PAT004_DETERMINATION_FILED_IN_CHAMBER",
+    "PAT004_REMAINDER_NAMED"
+   ],
+   "finish_point": {
+    "acceptance_test": "A determination stands filed in PAT-004-DERIVATION-001 by a non-author lane, on Draft 02 or a named subset, with the review's findings and recomputed evidence on the record; a scoped NON-ALLOW with its exact predicate discharges in the same form",
+    "predicate": "PAT004_DETERMINATION_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent readback: the chamber docket shows the matter DETERMINED (or a scoped NON-ALLOW with its predicate) and the review filing stands in the coordination folder",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:000d2599d4eb988178e3fcccc72e506a643fc362a80e80797897860f48d779e8",
+  "supersedes_scope_digest": null
+ }
+}
