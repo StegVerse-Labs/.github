@@ -1,0 +1,24 @@
+{
+ "request_id": "sdk-fixture-coverage-001",
+ "task_id": "SDK-FIXTURE-COVERAGE-001",
+ "generation": "GEN 01",
+ "title": "SDK validator fixture coverage: denied-event expected state must reject unrelated fields",
+ "kind": "queue-work",
+ "doc_drive_id": "1RPcqEj3XrTh8RqDIpD_3I261FNsltPtv",
+ "doc_name": "QUEUE__WORK__SDK__FIXTURE__COVERAGE__001__GEN__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task_id": "SDK-FIXTURE-COVERAGE-001",
+  "generation": "GEN 01",
+  "subject": "StegVerse SDK governed-reconstruction validator, pinned revision 7aeee1530fea78b4effcacef3995fc65270f62b0 (SV-RECON-001 fixture set)",
+  "finding": "validator accepts a modified denied-event expected state containing an unrelated field (Flint R06, bounded fixture limitation; expressly not a production-runtime finding)",
+  "work": [
+   "reproduce three cases on the record (original accepts, endorsement widening rejects, unrelated-field case accepts at intake)",
+   "add the unrelated-field case as a standing negative fixture",
+   "tighten the expected-state comparison so unrelated fields reject as a class",
+   "re-run the full fixture set and file results whole"
+  ]
+ },
+ "sealed_scope_digest": "sha256:91423bb03c87505a89fcba564ede46b641e6860a4e528b8fdc82096bd8800481"
+}
