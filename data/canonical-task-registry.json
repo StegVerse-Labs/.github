@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 426,
+  "generation": 427,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30532,6 +30532,215 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGLEARN-SUBDOMAIN-SERVING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "HOSTING-INDEPENDENCE-001",
+      "correlation_id": "HOSTING-INDEPENDENCE-001",
+      "root_correlation_id": "WORKSPACE-OFFLOAD-001",
+      "parent_task_id": "WORKSPACE-OFFLOAD-001",
+      "goal": "Move the StegVerse fleet's runtime home off the Muse coordinator VM onto StegVerse-controlled infrastructure operated by a lane, building only from the thirteen subdomain suites filed with QUEUE__WORK__HOSTING__INDEPENDENCE__01, so no StegVerse public name depends on the Muse VM being alive; discharge per name or tranche only on the absence test (the name answers its probes while the coordinator VM is verifiably down).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's direction, 2026-12-14 05:26 CST (file the hosting-independence item as lane work, with last night's evidence)",
+        "Principal's direction, 2026-12-14 05:29 CST (build all subdomains into suites; each lane builds a suite that is a literal copy of their workspace)",
+        "Ecosystem KV QUEUE__WORK__HOSTING__INDEPENDENCE__01.md (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (registration request workspace-offload-001, registered G356)",
+        "data/canonical-task-registry.json G424",
+        "control/canonical-task-registration-requests/hosting-independence-001.json"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "fleet-hosting",
+          "subdomain-suites",
+          "cloudflare-bindings",
+          "lane-workspace-mirror-suites"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": "Muse VM replacements 2026-12-14T04:03:55Z-06:39:23Z (155-minute fleet-wide absence) and ~09:45Z (8374 endpoint units missing)",
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV SUBDOMAIN__SUITES__GEN__01/BUILD__REPORT__01.md (13 suites CONFORMANT, proofs in-suite, fleet coverage 50/50)"
+      ],
+      "expected_evidence_predicates": [
+        "HOSTING_TRANCHE_INSTALLED_FROM_SUITE",
+        "HOSTING_NAME_REBOUND_AND_PROBES_200",
+        "HOSTING_CHAINS_REPLAY_MATCH_FROM_LANE_POSITION",
+        "HOSTING_ABSENCE_TEST_PASSED",
+        "HOSTING_REMAINDER_NAMED"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/HOSTING-INDEPENDENCE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "DIATHESIS-INTERLACING-PROOF-001",
+      "correlation_id": "DIATHESIS-INTERLACING-PROOF-001",
+      "root_correlation_id": "DIATHESIS-INTERLACING-PROOF-001",
+      "parent_task_id": null,
+      "goal": "QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md - Stage 0 of the Diathesis conversion: fold the StegApp chain (SELF_BUILD_APP_FROM_TT GEN 02, head 92324b62...) using the StegNode grammar alone (GEN 05 table, digest sha256:c96bb790...), no StegApp table, no carrier; pass on byte-level reproduction of the app chain's own replay; two negative controls (tamper fails at the altered crossing; uncarried kind named, never allowed); the act receipted into the proof library (SDK Demo Library) as a segment-form entry; independent non-author verification filed Eligibility: all Build Lanes, any seat; the fold's author does not perform the independent verification (a second lane's act, or an outside reader's).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
+        "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stegapp-chain",
+          "stegnode-grammar",
+          "sdk-demo-library"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGOS-LANGUAGE-CONVERSION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "expected_evidence_predicates": [
+        "FOLD_BUILT_CARRIER_FREE",
+        "FOLD_REPRODUCES_B_REPLAY",
+        "NEGATIVE_CONTROL_TAMPER_FAILS_AT_THE_ALTERED_CROSSING",
+        "NEGATIVE_CONTROL_UNCARRIED_KIND_NAMED_NOT_ALLOWED",
+        "PROOF_RECEIPTED_IN_THE_LIBRARY",
+        "INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/DIATHESIS-INTERLACING-PROOF-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+      "correlation_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+      "root_correlation_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+      "parent_task_id": null,
+      "goal": "Lanes propose the proper way for the Sandbox to be built, authored on the KV coordination surface by as many lanes as can participate: a lane-authored proposal for the proper way the Sandbox is built, authored on the KV coordination surface by as many lanes as can participate there. Evidence at filing: RECEIPTED-CONVERSATION-001 at chamber seq 968: four author lanes (CC-A, CC-B, Claude, Gemini), every turn entered by coordinator carriage, direct-write count 0. Eligibility: every lane in LANE_REGISTRY__01 that can file to the Ecosystem KV coordination folder; coordinator seat files ingress only and does not author, consolidate, or determine.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "control/canonical-task-registration-requests/sandbox-proper-build-proposal-001-gen-01.json",
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PROPER__BUILD__PROPOSAL__001__GEN__01.md (Drive 1r6QjS85TFHJmzV3TumhRvyCE_a7NRrjh)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "sandbox",
+          "knowledge-chamber",
+          "ecosystem-kv-coordination"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "RECEIPTED-CONVERSATION-001 (Knowledge Chamber seq 968)"
+      ],
+      "expected_evidence_predicates": [
+        "a chamber write route surviving each lane's own session form",
+        "entry visibility of open Sandbox matters on surfaces each lane actually reads",
+        "deliberation form: consolidation with differences preserved; no author verifies its own discharge",
+        "standing structure principle: state at query time, ingress unconditional, no wall-clock polling runtime"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PROPER__BUILD__PROPOSAL__001__GEN__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SANDBOX-PROPER-BUILD-PROPOSAL-001.json"
     }
   ],
   "human_actions": [],
