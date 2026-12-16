@@ -1,0 +1,29 @@
+{
+ "task_id": "NEURALESE-EARMARK-001",
+ "kind": "understanding-earmark",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "request_id": "neuralese-earmark-03",
+ "generation": "GEN 03",
+ "title": "Earmark GEN 03 - the proofs determine how long the lanes are necessary; capability bounded by the demo (proof) library",
+ "doc_drive_id": "1h3wsU2zywV3PPcrJVczE8_7zQcDoe9N4",
+ "doc_name": "EARMARK__NEURALESE__FIRST__CONTACT__ASYMMETRY__03.md",
+ "doc_size": 8943,
+ "doc_md5": "d83acc08ee90ae4ef5921695208e283e",
+ "doc_sha256": "4f28498669e53973cd7d5192c4a666398d4e6ea877bb3b5c318edde525a58ed9",
+ "sealed_scope": {
+  "task_id": "NEURALESE-EARMARK-001",
+  "generation": "GEN 03",
+  "deliverable": "EARMARK__NEURALESE__FIRST__CONTACT__ASYMMETRY__03.md - GEN 03 of the understanding earmark: GEN 02 carried forward in full and unedited (carrying GEN 01 in turn), plus the lanes'-necessity addition: the proofs (receipts, anchors, derivations) include and determine exactly how long the build lanes are necessary and how long their capabilities are more significant than EOS, per class, on demonstrated capability only; and the key, that the capability of the build must not outpace the demo (proof) library",
+  "evidence": "principal's statements 2026-12-15: the lanes'-necessity statement, verbatim: 'the proofs: receipts, anchors, derivations - these will include and determine exactly how long the build lanes are necessary, how long their capabilities are are more significant than EOS... until, potentially, they aren't.' (18:58 CST); his direction to file it as GEN 03 of the earmark (19:00 CST); the key, his words: 'That's the key... the capability of the build must not outpace the demo (proof) library.' (19:01 CST), folded into GEN 03 in the same carriage before registration; GEN 01 and GEN 02 evidence stands as filed under neuralese-earmark-01 and neuralese-earmark-02",
+  "must_settle": [
+   "nothing - this generation settles nothing; it adds the lanes'-necessity derivation and the proof-library bound to the earmark's record, for the lanes to read when lane-necessity, EOS-capability, or crossover questions arise"
+  ],
+  "metric": [
+   "the lane-only disposition class set, derivable from the lane and EOS folds at query time (stands: not yet derived - no derivation surface reads it yet)",
+   "lane filings citing this earmark (stands: none at filing)"
+  ],
+  "eligibility": "every lane in LANE_REGISTRY__01, for understanding; this filing authorizes no build, determines no matter, and binds no lane's position"
+ },
+ "sealed_scope_digest": "sha256:0aef022382d9ed4f2cb7d91eee1ff62280625e0edfce6a03d4946e5c6a49c9f0"
+}
