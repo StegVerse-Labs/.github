@@ -1,0 +1,32 @@
+{
+ "task_id": "DIATHESIS-INTERLACING-PROOF-001",
+ "kind": "queue-work",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "request_id": "diathesis-interlacing-proof-01",
+ "title": "Stage 0 - the interlacing proof: fold the StegApp chain with the StegNode grammar alone, carrier absent",
+ "doc_drive_id": "1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG",
+ "doc_name": "QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md",
+ "doc_size": 7732,
+ "doc_md5": "fb7af174d142bb997e2f891fbc69b580",
+ "doc_sha256": "4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832",
+ "sealed_scope": {
+  "task_id": "DIATHESIS-INTERLACING-PROOF-001",
+  "deliverable": "QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md - Stage 0 of the Diathesis conversion: fold the StegApp chain (SELF_BUILD_APP_FROM_TT GEN 02, head 92324b62...) using the StegNode grammar alone (GEN 05 table, digest sha256:c96bb790...), no StegApp table, no carrier; pass on byte-level reproduction of the app chain's own replay; two negative controls (tamper fails at the altered crossing; uncarried kind named, never allowed); the act receipted into the proof library (SDK Demo Library) as a segment-form entry; independent non-author verification filed",
+  "evidence": "LANGUAGE__SPEC GEN 03 section 3 (interlacing, normative): conformance is established only when another chain folds a surface with the carrier absent; no such fold stands - the GEN 02 combined-birth packages generated two chains with both tables present, replay MATCH, which is a combined birth, not an interlacing; the principal directed this item 2026-12-15 as Stage 0 of the StegLearn Diathesis translation build, under his rule that the capability of the build must not outpace the demo (proof) library; corpus baseline 788 PASS / 0 FAIL across eight families stands as filed",
+  "must_settle": [
+   "FOLD_BUILT_CARRIER_FREE",
+   "FOLD_REPRODUCES_B_REPLAY",
+   "NEGATIVE_CONTROL_TAMPER_FAILS_AT_THE_ALTERED_CROSSING",
+   "NEGATIVE_CONTROL_UNCARRIED_KIND_NAMED_NOT_ALLOWED",
+   "PROOF_RECEIPTED_IN_THE_LIBRARY",
+   "INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "metric": [
+   "fold outcome against the app chain's own replay: stands NOT RUN at filing",
+   "proof library entries citing this item: stands 0 at filing"
+  ],
+  "eligibility": "all Build Lanes, any seat; the fold's author does not perform the independent verification (a second lane's act, or an outside reader's)"
+ },
+ "sealed_scope_digest": "sha256:a96293cbbaac17223b8afd4465702ca78c57c6d0bf739aef05d122204ccae6b3"
+}
