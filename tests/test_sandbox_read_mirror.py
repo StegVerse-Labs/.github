@@ -1,4 +1,4 @@
-"""Sandbox read mirror: verbatim bodies, manifest hashes, matter set equal to the docket. No network."""
+"""Sandbox read mirror: verbatim bodies, manifest hashes, payload agreement, one snapshot. No network."""
 from __future__ import annotations
 
 import importlib.util
@@ -13,16 +13,33 @@ m = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(m)
 
 BASE = "https://chamber.test/sandbox"
+DATE = "Thu, 17 Dec 2026 22:40:00 GMT"
 
 
-def fake_get(matters):
-    docket = json.dumps({"matters": [{"matter_id": k, "state": "OPEN"} for k in matters]}).encode()
+def matter(mid, state="OPEN", n=1):
+    return json.dumps({"matter_id": mid, "state": state,
+                       "positions": [{"seq": i} for i in range(n)]}).encode()
+
+
+def fake_get(listed, bodies=None, docket_after=None):
+    """listed: {id: (state, n)}; bodies overrides a matter's body; docket_after is the closing docket."""
+    def docket_of(entries):
+        return json.dumps({"matters": [{"matter_id": k, "state": s, "positions": n}
+                                       for k, (s, n) in entries.items()]}).encode()
+    first = docket_of(listed)
+    reads = {"docket": 0}
 
     def get(url, timeout=30.0):
         if url == f"{BASE}/docket":
-            return docket, "Thu, 17 Dec 2026 22:40:00 GMT"
+            reads["docket"] += 1
+            if reads["docket"] > 1 and docket_after is not None:
+                return docket_of(docket_after), DATE
+            return first, DATE
         mid = url.rsplit("/", 1)[1]
-        return matters[mid], None
+        if bodies and mid in bodies:
+            return bodies[mid], DATE
+        s, n = listed[mid]
+        return matter(mid, s, n), DATE
     return get
 
 
@@ -34,38 +51,60 @@ class SandboxReadMirrorTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def code(self, fn, *a, **k):
+        with self.assertRaises(m.MirrorFailure) as cm:
+            fn(*a, **k)
+        return cm.exception.fields["failure_code"]
+
     def test_fetch_writes_verbatim_bodies_and_verify_matches(self):
-        bodies = {"A-001": b'{"matter_id":"A-001","positions":[]}', "B-002": b'{"x": 1}\n'}
-        man = m.fetch(BASE, self.out, get=fake_get(bodies))
+        man = m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 2), "B-002": ("DETERMINED", 1)}))
         self.assertEqual(man["matter_count"], 2)
-        self.assertEqual(man["observed_at"], "Thu, 17 Dec 2026 22:40:00 GMT")
-        self.assertEqual((self.out / "matters/B-002.json").read_bytes(), bodies["B-002"])
+        self.assertEqual(man["observed_at"], DATE)
+        self.assertEqual(man["files"]["matters/B-002.json"]["response_date"], DATE)
+        self.assertIn("Not chamber currency", man["grade"])
+        self.assertEqual((self.out / "matters/B-002.json").read_bytes(), matter("B-002", "DETERMINED", 1))
         self.assertEqual(m.verify(self.out)["disposition"], "MATCH")
 
+    def test_wrong_matter_id_is_refused(self):
+        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": matter("B-002")})
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_BODY_WRONG_ID")
+
+    def test_non_matter_200_is_refused(self):
+        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": b'{"error":"internal"}'})
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_BODY_NOT_A_MATTER")
+        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": b"<html>502</html>"})
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_BODY_NOT_A_MATTER")
+
+    def test_state_or_position_drift_against_docket_is_refused(self):
+        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": matter("A-001", "DETERMINED", 1)})
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_DOCKET_DRIFT")
+        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": matter("A-001", "OPEN", 2)})
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_DOCKET_DRIFT")
+
+    def test_docket_change_during_fetch_is_a_mixed_snapshot(self):
+        get = fake_get({"A-001": ("OPEN", 1)}, docket_after={"A-001": ("OPEN", 2)})
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MIXED_SNAPSHOT")
+        self.assertFalse((self.out / "MIRROR_MANIFEST.json").exists())
+
     def test_edited_body_is_refused(self):
-        m.fetch(BASE, self.out, get=fake_get({"A-001": b"{}"}))
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
         (self.out / "matters/A-001.json").write_bytes(b'{"edited":true}')
-        with self.assertRaises(m.MirrorFailure) as cm:
-            m.verify(self.out)
-        self.assertEqual(cm.exception.fields["failure_code"], "MIRROR_FILE_DIVERGES")
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_FILE_DIVERGES")
 
     def test_stale_matter_is_removed_on_refetch(self):
-        m.fetch(BASE, self.out, get=fake_get({"A-001": b"{}", "OLD-001": b"{}"}))
-        m.fetch(BASE, self.out, get=fake_get({"A-001": b"{}"}))
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1), "OLD-001": ("OPEN", 1)}))
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
         self.assertFalse((self.out / "matters/OLD-001.json").exists())
         self.assertEqual(m.verify(self.out)["matter_count"], 1)
 
     def test_extra_file_on_disk_is_refused(self):
-        m.fetch(BASE, self.out, get=fake_get({"A-001": b"{}"}))
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
         (self.out / "matters/STRAY-001.json").write_bytes(b"{}")
-        with self.assertRaises(m.MirrorFailure) as cm:
-            m.verify(self.out)
-        self.assertEqual(cm.exception.fields["failure_code"], "MIRROR_MATTER_SET_DIVERGES")
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_MATTER_SET_DIVERGES")
 
-    def test_unsafe_matter_id_is_refused(self):
-        with self.assertRaises(m.MirrorFailure) as cm:
-            m.fetch(BASE, self.out, get=fake_get({"../x": b"{}"}))
-        self.assertEqual(cm.exception.fields["failure_code"], "MATTER_ID_UNSAFE")
+    def test_unsafe_matter_id_is_refused_before_any_matter_read(self):
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=fake_get({"../x": ("OPEN", 1)})),
+                         "MATTER_ID_UNSAFE")
 
     def test_failure_carries_six_fields(self):
         with self.assertRaises(m.MirrorFailure) as cm:

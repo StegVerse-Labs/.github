@@ -82,26 +82,61 @@ def matter_ids(docket_bytes: bytes) -> list[str]:
                             f"read the docket shape at the source ({exc})") from exc
 
 
+def docket_index(docket_bytes: bytes) -> dict:
+    """matter_id -> (state, positions) as the docket lists them."""
+    docket = json.loads(docket_bytes)
+    return {m["matter_id"]: (m.get("state"), m.get("positions")) for m in docket["matters"]}
+
+
+def check_matter_body(mid: str, body: bytes, listed: tuple) -> None:
+    """A matter body must be that matter, and agree with the docket's state and position count."""
+    try:
+        obj = json.loads(body)
+        got_id, state, positions = obj["matter_id"], obj.get("state"), obj.get("positions")
+    except Exception as exc:
+        raise MirrorFailure("MATTER_BODY_NOT_A_MATTER", f"GET matter/{mid} returns a matter object",
+                            f"the response is not a matter ({type(exc).__name__}); re-read at the source") from exc
+    if got_id != mid:
+        raise MirrorFailure("MATTER_BODY_WRONG_ID", f"matter/{mid} body carries matter_id {mid!r}",
+                            f"body names {got_id!r}; report to the chamber operator")
+    count = len(positions) if isinstance(positions, list) else positions
+    if (state, count) != tuple(listed):
+        raise MirrorFailure("MATTER_DOCKET_DRIFT",
+                            f"matter/{mid} state and position count equal the docket's {tuple(listed)}",
+                            f"body reads {(state, count)}; the chamber moved between reads, so re-run fetch")
+
+
 def fetch(base: str, out: Path, get=_get) -> dict:
     docket_bytes, observed_at = get(f"{base}/docket")
     ids = matter_ids(docket_bytes)
     for mid in ids:  # refuse an unsafe id before any matter is fetched
         _safe_name(mid)
-    bodies = {"docket.json": (docket_bytes, f"{base}/docket")}
+    listed = docket_index(docket_bytes)
+    bodies = {"docket.json": (docket_bytes, f"{base}/docket", observed_at)}
     for mid in ids:
         url = f"{base}/matter/{urllib.parse.quote(mid, safe='')}"
-        body, _ = get(url)
-        bodies[f"matters/{_safe_name(mid)}"] = (body, url)
+        body, date = get(url)
+        check_matter_body(mid, body, listed[mid])
+        bodies[f"matters/{_safe_name(mid)}"] = (body, url, date)
+    # One snapshot or none: the docket is re-read after the matters, and any change refuses the mirror.
+    closing, closed_at = get(f"{base}/docket")
+    if closing != docket_bytes:
+        raise MirrorFailure("MIXED_SNAPSHOT", "the docket is byte-identical before and after the matter reads",
+                            "the chamber moved during the fetch; re-run fetch")
     (out / "matters").mkdir(parents=True, exist_ok=True)
     for old in (out / "matters").glob("*.json"):  # the mirror equals the docket, nothing stale
         if f"matters/{old.name}" not in bodies:
             old.unlink()
     files = {}
-    for rel, (body, url) in sorted(bodies.items()):
+    for rel, (body, url, date) in sorted(bodies.items()):
         (out / rel).write_bytes(body)
-        files[rel] = {"source_url": url, "bytes": len(body), "sha256": sha256(body)}
+        files[rel] = {"source_url": url, "bytes": len(body), "sha256": sha256(body), "response_date": date}
     manifest = {"schema": SCHEMA, "source_base": base, "observed_at": observed_at,
-                "matter_count": len(ids), "files": files,
+                "snapshot_closed_at": closed_at, "matter_count": len(ids), "files": files,
+                "snapshot": "docket re-read byte-identical after all matter reads; every matter body "
+                            "agrees with its docket entry (matter_id, state, position count)",
+                "grade": "READ COPY. Not chamber currency and not absence-test proof; no replay anchor "
+                         "is exposed by the public reads, so none is bound here.",
                 "authority": "NONE (read copy; the chamber chain is authoritative)"}
     (out / MANIFEST).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return manifest
@@ -118,12 +153,16 @@ def verify(out: Path) -> dict:
         if data is None or len(data) != meta["bytes"] or sha256(data) != meta["sha256"]:
             raise MirrorFailure("MIRROR_FILE_DIVERGES", f"{rel} equals its manifest size and SHA-256",
                                 "re-run fetch; never hand-edit a mirrored body")
-    ids = matter_ids((out / "docket.json").read_bytes())
+    docket_bytes = (out / "docket.json").read_bytes()
+    ids = matter_ids(docket_bytes)
     mirrored = sorted(Path(r).stem for r in manifest["files"] if r.startswith("matters/"))
     on_disk = sorted(p.stem for p in (out / "matters").glob("*.json"))
     if ids != mirrored or ids != on_disk:
         raise MirrorFailure("MIRROR_MATTER_SET_DIVERGES", "mirrored matters equal the docket's matter list",
                             "re-run fetch")
+    listed = docket_index(docket_bytes)
+    for mid in ids:  # payload agreement, not only byte agreement
+        check_matter_body(mid, (out / "matters" / _safe_name(mid)).read_bytes(), listed[mid])
     return {"disposition": "MATCH", "matter_count": len(ids), "observed_at": manifest.get("observed_at")}
 
 
