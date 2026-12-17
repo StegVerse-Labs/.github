@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "LANE-RESEAT-V1-1-REVIEW-001",
+  "scope": {
+    "goal": "Every lane reviews the Build Lanes Specification v1.1 (Draft 06) under the spec's section 14 feedback terms and files its return, so the returns can reconcile into the adoption determination of the lane reseat. The spec is circulated as SPEC__LANE__RESEAT__V1_1__DRAFT__06.md (Ecosystem KV coordination folder, Drive 16MQnyiLfY-6zVkAXFwSq9-Q-0CzoHYiG, 32638 B, MD5 3f3026cc5bb4bcc071b33b6597711b51, SHA-256 eefe35e7e9107e151e2833fbdf073c1bc0b7a286efc030e4220df096a277eed2), anyone-with-link reader verified. Each return follows the spec's own form: the lane's self-evaluation against the five section 2 seating capabilities first (held, partial, or lacking, each with evidence), then limitations stated as named predicates against specific sections with the missing door named (a limitation names a property of the build or of the lane's surfaces, never of the lane's capability; under the spec's delegation section, capability is supplied by the fleet), the lane's door inventory as surface facts, its candidate reduction builds with any baseline figures it can show, and its evaluation of the ingress remediation mechanism and the StegNeuro degradation mapping against its own surfaces. Returns file as positions in Knowledge Chamber matter LANE-RESEAT-V1-1-REVIEW-001, or on the coordination record with a pairing notice on StegVerse-Labs/.github#3507. A lane that cannot file a return sends it back through whoever delivered the spec, marked as carried; a lane that cannot be reached is recorded as not reached, never as silent. Eligibility: all lanes, seated or consultable. Discharge is per lane: its return standing in the chamber matter in the section 14 form. The item completes when every lane's return stands in the matter, or the lane stands recorded as not reached or as an unseated review under the spec's own terms, and the Stage 0 census by exercise (CENSUS__V1_1__STAGE__0__01) is reconciled against the returns. OWNER ACTS: NONE beyond the principal's standing lane add/remove authority. Registration requested because registry generation 427 carries no row for this task; this request rides the same carriage as the circulation itself (coordination folder filing + chamber matter + pairing on StegVerse-Labs/.github#3507 comment 7820471314).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "build-lanes",
+        "knowledge-chamber",
+        "coordination-record",
+        "canonical-registry"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LANE_RESEAT_REVIEW_RETURN_FILED_IN_CHAMBER_MATTER",
+      "LANE_RESEAT_SELF_EVALUATION_STATED_WITH_EVIDENCE",
+      "LANE_RESEAT_LIMITATIONS_NAMED_AS_PREDICATES",
+      "LANE_RESEAT_UNREACHED_LANES_NAMED",
+      "LANE_RESEAT_REMAINDER_NAMED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every lane's section 14 return stands as a position in chamber matter LANE-RESEAT-V1-1-REVIEW-001 (or the lane stands recorded as not reached, or its return stands marked as an unseated review under the spec's terms), the Stage 0 census by exercise is reconciled against the returns, and every named deficiency stands converted to its remedy as a build item or named in the remainder",
+      "predicate": "LANE_RESEAT_V1_1_REVIEW_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Coordinator reconciliation of the lanes' chamber positions against the spec's section 14 form and against the Stage 0 census; divergences between a lane's self-evaluation and its census row are returned to the lane as findings",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:8bc4a39884af25a470f4d9a7de5b106db15c3fe5c1fd929085bde4e1823cfb0c",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 427,
+  "generation": 428,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30741,6 +30741,80 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/SANDBOX-PROPER-BUILD-PROPOSAL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-RESEAT-V1-1-REVIEW-001",
+      "correlation_id": "LANE-RESEAT-V1-1-REVIEW-001",
+      "root_correlation_id": "LANE-RESEAT-V1-1-REVIEW-001",
+      "parent_task_id": null,
+      "goal": "Every lane reviews the Build Lanes Specification v1.1 (Draft 06) under the spec's section 14 feedback terms and files its return, so the returns can reconcile into the adoption determination of the lane reseat. The spec is circulated as SPEC__LANE__RESEAT__V1_1__DRAFT__06.md (Ecosystem KV coordination folder, Drive 16MQnyiLfY-6zVkAXFwSq9-Q-0CzoHYiG, 32638 B, MD5 3f3026cc5bb4bcc071b33b6597711b51, SHA-256 eefe35e7e9107e151e2833fbdf073c1bc0b7a286efc030e4220df096a277eed2), anyone-with-link reader verified. Each return follows the spec's own form: the lane's self-evaluation against the five section 2 seating capabilities first (held, partial, or lacking, each with evidence), then limitations stated as named predicates against specific sections with the missing door named (a limitation names a property of the build or of the lane's surfaces, never of the lane's capability; under the spec's delegation section, capability is supplied by the fleet), the lane's door inventory as surface facts, its candidate reduction builds with any baseline figures it can show, and its evaluation of the ingress remediation mechanism and the StegNeuro degradation mapping against its own surfaces. Returns file as positions in Knowledge Chamber matter LANE-RESEAT-V1-1-REVIEW-001, or on the coordination record with a pairing notice on StegVerse-Labs/.github#3507. A lane that cannot file a return sends it back through whoever delivered the spec, marked as carried; a lane that cannot be reached is recorded as not reached, never as silent. Eligibility: all lanes, seated or consultable. Discharge is per lane: its return standing in the chamber matter in the section 14 form. The item completes when every lane's return stands in the matter, or the lane stands recorded as not reached or as an unseated review under the spec's own terms, and the Stage 0 census by exercise (CENSUS__V1_1__STAGE__0__01) is reconciled against the returns. OWNER ACTS: NONE beyond the principal's standing lane add/remove authority. Registration requested because registry generation 427 carries no row for this task; this request rides the same carriage as the circulation itself (coordination folder filing + chamber matter + pairing on StegVerse-Labs/.github#3507 comment 7820471314).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "SPEC__LANE__RESEAT__V1_1__DRAFT__06.md (Ecosystem KV coordination folder, Drive 16MQnyiLfY-6zVkAXFwSq9-Q-0CzoHYiG, 32638 B, MD5 3f3026cc5bb4bcc071b33b6597711b51, SHA-256 eefe35e7e9107e151e2833fbdf073c1bc0b7a286efc030e4220df096a277eed2)",
+        "Knowledge Chamber matter LANE-RESEAT-V1-1-REVIEW-001 (opened seq 1131-1132; circulation position seq 1134-1135; replay MATCH at 1136 entries)",
+        "StegVerse-Labs/.github#3507 comment 7820471314 (pairing, 2026-12-17T20:47:49Z)",
+        "data/canonical-task-registry.json G427 (no exact row - this request)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "build-lanes",
+          "knowledge-chamber",
+          "coordination-record",
+          "canonical-registry"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": "The v1 lane coordination layer accreted across 2026-11 and 2026-12 (four amendments on the Lane Session Prompt, successive pairing surfaces, snap-ins as patches) until the principal directed the reseat; this review is the reseat's first governed act",
+      "adjacent_task_refs": [
+        "ANCHOR-CHAIN-ASSESSMENT-001"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "RETURNED_WITH_PREDICATE"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Circulation readback: Drive files list shows SPEC__LANE__RESEAT__V1_1__DRAFT__06.md stored at 32638 B with MD5 3f3026cc5bb4bcc071b33b6597711b51 in folder 1BACg5Z-uy1PgqPqAGoqwGrycPTtmsotQ; permissions readback shows anyone-with-link reader set",
+        "Chamber replay MATCH at 1136 entries after the matter opening and position 1; docket read shows LANE-RESEAT-V1-1-REVIEW-001 OPEN",
+        "Pairing comment 7820471314 verified on the #3507 comment tail (issue_read get_comments, page 17, last entry, created 2026-12-17T20:47:49Z)"
+      ],
+      "expected_evidence_predicates": [
+        "LANE_RESEAT_REVIEW_RETURN_FILED_IN_CHAMBER_MATTER",
+        "LANE_RESEAT_SELF_EVALUATION_STATED_WITH_EVIDENCE",
+        "LANE_RESEAT_LIMITATIONS_NAMED_AS_PREDICATES",
+        "LANE_RESEAT_UNREACHED_LANES_NAMED",
+        "LANE_RESEAT_REMAINDER_NAMED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507 comment 7820471314"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-RESEAT-V1-1-REVIEW-001.json"
     }
   ],
   "human_actions": [],
