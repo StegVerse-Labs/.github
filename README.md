@@ -2439,3 +2439,5 @@ The unchanged, independently fixture-verified CC-B GEN03 source is available at 
 ### Source manifest pin
 
 The record-searchability source CI now pins the approved GEN03 manifest before parsing it. Worker checks show that approved fixtures still pass and coordinated manifest/member/retained-fixture rewrites are refused before execution. The original CC-B source and manifest remain unchanged. The [canonical handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) records Perplexity's earlier bounded placement verification, the new guard's review status, and the unmerged writer adapter's existing TVC receipt requirement.
+
+`COORDINATOR-APPARATUS-HANDOVER-001` tracks verified per-component pickup and handover of the coordinator-operated apparatus. [Mirror handoff](docs/COORDINATOR_APPARATUS_HANDOVER_001_MIRROR_HANDOFF.md) records the scope and discharge gates; documentation alone does not transfer operations or confer native authority.
