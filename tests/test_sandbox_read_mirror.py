@@ -106,6 +106,32 @@ class SandboxReadMirrorTest(unittest.TestCase):
         self.assertEqual(self.code(m.fetch, BASE, self.out, get=fake_get({"../x": ("OPEN", 1)})),
                          "MATTER_ID_UNSAFE")
 
+    def test_docket_dropped_from_manifest_is_refused(self):
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        mp = self.out / "MIRROR_MANIFEST.json"
+        man = json.loads(mp.read_text())
+        del man["files"]["docket.json"]
+        mp.write_text(json.dumps(man))
+        d = json.loads((self.out / "docket.json").read_bytes())
+        d["opened_by"] = "edited"  # ids, state and counts unchanged
+        (self.out / "docket.json").write_text(json.dumps(d))
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_DOCKET_NOT_COVERED")
+
+    def test_malformed_manifest_is_six_field(self):
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        (self.out / "MIRROR_MANIFEST.json").write_text("{bad")
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_MANIFEST_MALFORMED")
+        (self.out / "MIRROR_MANIFEST.json").write_text(json.dumps({"schema": "other", "files": {}}))
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_MANIFEST_MALFORMED")
+
+    def test_manifest_with_extra_key_is_refused(self):
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        mp = self.out / "MIRROR_MANIFEST.json"
+        man = json.loads(mp.read_text())
+        man["files"]["notes.txt"] = {"bytes": 0, "sha256": "0" * 64}
+        mp.write_text(json.dumps(man))
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_MANIFEST_COVERAGE")
+
     def test_failure_carries_six_fields(self):
         with self.assertRaises(m.MirrorFailure) as cm:
             m.verify(self.out)

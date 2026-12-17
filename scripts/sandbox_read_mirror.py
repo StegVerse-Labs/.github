@@ -146,8 +146,29 @@ def verify(out: Path) -> dict:
     mpath = out / MANIFEST
     if not mpath.exists():
         raise MirrorFailure("MIRROR_MANIFEST_ABSENT", f"{mpath} exists", f"run {ENTRYPOINT} fetch")
-    manifest = json.loads(mpath.read_text())
-    for rel, meta in manifest["files"].items():
+    try:
+        manifest = json.loads(mpath.read_text())
+        files = manifest["files"]
+        ok = (manifest.get("schema") == SCHEMA and isinstance(files, dict) and all(
+            isinstance(v, dict) and isinstance(v.get("bytes"), int) and isinstance(v.get("sha256"), str)
+            and len(v["sha256"]) == 64 and all(c in "0123456789abcdef" for c in v["sha256"])
+            for v in files.values()))
+    except Exception:
+        ok = False
+    if not ok:
+        raise MirrorFailure("MIRROR_MANIFEST_MALFORMED",
+                            f"{mpath} parses with schema {SCHEMA} and well-formed bytes/sha256 per file",
+                            f"re-run {ENTRYPOINT} fetch; never hand-edit the manifest")
+    dpath = out / "docket.json"
+    if "docket.json" not in files or not dpath.exists():
+        raise MirrorFailure("MIRROR_DOCKET_NOT_COVERED", "the manifest covers docket.json and the file exists",
+                            "re-run fetch")
+    expected = {"docket.json"} | {f"matters/{_safe_name(i)}" for i in matter_ids(dpath.read_bytes())}
+    if set(files) != expected:
+        raise MirrorFailure("MIRROR_MANIFEST_COVERAGE",
+                            "manifest file keys equal docket.json plus one entry per docketed matter",
+                            "re-run fetch")
+    for rel, meta in files.items():
         p = out / rel
         data = p.read_bytes() if p.exists() else None
         if data is None or len(data) != meta["bytes"] or sha256(data) != meta["sha256"]:
