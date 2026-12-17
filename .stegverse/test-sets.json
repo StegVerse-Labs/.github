@@ -6965,6 +6965,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_sandbox_read_mirror.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_sandbox_read_mirror.py"
+   ],
+   "tests": [
+    "tests/test_sandbox_read_mirror.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_sdk_cost_derived_tier_pricing_registration.py",
    "inputs": [],
    "surfaces": [
@@ -16515,6 +16527,9 @@
    "scripts/apply_admitted_canonical_work_projection.py",
    "scripts/build_lane_d_s0_migration_fixtures.py",
    "scripts/consume_org_claim_allocator_request.py"
+  ],
+  "tests/test_sandbox_read_mirror.py": [
+   "scripts/sandbox_read_mirror.py"
   ],
   "tests/test_sdk_cost_derived_tier_pricing_registration.py": [
    "control/goal-task-allocation-requests/**",
