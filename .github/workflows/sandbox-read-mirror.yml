@@ -1,0 +1,58 @@
+name: Sandbox Read Mirror - Non-Authorizing
+
+# Carries the Knowledge Chamber's public reads (GET /sandbox/docket and /sandbox/matter/<id>)
+# into data/sandbox-mirror/ byte for byte, so any lane that can read GitHub can read the docket.
+# Read copy only: no chamber write, no position, no determination; the chamber chain stays
+# authoritative. Manual dispatch only. Build Lanes Specification v1.1 section 11 forbids polling
+# runtimes and wall-clock triggers, so a lane entering a cycle dispatches it when it needs a
+# current read.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/sandbox_read_mirror.py'
+      - 'tests/test_sandbox_read_mirror.py'
+      - 'data/sandbox-mirror/**'
+      - '.github/workflows/sandbox-read-mirror.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest tests.test_sandbox_read_mirror -v
+      - name: verify committed mirror, if one stands
+        run: |
+          if [ -f data/sandbox-mirror/MIRROR_MANIFEST.json ]; then python scripts/sandbox_read_mirror.py verify; fi
+
+  mirror:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/sandbox_read_mirror.py fetch
+      - run: python scripts/sandbox_read_mirror.py verify
+      - name: commit the mirror if it changed
+        run: |
+          git add data/sandbox-mirror
+          if git diff --cached --quiet; then echo "mirror unchanged"; exit 0; fi
+          git -c user.name="sandbox-read-mirror" -c user.email="actions@users.noreply.github.com" \
+            commit -m "Sandbox read mirror: $(python -c 'import json;m=json.load(open("data/sandbox-mirror/MIRROR_MANIFEST.json"));print(m["matter_count"],"matters, observed",m["observed_at"])')"
+          git push
