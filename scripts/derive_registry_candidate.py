@@ -7,6 +7,7 @@ import tempfile
 
 import canonical_task_registration_transition as engine
 import scope_seal_request_conformance as seals
+import goal_scope_seal
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -70,8 +71,7 @@ def check_digest(request):
     seal = request.get("sealed_scope")
     if seal is None:
         return None
-    digest = engine.sha(json.dumps(seal["scope"], sort_keys=True, ensure_ascii=False,
-                                   separators=(",", ":")).encode("utf-8"))
+    digest = goal_scope_seal.digest(seal["scope"])
     if digest != seal["scope_digest"]:
         raise ValueError("GOAL_SCOPE_DIGEST_MISMATCH")
     return digest
@@ -125,7 +125,8 @@ def survey(legacy_only=False):
                 continue
             inspect_request(request, registry["generation"], row)
         except (KeyError, ValueError, AttributeError, TypeError) as exc:
-            row["outcome"] = str(exc) if str(exc).isupper() else "REGISTRATION_REQUEST_SCHEMA_INVALID"
+            row["error_class"] = type(exc).__name__
+            row["outcome"] = str(exc) if isinstance(exc, ValueError) and str(exc).isupper() else "REGISTRATION_REQUEST_SCHEMA_INVALID"
         rows.append(row)
     if (ROOT / engine.REGISTRY).read_bytes() != original:
         raise ValueError("REGISTRY_CHANGED_DURING_SURVEY")
