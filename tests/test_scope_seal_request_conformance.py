@@ -75,7 +75,7 @@ class WriteDomainTest(unittest.TestCase):
         self.dir = root / "requests"
         self.dir.mkdir()
         self.registry = root / "registry.json"
-        self.registry.write_text(json.dumps({"tasks": []}))
+        self.registry.write_text(json.dumps({"generation": 428, "tasks": []}))
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -129,15 +129,46 @@ class WriteDomainTest(unittest.TestCase):
         self.assertNotIn("disposition", rows[0])
         self.assertEqual(path.read_bytes(), before)
 
-    def test_selected_legacy_request_with_recognized_outcome_is_written(self):
-        path, before = self.put("a.json", request("stegverse.dualscope-seal/v1"))
-        rows = self.run_survey({"a.json"}, {"disposition": "FAIL_CLOSED",
-                                            "failure_code": "REGISTRY_GENERATION_NOT_OBSERVED_TIP"})
+    @staticmethod
+    def stale_then(at_tip):
+        """Plan stub: stale generation unless observed at the tip (428), then `at_tip`."""
+        def plan_fn(req):
+            if req.get("observed_registry_generation") != 428:
+                return {"disposition": "FAIL_CLOSED", "failure_code": "REGISTRY_GENERATION_NOT_OBSERVED_TIP"}
+            return at_tip
+        return plan_fn
+
+    def stale_request(self, schema="stegverse.dualscope-seal/v1"):
+        req = request(schema)
+        req["observed_registry_generation"] = 424
+        return req
+
+    def test_stale_generation_hiding_a_downstream_failure_refuses_write(self):
+        path, before = self.put("a.json", self.stale_request())
+        rows = conf.survey(write_selection=frozenset({"a.json"}), requests_dir=self.dir, registry=self.registry,
+                           plan_fn=self.stale_then({"disposition": "FAIL_CLOSED",
+                                                    "failure_code": "REGISTRATION_PARENT_NOT_REGISTERED"}))
+        self.assertEqual(rows[0]["plan_at_tip_probe"]["failure_code"], "REGISTRATION_PARENT_NOT_REGISTERED")
+        self.assertEqual(rows[0]["refusal"], "PLAN_OUTCOME_NOT_WRITABLE:REGISTRATION_PARENT_NOT_REGISTERED")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_stale_generation_alone_is_written_without_persisting_the_probe_generation(self):
+        path, before = self.put("a.json", self.stale_request())
+        rows = conf.survey(write_selection=frozenset({"a.json"}), requests_dir=self.dir, registry=self.registry,
+                           plan_fn=self.stale_then({"disposition": "ALLOW"}))
         self.assertEqual(rows[0]["disposition"], "WRITTEN")
         written = json.loads(path.read_bytes())
+        self.assertEqual(written["observed_registry_generation"], 424, "probe generation must not persist")
         self.assertEqual(written["sealed_scope"]["schema"], conf.SEAL_SCHEMA)
         self.assertEqual(written["sealed_scope"]["scope_digest"],
                          json.loads(before)["sealed_scope"]["scope_digest"])
+
+    def test_stale_generation_first_refusal_alone_never_admits_a_write(self):
+        path, before = self.put("a.json", self.stale_request())
+        stale = {"disposition": "FAIL_CLOSED", "failure_code": "REGISTRY_GENERATION_NOT_OBSERVED_TIP"}
+        rows = self.run_survey({"a.json"}, stale)  # the probe also returns stale: no ALLOW anywhere
+        self.assertEqual(rows[0]["disposition"], "WRITE_REFUSED_UNCHANGED")
+        self.assertEqual(path.read_bytes(), before)
 
     def test_tampered_scope_refuses_write(self):
         req = request()

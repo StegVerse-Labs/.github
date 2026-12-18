@@ -32,11 +32,14 @@ the scope bytes, not schema-version compatibility.
   disposition after them. Nothing is written.
 * ``--write --request NAME [...]`` applies the repairs in place only to the
   named requests, and only when all of these hold: the filed seal is a legacy
-  string, the scope digest still recomputes, and the post-repair `plan`
-  outcome is recognized (ALLOW, or the sole residual
-  REGISTRY_GENERATION_NOT_OBSERVED_TIP). Anything else - no receipt, an
-  unrecognized failure, or an authorial schema defect - is refused, and the
-  file is left byte-identical.
+  string, the scope digest still recomputes, and `plan` returns ALLOW on the
+  repaired request. Where `plan` stops at REGISTRY_GENERATION_NOT_OBSERVED_TIP
+  (a check that runs before derivation, so it proves nothing about what follows),
+  a temporary copy observed at the live tip is planned instead, and only its
+  ALLOW admits the write; the temporary generation is never persisted. Anything
+  else - no receipt, an unrecognized failure, an authorial schema defect, or a
+  downstream failure behind the stale generation - is refused, and the file is
+  left byte-identical.
 
 Authority NONE: a repaired request is still only a request. Registration
 remains the registrar's act.
@@ -72,7 +75,7 @@ AUTHORITY_MODEL = {
 COMPLETION = {"claimed": False, "validated": False, "reconciliation_ref": None}
 WORKER_CLAIM = {"authority": "WORKERCOORDINATOR", "claim_ref": None, "fence_ref": None, "projection_only": True}
 LEGACY_SEAL_SCHEMAS = frozenset({"stegverse.dual-scope-seal/v1", "stegverse.dualscope-seal/v1"})
-WRITABLE_OUTCOMES = frozenset({"ALLOW", "REGISTRY_GENERATION_NOT_OBSERVED_TIP"})
+STALE_GENERATION = "REGISTRY_GENERATION_NOT_OBSERVED_TIP"
 
 
 def seal_status(request: dict) -> str:
@@ -146,11 +149,23 @@ def plan(request: dict) -> dict:
         return {k: receipt.get(k) for k in ("disposition", "failure_code", "detail")}
 
 
+def at_tip_probe(repaired: dict, tip: int, plan_fn) -> dict:
+    """Plan a temporary copy observed at the live tip, to expose failures the stale-generation stop hides.
+
+    The probe's generation is never persisted: only the mechanical repair is ever written.
+    """
+    probe = copy.deepcopy(repaired)
+    probe["observed_registry_generation"] = tip
+    return plan_fn(probe)
+
+
 def survey(write_selection: frozenset[str] = frozenset(), requests_dir: Path = REQUESTS,
            registry: Path = REGISTRY, plan_fn=None) -> list[dict]:
     """Report every unregistered non-canonical request; write only selected, in-domain ones."""
     plan_fn = plan_fn or plan
-    registered = {t["task_id"] for t in json.loads(registry.read_text())["tasks"]}
+    reg = json.loads(registry.read_text())
+    registered = {t["task_id"] for t in reg["tasks"]}
+    tip = reg.get("generation")
     rows = []
     for path in sorted(requests_dir.glob("*.json")):
         raw = path.read_bytes()
@@ -167,9 +182,14 @@ def survey(write_selection: frozenset[str] = frozenset(), requests_dir: Path = R
             holds = digest_holds(repaired)
             result = plan_fn(repaired)
             row.update(repairs=applied, scope_digest_recomputes=holds, plan_after_repair=result)
+            effective = result
+            if outcome_key(result) == STALE_GENERATION:
+                # The generation check stops plan before derivation, so it proves nothing about what follows.
+                effective = at_tip_probe(repaired, tip, plan_fn)
+                row["plan_at_tip_probe"] = effective
             if path.name in write_selection:
-                key = outcome_key(result)
-                if holds and key in WRITABLE_OUTCOMES:
+                key = outcome_key(effective)
+                if holds and key == "ALLOW":
                     path.write_text(json.dumps(repaired, indent=2, ensure_ascii=False) + "\n")
                     row["disposition"] = "WRITTEN"
                 else:
@@ -197,8 +217,10 @@ def main(argv: list[str] | None = None) -> int:
     rows = survey(write_selection=frozenset(args.request) if args.write else frozenset())
     summary: dict[str, int] = {}
     for r in rows:
-        p = r.get("plan_after_repair")
+        p = r.get("plan_at_tip_probe") or r.get("plan_after_repair")
         key = (outcome_key(p) or "NO_RECEIPT") if p else r.get("disposition", "UNKNOWN")
+        if r.get("plan_at_tip_probe") is not None:
+            key = "STALE_GENERATION_THEN:" + key
         summary[key] = summary.get(key, 0) + 1
     print(json.dumps({"seal_schema": SEAL_SCHEMA, "requests": len(rows),
                       "residual_after_repair": summary, "rows": rows}, indent=2))
