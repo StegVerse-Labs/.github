@@ -34,6 +34,10 @@ def stage(source, output, repair=False):
         fixed, changes = seals.repair(request)
         effective = json.dumps(fixed, indent=2, ensure_ascii=False).encode() + b"\n"
 
+    parsed = json.loads(effective)
+    check_digest(parsed)
+    if parsed.get("sealed_scope") and parsed["sealed_scope"]["schema"] != contract():
+        raise ValueError("REGISTRATION_REQUEST_SCHEMA_INVALID")
     report = {"source_sha256": engine.sha(raw), "repairs": changes, "authority": "NONE"}
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         work = Path(tmp)
@@ -62,13 +66,91 @@ def stage(source, output, repair=False):
     return report
 
 
+def check_digest(request):
+    seal = request.get("sealed_scope")
+    if seal is None:
+        return None
+    digest = engine.sha(json.dumps(seal["scope"], sort_keys=True, ensure_ascii=False,
+                                   separators=(",", ":")).encode("utf-8"))
+    if digest != seal["scope_digest"]:
+        raise ValueError("GOAL_SCOPE_DIGEST_MISMATCH")
+    return digest
+
+
+def contract():
+    schema = json.loads((ROOT / engine.REQUEST_SCHEMA_PATH).read_bytes())
+    return schema["properties"]["sealed_scope"]["properties"]["schema"]["const"]
+
+
+def inspect_request(request, tip, row):
+    row["digest"] = check_digest(request)
+    legacy = seals.needs_seal_repair(request)
+    row["legacy"] = legacy
+    if legacy:
+        request, row["repairs"] = seals.repair(request)
+    if request.get("sealed_scope") and request["sealed_scope"]["schema"] != contract():
+        raise ValueError("REGISTRATION_REQUEST_SCHEMA_INVALID")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "request.json"
+        path.write_bytes(engine.dump(request))
+        result = engine.run("plan", path, ROOT)
+        if legacy and result.get("failed_predicate") == seals.STALE_GENERATION:
+            row["before_probe"] = seals.STALE_GENERATION
+            request["observed_registry_generation"] = tip
+            path.write_bytes(engine.dump(request))
+            result = engine.run("plan", path, ROOT)
+        if result["disposition"] != "ALLOW":
+            row["outcome"] = result["failed_predicate"]
+            return
+        outputs, _ = engine.derive(ROOT, request)
+        if result["derived_files"] != {p: engine.sha(data) for p, data in outputs.items()}:
+            raise ValueError("DERIVATION_CHANGED")
+        registry = json.loads(outputs[engine.REGISTRY])
+        row["derived_row"] = next(t for t in registry["tasks"] if t["task_id"] == request["task_id"])
+        row["outcome"] = "ALLOW"
+
+
+def survey(legacy_only=False):
+    original = (ROOT / engine.REGISTRY).read_bytes()
+    registry = json.loads(original)
+    registered = {t["task_id"] for t in registry["tasks"]}
+    rows = []
+    for path in sorted(seals.REQUESTS.glob("*.json")):
+        row = {"request": path.name}
+        try:
+            request = json.loads(path.read_bytes(), object_pairs_hook=unique)
+            if request.get("task_id") in registered:
+                continue
+            if legacy_only and not seals.needs_seal_repair(request):
+                continue
+            inspect_request(request, registry["generation"], row)
+        except (KeyError, ValueError, AttributeError, TypeError) as exc:
+            row["outcome"] = str(exc) if str(exc).isupper() else "REGISTRATION_REQUEST_SCHEMA_INVALID"
+        rows.append(row)
+    if (ROOT / engine.REGISTRY).read_bytes() != original:
+        raise ValueError("REGISTRY_CHANGED_DURING_SURVEY")
+    return {"generation": registry["generation"], "registry_sha256": engine.sha(original),
+            "authority": "NONE", "dry_run": True, "rows": rows}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--request", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--request", type=Path)
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--repair-legacy", action="store_true",
                         help="apply bounded scope-seal conformance to the staged copy only")
+    parser.add_argument("--dry-run", action="store_true", help="survey pending requests independently")
+    parser.add_argument("--legacy-only", action="store_true", help="restrict survey to #3577 cohort")
     args = parser.parse_args()
+    if args.legacy_only and not args.dry_run:
+        parser.error("--legacy-only requires --dry-run")
+    if args.dry_run:
+        if args.request or args.out or args.repair_legacy:
+            parser.error("--dry-run is a separate mode")
+        print(json.dumps(survey(args.legacy_only), sort_keys=True))
+        return 0
+    if not args.request or not args.out:
+        parser.error("staging requires --request and --out")
     try:
         result = stage(args.request, args.out, args.repair_legacy)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
