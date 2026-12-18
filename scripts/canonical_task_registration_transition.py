@@ -92,10 +92,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "StegVerse-Labs/.github"
-REQUEST_SCHEMA = "stegverse.canonical-task-registration-request/v1"
 RECEIPT_SCHEMA = "stegverse.canonical-task-registration-transition-receipt/v1"
 RECORD_SCHEMA_PATH = "schemas/canonical-task-record.schema.json"
 REQUEST_SCHEMA_PATH = "schemas/canonical-task-registration-request.schema.json"
+REQUEST_SCHEMA = json.loads((ROOT / REQUEST_SCHEMA_PATH).read_text(encoding="utf-8"))["properties"]["schema"]["const"]
 REGISTRY = "data/canonical-task-registry.json"
 RECORDS = "data/canonical-task-records"
 VECTORS = "control/task-vectors"
@@ -186,6 +186,10 @@ def require(ok: bool, predicate: str, detail: str, repair: str, code: str | None
         raise Refusal(predicate, detail, repair, code)
 
 
+def same_codepoints(value: Any, expected: str) -> bool:
+    return isinstance(value, str) and tuple(map(ord, value)) == tuple(map(ord, expected))
+
+
 # --- stdlib subset of JSON Schema used by schemas/canonical-task-record.schema.json
 _TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
 
@@ -243,7 +247,8 @@ def validate_request(request: Any) -> dict[str, Any]:
     require(isinstance(request, dict), "REGISTRATION_REQUEST_SCHEMA_INVALID", "manifest is not an object", fix)
     errors = schema_errors(request, load(ROOT / REQUEST_SCHEMA_PATH))
     require(not errors, "REGISTRATION_REQUEST_SCHEMA_INVALID", "; ".join(errors[:8]), fix)
-    require(request.get("schema") == REQUEST_SCHEMA, "REGISTRATION_REQUEST_SCHEMA_INVALID", f"schema {request.get('schema')!r}", fix)
+    require(same_codepoints(request.get("schema"), REQUEST_SCHEMA), "REGISTRATION_REQUEST_SCHEMA_INVALID",
+            f"schema {request.get('schema')!r}", fix)
     for key in ("request_id", "task_id", "observed_registry_generation", "record", "vector", "authority_effect"):
         require(key in request, "REGISTRATION_REQUEST_SCHEMA_INVALID", f"missing {key}", fix)
     require(isinstance(request["observed_registry_generation"], int) and not isinstance(request["observed_registry_generation"], bool),
