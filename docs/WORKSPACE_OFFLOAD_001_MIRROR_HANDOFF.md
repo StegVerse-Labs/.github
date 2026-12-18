@@ -39,3 +39,15 @@ python3 -B "$tmp/tests/test_derive_registry_candidate.py" -v
 ```
 
 R011 ran five tests using a focused reconstruction from GitHub blobs of the necessary G427 inputs and current scripts. The full archive command above is the operator reproduction path. Original request SHA-256 a6cdccc34edcda06c7c2ef2fd5f9669a293c77db4923254c5e76e2c5d8114505. Staged request SHA-256 23f3eb5d317a972535ab5954f00632115259fb284754da4431d21799714925dc. All five generated Git blob IDs matched the merged G428 files. Aggregate SHA-256 234ed70831d6545495a21811a18ed138ae81f9ae09183363c5399ba814abb795. On other generations the historical test skips and refusal tests still run.
+
+## Pending requests and #3579 fixtures
+
+```sh
+python3 -B scripts/derive_registry_candidate.py --dry-run
+python3 -B scripts/derive_registry_candidate.py --dry-run --legacy-only
+python3 -B tests/test_derive_registry_candidate.py -v
+```
+
+Keep survey output local. It includes proposed task records. Each request is independent against one base. A legacy before_probe field preserves the stale refusal. Only simulation uses a temporary current generation after conformance. Never submit the probe as a registration. Staging requires a freshly observed request and explicit repair if legacy.
+
+G428 focused replay of the 34 pending legacy requests produced 8 simulated ALLOW, 11 missing parents, 8 request schema failures, 4 collision check refusals, 2 inadmissible existing identities and 1 invalid record. The separate current-schema PRE-PART-8 request passed as filed. The suite-gen fixture pins a full raw UTF-8 scope digest. On each reconstructed generation five tests passed and one generation-specific test skipped. Full-tree replay and non-author review remain due. See [origin](https://github.com/StegVerse-Labs/.github/issues/3579) and [parallel route](https://github.com/StegVerse-Labs/.github/pull/3580). Stand down on the origin if that route lands first.
