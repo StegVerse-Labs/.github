@@ -34,6 +34,30 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(result["disposition"], "ALLOW" if success else "FAIL_CLOSED")
         return result
 
+    @unittest.skipUnless(json.loads(REGISTRY.read_bytes())["generation"] == 428,
+                         "frozen G428 survey")
+    def test_g428(self):
+        sys.path.insert(0, str(CLI.parent))
+        try:
+            import derive_registry_candidate as tool
+        finally:
+            sys.path.pop(0)
+        specimen = REQUEST.with_name("suite-gen-automation-and-failed-actions-001.json")
+        self.assertEqual(tool.check_digest(json.loads(specimen.read_bytes())),
+                         "sha256:0ce8d80a8145f6a8bc902ee378ebe0ea2f5beb43190706a8c5da18de0b686d95")
+        before = {p: p.read_bytes() for p in REQUEST.parent.glob("*.json")}
+        original = REGISTRY.read_bytes()
+        rows = tool.survey(legacy_only=True)["rows"]
+        self.assertEqual(len(rows), 34)
+        self.assertEqual({r["derived_row"]["task_id"] for r in rows if r["outcome"] == "ALLOW"}, {
+            "ANCHOR-CHAIN-ASSESSMENT-001", "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+            "FILING2-SPEC-REVIEW-001", "LANE-SESSION-AMENDMENT-07-001", "M12-DEMONSTRATION-001",
+            "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001", "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+            "STRIPE-PAYMENT-LINKS-EOS-DOOR-001"})
+        self.assertEqual(sum(r["outcome"] == "ALLOW" for r in rows), 8)
+        self.assertEqual(before, {p: p.read_bytes() for p in REQUEST.parent.glob("*.json")})
+        self.assertEqual(original, REGISTRY.read_bytes())
+
     def test_duplicate(self):
         self.run_cli(b'{"a":1,"a":2}')
         self.assertFalse(self.out.exists())
