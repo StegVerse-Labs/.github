@@ -1,0 +1,151 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "pre-part-8-sequence-001",
+  "task_id": "PRE-PART-8-SEQUENCE-001",
+  "observed_registry_generation": 428,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "No canonical task carries this identity (exact-match check of data/canonical-task-registry.json at generation 428, 225 tasks, as cured at commit 82a50ab1, read 2026-12-18)",
+    "No canonical task carries the anchor-chain assessment determination or the CURE-2 dated-rule-artifact filling as its goal"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "PRE-PART-8-SEQUENCE-001",
+    "correlation_id": "PRE-PART-8-SEQUENCE-001",
+    "root_correlation_id": "PRE-PART-8-SEQUENCE-001",
+    "parent_task_id": null,
+    "goal": "Pre-Part 8 sequence for the anchor chain. Item A: chamber matter ANCHOR-CHAIN-ASSESSMENT-001 brought to a determination by a non-author lane, reconciling its 3 standing positions (CODEX's MAJOR defect and the GEN 02 cure stand on the record; the determination itself is missing). Item B: the CURE-2 filling for the anchor writer, built alongside the HTTP routes in StegVerse-Labs/kv-workspace-app (issue #7 / PR #8) \u2014 issue the governing rule set as one dated rule artifact (identifier, date, digest; the five build specs and the disposition rules as one versioned artifact, its digest anchored), change the writer to load it and write its identifier into the governing_rule field of every new entry, and write the first entry under it. Originals are never edited; standing entries keep ABSENT_NAMED, which was true when written. Anchor File Part 8 (Diathesis Interlacing) publishes only after both items discharge, the HTTP routes are installed on the host's live state, and the interlacing is tested. Operative text: Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md",
+      "docs/TASK_REGISTRATION_GUIDE.md",
+      "data/canonical-task-registry.json G428"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/kv-workspace-app",
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "anchor-chain-assessment-determination",
+        "cure-2-dated-rule-artifact"
+      ]
+    },
+    "dependencies": [
+      {
+        "dependency_id": "DEP-PRE-PART8-ROUTE-BUILD",
+        "kind": "RUNTIME_PREDICATE",
+        "state": "UNRESOLVED",
+        "ref": "Item B is built alongside the HTTP route build in StegVerse-Labs/kv-workspace-app (issue #7, PR #8); the source carriage landed 2026-12-18 (commits 28cb0cef, adc6b665) and the route build is the builder's standing work"
+      }
+    ],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+    ],
+    "existing_evidence_refs": [
+      "Anchor chain: 291 entries, replay MATCH at head f6b6bd376e5f7c0a947c9c05520d772d46779b3ddaa0693e7502d4b46b092a41; refusals 30 MATCH; seq 290 names governing_rule ABSENT_NAMED per CURE-2",
+      "Gary Ko's comment on Anchor File Part 7 (LinkedIn, 2026-12-18): the fold confirmed publicly; CURE-2 named as the awaited item",
+      "Chamber matter ANCHOR-CHAIN-ASSESSMENT-001 OPEN at 3 positions"
+    ],
+    "expected_evidence_predicates": [
+      "ANCHOR_ASSESSMENT_DETERMINATION_FILED",
+      "CURE2_DATED_RULE_ARTIFACT_NAMED_IN_WRITER",
+      "WITNESS_GEN03_REPLAY_MATCH"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [
+      "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Pre-Part 8 sequence for the anchor chain. Item A: chamber matter ANCHOR-CHAIN-ASSESSMENT-001 brought to a determination by a non-author lane, reconciling its 3 standing positions (CODEX's MAJOR defect and the GEN 02 cure stand on the record; the determination itself is missing). Item B: the CURE-2 filling for the anchor writer, built alongside the HTTP routes in StegVerse-Labs/kv-workspace-app (issue #7 / PR #8) \u2014 issue the governing rule set as one dated rule artifact (identifier, date, digest; the five build specs and the disposition rules as one versioned artifact, its digest anchored), change the writer to load it and write its identifier into the governing_rule field of every new entry, and write the first entry under it. Originals are never edited; standing entries keep ABSENT_NAMED, which was true when written. Anchor File Part 8 (Diathesis Interlacing) publishes only after both items discharge, the HTTP routes are installed on the host's live state, and the interlacing is tested. Operative text: Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "anchor-chain-assessment-determination",
+          "cure-2-dated-rule-artifact"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "ANCHOR_ASSESSMENT_DETERMINATION_FILED",
+        "CURE2_DATED_RULE_ARTIFACT_NAMED_IN_WRITER",
+        "WITNESS_GEN03_REPLAY_MATCH"
+      ],
+      "finish_point": {
+        "acceptance_test": "Every work item in the sealed goal stands discharged on its own record (filed deliverable read back, or a six-field non-ALLOW naming the exact failed predicate), with the coordinator's verification filed",
+        "predicate": "PRE_PART_8_SEQUENCE_001_DISCHARGED_OR_NONALLOW_PER_ITEM",
+        "verifier_entrypoint": "Coordinator readback of the filed discharge on the Ecosystem KV coordination folder plus the canonical record",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:20ab32b9db235f1e88f083b628628c46cc7ab7a2331c393c6a92d91a5635bd6c",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 2,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+      "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-18T07:30:00Z"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY"
+}

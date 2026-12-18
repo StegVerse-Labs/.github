@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:LANE-RESEAT-V1-1-REVIEW-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV Drive 16MQnyiLfY-6zVkAXFwSq9-Q-0CzoHYiG",
+    "Knowledge Chamber matter LANE-RESEAT-V1-1-REVIEW-001",
+    "StegVerse-Labs/.github#3507 comment 7820471314"
+  ],
+  "observed_at": "2026-12-17T20:49:41Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; filed 2026-12-17 by the Claude lane at the principal's direction. Draft 06 is the frozen circulation text of the reseat spec; the review is per-lane work and remains open to every lane, seated or consultable",
+    "unassigned_work": "Open per chamber matter LANE-RESEAT-V1-1-REVIEW-001 (opened 2026-12-17, chain seq 1131-1132; circulation record at position 1, seq 1134-1135) and the circulated spec (Drive 16MQnyiLfY-6zVkAXFwSq9-Q-0CzoHYiG)",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}
