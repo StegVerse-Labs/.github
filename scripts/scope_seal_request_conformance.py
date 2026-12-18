@@ -22,11 +22,21 @@ changes. This tool performs those same changes, and nothing else:
 It never touches `sealed_scope.scope` or `scope_digest`, never rebases
 `observed_registry_generation`, and never derives or writes the registry.
 
+Repair domain (bounded): only the two legacy strings in LEGACY_SEAL_SCHEMAS
+are repaired. Any other non-contract seal string (a future or unknown version)
+is reported as UNKNOWN_SEAL_SCHEMA and never changed; digest equality proves
+the scope bytes, not schema-version compatibility.
+
 * ``--check`` (default) reports, for every unregistered request carrying a
   non-contract seal string, the repairs that apply and the residual `plan`
   disposition after them. Nothing is written.
-* ``--write`` applies the repairs in place to those requests whose scope digest
-  still recomputes, and reports the same table.
+* ``--write --request NAME [...]`` applies the repairs in place only to the
+  named requests, and only when all of these hold: the filed seal is a legacy
+  string, the scope digest still recomputes, and the post-repair `plan`
+  outcome is recognized (ALLOW, or the sole residual
+  REGISTRY_GENERATION_NOT_OBSERVED_TIP). Anything else - no receipt, an
+  unrecognized failure, or an authorial schema defect - is refused, and the
+  file is left byte-identical.
 
 Authority NONE: a repaired request is still only a request. Registration
 remains the registrar's act.
@@ -61,11 +71,30 @@ AUTHORITY_MODEL = {
 }
 COMPLETION = {"claimed": False, "validated": False, "reconciliation_ref": None}
 WORKER_CLAIM = {"authority": "WORKERCOORDINATOR", "claim_ref": None, "fence_ref": None, "projection_only": True}
+LEGACY_SEAL_SCHEMAS = frozenset({"stegverse.dual-scope-seal/v1", "stegverse.dualscope-seal/v1"})
+WRITABLE_OUTCOMES = frozenset({"ALLOW", "REGISTRY_GENERATION_NOT_OBSERVED_TIP"})
+
+
+def seal_status(request: dict) -> str:
+    """CANONICAL, LEGACY (repairable), NO_SEAL (out of domain), or UNKNOWN (reported, never changed)."""
+    schema = (request.get("sealed_scope") or {}).get("schema")
+    if schema == SEAL_SCHEMA:
+        return "CANONICAL"
+    if schema in LEGACY_SEAL_SCHEMAS:
+        return "LEGACY"
+    if schema is None:
+        return "NO_SEAL"
+    return "UNKNOWN"
 
 
 def needs_seal_repair(request: dict) -> bool:
-    schema = (request.get("sealed_scope") or {}).get("schema")
-    return isinstance(schema, str) and schema != SEAL_SCHEMA
+    return seal_status(request) == "LEGACY"
+
+
+def outcome_key(plan_result: dict) -> str | None:
+    if plan_result.get("disposition") == "ALLOW":
+        return "ALLOW"
+    return plan_result.get("failure_code")
 
 
 def repair(request: dict) -> tuple[dict, list[str]]:
@@ -117,22 +146,42 @@ def plan(request: dict) -> dict:
         return {k: receipt.get(k) for k in ("disposition", "failure_code", "detail")}
 
 
-def survey(write: bool = False) -> list[dict]:
-    registered = {t["task_id"] for t in json.loads(REGISTRY.read_text())["tasks"]}
+def survey(write_selection: frozenset[str] = frozenset(), requests_dir: Path = REQUESTS,
+           registry: Path = REGISTRY, plan_fn=None) -> list[dict]:
+    """Report every unregistered non-canonical request; write only selected, in-domain ones."""
+    plan_fn = plan_fn or plan
+    registered = {t["task_id"] for t in json.loads(registry.read_text())["tasks"]}
     rows = []
-    for path in sorted(REQUESTS.glob("*.json")):
-        request = json.loads(path.read_text())
-        if not needs_seal_repair(request) or request.get("task_id") in registered:
+    for path in sorted(requests_dir.glob("*.json")):
+        raw = path.read_bytes()
+        request = json.loads(raw)
+        status = seal_status(request)
+        if status in ("CANONICAL", "NO_SEAL") or request.get("task_id") in registered:
             continue
-        repaired, applied = repair(request)
-        holds = digest_holds(repaired)
         row = {"request": path.name, "task_id": request.get("task_id"),
-               "seal_schema_filed": request["sealed_scope"]["schema"], "repairs": applied,
-               "scope_digest_recomputes": holds, "plan_after_repair": plan(repaired)}
-        if write and holds:
-            path.write_text(json.dumps(repaired, indent=2, ensure_ascii=False) + "\n")
-            row["written"] = True
+               "seal_schema_filed": (request.get("sealed_scope") or {}).get("schema"), "seal_status": status}
+        if status == "UNKNOWN":
+            row.update(repairs=[], plan_after_repair=None, disposition="UNKNOWN_SEAL_SCHEMA_REPORTED_UNCHANGED")
+        else:
+            repaired, applied = repair(request)
+            holds = digest_holds(repaired)
+            result = plan_fn(repaired)
+            row.update(repairs=applied, scope_digest_recomputes=holds, plan_after_repair=result)
+            if path.name in write_selection:
+                key = outcome_key(result)
+                if holds and key in WRITABLE_OUTCOMES:
+                    path.write_text(json.dumps(repaired, indent=2, ensure_ascii=False) + "\n")
+                    row["disposition"] = "WRITTEN"
+                else:
+                    row["disposition"] = "WRITE_REFUSED_UNCHANGED"
+                    row["refusal"] = ("SCOPE_DIGEST_DOES_NOT_RECOMPUTE" if not holds
+                                      else f"PLAN_OUTCOME_NOT_WRITABLE:{key or 'NO_RECEIPT'}")
+                    if path.read_bytes() != raw:
+                        raise RuntimeError(f"{path.name}: refused write changed the file")
         rows.append(row)
+    unknown_selected = write_selection - {r["request"] for r in rows}
+    for name in sorted(unknown_selected):
+        rows.append({"request": name, "disposition": "WRITE_REFUSED_NOT_IN_DOMAIN"})
     return rows
 
 
@@ -140,12 +189,16 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="report only (default)")
-    mode.add_argument("--write", action="store_true", help="apply the mechanical repairs in place")
+    mode.add_argument("--write", action="store_true", help="apply repairs to the --request names only")
+    ap.add_argument("--request", action="append", default=[], help="request file name to write (repeatable)")
     args = ap.parse_args(argv)
-    rows = survey(write=args.write)
+    if args.write and not args.request:
+        ap.error("--write requires at least one --request NAME; batch mode is --check only")
+    rows = survey(write_selection=frozenset(args.request) if args.write else frozenset())
     summary: dict[str, int] = {}
     for r in rows:
-        key = r["plan_after_repair"]["failure_code"] or r["plan_after_repair"]["disposition"]
+        p = r.get("plan_after_repair")
+        key = (outcome_key(p) or "NO_RECEIPT") if p else r.get("disposition", "UNKNOWN")
         summary[key] = summary.get(key, 0) + 1
     print(json.dumps({"seal_schema": SEAL_SCHEMA, "requests": len(rows),
                       "residual_after_repair": summary, "rows": rows}, indent=2))

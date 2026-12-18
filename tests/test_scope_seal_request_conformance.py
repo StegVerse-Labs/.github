@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import copy
 import importlib.util
+import json
 from pathlib import Path
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +63,97 @@ class ConformanceTest(unittest.TestCase):
         req["sealed_scope"]["scope"]["goal"] = "changed"
         repaired, _ = conf.repair(req)
         self.assertFalse(conf.digest_holds(repaired))
+
+
+
+class WriteDomainTest(unittest.TestCase):
+    """The write path is bounded: legacy strings only, selected requests only, recognized outcomes only."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.dir = root / "requests"
+        self.dir.mkdir()
+        self.registry = root / "registry.json"
+        self.registry.write_text(json.dumps({"tasks": []}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def put(self, name, req):
+        path = self.dir / name
+        path.write_text(json.dumps(req, indent=2) + "\n")
+        return path, path.read_bytes()
+
+    def run_survey(self, selection, outcome):
+        return conf.survey(write_selection=frozenset(selection), requests_dir=self.dir,
+                           registry=self.registry, plan_fn=lambda _req: outcome)
+
+    def test_future_schema_with_valid_digest_is_reported_never_written(self):
+        path, before = self.put("future.json", request("stegverse.goal-scope-seal/v2"))
+        rows = self.run_survey({"future.json"}, {"disposition": "ALLOW"})
+        self.assertEqual(rows[0]["disposition"], "UNKNOWN_SEAL_SCHEMA_REPORTED_UNCHANGED")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_request_without_a_sealed_scope_is_out_of_domain(self):
+        req = request()
+        del req["sealed_scope"]
+        path, before = self.put("old.json", req)
+        self.assertEqual(self.run_survey({"old.json"}, {"disposition": "ALLOW"}),
+                         [{"request": "old.json", "disposition": "WRITE_REFUSED_NOT_IN_DOMAIN"}])
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_missing_plan_receipt_refuses_write(self):
+        path, before = self.put("a.json", request())
+        rows = self.run_survey({"a.json"}, {"disposition": "NO_RECEIPT", "failure_code": None})
+        self.assertEqual(rows[0]["disposition"], "WRITE_REFUSED_UNCHANGED")
+        self.assertEqual(rows[0]["refusal"], "PLAN_OUTCOME_NOT_WRITABLE:NO_RECEIPT")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_authorial_schema_invalid_stays_read_only(self):
+        path, before = self.put("a.json", request())
+        rows = self.run_survey({"a.json"}, {"disposition": "FAIL_CLOSED",
+                                            "failure_code": "REGISTRATION_REQUEST_SCHEMA_INVALID"})
+        self.assertEqual(rows[0]["disposition"], "WRITE_REFUSED_UNCHANGED")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_unrecognized_failure_refuses_write(self):
+        path, before = self.put("a.json", request())
+        rows = self.run_survey({"a.json"}, {"disposition": "FAIL_CLOSED", "failure_code": "SOMETHING_NEW"})
+        self.assertEqual(rows[0]["refusal"], "PLAN_OUTCOME_NOT_WRITABLE:SOMETHING_NEW")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_unselected_request_is_never_written(self):
+        path, before = self.put("a.json", request())
+        rows = self.run_survey(set(), {"disposition": "ALLOW"})
+        self.assertNotIn("disposition", rows[0])
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_selected_legacy_request_with_recognized_outcome_is_written(self):
+        path, before = self.put("a.json", request("stegverse.dualscope-seal/v1"))
+        rows = self.run_survey({"a.json"}, {"disposition": "FAIL_CLOSED",
+                                            "failure_code": "REGISTRY_GENERATION_NOT_OBSERVED_TIP"})
+        self.assertEqual(rows[0]["disposition"], "WRITTEN")
+        written = json.loads(path.read_bytes())
+        self.assertEqual(written["sealed_scope"]["schema"], conf.SEAL_SCHEMA)
+        self.assertEqual(written["sealed_scope"]["scope_digest"],
+                         json.loads(before)["sealed_scope"]["scope_digest"])
+
+    def test_tampered_scope_refuses_write(self):
+        req = request()
+        req["sealed_scope"]["scope"]["goal"] = "changed"
+        path, before = self.put("a.json", req)
+        rows = self.run_survey({"a.json"}, {"disposition": "ALLOW"})
+        self.assertEqual(rows[0]["refusal"], "SCOPE_DIGEST_DOES_NOT_RECOMPUTE")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_selecting_a_name_outside_the_domain_is_refused(self):
+        rows = self.run_survey({"nope.json"}, {"disposition": "ALLOW"})
+        self.assertEqual(rows[-1], {"request": "nope.json", "disposition": "WRITE_REFUSED_NOT_IN_DOMAIN"})
+
+    def test_write_without_selection_is_refused_by_cli(self):
+        with self.assertRaises(SystemExit):
+            conf.main(["--write"])
 
 
 if __name__ == "__main__":
