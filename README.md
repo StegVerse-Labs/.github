@@ -2443,3 +2443,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ## Lane reseat v1.1
 
 [Review handoff](docs/LANE_RESEAT_V1_1_REVIEW_001_MIRROR_HANDOFF.md) for the frozen Draft 06 circulation, evidence and outstanding chamber checks.
+
+## Registry derivation
+
+[Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
