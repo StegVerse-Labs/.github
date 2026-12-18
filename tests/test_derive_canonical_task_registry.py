@@ -125,6 +125,20 @@ class VerifiedApplyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 derive._request_path("../request.json", Path(tmp))
 
+    def test_apply_rejects_derived_paths_that_escape_through_symlinks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root"
+            outside = Path(tmp) / "outside"
+            head = Path(tmp) / "head"
+            root.mkdir()
+            outside.mkdir()
+            head.mkdir()
+            (root / "data").mkdir()
+            (root / "data/canonical-task-records").symlink_to(outside, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                derive._install_verified_outputs(head, root, ["data/canonical-task-records/unsafe.json"])
+            self.assertEqual(list(outside.iterdir()), [])
+
 
 if __name__ == "__main__":
     unittest.main()

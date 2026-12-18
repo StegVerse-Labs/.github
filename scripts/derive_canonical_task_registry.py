@@ -188,9 +188,15 @@ def _request_path(name: str, root: Path) -> Path:
 
 
 def _install_verified_outputs(head: Path, root: Path, files: list[str]) -> None:
+    root = root.resolve()
     for rel in files:
-        source = head / rel
-        target = root / rel
+        relative = Path(rel)
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"verifier returned an unsafe derived path: {rel!r}")
+        source = head / relative
+        target = root / relative
+        if not target.resolve().is_relative_to(root):
+            raise ValueError(f"derived path escapes the repository through a symlink: {rel!r}")
         target.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as staged:
             staged.write(source.read_bytes())
