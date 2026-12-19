@@ -1,0 +1,45 @@
+{
+  "identity": "StegVerse-Labs/.github:task:STEGAPP-SUBDOMAIN-BINDING-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3507",
+    "docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md"
+  ],
+  "observed_at": "2026-12-14T11:14:37.201Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "Proposed registration with no issued claim or fence.",
+    "archive_ready": "Binding and independent validation remain pending.",
+    "unassigned_work": "One exact-host StegApp binding package.",
+    "chat_owned_implementation": "No active implementation claim.",
+    "chat_owned_validation": "No active validation claim.",
+    "chat_owned_integration": "No active integration claim.",
+    "chat_owned_observation": "Preflight read performed without a checkout.",
+    "chat_owned_credentials": "No credential work.",
+    "canonical_owner_installed": "Registry owner Muse receives the request on #3507.",
+    "thread_required": "The work order requires the paired result on #3507.",
+    "blocker_count": "Registry publication is the next step for this registration proposal. The coordinator reported the origin live locally.",
+    "evidence_complete": "No activation acceptance evidence exists yet.",
+    "activated": "Cloudflare readback showed no StegApp DNS or ingress.",
+    "propagated": "No StegApp DNS propagation observed."
+  },
+  "authority_effect": "NONE"
+}
