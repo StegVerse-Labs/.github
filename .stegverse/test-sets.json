@@ -1589,6 +1589,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_derive_registry_candidate.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_derive_registry_candidate.py"
+   ],
+   "tests": [
+    "tests/test_derive_registry_candidate.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_device_kv_intr_event_materialization.py",
    "inputs": [],
    "surfaces": [
@@ -6965,6 +6977,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_scope_seal_request_conformance.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_scope_seal_request_conformance.py"
+   ],
+   "tests": [
+    "tests/test_scope_seal_request_conformance.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_sdk_cost_derived_tier_pricing_registration.py",
    "inputs": [],
    "surfaces": [
@@ -11735,6 +11759,11 @@
   "scripts/cosv_state_packet.py": [
    "scripts/cosv.py"
   ],
+  "scripts/derive_registry_candidate.py": [
+   "scripts/canonical_task_registration_transition.py",
+   "scripts/goal_scope_seal.py",
+   "scripts/scope_seal_request_conformance.py"
+  ],
   "scripts/derive_stage_thresholds.py": [
    "data/admission-scenarios/**",
    "data/admission-scenarios/classes.jsonl",
@@ -12847,6 +12876,12 @@
    "scripts/refresh_sovereign_worker_runtime_source.py",
    "scripts/verify_iphone_heartbeat_transition_receipt.py"
   ],
+  "scripts/scope_seal_request_conformance.py": [
+   "control/canonical-task-registration-requests/**",
+   "data/canonical-task-registry.json",
+   "scripts/canonical_task_registration_transition.py",
+   "scripts/goal_scope_seal.py"
+  ],
   "scripts/serve_hil_intr_materialization_ingress.py": [
    "heartbeat_runtime/intr_carrier_profile.py",
    "scripts/consume_hil_intr_materialization_request.py"
@@ -13883,6 +13918,15 @@
    "control/worker-registry.d/deepseek-intr-runtime-001.json",
    "scripts/dispatch_resident_execution_requests.py",
    "workers/deepseek_intr_runtime_worker.py"
+  ],
+  "tests/test_derive_registry_candidate.py": [
+   "control/canonical-task-registration-requests/lane-reseat-v1-1-review-001.json",
+   "data/canonical-task-registry.json",
+   "data/task-registry-general-checkin-caller-policy.json",
+   "data/task-registry-global-invariants.json",
+   "schemas/canonical-task-record.schema.json",
+   "schemas/canonical-task-registration-request.schema.json",
+   "scripts/derive_registry_candidate.py"
   ],
   "tests/test_device_kv_intr_event_materialization.py": [
    "control/worker-registry.d/device-kv-intr-observation-001.json",
@@ -16515,6 +16559,9 @@
    "scripts/apply_admitted_canonical_work_projection.py",
    "scripts/build_lane_d_s0_migration_fixtures.py",
    "scripts/consume_org_claim_allocator_request.py"
+  ],
+  "tests/test_scope_seal_request_conformance.py": [
+   "scripts/scope_seal_request_conformance.py"
   ],
   "tests/test_sdk_cost_derived_tier_pricing_registration.py": [
    "control/goal-task-allocation-requests/**",

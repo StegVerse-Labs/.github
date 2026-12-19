@@ -1,0 +1,23 @@
+{
+ "request_id": "eos-finish-001",
+ "task_id": "EOS-FINISH-001",
+ "generation": 1,
+ "title": "Finish EOS GEN 01",
+ "kind": "build",
+ "doc_drive_id": "1eIu0TGAVBQeZwtlhFHt73uHLq7w9gyk0",
+ "doc_name": "QUEUE__WORK__EOS__FINISH__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Finish EOS: residence on Knowledge Chamber determinations completed, web face and native shell in sync through the kv-workspace-app workflow, ratings-basis surface deriving lane ratings from receipted discharged-work rows; Hive price binding and coordination-form per-tier crossing values named as Pricing-of-Record remainders, not build scope; GEN 06 messaging integration as the messaging component; precedes the test-distribution build",
+  "task_id": "EOS-FINISH-001",
+  "generation": 1,
+  "residence": "chamber_determinations",
+  "face_sync": "kv_workspace_app_workflow",
+  "ratings_basis": "discharged_work_receipts",
+  "pricing_remainders": "hive_price_and_coordination_tiers_not_build_scope",
+  "component": "EOS-NATIVE-MESSAGING-INTEGRATION-001 GEN 06",
+  "precedes": "test_distribution_build"
+ },
+ "sealed_scope_digest": "sha256:1bdc0cb9ec882d0c0dab945c4db51c9103528431255921e12f351faf12f5068c"
+}

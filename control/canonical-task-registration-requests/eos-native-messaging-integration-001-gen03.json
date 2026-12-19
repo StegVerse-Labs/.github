@@ -1,0 +1,23 @@
+{
+ "request_id": "eos-native-messaging-integration-001-gen03",
+ "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+ "generation": 3,
+ "title": "Integrate the device native text messaging into the EOS app (inbound) GEN 03",
+ "kind": "build",
+ "doc_drive_id": "1OT4BeOpmavx8Vu5n1JMOq-b8SrXRbMKK",
+ "doc_name": "QUEUE__WORK__EOS__NATIVE__MESSAGING__INTEGRATION__03.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Integrate the device native text messaging into the EOS app (inbound), import-anchored, contact Node ID binding by messaging act, app container as the default informal KV, KV format stored at a chosen cloud location encouraged in settings",
+  "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+  "generation": 3,
+  "direction": "inbound",
+  "import_anchor": true,
+  "contact_node_id_binding": "by_messaging_exchange",
+  "default_kv": "informal_app_container",
+  "formalization": "kv_format_at_chosen_location",
+  "supersedes_generation": 2
+ },
+ "sealed_scope_digest": "sha256:fef8d9dcb01709e16e81c63633d6082459e5212e3b4d4ee8df6f4d6d45bfdd5f"
+}

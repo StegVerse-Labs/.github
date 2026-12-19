@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "STEGAPP__SUBDOMAIN__BINDING__CODEX__01",
   "task_id": "STEGAPP-SUBDOMAIN-BINDING-001",
-  "observed_registry_generation": 426,
+  "observed_registry_generation": 429,
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,
   "collision_analysis": [

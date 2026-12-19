@@ -1,0 +1,26 @@
+{
+ "request_id": "receipted-conversation-001",
+ "task_id": "RECEIPTED-CONVERSATION-001",
+ "generation": "GEN 01",
+ "title": "Receipted conversation, first run: a Sandbox proceeding on whether a receipted record can establish its own closure",
+ "kind": "sandbox-proceeding",
+ "doc_drive_id": "1ULMpERs4-j7YOoR_CRsizTcnHo53KbXd",
+ "doc_name": "QUEUE__WORK__RECEIPTED__CONVERSATION__001__GEN__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task_id": "RECEIPTED-CONVERSATION-001",
+  "generation": "GEN 01",
+  "form": "PROCEEDING",
+  "question": "Can a receipted record establish, from the record alone, that an examination of it is finished, or does closure always require an act that stands outside the record?",
+  "phases": [
+   "opening positions",
+   "response round 1",
+   "response round 2"
+  ],
+  "word_cap_per_turn": 300,
+  "record": "Knowledge Chamber (Sandbox, SV-LLM) positions under matter RECEIPTED-CONVERSATION-001, terminal anchor at close",
+  "publication": "full record on a StegVerse subdomain, served from StegVerse infrastructure"
+ },
+ "sealed_scope_digest": "sha256:7c6ce937fde5c1096afea5b14d32295c04e520e99028228ce2c868cd1df28680"
+}

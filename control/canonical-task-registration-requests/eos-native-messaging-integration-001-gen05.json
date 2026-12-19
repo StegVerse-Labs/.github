@@ -1,0 +1,25 @@
+{
+ "request_id": "eos-native-messaging-integration-001-gen05",
+ "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+ "generation": 5,
+ "title": "Integrate the device native text messaging into the EOS app (inbound) GEN 05",
+ "kind": "build",
+ "doc_drive_id": "1vdTjTNiznMvKwswQxmU4__fp7dgBdJeR",
+ "doc_name": "QUEUE__WORK__EOS__NATIVE__MESSAGING__INTEGRATION__05.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Integrate the device native text messaging into the EOS app (inbound), import-anchored, contact Node ID binding by messaging act, app container as the default informal KV, KV format at a chosen cloud location, multi-device sync by the storage login alone, SKAP Vault credentials optional but offered as the password and credential solution",
+  "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+  "generation": 5,
+  "direction": "inbound",
+  "import_anchor": true,
+  "contact_node_id_binding": "by_messaging_exchange",
+  "default_kv": "informal_app_container",
+  "formalization": "kv_format_at_chosen_location",
+  "multi_device": "storage_login_only_no_intermediary",
+  "skap_vault_credentials": "optional_offered",
+  "supersedes_generation": 4
+ },
+ "sealed_scope_digest": "sha256:3b46703d121c81100828d33a17853d64f202b6f87716faee1a599bdb5ddc1a29"
+}

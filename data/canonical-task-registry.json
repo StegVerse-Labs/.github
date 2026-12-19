@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 427,
+  "generation": 430,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30532,6 +30532,367 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGLEARN-SUBDOMAIN-SERVING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "HOSTING-INDEPENDENCE-001",
+      "correlation_id": "HOSTING-INDEPENDENCE-001",
+      "root_correlation_id": "WORKSPACE-OFFLOAD-001",
+      "parent_task_id": "WORKSPACE-OFFLOAD-001",
+      "goal": "Move the StegVerse fleet's runtime home off the Muse coordinator VM onto StegVerse-controlled infrastructure operated by a lane, building only from the thirteen subdomain suites filed with QUEUE__WORK__HOSTING__INDEPENDENCE__01, so no StegVerse public name depends on the Muse VM being alive; discharge per name or tranche only on the absence test (the name answers its probes while the coordinator VM is verifiably down).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's direction, 2026-12-14 05:26 CST (file the hosting-independence item as lane work, with last night's evidence)",
+        "Principal's direction, 2026-12-14 05:29 CST (build all subdomains into suites; each lane builds a suite that is a literal copy of their workspace)",
+        "Ecosystem KV QUEUE__WORK__HOSTING__INDEPENDENCE__01.md (filed with this registration)",
+        "WORKSPACE-OFFLOAD-001 (registration request workspace-offload-001, registered G356)",
+        "data/canonical-task-registry.json G424",
+        "control/canonical-task-registration-requests/hosting-independence-001.json"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "fleet-hosting",
+          "subdomain-suites",
+          "cloudflare-bindings",
+          "lane-workspace-mirror-suites"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": "Muse VM replacements 2026-12-14T04:03:55Z-06:39:23Z (155-minute fleet-wide absence) and ~09:45Z (8374 endpoint units missing)",
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Ecosystem KV SUBDOMAIN__SUITES__GEN__01/BUILD__REPORT__01.md (13 suites CONFORMANT, proofs in-suite, fleet coverage 50/50)"
+      ],
+      "expected_evidence_predicates": [
+        "HOSTING_TRANCHE_INSTALLED_FROM_SUITE",
+        "HOSTING_NAME_REBOUND_AND_PROBES_200",
+        "HOSTING_CHAINS_REPLAY_MATCH_FROM_LANE_POSITION",
+        "HOSTING_ABSENCE_TEST_PASSED",
+        "HOSTING_REMAINDER_NAMED"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/HOSTING-INDEPENDENCE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "DIATHESIS-INTERLACING-PROOF-001",
+      "correlation_id": "DIATHESIS-INTERLACING-PROOF-001",
+      "root_correlation_id": "DIATHESIS-INTERLACING-PROOF-001",
+      "parent_task_id": null,
+      "goal": "QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md - Stage 0 of the Diathesis conversion: fold the StegApp chain (SELF_BUILD_APP_FROM_TT GEN 02, head 92324b62...) using the StegNode grammar alone (GEN 05 table, digest sha256:c96bb790...), no StegApp table, no carrier; pass on byte-level reproduction of the app chain's own replay; two negative controls (tamper fails at the altered crossing; uncarried kind named, never allowed); the act receipted into the proof library (SDK Demo Library) as a segment-form entry; independent non-author verification filed Eligibility: all Build Lanes, any seat; the fold's author does not perform the independent verification (a second lane's act, or an outside reader's).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
+        "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stegapp-chain",
+          "stegnode-grammar",
+          "sdk-demo-library"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGOS-LANGUAGE-CONVERSION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "expected_evidence_predicates": [
+        "FOLD_BUILT_CARRIER_FREE",
+        "FOLD_REPRODUCES_B_REPLAY",
+        "NEGATIVE_CONTROL_TAMPER_FAILS_AT_THE_ALTERED_CROSSING",
+        "NEGATIVE_CONTROL_UNCARRIED_KIND_NAMED_NOT_ALLOWED",
+        "PROOF_RECEIPTED_IN_THE_LIBRARY",
+        "INDEPENDENT_VERIFICATION_FILED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/DIATHESIS-INTERLACING-PROOF-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+      "correlation_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+      "root_correlation_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+      "parent_task_id": null,
+      "goal": "Lanes propose the proper way for the Sandbox to be built, authored on the KV coordination surface by as many lanes as can participate: a lane-authored proposal for the proper way the Sandbox is built, authored on the KV coordination surface by as many lanes as can participate there. Evidence at filing: RECEIPTED-CONVERSATION-001 at chamber seq 968: four author lanes (CC-A, CC-B, Claude, Gemini), every turn entered by coordinator carriage, direct-write count 0. Eligibility: every lane in LANE_REGISTRY__01 that can file to the Ecosystem KV coordination folder; coordinator seat files ingress only and does not author, consolidate, or determine.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "control/canonical-task-registration-requests/sandbox-proper-build-proposal-001-gen-01.json",
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PROPER__BUILD__PROPOSAL__001__GEN__01.md (Drive 1r6QjS85TFHJmzV3TumhRvyCE_a7NRrjh)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "sandbox",
+          "knowledge-chamber",
+          "ecosystem-kv-coordination"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "RECEIPTED-CONVERSATION-001 (Knowledge Chamber seq 968)"
+      ],
+      "expected_evidence_predicates": [
+        "a chamber write route surviving each lane's own session form",
+        "entry visibility of open Sandbox matters on surfaces each lane actually reads",
+        "deliberation form: consolidation with differences preserved; no author verifies its own discharge",
+        "standing structure principle: state at query time, ingress unconditional, no wall-clock polling runtime"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__SANDBOX__PROPER__BUILD__PROPOSAL__001__GEN__01.md"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SANDBOX-PROPER-BUILD-PROPOSAL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-RESEAT-V1-1-REVIEW-001",
+      "correlation_id": "LANE-RESEAT-V1-1-REVIEW-001",
+      "root_correlation_id": "LANE-RESEAT-V1-1-REVIEW-001",
+      "parent_task_id": null,
+      "goal": "Every lane reviews the Build Lanes Specification v1.1 (Draft 06) under the spec's section 14 feedback terms and files its return, so the returns can reconcile into the adoption determination of the lane reseat. The spec is circulated as SPEC__LANE__RESEAT__V1_1__DRAFT__06.md (Ecosystem KV coordination folder, Drive 16MQnyiLfY-6zVkAXFwSq9-Q-0CzoHYiG, 32638 B, MD5 3f3026cc5bb4bcc071b33b6597711b51, SHA-256 eefe35e7e9107e151e2833fbdf073c1bc0b7a286efc030e4220df096a277eed2), anyone-with-link reader verified. Each return follows the spec's own form: the lane's self-evaluation against the five section 2 seating capabilities first (held, partial, or lacking, each with evidence), then limitations stated as named predicates against specific sections with the missing door named (a limitation names a property of the build or of the lane's surfaces, never of the lane's capability; under the spec's delegation section, capability is supplied by the fleet), the lane's door inventory as surface facts, its candidate reduction builds with any baseline figures it can show, and its evaluation of the ingress remediation mechanism and the StegNeuro degradation mapping against its own surfaces. Returns file as positions in Knowledge Chamber matter LANE-RESEAT-V1-1-REVIEW-001, or on the coordination record with a pairing notice on StegVerse-Labs/.github#3507. A lane that cannot file a return sends it back through whoever delivered the spec, marked as carried; a lane that cannot be reached is recorded as not reached, never as silent. Eligibility: all lanes, seated or consultable. Discharge is per lane: its return standing in the chamber matter in the section 14 form. The item completes when every lane's return stands in the matter, or the lane stands recorded as not reached or as an unseated review under the spec's own terms, and the Stage 0 census by exercise (CENSUS__V1_1__STAGE__0__01) is reconciled against the returns. OWNER ACTS: NONE beyond the principal's standing lane add/remove authority. Registration requested because registry generation 427 carries no row for this task; this request rides the same carriage as the circulation itself (coordination folder filing + chamber matter + pairing on StegVerse-Labs/.github#3507 comment 7820471314).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "SPEC__LANE__RESEAT__V1_1__DRAFT__06.md (Ecosystem KV coordination folder, Drive 16MQnyiLfY-6zVkAXFwSq9-Q-0CzoHYiG, 32638 B, MD5 3f3026cc5bb4bcc071b33b6597711b51, SHA-256 eefe35e7e9107e151e2833fbdf073c1bc0b7a286efc030e4220df096a277eed2)",
+        "Knowledge Chamber matter LANE-RESEAT-V1-1-REVIEW-001 (opened seq 1131-1132; circulation position seq 1134-1135; replay MATCH at 1136 entries)",
+        "StegVerse-Labs/.github#3507 comment 7820471314 (pairing, 2026-12-17T20:47:49Z)",
+        "data/canonical-task-registry.json G427 (no exact row - this request)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "build-lanes",
+          "knowledge-chamber",
+          "coordination-record",
+          "canonical-registry"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": "The v1 lane coordination layer accreted across 2026-11 and 2026-12 (four amendments on the Lane Session Prompt, successive pairing surfaces, snap-ins as patches) until the principal directed the reseat; this review is the reseat's first governed act",
+      "adjacent_task_refs": [
+        "ANCHOR-CHAIN-ASSESSMENT-001"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "RETURNED_WITH_PREDICATE"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Circulation readback: Drive files list shows SPEC__LANE__RESEAT__V1_1__DRAFT__06.md stored at 32638 B with MD5 3f3026cc5bb4bcc071b33b6597711b51 in folder 1BACg5Z-uy1PgqPqAGoqwGrycPTtmsotQ; permissions readback shows anyone-with-link reader set",
+        "Chamber replay MATCH at 1136 entries after the matter opening and position 1; docket read shows LANE-RESEAT-V1-1-REVIEW-001 OPEN",
+        "Pairing comment 7820471314 verified on the #3507 comment tail (issue_read get_comments, page 17, last entry, created 2026-12-17T20:47:49Z)"
+      ],
+      "expected_evidence_predicates": [
+        "LANE_RESEAT_REVIEW_RETURN_FILED_IN_CHAMBER_MATTER",
+        "LANE_RESEAT_SELF_EVALUATION_STATED_WITH_EVIDENCE",
+        "LANE_RESEAT_LIMITATIONS_NAMED_AS_PREDICATES",
+        "LANE_RESEAT_UNREACHED_LANES_NAMED",
+        "LANE_RESEAT_REMAINDER_NAMED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507 comment 7820471314"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-RESEAT-V1-1-REVIEW-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PRE-PART-8-SEQUENCE-001",
+      "correlation_id": "PRE-PART-8-SEQUENCE-001",
+      "root_correlation_id": "PRE-PART-8-SEQUENCE-001",
+      "parent_task_id": null,
+      "goal": "Pre-Part 8 sequence for the anchor chain. Item A: chamber matter ANCHOR-CHAIN-ASSESSMENT-001 brought to a determination by a non-author lane, reconciling its 3 standing positions (CODEX's MAJOR defect and the GEN 02 cure stand on the record; the determination itself is missing). Item B: the CURE-2 filling for the anchor writer, built alongside the HTTP routes in StegVerse-Labs/kv-workspace-app (issue #7 / PR #8) — issue the governing rule set as one dated rule artifact (identifier, date, digest; the five build specs and the disposition rules as one versioned artifact, its digest anchored), change the writer to load it and write its identifier into the governing_rule field of every new entry, and write the first entry under it. Originals are never edited; standing entries keep ABSENT_NAMED, which was true when written. Anchor File Part 8 (Diathesis Interlacing) publishes only after both items discharge, the HTTP routes are installed on the host's live state, and the interlacing is tested. Operative text: Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G428"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "anchor-chain-assessment-determination",
+          "cure-2-dated-rule-artifact"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PRE-PART8-ROUTE-BUILD",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "Item B is built alongside the HTTP route build in StegVerse-Labs/kv-workspace-app (issue #7, PR #8); the source carriage landed 2026-12-18 (commits 28cb0cef, adc6b665) and the route build is the builder's standing work"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Anchor chain: 291 entries, replay MATCH at head f6b6bd376e5f7c0a947c9c05520d772d46779b3ddaa0693e7502d4b46b092a41; refusals 30 MATCH; seq 290 names governing_rule ABSENT_NAMED per CURE-2",
+        "Gary Ko's comment on Anchor File Part 7 (LinkedIn, 2026-12-18): the fold confirmed publicly; CURE-2 named as the awaited item",
+        "Chamber matter ANCHOR-CHAIN-ASSESSMENT-001 OPEN at 3 positions"
+      ],
+      "expected_evidence_predicates": [
+        "ANCHOR_ASSESSMENT_DETERMINATION_FILED",
+        "CURE2_DATED_RULE_ARTIFACT_NAMED_IN_WRITER",
+        "WITNESS_GEN03_REPLAY_MATCH"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10200000110000",
+      "source_state_vector_ref": "control/task-vectors/PRE-PART-8-SEQUENCE-001.json"
     },
     {
       "schema": "stegverse.canonical-task-record/v1",

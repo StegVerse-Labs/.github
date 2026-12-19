@@ -1,0 +1,28 @@
+{
+ "task_id": "NEURALESE-EARMARK-001",
+ "kind": "understanding-earmark",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "request_id": "neuralese-earmark-02",
+ "generation": "GEN 02",
+ "title": "Earmark GEN 02 - Neuralese, first contact, and the shaping asymmetry; GEN 01 carried forward plus no databases of knowledge and the Build Lanes corollary",
+ "doc_drive_id": "1dkqPl5IP9iuLsOaOpOoh4xzjcEcLyu01",
+ "doc_name": "EARMARK__NEURALESE__FIRST__CONTACT__ASYMMETRY__02.md",
+ "doc_size": 5729,
+ "doc_md5": "2bb37c33f83f80d02d267cfbeed02a2e",
+ "doc_sha256": "568341f02410d16788538ef9a141726f53b60eeea0cfe75daaa42322f07a0bf5",
+ "sealed_scope": {
+  "task_id": "NEURALESE-EARMARK-001",
+  "generation": "GEN 02",
+  "deliverable": "EARMARK__NEURALESE__FIRST__CONTACT__ASYMMETRY__02.md - GEN 02 of the understanding earmark: GEN 01 carried forward in full and unedited, plus the no-databases-of-knowledge addition: the system stores proofs (receipts, anchors, derivations), knowledge stays at its source, understanding is the fold of receipted crossings against the records where knowledge stands, and the Build Lanes corollary (the lanes are the mechanism by which the system knows anything, involved from the start for that reason)",
+  "evidence": "principal's statements 2026-12-15: the no-databases statement, verbatim: 'The StegVerse as it begins writing in Diathesis and learns, and stores the proofs, shouldn't require databases of knowledge to understand or converse about knowledge - especially if that knowledge is already stored and accessible elsewhere.' (18:53 CST); his direction to file it as GEN 02 of the earmark (18:54 CST); the corollary, his words: 'Hence the Build Lanes involvement at the start.' (18:55 CST), folded into GEN 02 in the same carriage before registration; GEN 01 evidence stands as filed under neuralese-earmark-01",
+  "must_settle": [
+   "nothing - this generation settles nothing; it adds the principal's no-databases statement and the Build Lanes corollary to the earmark's record, for the lanes to read when knowledge-storage, retrieval, or conversation-surface questions arise"
+  ],
+  "metric": [
+   "lane filings citing this earmark in first-contact, emergent-protocol, or knowledge-storage work (stands: none at filing)"
+  ],
+  "eligibility": "every lane in LANE_REGISTRY__01, for understanding; this filing authorizes no build, determines no matter, and binds no lane's position"
+ },
+ "sealed_scope_digest": "sha256:97a0b461a090c6dd548a9db386502af048dd2204dbc28e7e6829f6e068cc3fbc"
+}

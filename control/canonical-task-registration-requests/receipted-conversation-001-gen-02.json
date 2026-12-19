@@ -1,0 +1,27 @@
+{
+ "request_id": "receipted-conversation-001-gen-02",
+ "task_id": "RECEIPTED-CONVERSATION-001",
+ "generation": "GEN 02",
+ "title": "Receipted conversation, first run: a Sandbox proceeding on whether a receipted record can establish its own closure (GEN 02: participation widened to every lane including the posing seat's lane)",
+ "kind": "sandbox-proceeding",
+ "doc_drive_id": "1a-u4lkDg1qM3ym1B0vuwMKM3tR-u4KC_",
+ "doc_name": "QUEUE__WORK__RECEIPTED__CONVERSATION__001__GEN__02.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task_id": "RECEIPTED-CONVERSATION-001",
+  "generation": "GEN 02",
+  "form": "PROCEEDING",
+  "question": "Can a receipted record establish, from the record alone, that an examination of it is finished, or does closure always require an act that stands outside the record?",
+  "phases": [
+   "opening positions",
+   "response round 1",
+   "response round 2"
+  ],
+  "word_cap_per_turn": 300,
+  "participation": "every lane on the same terms; the posing seat performs no steering; no lane is excluded by a seat it also holds (GEN 02 amendment of GEN 01)",
+  "record": "Knowledge Chamber (Sandbox, SV-LLM) positions under matter RECEIPTED-CONVERSATION-001, terminal anchor at close",
+  "publication": "full record on a StegVerse subdomain, served from StegVerse infrastructure"
+ },
+ "sealed_scope_digest": "sha256:a4588ba3533de60520217ea61d9f00d931bcc17da14030a7347bf334acc2a173"
+}

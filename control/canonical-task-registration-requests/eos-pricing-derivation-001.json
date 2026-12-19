@@ -1,0 +1,21 @@
+{
+ "request_id": "eos-pricing-derivation-001",
+ "task_id": "EOS-PRICING-DERIVATION-001",
+ "generation": 1,
+ "title": "Derive the EOS prices from actual costs, compared to market GEN 01",
+ "kind": "derivation",
+ "doc_drive_id": "17pdvU-CJ7TO0ixjNaPJr-JSRA1hasQli",
+ "doc_name": "QUEUE__WORK__EOS__PRICING__DERIVATION__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Derive the EOS Hive ON rate and the coordination form per-tier crossing values from their actual costs as receipted in the record, compare the derived values against comparable market products with checkable sources, and present proposed Pricing-of-Record entries for the principal's ratification",
+  "task_id": "EOS-PRICING-DERIVATION-001",
+  "generation": 1,
+  "method": "cost_basis_from_record_then_market_comparison",
+  "subjects": "hive_on_rate_and_coordination_tier_crossing_values",
+  "ratification": "principal_only_proposed_entries",
+  "parent": "EOS-FINISH-001 section D"
+ },
+ "sealed_scope_digest": "sha256:cd1c6286b898852679100e96f4802c5ad96b3ed952d3762b2a0bbbee3084efb4"
+}
