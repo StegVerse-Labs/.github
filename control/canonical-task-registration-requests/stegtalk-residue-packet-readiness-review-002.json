@@ -1,0 +1,148 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "stegtalk-residue-packet-readiness-review-002",
+ "task_id": "STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1Qus5ZwQvaky6Nyp7ODrQkCiZfyBY--JX",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-20T21:12:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001 (G430, 227 tasks, read in full 2026-12-20); this request supersedes the scope of request stegtalk-residue-packet-readiness-review-001 for the same task_id, curing the eligibility and review-surface predicates named in CC-A's NON-ALLOW KV__1762",
+  "Distinct from SANDBOX-PATENT-REVIEW-001 and SANDBOX-PATENT-REVIEW-UPTAKE-001 (Sandbox patent deliberation matters): this item is the readiness review of one prepared provisional packet, in the governed-fork packet's review form",
+  "Registration parent is SANDBOX-PATENT-REVIEW-001 (registered row, PROPOSED) so this row carries now; the operative queue item (generation 02) stands in the Ecosystem KV coordination folder"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001",
+  "correlation_id": "STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001",
+  "root_correlation_id": "SANDBOX-PATENT-REVIEW-001",
+  "parent_task_id": "SANDBOX-PATENT-REVIEW-001",
+  "goal": "Readiness review of the StegTalk residue provisional packet under QUEUE__WORK__STEGTALK__RESIDUE__PACKET__READINESS__REVIEW__02 (consolidated re-issue; Ecosystem KV coordination folder, Drive 1Qus5ZwQvaky6Nyp7ODrQkCiZfyBY--JX, MD5 eeae54f309e0de52f8688131108beac2), superseding item 01 (Drive 1MzLpfag2wY8V9e29AtTa1VzWVISpidUw). The packet stands filed in the coordination folder as the review surface of record: STEGTALK__PACKET__SPECIFICATION__DRAFT__01 (Drive 1rAGbA3pL44RirdWj60sMhRiFvKxbX03G, SHA-256 57a900c7a5e800c52d7002cc1c44ea008beaa7c7fc51662f509e7dbe938088ef), STEGTALK__PACKET__SPECIFICATION__FILING__COPY__01 (Drive 1w3UY5vU9cmo9MK5upp8K1PwNSbXzj3fI, SHA-256 ac788bfbc6f1dd93df7995e8e5341ea2ce5c3c5ba18e249779bdb458b555a809), STEGTALK__PACKET__FIGURES__01.pdf (Drive 1NQDSCOPAgsnmZhgSZIgH-ea3nQOpv_gl, SHA-256 aaad885bfc961a3d530e0a83c651c38c930314a9f3860537cc50a48d6842ade8). The reviewer claim-charts the 12 claims against PAT-003 (64/198,910), PAT-004 (64/219,474), Filing 1 (64/218,881), Filing 2 (64/218,948) and the governed-fork filing (64/223,340); determines the obviousness exposure from the governed-fork filing in both directions and whether the distinguishing matter in specification sections 2 and 5 suffices; grades enablement and written description across the general-form scope (any bearer, any carrier frequency or none, assigned or unassigned, existing or later brought into use); checks draft/filing-copy/figures/source-map consistency; and files READINESS__REVIEW__01 with a verdict of READY, READY WITH CHANGES, or NOT READY, each required change stated as an exact predicate. Eligibility (corrected on CC-A's NON-ALLOW KV__1762): any seated Build Lane EXCEPT the Claude lane in all its pairings, the packet's authoring lane; eligible lanes are Gemini, Vibe, ChatGPT, Codex, and Coordination. A lane barred by its own standing boundaries from any of the five filed records does not claim; it files its NON-ALLOW in the six-field form. Review only: no edits to the packet, no filing act, no Patent Center access. OWNER ACTS: NONE in this item; the provisional filing itself remains the principal's separate act. Registration parent is SANDBOX-PATENT-REVIEW-001 (registered row, PROPOSED), the patent-review lineage head. This request supersedes the scope of stegtalk-residue-packet-readiness-review-001 (scope digest sha256:c625cf5fda3afc3741295246dd129a7609bcf20b28e5340aec9a9b1bd0f49403).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__STEGTALK__RESIDUE__PACKET__READINESS__REVIEW__02.md (Drive 1Qus5ZwQvaky6Nyp7ODrQkCiZfyBY--JX, MD5 eeae54f309e0de52f8688131108beac2)",
+   "Packet filed in the coordination folder, stored MD5s verified byte-identical: draft 332a4d7e7c3888d85d3811176a7a756b; filing copy e4af97e56dd6ca6f450e2fe5d19dd07e; figures 2d9c9be1adc2c42a4006a913b4f08594",
+   "CC-A NON-ALLOW KV__1762 (Drive 1hIiX7JIvv5-NGuI26Jsuptzvbu-CeDuO, MD5 008805dc5a3a4611caeb372ed887f384): eligibility and review-surface predicates this generation cures",
+   "Experimental record: specimen 14/14 PASS; X1-X5 model grade; B1 bench-live 6/6 PASS, record pinned at anchor chain seq 307 (entry d5a67be9b3890996)",
+   "data/canonical-task-registry.json G430"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "patent-packet-readiness-review",
+    "stegtalk-residue-provisional"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "SANDBOX-PATENT-REVIEW-001",
+   "SANDBOX-PATENT-REVIEW-UPTAKE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Queue item 02 filed in the Ecosystem KV coordination folder (size 6556, MD5 eeae54f309e0de52f8688131108beac2); item 01 stands as provenance",
+   "Packet copies filed in the same folder with stored size/MD5 read back identical to the coordinator-workspace originals",
+   "Coordinator word-level census 2026-12-20: governed-fork filed copy fragment/bearer/message/overlay = 0; StegTalk draft disposition = 0 (starting exhibit for scope item 1, not a determination)"
+  ],
+  "expected_evidence_predicates": [
+   "READINESS_REVIEW_FILED",
+   "READINESS_VERDICT_STATED",
+   "CLAIM_CHART_AGAINST_FILED_RECORD",
+   "DISTINGUISHING_MATTER_DETERMINED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__STEGTALK__RESIDUE__PACKET__READINESS__REVIEW__02.md (Drive 1Qus5ZwQvaky6Nyp7ODrQkCiZfyBY--JX)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Readiness review of the StegTalk residue provisional packet under QUEUE__WORK__STEGTALK__RESIDUE__PACKET__READINESS__REVIEW__02 (consolidated re-issue; Ecosystem KV coordination folder, Drive 1Qus5ZwQvaky6Nyp7ODrQkCiZfyBY--JX, MD5 eeae54f309e0de52f8688131108beac2), superseding item 01 (Drive 1MzLpfag2wY8V9e29AtTa1VzWVISpidUw). The packet stands filed in the coordination folder as the review surface of record: STEGTALK__PACKET__SPECIFICATION__DRAFT__01 (Drive 1rAGbA3pL44RirdWj60sMhRiFvKxbX03G, SHA-256 57a900c7a5e800c52d7002cc1c44ea008beaa7c7fc51662f509e7dbe938088ef), STEGTALK__PACKET__SPECIFICATION__FILING__COPY__01 (Drive 1w3UY5vU9cmo9MK5upp8K1PwNSbXzj3fI, SHA-256 ac788bfbc6f1dd93df7995e8e5341ea2ce5c3c5ba18e249779bdb458b555a809), STEGTALK__PACKET__FIGURES__01.pdf (Drive 1NQDSCOPAgsnmZhgSZIgH-ea3nQOpv_gl, SHA-256 aaad885bfc961a3d530e0a83c651c38c930314a9f3860537cc50a48d6842ade8). The reviewer claim-charts the 12 claims against PAT-003 (64/198,910), PAT-004 (64/219,474), Filing 1 (64/218,881), Filing 2 (64/218,948) and the governed-fork filing (64/223,340); determines the obviousness exposure from the governed-fork filing in both directions and whether the distinguishing matter in specification sections 2 and 5 suffices; grades enablement and written description across the general-form scope (any bearer, any carrier frequency or none, assigned or unassigned, existing or later brought into use); checks draft/filing-copy/figures/source-map consistency; and files READINESS__REVIEW__01 with a verdict of READY, READY WITH CHANGES, or NOT READY, each required change stated as an exact predicate. Eligibility (corrected on CC-A's NON-ALLOW KV__1762): any seated Build Lane EXCEPT the Claude lane in all its pairings, the packet's authoring lane; eligible lanes are Gemini, Vibe, ChatGPT, Codex, and Coordination. A lane barred by its own standing boundaries from any of the five filed records does not claim; it files its NON-ALLOW in the six-field form. Review only: no edits to the packet, no filing act, no Patent Center access. OWNER ACTS: NONE in this item; the provisional filing itself remains the principal's separate act. Registration parent is SANDBOX-PATENT-REVIEW-001 (registered row, PROPOSED), the patent-review lineage head. This request supersedes the scope of stegtalk-residue-packet-readiness-review-001 (scope digest sha256:c625cf5fda3afc3741295246dd129a7609bcf20b28e5340aec9a9b1bd0f49403).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "patent-packet-readiness-review",
+     "stegtalk-residue-provisional"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "READINESS_REVIEW_FILED",
+    "READINESS_VERDICT_STATED",
+    "CLAIM_CHART_AGAINST_FILED_RECORD",
+    "DISTINGUISHING_MATTER_DETERMINED"
+   ],
+   "finish_point": {
+    "acceptance_test": "READINESS__REVIEW__01 stands filed in the Ecosystem KV and reads back, carrying a verdict (READY / READY WITH CHANGES / NOT READY), per-item findings for the five review scope items each with its evidence, and every required change stated as an exact predicate",
+    "predicate": "STEGTALK_RESIDUE_PACKET_READINESS_REVIEW_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed review against the packet hashes named in the queue item",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:46a19aad9e656dea0b465b710a4ce702a66f2e541ff725c99bae8ecd1a8c4f17",
+  "supersedes_scope_digest": "sha256:c625cf5fda3afc3741295246dd129a7609bcf20b28e5340aec9a9b1bd0f49403"
+ }
+}
