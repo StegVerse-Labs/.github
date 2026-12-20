@@ -1,0 +1,295 @@
+{
+  "dnsWrite": {
+    "id": "20eb815dc9e3ac232e4435fafe58d38b",
+    "name": "solana.stegverse.org",
+    "type": "CNAME",
+    "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T04:52:27.984711Z",
+    "modified_on": "2026-11-29T04:52:27.984711Z"
+  },
+  "configWrite": {
+    "success": true,
+    "version": 15,
+    "created_at": "2026-11-29T04:52:28.355781Z"
+  },
+  "before": {
+    "tunnel_id": "0aec1441-924f-4cb6-bcb8-b9c251511a6c",
+    "version": 14,
+    "config": {
+      "ingress": [
+        {
+          "service": "http://localhost:8796",
+          "hostname": "8374.stegverse.org",
+          "originRequest": {}
+        },
+        {
+          "service": "http://localhost:8802",
+          "hostname": "4lph4.stegverse.org"
+        },
+        {
+          "service": "http://localhost:8803",
+          "hostname": "0r10n15.stegverse.org"
+        },
+        {
+          "service": "http://localhost:8803",
+          "hostname": "0r10n15.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8804",
+          "hostname": "suites.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8805",
+          "hostname": "mailed.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8806",
+          "hostname": "legal-briefs.stegverse.com"
+        },
+        {
+          "service": "http://localhost:8812",
+          "hostname": "skap.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "socials.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "mykv.stegverse.me"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "muse.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "codex.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "chatgpt.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "claudecode.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "claudechat.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "gemini.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "grok.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "coordination.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "kimi.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "perplexity.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "copilot.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "svai.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "eos.stegverse.ai"
+        },
+        {
+          "service": "http://localhost:8796",
+          "hostname": "8374.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "onboard.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8820",
+          "hostname": "hub.stegverse.org"
+        },
+        {
+          "service": "http_status:404"
+        }
+      ],
+      "warp-routing": {
+        "enabled": false
+      }
+    },
+    "source": "cloudflare",
+    "created_at": "2026-11-28T12:17:34.489647Z"
+  },
+  "after": {
+    "tunnel_id": "0aec1441-924f-4cb6-bcb8-b9c251511a6c",
+    "version": 15,
+    "config": {
+      "ingress": [
+        {
+          "service": "http://localhost:8796",
+          "hostname": "8374.stegverse.org",
+          "originRequest": {}
+        },
+        {
+          "service": "http://localhost:8802",
+          "hostname": "4lph4.stegverse.org"
+        },
+        {
+          "service": "http://localhost:8803",
+          "hostname": "0r10n15.stegverse.org"
+        },
+        {
+          "service": "http://localhost:8803",
+          "hostname": "0r10n15.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8804",
+          "hostname": "suites.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8805",
+          "hostname": "mailed.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8806",
+          "hostname": "legal-briefs.stegverse.com"
+        },
+        {
+          "service": "http://localhost:8812",
+          "hostname": "skap.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "socials.stegverse.com"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "mykv.stegverse.me"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "muse.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "codex.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "chatgpt.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "claudecode.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "claudechat.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "gemini.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "grok.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "coordination.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "kimi.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "perplexity.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "copilot.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "svai.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "eos.stegverse.ai"
+        },
+        {
+          "service": "http://localhost:8796",
+          "hostname": "8374.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8815",
+          "hostname": "onboard.stegverse.ai"
+        },
+        {
+          "service": "http://127.0.0.1:8820",
+          "hostname": "hub.stegverse.org"
+        },
+        {
+          "service": "http://127.0.0.1:8817",
+          "hostname": "solana.stegverse.org"
+        },
+        {
+          "service": "http_status:404"
+        }
+      ],
+      "warp-routing": {
+        "enabled": false
+      }
+    },
+    "source": "cloudflare",
+    "created_at": "2026-11-29T04:52:28.355781Z"
+  },
+  "verification": {
+    "all_existing_config_unchanged": true,
+    "all_existing_dns_unchanged": true,
+    "old_dns_count": 19,
+    "new_dns_count": 20,
+    "new_dns": [
+      {
+        "id": "20eb815dc9e3ac232e4435fafe58d38b",
+        "name": "solana.stegverse.org",
+        "type": "CNAME",
+        "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+        "proxiable": true,
+        "proxied": true,
+        "ttl": 1,
+        "settings": {
+          "flatten_cname": false
+        },
+        "meta": {},
+        "comment": null,
+        "tags": [],
+        "created_on": "2026-11-29T04:52:27.984711Z",
+        "modified_on": "2026-11-29T04:52:27.984711Z"
+      }
+    ]
+  }
+}

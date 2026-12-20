@@ -2451,3 +2451,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ## Registry derivation
 
 [Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
+
+### Solana rail domain binding
+
+[Solana rail binding handoff](docs/SOLANA_RAIL_DOMAIN_BINDING_MIRROR_HANDOFF.md): solana.stegverse.org joins existing tunnel 8374 at http://127.0.0.1:8817. All four public checks passed on 2026-11-28 America/Chicago; all existing DNS and ingress preserved. [Provider/public evidence](docs/evidence/solana-rail-domain-binding-20261128.json). Registry registration is separate from canonical completion acceptance.
