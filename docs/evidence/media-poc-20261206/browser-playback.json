@@ -1,0 +1,43 @@
+{
+  "url": "https://media.stegverse.org/media/player",
+  "browser": "Chrome cloud browser; original served player, unmodified",
+  "entry_id": "hill-country-drift",
+  "play_id": "play-12",
+  "play_seq": 12,
+  "segment_seqs": [
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "complete_seq": 18,
+  "observed_video": {
+    "current_time_s": 10.069332,
+    "duration_s": 10.069332,
+    "ended": true,
+    "media_error": null,
+    "visible_frame_observed": true
+  },
+  "delivery": "COMPLETE",
+  "segments_verified": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "payment_standing": "NONE",
+  "split_micro_usdc": {
+    "StegVerse LLC": 425,
+    "Build Lanes collective": 75
+  },
+  "byte_count_display": [
+    513428,
+    542756,
+    540876,
+    526964,
+    476768
+  ],
+  "known_defect_MEDIA_POC_D1": "Fresh-page display verified with nonzero counts; original nine chain entries unchanged."
+}

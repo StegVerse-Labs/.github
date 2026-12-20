@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGNEURO-SIGNAL-LOCALIZATION-001",
+  "scope": {
+    "goal": "Apply the StegNeuro network-integrity grammar to the StegVerse coordination path and accumulate the transmission-failure corpus: name the path's segments (the principal's device, the coordinator seat, the Ecosystem KV coordination folder, the Canonical Task Registry, the pairing surface #3477, each lane's entry read on its own surface, lane checkout, lane close, coordinator readback), state the query-time observation that localizes a failure to each segment, accumulate any and all transmission-failure data in the record as StegNeuro development material, and grade every specimen to the segment where its signal died or CANNOT BE LOCALIZED FROM THE RECORD. Standing principle (principal, 2026-12-01): signal localization is part of everything built and every KV that gets built, and where the data supports pointing where a failure resides, the user is told in plain terms which segment is at fault - their device, their WiFi, their cellular network, the host. Operative text: QUEUE__WORK__STEGNEURO__SIGNAL_LOCALIZATION__01 (Ecosystem KV, Drive 1JzQk-8QzLrrdRzTmAX68L2MJxVt7NHh7, 5,750 B, MD5 4fc9b4a92482138da3855b08cd4ebf9a, anyone-reader). OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "stegneuro-signal-localization",
+        "coordination-path-census",
+        "transmission-failure-corpus"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SIGNAL_SEGMENT_MAP_FILED",
+      "TRANSMISSION_FAILURE_CORPUS_FILED",
+      "SPECIMENS_GRADED_OR_NONALLOW"
+    ],
+    "finish_point": {
+      "acceptance_test": "Items 1-3 each stand claimed, discharged, or NON-ALLOWed on their own records, and item 4 stands adopted or NON-ALLOWed in a Gemini cycle close; the re-issue close stands filed paired",
+      "predicate": "HEAD_REISSUE_VALIDATOR_ITEMS_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharges on the Ecosystem KV coordination folder plus the pairing surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:ce8651e1b43f001f825eec82514e41938579a7c16845312f654536c588b73f75",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

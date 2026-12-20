@@ -1,0 +1,34 @@
+{
+  "identity": "StegVerse-Labs/.github:task:WORKSPACE-OFFLOAD-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01 (filed with this registration)",
+    "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-03T18:35:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

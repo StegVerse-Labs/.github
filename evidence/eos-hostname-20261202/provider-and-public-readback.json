@@ -1,0 +1,130 @@
+{
+  "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+  "canonical_identity": "UNREGISTERED_AT_G355",
+  "principal_exception": "Explicitly authorized EOS-only provider execution before canonical registration in this session",
+  "classification": "ACTUAL_PROVIDER_MUTATION_AND_EXTERNAL_HTTP_OBSERVATIONS",
+  "provider": {
+    "ingress_api_success": true,
+    "before_version": 19,
+    "after_version": 20,
+    "existing_rules_preserved": true,
+    "prior_rule_count": 38,
+    "after_rule_count": 39,
+    "added_rule": {
+      "service": "http://localhost:8828",
+      "hostname": "eos.stegverse.org"
+    },
+    "dns_create": {
+      "result": {
+        "id": "ac04ca18ac88869ef9dbdd24f5b7d629",
+        "name": "eos.stegverse.org",
+        "type": "CNAME",
+        "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+        "proxiable": true,
+        "proxied": true,
+        "ttl": 1,
+        "settings": {
+          "flatten_cname": false
+        },
+        "meta": {},
+        "comment": null,
+        "tags": [],
+        "created_on": "2026-12-03T04:13:25.327081Z",
+        "modified_on": "2026-12-03T04:13:25.327081Z"
+      },
+      "success": true,
+      "errors": [],
+      "messages": []
+    },
+    "dns_readback": {
+      "result": [
+        {
+          "id": "ac04ca18ac88869ef9dbdd24f5b7d629",
+          "name": "eos.stegverse.org",
+          "type": "CNAME",
+          "content": "0aec1441-924f-4cb6-bcb8-b9c251511a6c.cfargotunnel.com",
+          "proxiable": true,
+          "proxied": true,
+          "ttl": 1,
+          "settings": {
+            "flatten_cname": false
+          },
+          "meta": {},
+          "comment": null,
+          "tags": [],
+          "created_on": "2026-12-03T04:13:25.327081Z",
+          "modified_on": "2026-12-03T04:13:25.327081Z"
+        }
+      ],
+      "success": true,
+      "errors": [],
+      "messages": [],
+      "result_info": {
+        "page": 1,
+        "per_page": 100,
+        "count": 1,
+        "total_count": 1,
+        "total_pages": 1
+      }
+    },
+    "credential_endpoints_called": false
+  },
+  "public_reads": [
+    {
+      "url": "https://cloudflare-dns.com/dns-query?name=eos.stegverse.org&type=A",
+      "status": 200,
+      "body": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"eos.stegverse.org\",\"type\":1}],\"Answer\":[{\"name\":\"eos.stegverse.org\",\"type\":1,\"TTL\":300,\"data\":\"104.26.13.185\"},{\"name\":\"eos.stegverse.org\",\"type\":1,\"TTL\":300,\"data\":\"172.67.69.60\"},{\"name\":\"eos.stegverse.org\",\"type\":1,\"TTL\":300,\"data\":\"104.26.12.185\"}]}",
+      "headers": {
+        "server": "envoy",
+        "date": "Thu, 03 Dec 2026 04:13:40 GMT",
+        "content-type": "application/dns-json",
+        "cf-ray": "a63fbd78ce8c93c4-DFW"
+      },
+      "observed_at": "2026-12-03T04:13:40.705021+00:00"
+    },
+    {
+      "url": "https://eos.stegverse.org/health",
+      "status": 200,
+      "body": "{\n \"status\": \"ok\",\n \"service\": \"eos-app\",\n \"port\": 8828,\n \"app_chain\": \"MATCH\",\n \"chamber_chain\": \"MATCH\"\n}",
+      "headers": {
+        "date": "Thu, 03 Dec 2026 04:13:41 GMT",
+        "content-type": "application/json",
+        "server": "envoy",
+        "cf-ray": "a63fbd7a68505494-DFW"
+      },
+      "observed_at": "2026-12-03T04:13:41.088446+00:00"
+    },
+    {
+      "url": "https://eos.stegverse.org/api.json",
+      "status": 200,
+      "body": "{\n \"service\": \"eos-app\",\n \"form\": \"The inversion of StegWS: the entity (EOS) is the application's principal tenant. Chamber determinations are the ground floor; open matters stand as a docket; member vaults are cards in the entity's deck.\",\n \"endpoints\": {\n  \"GET /\": \"the face: docket, rundown summary, vault cards\",\n  \"GET /health\": \"service health + chain verdicts\",\n  \"GET /api.json\": \"this contract\",\n  \"GET /docket.json\": \"the chamber docket at query time\",\n  \"GET /cards.json\": \"vault cards read at query time\",\n  \"GET /rundown?viewer=<id>\": \"the rundown delta for a viewer\",\n  \"POST /ask\": \"{asker, question} -> {answer, standing, matter_id, ...}; standing is DETERMINED, OPEN, or NATIVE; a new question opens a matter\",\n  \"POST /connect\": \"{asker, kv_id} -> EOS's external connection to a KV the user already stands connected to (dual-receipted)\",\n  \"POST /act\": \"{kv_id, act} -> handle one piece of app business through the connection, on the KV's own chain\",\n  \"POST /cards/open\": \"{text} -> the cards a chat message opens (a friend's Projection card, named KVs, the workspace card)\"\n },\n \"receipting\": \"device scope receipts on each vault's own chain; knowledge scope on the chamber chain; asks receipt on the app chain\"\n}",
+      "headers": {
+        "date": "Thu, 03 Dec 2026 04:13:41 GMT",
+        "content-type": "application/json",
+        "server": "envoy",
+        "cf-ray": "a63fbd7a68545494-DFW"
+      },
+      "observed_at": "2026-12-03T04:13:41.079822+00:00"
+    },
+    {
+      "url": "https://8374.stegverse.org/health",
+      "status": 200,
+      "body": "{\"status\": \"ok\", \"service\": \"machine-economy-endpoint\"}",
+      "headers": {
+        "date": "Thu, 03 Dec 2026 04:13:40 GMT",
+        "content-type": "application/json",
+        "server": "envoy",
+        "cf-ray": "a63fbd76def8eac9-DFW"
+      },
+      "observed_at": "2026-12-03T04:13:40.527137+00:00"
+    }
+  ],
+  "verification": {
+    "dns": true,
+    "health": true,
+    "contract": true,
+    "no_regression": true,
+    "all_prior_rules_and_settings_preserved": true
+  },
+  "credentials_included": false
+}

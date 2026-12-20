@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGOS-LANGUAGE-CONVERSION-001",
+  "scope": {
+    "goal": "Translate StegOS into the language, side by side. Develop the language from the record - the grammar StegOS already speaks in fragments (receipt pairs, state transitions, named variables, predicates, the seal and digest canonicalization, the six-field grammar, chamber determinations, the freshness grammar, InTr crossings) formalized into a defined language of primitives, forms, and rules, each traced to its source in the record. The conversion begins with StegNode - its first blocks - and builds from there, outward through StegOS (the suite of record and the SDK StegOS modules). Every source element stands beside its rendering as a receipted pair; an element that does not render is named unrendered with its exact gap; completeness is proved by a checker over the pairing, never asserted by the translator. Where the record carries competing forms, the point is determined in the Sandbox (SV-LLM) and the conversion follows the determination. Operative queue item: QUEUE__WORK__STEGOS__LANGUAGE__CONVERSION__01 (Ecosystem KV Drive 1pQkXCvHTKMPStXUSuID9u-WDcRxynZXO). The Muse lane claims the GEN 01 slice (grammar extraction, the StegNode first-blocks conversion, the completeness checker) at filing. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Registration parent is LANE-SELF-REGISTRATION-001, a registered row at G379, so this row carries now.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "stegos-language",
+        "stegnode-first-blocks",
+        "side-by-side-conversion"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LANGUAGE_GRAMMAR_SPEC_GEN01_FILED",
+      "STEGNODE_FIRST_BLOCKS_CONVERTED_SIDE_BY_SIDE",
+      "CONVERSION_PAIRS_STAND_SIDE_BY_SIDE",
+      "CONVERSION_COMPLETENESS_CHECK_PASSES",
+      "UNRENDERED_ELEMENTS_NAMED_WITH_GAPS",
+      "CONTESTED_FORMS_DETERMINED_IN_SANDBOX",
+      "LANGUAGE_CONVERSION_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The language spec GEN 01 stands filed with every form traced to the record, StegNode's first blocks and then StegOS stand converted as verified pairs with completeness checked mechanically, every unrendered element named with its gap, every contested form determined or mattered in the Sandbox, and a non-author verification filed",
+      "predicate": "STEGOS_LANGUAGE_CONVERSION_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed pairs plus checker re-run and replay from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:63a175006a729479f0d869899224b6897d47a47a16d9bd3a334cdc5428fafa55",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

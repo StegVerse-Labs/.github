@@ -1,0 +1,82 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "MEDIA-POC-ROUTING-AND-VERIFICATION-001",
+  "correlation_id": "MEDIA-POC-ROUTING-AND-VERIFICATION-001",
+  "root_correlation_id": "MEDIA-POC-ROUTING-AND-VERIFICATION-001",
+  "parent_task_id": null,
+  "goal": "Discharge MEDIA-POC-T1 and MEDIA-POC-T2 from the owner-delivered MEDIA_POC__HANDOFF__01: add media.stegverse.org DNS and tunnel ingress to the existing EOS origin at http://127.0.0.1:8828, preserving existing routes; independently replay the public media chain from GENESIS and hash both works' ten segment files against their MEDIA_ENTRY manifests; demonstrate one unpaid receipted play through the new hostname on the same chain; file reproducible evidence and the canonical handoff. CODEX is non-author of the media implementation. Explicit direct-owner scope; no new service, paid crossing, wallet/signing, YouTube upload, artist kit or commercial-front build is included.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "docs/MEDIA_POC_ROUTING_AND_VERIFICATION_001_MIRROR_HANDOFF.md",
+    "Owner-delivered MEDIA_POC__HANDOFF__01, issued Muse 2026-12-06T12:31:00-06:00; direct instruction to CODEX",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7462636718",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7462644320"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "media-poc-public-hostname",
+      "media-poc-independent-replay",
+      "media-poc-segment-manifest-verification"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "COORDINATOR-APPARATUS-HANDOVER-001",
+    "GIG-BOARD-DOMAIN-BINDING-001",
+    "PROTOCOL-HOSTNAME-BINDING-001"
+  ],
+  "existing_evidence_refs": [
+    "https://eos.stegverse.org/media/chain",
+    "https://eos.stegverse.org/media/player",
+    "docs/MEDIA_POC_ROUTING_AND_VERIFICATION_001_MIRROR_HANDOFF.md",
+    "Owner-delivered MEDIA_POC__HANDOFF__01, issued Muse 2026-12-06T12:31:00-06:00; direct instruction to CODEX",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7462636718",
+    "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7462644320"
+  ],
+  "expected_evidence_predicates": [
+    "MEDIA_POC_DNS_AND_INGRESS_PRESENT",
+    "MEDIA_POC_EXISTING_INGRESS_PRESERVED",
+    "MEDIA_POC_PUBLIC_PLAYER_200",
+    "MEDIA_POC_CHAIN_REPLAY_MATCH_FROM_GENESIS",
+    "MEDIA_POC_BOTH_SEGMENT_MANIFESTS_MATCH_PUBLIC_BYTES",
+    "MEDIA_POC_HOSTNAME_PLAY_ON_SAME_CHAIN",
+    "MEDIA_POC_PAYMENT_NONE_DISCLOSED",
+    "MEDIA_POC_CANONICAL_EVIDENCE_FILED"
+  ],
+  "handoff_projection_refs": [
+    "docs/MEDIA_POC_ROUTING_AND_VERIFICATION_001_MIRROR_HANDOFF.md"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/MEDIA-POC-ROUTING-AND-VERIFICATION-001.json"
+}

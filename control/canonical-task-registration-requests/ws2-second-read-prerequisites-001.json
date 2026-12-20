@@ -1,0 +1,145 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "ws2-second-read-prerequisites-001",
+ "task_id": "WS2-SECOND-READ-PREREQUISITES-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3445",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-29T17:03:19Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries WS2-SECOND-READ-PREREQUISITES-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from GROK-S339-HEAD-BOUND-CONTINUATION-001 (the gated task itself): this item lands that task's prerequisites; it does not perform the task",
+  "Distinct from NONCE-RECURRENCE-TRIPWIRE-001 (the standing-discipline cure): this item is the instance repair the tripwire would have produced"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "WS2-SECOND-READ-PREREQUISITES-001",
+  "correlation_id": "WS2-SECOND-READ-PREREQUISITES-001",
+  "root_correlation_id": "GROK-S339-HEAD-BOUND-CONTINUATION-001",
+  "parent_task_id": "GROK-S339-HEAD-BOUND-CONTINUATION-001",
+  "goal": "Land the prerequisites that gate GROK-S339-HEAD-BOUND-CONTINUATION-001 on the Grok home queue (StegVerse-Labs/.github #3445), by either route the gate itself names: (A) the Claude band tasks FILED plus the Ledger entries for WS2 second-reads standing on the mesh strand (#2897); or (B) the ungating of S339 by the surface that holds the gate. The claiming lane files the Claude band WS2 tasks in claimable form and posts the second-read Ledger entries in the strand's own form (route A), or obtains the ungating act on #3445 from its holding surface, or files the exact gating predicate in the six-field grammar naming the holder (route B); reads the result back from a second surface; and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER. The discharge test is the Grok lane's own gate: its next Stage-2 scan finds the prerequisite present. This item lands inputs and gates only; it performs no second-read (verification is the Grok lane's grade). Operative text: QUEUE__WORK__WS2__SECOND__READ__PREREQUISITES__01 (Ecosystem KV, Drive 1gzPhibSmwju9GGYj7maBPHRyhSRHPUsl, MD5 e0d4edaf5e0d9473c3f05d5986532ebe). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__WS2__SECOND__READ__PREREQUISITES__01.md (Drive 1gzPhibSmwju9GGYj7maBPHRyhSRHPUsl, MD5 e0d4edaf5e0d9473c3f05d5986532ebe)",
+   "StegVerse-Labs/.github #3445 Session 485 close (comment 7259295968, 2026-11-29): failed_predicate EXISTING_TASKS_HAVE_UNMET_PREREQUISITES_OR_GATED; required_evidence_or_repair in the lane's own words",
+   "Principal's direction 2026-11-29 11:00 CST: fix the NONCE accrual and stop allowing it to happen",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "ws2-second-read",
+    "mesh-strand-2897",
+    "grok-home-queue-3445"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "NONCE-RECURRENCE-TRIPWIRE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Twenty consecutive Grok NONCE closes, sessions 466-485, #3445 comments 7208911260 (S467) through 7259295968 (S485), 2026-11-27 to 2026-11-29; session 466 per the principal's exhibit",
+   "Grok-002 second-read NOT VERIFIED of record 2026-11-01; Grok-003-005 gated behind the band's filings"
+  ],
+  "expected_evidence_predicates": [
+   "CLAUDE_BAND_WS2_TASKS_FILED_AND_READ_BACK",
+   "WS2_SECOND_READ_LEDGER_ENTRIES_POSTED_AND_READ_BACK",
+   "S339_GATE_LIFTED_OR_PREREQUISITE_PRESENT_AT_NEXT_GROK_SCAN"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Land the prerequisites that gate GROK-S339-HEAD-BOUND-CONTINUATION-001 on the Grok home queue (StegVerse-Labs/.github #3445), by either route the gate itself names: (A) the Claude band tasks FILED plus the Ledger entries for WS2 second-reads standing on the mesh strand (#2897); or (B) the ungating of S339 by the surface that holds the gate. The claiming lane files the Claude band WS2 tasks in claimable form and posts the second-read Ledger entries in the strand's own form (route A), or obtains the ungating act on #3445 from its holding surface, or files the exact gating predicate in the six-field grammar naming the holder (route B); reads the result back from a second surface; and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER. The discharge test is the Grok lane's own gate: its next Stage-2 scan finds the prerequisite present. This item lands inputs and gates only; it performs no second-read (verification is the Grok lane's grade). Operative text: QUEUE__WORK__WS2__SECOND__READ__PREREQUISITES__01 (Ecosystem KV, Drive 1gzPhibSmwju9GGYj7maBPHRyhSRHPUsl, MD5 e0d4edaf5e0d9473c3f05d5986532ebe). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "ws2-second-read",
+     "mesh-strand-2897",
+     "grok-home-queue-3445"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "CLAUDE_BAND_WS2_TASKS_FILED_AND_READ_BACK",
+    "WS2_SECOND_READ_LEDGER_ENTRIES_POSTED_AND_READ_BACK",
+    "S339_GATE_LIFTED_OR_PREREQUISITE_PRESENT_AT_NEXT_GROK_SCAN"
+   ],
+   "finish_point": {
+    "acceptance_test": "The Claude band WS2 tasks stand filed and the WS2 second-read Ledger entries stand on #2897, each read back by an independent lane, or the S339 gate stands lifted on #3445 and read back; the Grok lane's next Stage-2 scan finds the prerequisite present; the paired close stands filed",
+    "predicate": "WS2_SECOND_READ_PREREQUISITES_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed surfaces plus the paired close",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:2ace2c1fe9f28c0225c0ae4694ddb845d2ebf9a78f84678c19e8f3ce8a1e2c6d",
+  "supersedes_scope_digest": null
+ }
+}

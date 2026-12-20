@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+  "scope": {
+    "goal": "Bind steglearn.stegverse.org to the existing public Hash Check page with a proxied DNS record and one host-exact HTTPS 302, preserving the query string from root and subpaths. Execute V1-V5, then pair the sanitized activation evidence with the Muse coordination issue. Scope excludes all other hostnames and rules, hosted page content, the later self-served face, and independent validation.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "steglearn-hash-check-subdomain"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "STEGLEARN_PROXIED_DNS_AND_PUBLIC_DOH_ANSWER",
+      "STEGLEARN_EXACT_HOST_HTTPS_302_PRESERVES_QUERY",
+      "STEGLEARN_REDIRECT_TERMINATES_AT_HASH_CHECK_200_WITH_EXERCISE",
+      "STEGLEARN_HASH_CHECK_DIRECT_200",
+      "STEGLEARN_SIBLINGS_AND_PRIOR_ZONE_OBJECTS_PRESERVED",
+      "STEGLEARN_BINDING_ONLY_AND_PAIRED_SANITIZED_RECEIPT"
+    ],
+    "finish_point": {
+      "acceptance_test": "Run V1–V5: public DoH, HTTPS root and query-bearing subpath, direct destination and rendered exercise, sibling/provider comparisons, and evidence filing readback.",
+      "predicate": "STEGLEARN_BINDING_V1_TO_V5_AND_PAIRED_RECEIPT_READBACK",
+      "verifier_entrypoint": "docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md#execute-after-canonical-identity-readback",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:817dabd4ed40040486b28ee33cb8cf43ecb91c0ec208ef5312cb1fe0c92ab99d",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

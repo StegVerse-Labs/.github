@@ -1,0 +1,55 @@
+{
+  "all_chain_census_complete": false,
+  "authority_effect": "NONE",
+  "cosv": "10100000110000",
+  "goal_task_id": "RECORD-SEARCHABILITY-CURES-001",
+  "live_writer_integration": false,
+  "members": [
+    {
+      "bytes": 14886,
+      "path": "searchability_cures.py",
+      "sha256": "23e168205bfb11a7e8a62ece80e71d159004bf359604df0c57928a6d7de25fe8"
+    },
+    {
+      "bytes": 16570,
+      "path": "exercise_cures.py",
+      "sha256": "d16c7470ccecde017365d408e05ea0239b21d656f3738f630a1cfd3057b2efbe"
+    },
+    {
+      "bytes": 1336,
+      "path": "LINEAGE.json",
+      "sha256": "7b8fc8732eb8ec3fcb7f936fd9c317f73966e300cc3b8d71a640ba07f82cd7dd"
+    },
+    {
+      "bytes": 2750,
+      "path": "fixtures/fixture_census.json",
+      "sha256": "fb3465ea9d3edcb309d683f3cf0b86b4b0262943b928dc88086476b302c4f5a7"
+    },
+    {
+      "bytes": 2355,
+      "path": "fixtures/fixture_chain.jsonl",
+      "sha256": "375836c397e98921e53509674a897190679629296a28d7ea570f4182ad532133"
+    },
+    {
+      "bytes": 14810,
+      "path": "fixtures/RUN__RECORD.json",
+      "sha256": "f5ce13f8308ad24f8419c5d7450b3f30b8f0c323d58fcf722474b786f78acd5c"
+    }
+  ],
+  "schema": "stegverse.record-searchability-source/v1",
+  "source_archive": {
+    "bytes": 15468,
+    "drive_id": "1krXz-gB4bIewZgRDJABlMv44rZocxtXh",
+    "sha256": "d7d835afb4413b00709394efa7cbe901c506e6638af3720624efc7d9512dba53"
+  },
+  "source_author": "ClaudeCode CC-B",
+  "source_generation": "GEN03",
+  "source_root": "gen03",
+  "upstream_verdict": {
+    "author": "Gemini",
+    "bytes": 31175,
+    "drive_id": "1AcpbsC97s40bS5l4S1CAUFShBh1xticb",
+    "grade": "VERIFIED_BOUNDED_FIXTURE",
+    "sha256": "ca52ac06cf05e838cbd63783a621dfaea5fd40cd6430aca61353ff9b864e97fe"
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "task_id": "INTERWOVEN-CHAIN-001",
+ "kind": "architecture-specification",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "request_id": "interwoven-chain-spec-gen-02",
+ "generation": "GEN 02",
+ "title": "The Interwoven Chain - Spec GEN 02 (cadence the precise limit; EOS as rate limiter; the two cadences; containment)",
+ "doc_drive_id": "1xWXgljKXU3vVvEWPHt9gY4Lhd8-hi5J0",
+ "doc_name": "INTERWOVEN__CHAIN__SPEC__GEN__02.md",
+ "doc_size": 17238,
+ "doc_md5": "d2d4dc510c3a465513254943d2923b95",
+ "doc_sha256": "5dead5b061bd266959580995e07aa1fbe1103cb91b4d14d627a3a74ba8b41ca1",
+ "sealed_scope": {
+  "task_id": "INTERWOVEN-CHAIN-001",
+  "generation": "GEN 02",
+  "deliverable": "INTERWOVEN__CHAIN__SPEC__GEN__02.md - GEN 01 Sections 1-7 carried forward unchanged, plus S8 cadence as the precise limit of the Sandbox's lanes component and its change of form under Build Lanes v2; S9 EOS as rate limiter for the lanes (the intended build in the app; transitions on the broader receipt chain network drive EOS to interpret, understand, perform); S10 the two cadences (SVAI cadence governs EOS interpretation; lane cadence governs admission); S11 containment of performed tasks to build lanes v1 and the GitHub ecosystem; conformance additions C6-C8",
+  "evidence": "principal's statement 2026-12-15 10:09 CST, quoted in full at S8 of the spec; GEN 01 filed the same day (Drive 1LY3HZzcRZ-odJo5CYgGAQMsruRJX1RvH, MD5 03b492501d88752ae19975eef85bd45f, stored readback equal)",
+  "must_settle": [
+   "the EOS rate-limiter wiring in the app build: every performed task naming its driving transition by chain and entry hash (C6)",
+   "the admission rate derivable from the record over any named window (C8)"
+  ],
+  "metric": [
+   "performed tasks naming their driving transition (stands: no EOS wiring under this spec yet)",
+   "performed tasks standing on the two contained surfaces only (C7; stands: none performed under this spec yet)"
+  ],
+  "eligibility": "every lane in LANE_REGISTRY__01 and the EOS build surfaces (kv-workspace-app) for the S9-S11 wiring; the author lane does not verify its own conformance (same-hand rule); this filing specifies only and wires nothing"
+ },
+ "sealed_scope_digest": "sha256:516efb3fc2eec5cb2dba58d171305844010f07ee11f6b200c1120984a9d25b2e"
+}

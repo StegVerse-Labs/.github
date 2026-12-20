@@ -1,0 +1,166 @@
+[
+  {
+    "url": "https://mykv.stegverse.org/",
+    "observed_at": "2026-11-30T00:06:01.050797+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://mykv.stegverse.org/",
+    "bytes": 4438,
+    "sha256": "ee7375e325e4e1dc7494b794f98686aa7b6deab10c5311fc48618ce5bc15df90",
+    "server": "envoy",
+    "cf_ray": "a6259aa64f21f0ae-DFW",
+    "marker": "born in",
+    "marker_present": true,
+    "pass": true
+  },
+  {
+    "url": "https://mykv.stegverse.org/health",
+    "observed_at": "2026-11-30T00:06:01.051809+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://mykv.stegverse.org/health",
+    "bytes": 40,
+    "sha256": "9ea0ac39304a5724fa5233076d194f0e74e3cfd8c3221221de5b558d72578b33",
+    "server": "envoy",
+    "cf_ray": "a6259aa67e0f6fa8-DFW",
+    "health": {
+      "status": "ok",
+      "service": "mykv-page"
+    },
+    "pass": true
+  },
+  {
+    "url": "https://orgkv.stegverse.org/",
+    "observed_at": "2026-11-30T00:06:01.052454+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://orgkv.stegverse.org/",
+    "bytes": 3916,
+    "sha256": "28408b6c5f147ea82e9f4d214091f1c08ad6afc56d770565658cd028f751b78b",
+    "server": "envoy",
+    "cf_ray": "a6259aa72916f0ae-DFW",
+    "marker": "KV Family",
+    "marker_present": true,
+    "pass": true
+  },
+  {
+    "url": "https://orgkv.stegverse.org/health",
+    "observed_at": "2026-11-30T00:06:01.053041+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://orgkv.stegverse.org/health",
+    "bytes": 40,
+    "sha256": "9ea0ac39304a5724fa5233076d194f0e74e3cfd8c3221221de5b558d72578b33",
+    "server": "envoy",
+    "cf_ray": "a6259aa75ef66fa8-DFW",
+    "health": {
+      "status": "ok",
+      "service": "mykv-page"
+    },
+    "pass": true
+  },
+  {
+    "url": "https://companykv.stegverse.org/",
+    "observed_at": "2026-11-30T00:06:01.054045+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://companykv.stegverse.org/",
+    "bytes": 3916,
+    "sha256": "28408b6c5f147ea82e9f4d214091f1c08ad6afc56d770565658cd028f751b78b",
+    "server": "envoy",
+    "cf_ray": "a6259aa75efd6fa8-DFW",
+    "marker": "KV Family",
+    "marker_present": true,
+    "pass": true
+  },
+  {
+    "url": "https://companykv.stegverse.org/health",
+    "observed_at": "2026-11-30T00:06:01.056334+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://companykv.stegverse.org/health",
+    "bytes": 40,
+    "sha256": "9ea0ac39304a5724fa5233076d194f0e74e3cfd8c3221221de5b558d72578b33",
+    "server": "envoy",
+    "cf_ray": "a6259aa7599ff0ae-DFW",
+    "health": {
+      "status": "ok",
+      "service": "mykv-page"
+    },
+    "pass": true
+  },
+  {
+    "url": "https://govkv.stegverse.org/",
+    "observed_at": "2026-11-30T00:06:01.057717+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://govkv.stegverse.org/",
+    "bytes": 3916,
+    "sha256": "28408b6c5f147ea82e9f4d214091f1c08ad6afc56d770565658cd028f751b78b",
+    "server": "envoy",
+    "cf_ray": "a6259aa868366fa8-DFW",
+    "marker": "KV Family",
+    "marker_present": true,
+    "pass": true
+  },
+  {
+    "url": "https://govkv.stegverse.org/health",
+    "observed_at": "2026-11-30T00:06:01.058841+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://govkv.stegverse.org/health",
+    "bytes": 40,
+    "sha256": "9ea0ac39304a5724fa5233076d194f0e74e3cfd8c3221221de5b558d72578b33",
+    "server": "envoy",
+    "cf_ray": "a6259aa87c6bf0ae-DFW",
+    "health": {
+      "status": "ok",
+      "service": "mykv-page"
+    },
+    "pass": true
+  },
+  {
+    "url": "https://edukv.stegverse.org/",
+    "observed_at": "2026-11-30T00:06:01.059338+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://edukv.stegverse.org/",
+    "bytes": 3916,
+    "sha256": "28408b6c5f147ea82e9f4d214091f1c08ad6afc56d770565658cd028f751b78b",
+    "server": "envoy",
+    "cf_ray": "a6259aad3fd9f0ae-DFW",
+    "marker": "KV Family",
+    "marker_present": true,
+    "pass": true
+  },
+  {
+    "url": "https://edukv.stegverse.org/health",
+    "observed_at": "2026-11-30T00:06:01.060452+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://edukv.stegverse.org/health",
+    "bytes": 40,
+    "sha256": "9ea0ac39304a5724fa5233076d194f0e74e3cfd8c3221221de5b558d72578b33",
+    "server": "envoy",
+    "cf_ray": "a6259aad3fdef0ae-DFW",
+    "health": {
+      "status": "ok",
+      "service": "mykv-page"
+    },
+    "pass": true
+  },
+  {
+    "url": "https://mykv.stegverse.org/paper",
+    "observed_at": "2026-11-30T00:06:01.062195+00:00",
+    "external_position": "ChatGPT Work executor; not coordinator node; public HTTPS; normal certificate validation",
+    "status": 200,
+    "final_url": "https://mykv.stegverse.org/paper",
+    "bytes": 10560,
+    "sha256": "2d9f5bbb2f5492a547a517aabda0c218e53466f6f0b69dd630282718d50793b6",
+    "server": "envoy",
+    "cf_ray": "a6259aa67e116fa8-DFW",
+    "marker": "Determination by Reconstruction",
+    "marker_present": true,
+    "pass": true
+  }
+]

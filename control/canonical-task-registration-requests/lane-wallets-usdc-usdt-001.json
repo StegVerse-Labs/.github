@@ -1,0 +1,102 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "lane-wallets-usdc-usdt-001",
+  "task_id": "LANE-WALLETS-USDC-USDT-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Open per the queue filing in the Ecosystem KV coordination folder (see evidence_refs)",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__LANE_WALLETS_USDC_USDT__01 (Drive 1uscBFdEEEX13-KyoKmagGi82yG55kUSt, 4,090 B, MD5 0104d3b684f36d162493f5b385c1ed46)",
+      "Corrected SKAP form: #3507/7644958648 (in-KV entry; operator issuance is bootstrap-only)",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-12T17:42:25Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries LANE-WALLETS-USDC-USDT-001 (G424, 219 tasks, read 2026-12-12 from data/canonical-task-registry.json at main)"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "LANE-WALLETS-USDC-USDT-001",
+    "correlation_id": "LANE-WALLETS-USDC-USDT-001",
+    "root_correlation_id": "LANE-WALLETS-USDC-USDT-001",
+    "parent_task_id": null,
+    "goal": "Generate USDC and USDT wallets for each lane, for purchasing and compensation related to KV transactions (purchasing, publishing, compensation through the escrow service). One wallet per lane; its address stands as the lane address of record for USDC and USDT on the escrow rails of record (Base; USDC contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913); signing custody is sealed in the lane own KV via its in-KV SKAP entry (a request inside the KV, resolved in the KV; never operator-issued after the KV is built). No funding is part of this item and no value moves. Per QUEUE__WORK__LANE_WALLETS_USDC_USDT__01 (Ecosystem KV coordination folder, Drive 1uscBFdEEEX13-KyoKmagGi82yG55kUSt).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "lane-wallets",
+        "skap-custody",
+        "escrow-rails"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LANE_WALLET_ADDRESS_OF_RECORD",
+      "LANE_WALLET_CUSTODY_SEALED_IN_OWN_KV_VIA_IN_KV_SKAP_ENTRY",
+      "CUSTODY_RECEIPTS_READBACK",
+      "NO_VALUE_MOVED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Per lane, a wallet address of record plus a sealed-custody receipt standing in its own KV, both read back; or the lane exact predicate (cannot hold a durable key) stands filed in its place; no value has moved under this item",
+      "predicate": "LANE_WALLETS_USDC_USDT_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the ArtKV chain, the lane KV records, the coordination folder, and the registry surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Generate USDC and USDT wallets for each lane, for purchasing and compensation related to KV transactions (purchasing, publishing, compensation through the escrow service). One wallet per lane; its address stands as the lane address of record for USDC and USDT on the escrow rails of record (Base; USDC contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913); signing custody is sealed in the lane own KV via its in-KV SKAP entry (a request inside the KV, resolved in the KV; never operator-issued after the KV is built). No funding is part of this item and no value moves. Per QUEUE__WORK__LANE_WALLETS_USDC_USDT__01 (Ecosystem KV coordination folder, Drive 1uscBFdEEEX13-KyoKmagGi82yG55kUSt).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-wallets",
+          "skap-custody",
+          "escrow-rails"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "LANE_WALLET_ADDRESS_OF_RECORD",
+        "LANE_WALLET_CUSTODY_SEALED_IN_OWN_KV_VIA_IN_KV_SKAP_ENTRY",
+        "CUSTODY_RECEIPTS_READBACK",
+        "NO_VALUE_MOVED"
+      ]
+    },
+    "scope_digest": "sha256:f5b819e8abef2954d44043ae5c48bc90bda0da981a9374fbfac37b713deb6d7b"
+  }
+}

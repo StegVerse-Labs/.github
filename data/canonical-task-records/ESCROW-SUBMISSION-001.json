@@ -1,0 +1,72 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "ESCROW-SUBMISSION-001",
+  "correlation_id": "ESCROW-SUBMISSION-001",
+  "root_correlation_id": "ESCROW-SUBMISSION-001",
+  "parent_task_id": null,
+  "goal": "Build the escrow-submission mechanism on the standing Doc Escrow service: a deposit IS a submission. At deposit the holder names the destination (first destination: Papers; destinations are data, added by record). The escrow board holds only the record (title, destination, hash, state), never the asset bytes. Publication is the release transition on the escrow chain; the destination surface's public page derives from the board's records at query time, holding no state of its own. No separate submission act and no hand-carriage between deposit and publication.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__ESCROW__SUBMISSION__01",
+    "Principal's settled form, 2026-12-03 18:43-18:46 CST"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github",
+      "StegVerse-Labs/Site"
+    ],
+    "components": [
+      "doc-escrow-service",
+      "escrow-board",
+      "site-papers-surface"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "expected_evidence_predicates": [
+    "ESCROW_DEPOSIT_DESTINATION_FIELD_STANDS",
+    "DEPOSIT_IS_SUBMISSION_NO_SEPARATE_ACT",
+    "BOARD_RECORD_ONLY_NO_ASSET_BYTES",
+    "RELEASE_TRANSITION_PUBLISHES_TO_DESTINATION",
+    "DESTINATION_PAGE_DERIVES_FROM_BOARD",
+    "ESCROW_SUBMISSION_DEMONSTRATED_END_TO_END"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Doc Escrow chain standing (124 entries / 62 pairs, MATCH)",
+    "LUNAR-COMMS paper publication 2026-12-03 by manual carriage (the gap this item closes)"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__ESCROW__SUBMISSION__01.md",
+    "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/ESCROW-SUBMISSION-001.json"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGLEARN-SUBDOMAIN-SERVING-001",
+  "scope": {
+    "goal": "Bind steglearn.stegverse.org to the coordinator's existing first-party fleet origin on the existing remotely managed Cloudflare Tunnel via one proxied CNAME and one hostname-specific ingress. Retire the staging external redirect, verify public DNS and the nine pinned HTTPS responses, preserve sibling bindings, and pair the activation evidence. Excludes origin installation, lesson content, distribution, and non-author validation.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "steglearn-eight-lesson-first-party-serving"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "STEGLEARN_BINDING_STAGING_REDIRECT_ABSENT",
+      "STEGLEARN_BINDING_PROXIED_TUNNEL_CNAME_INGRESS_AND_PUBLIC_DOH",
+      "STEGLEARN_SERVING_NINE_DIRECT_HTTPS_200_AND_NO_EXTERNAL_LOCATION",
+      "STEGLEARN_SERVING_NINE_RAW_RESPONSE_HASHES_MATCH",
+      "STEGLEARN_SERVING_SIBLING_BASELINES_PRESERVED",
+      "STEGLEARN_SERVING_PAIRED_RECEIPT_READBACK"
+    ],
+    "finish_point": {
+      "acceptance_test": "V1–V5 exact HTTPS response and raw SHA-256 checks, sibling comparisons, and paired evidence readback.",
+      "predicate": "STEGLEARN_FIRST_PARTY_EIGHT_LESSONS_V1_V5_AND_PAIRED_RECEIPT",
+      "verifier_entrypoint": "docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md#cutover",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:a4d9a17953d0f859aee0fe2c61e73f678a90c2b45c2576d9bb452a347a60bbd7",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

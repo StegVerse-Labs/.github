@@ -1,0 +1,111 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "fleet-census-and-workspace-offload-001",
+ "task_id": "FLEET-CENSUS-AND-WORKSPACE-OFFLOAD-001",
+ "observed_registry_generation": 424,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing",
+   "unassigned_work": "Open per QUEUE__WORK__FLEET_CENSUS_AND_WORKSPACE_OFFLOAD__01 in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__FLEET_CENSUS_AND_WORKSPACE_OFFLOAD__01 (Drive 1tpbvBLn0v5_d5T3NnZ7pzxF288tsRl-h, 5,647 B, MD5 671296c9feea01c4b63cd77733c9fb87)",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-12T04:20:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries FLEET-CENSUS-AND-WORKSPACE-OFFLOAD-001 (G424, 219 tasks, read 2026-12-11 from data/canonical-task-registry.json at main)",
+  "Distinct from NONCE-RECURRENCE-TRIPWIRE-001 (the tripwire rule itself): this item carries the fleet-wide census discipline into the lane instructions and adds the coordinator workspace offload line"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "FLEET-CENSUS-AND-WORKSPACE-OFFLOAD-001",
+  "correlation_id": "FLEET-CENSUS-AND-WORKSPACE-OFFLOAD-001",
+  "root_correlation_id": "FLEET-CENSUS-AND-WORKSPACE-OFFLOAD-001",
+  "parent_task_id": null,
+  "goal": "Every lane performs the cross-lane close census every cycle and files the delta as claimable work, a Sandbox matter, or a filed verification that the item is already done; and the coordinator seat's workspace is offloaded to the Build Lanes and the ecosystem, every service source and work tree carried to its ecosystem home with discharge on destination readback. Per QUEUE__WORK__FLEET_CENSUS_AND_WORKSPACE_OFFLOAD__01 (Ecosystem KV coordination folder, Drive 1tpbvBLn0v5_d5T3NnZ7pzxF288tsRl-h).",
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-session-instructions",
+    "coordinator-workspace",
+    "fleet-census"
+   ]
+  },
+  "expected_evidence_predicates": [
+   "CENSUS_DISCIPLINE_IN_LANE_INSTRUCTIONS",
+   "LANE_ADOPTION_RECEIPTS_FILED",
+   "FIRST_FLEET_CENSUS_ROUND_FILED",
+   "OFFLOAD_ITEMS_DISCHARGED_ON_DESTINATION_READBACK",
+   "OFFLOAD_BLOCKERS_SIX_FIELD_OR_NONE"
+  ],
+  "finish_point": {
+   "acceptance_test": "The lane session instructions carry the every-cycle census with its three filing forms and at least one fleet census round stands filed under it; and each inventoried coordinator-workspace item stands read back from its ecosystem destination (repo commit, Drive stored hash, or chamber/registry anchor) or carries a six-field blocker",
+   "predicate": "FLEET_CENSUS_AND_WORKSPACE_OFFLOAD_001_DISCHARGED_OR_NONALLOW",
+   "verifier_entrypoint": "Independent lane readback of the amendment, the adoption receipts, the census round, and the destination surfaces",
+   "lowest_supported_mode": "E0"
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Every lane performs the cross-lane close census every cycle and files the delta as claimable work, a Sandbox matter, or a filed verification that the item is already done; and the coordinator seat's workspace is offloaded to the Build Lanes and the ecosystem, every service source and work tree carried to its ecosystem home with discharge on destination readback. Per QUEUE__WORK__FLEET_CENSUS_AND_WORKSPACE_OFFLOAD__01 (Ecosystem KV coordination folder, Drive 1tpbvBLn0v5_d5T3NnZ7pzxF288tsRl-h).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "lane-session-instructions",
+     "coordinator-workspace",
+     "fleet-census"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "CENSUS_DISCIPLINE_IN_LANE_INSTRUCTIONS",
+    "LANE_ADOPTION_RECEIPTS_FILED",
+    "FIRST_FLEET_CENSUS_ROUND_FILED",
+    "OFFLOAD_ITEMS_DISCHARGED_ON_DESTINATION_READBACK",
+    "OFFLOAD_BLOCKERS_SIX_FIELD_OR_NONE"
+   ],
+   "finish_point": {
+    "acceptance_test": "The lane session instructions carry the every-cycle census with its three filing forms and at least one fleet census round stands filed under it; and each inventoried coordinator-workspace item stands read back from its ecosystem destination (repo commit, Drive stored hash, or chamber/registry anchor) or carries a six-field blocker",
+    "predicate": "FLEET_CENSUS_AND_WORKSPACE_OFFLOAD_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the amendment, the adoption receipts, the census round, and the destination surfaces",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:da22b8e594fc3c3152f8ae70554dc6a5e80c1ecfd17036f6715ce3efe46a0a71",
+  "supersedes_scope_digest": null
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "case_executions": 120,
+  "cases": 60,
+  "code_changed_from_upstream": false,
+  "gate_checks": [
+    {
+      "case": "installed_source_workflow",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "60 60\n60 60\nSHARED_SEARCHABILITY_SOURCE_EXACT_FIXTURES_60_NORMAL_60_OPTIMIZED_PASS\nFIXTURE_ONLY_AUTHORITY_NONE_NO_LIVE_WRITER_OR_CENSUS\n"
+    },
+    {
+      "case": "tampered_member_refused",
+      "exit": 1,
+      "refused_before_fixture_execution": true,
+      "stderr": "SOURCE_MEMBER_HASH_MISMATCH:searchability_cures.py\n"
+    },
+    {
+      "case": "extra_member_refused",
+      "exit": 1,
+      "refused_before_fixture_execution": true,
+      "stderr": "SOURCE_MEMBER_SET_MISMATCH\n"
+    }
+  ],
+  "grade": "WORKER_SOURCE_PLACEMENT_FIXTURES_ONLY",
+  "live_chain_writes": 0,
+  "modes": [
+    "normal",
+    "optimized"
+  ],
+  "native_goal_state": "PROPOSED",
+  "six_source_members_exact": true,
+  "source_archive": {
+    "bytes": 15468,
+    "drive_id": "1krXz-gB4bIewZgRDJABlMv44rZocxtXh",
+    "sha256": "d7d835afb4413b00709394efa7cbe901c506e6638af3720624efc7d9512dba53"
+  },
+  "three_fixture_outputs_exact_both_modes": true,
+  "workflow_check_sha256": "15dfd261cb7a39abebfa9eb0ed8ae80309f61a25024fd3fc10ff20bc9a535034"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+  "scope": {
+    "goal": "Give the EOS app its public hostname eos.stegverse.org by adding only its proxied CNAME and exact-host ingress on the existing named Cloudflare tunnel to http://localhost:8828, preserving all existing DNS records, ingress rule values/order, tunnel settings and credentials. Reconcile the already-executed principal-authorized addition and its external DNS/health/contract/8374 no-regression receipts; do not repeat the provider change. Canonical registration records the original task, not a replacement goal.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-app-public-hostname",
+        "eos-cloudflare-hostname-binding"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "EOS_PROXIED_CNAME_PRESENT",
+      "EOS_EXACT_HOST_INGRESS_LOCALHOST_8828",
+      "PRIOR_RULES_ORDER_AND_OTHER_TUNNEL_SETTINGS_PRESERVED",
+      "EOS_PUBLIC_DNS_ANSWER_PRESENT",
+      "EOS_PUBLIC_HEALTH_200_EOS_APP",
+      "EOS_PUBLIC_CONTRACT_200_EOS_APP",
+      "EXISTING_8374_PUBLIC_HEALTH_200",
+      "EOS_REGISTRATION_ROW_RECORD_VECTOR_SCOPE_SEAL_DERIVE_FROM_REQUEST"
+    ],
+    "finish_point": {
+      "acceptance_test": "python scripts/verify_eos_hostname_registration.py --root .",
+      "predicate": "EOS_REGISTRATION_DERIVES_AND_RETAINED_PUBLIC_BINDING_RECEIPTS_PASS",
+      "verifier_entrypoint": "python scripts/verify_eos_hostname_registration.py --root .",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:2ffbb32d92e826d73dde8022a1ef99cf36b0b1fb17980430a80d72105e94c484",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

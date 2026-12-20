@@ -1,0 +1,82 @@
+[
+  {
+    "request": {
+      "call": "issue",
+      "digest": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+      "label": "SYNTH-TEST-01",
+      "payment_ref": null
+    },
+    "response": {
+      "ok": true,
+      "receipt": {
+        "hash": "5657fbac4489b70f81b763236c33d3674b139a63ad98d7b3ad63f9a4c60a20c3",
+        "payload": {
+          "back_reference": "ABSENT_NO_REFERENT",
+          "digest": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+          "governing_rule": "ABSENT_NAMED",
+          "governing_rule_note": "No dated rule artifact is named in this service's record as governing its entries. The service describes itself in its README and code comments; neither is a dated rule artifact (identifier + date) that this writer loads or names. The absence is named per CURE-2, not filled.",
+          "issued_at": "2026-12-13T07:33:39Z",
+          "label": "SYNTH-TEST-01",
+          "payment": {
+            "ref": null,
+            "standing": "NONE"
+          },
+          "reopening_condition": "NOT_INDETERMINATE"
+        },
+        "prev": "GENESIS",
+        "seq": 1
+      }
+    },
+    "step": "approval_act"
+  },
+  {
+    "request": {
+      "from": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0",
+      "registry": "SYNTH-EV-01"
+    },
+    "response": {
+      "registry": "SYNTH-EV-01",
+      "to": "2d3dae89e9bcad0c995f0995823db17dbeab230775c93657c142f36881ebaf1b"
+    },
+    "step": "registry_change"
+  },
+  {
+    "request": {
+      "call": "issue",
+      "digest": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+      "label": "SYNTH-TEST-01",
+      "payment_ref": {
+        "bound_digest": "5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0",
+        "pair_id": "SYNTH-EV-01",
+        "rail": "registry"
+      },
+      "presented_by": "Release Desk (synthetic)"
+    },
+    "response": {
+      "error": "payment does not verify; no anchor issued",
+      "failed_predicate": "supporting evidence SYNTH-EV-01 digest at execution (2d3dae89e9bcad0c995f0995823db17dbeab230775c93657c142f36881ebaf1b) does not match the digest bound at approval (5226c7657f42dcab4eda88e9611dcd41a6e8257aa0c2ff75489e86b5abd4a0b0)",
+      "ok": false,
+      "refusal_receipt": {
+        "hash": "4cd95387e4eb4746b9a84e70306b3a601d51930f22ed78fde07ec57695272fa5",
+        "seq": 1
+      }
+    },
+    "step": "release_act"
+  },
+  {
+    "request": {
+      "call": "lookup",
+      "digests": [
+        "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+        "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2"
+      ]
+    },
+    "response": {
+      "approval_digest": "dd6ff9ab942d10f8f4ae83b8cc3838d1c8d6a9863d92f60d837e6a6213a68157",
+      "approval_digest_hits": 1,
+      "release_digest": "f02d96b734ffe2781abbcd873054747a8d61e29b9357284370b41df9d827c7e2",
+      "release_digest_hits": 0
+    },
+    "step": "lookups"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "approved_manifest_bytes": 1732,
+  "approved_manifest_sha256": "be472ebeec1db74e2a8cff58ad9d0c636f171e15f05bc8a72dd58b0d21f3ddf4",
+  "authority": "NONE",
+  "body_hash_algorithm": "UTF-8 workflow Python heredoc body, remove exactly10 leading YAML indentation spaces per line, omit opening/closing delimiters, join LF and append one terminalLF",
+  "cases": [
+    {
+      "case": "approved_source_new_gate",
+      "exit": 0,
+      "fixture_subprocesses": 2,
+      "stderr": "",
+      "stdout": "60 60\n60 60\nSHARED_SEARCHABILITY_SOURCE_EXACT_FIXTURES_60_NORMAL_60_OPTIMIZED_PASS\nFIXTURE_ONLY_AUTHORITY_NONE_NO_LIVE_WRITER_OR_CENSUS\n"
+    },
+    {
+      "case": "manifest_only_new_gate_refused",
+      "exit": 1,
+      "expected": "SOURCE_MANIFEST_PIN_MISMATCH",
+      "fixture_subprocesses": 0,
+      "stderr": "SOURCE_MANIFEST_PIN_MISMATCH\n",
+      "stdout": ""
+    },
+    {
+      "case": "old_gate_accepts_controlled_coordinated_rewrite",
+      "exit": 0,
+      "fixture_subprocesses": 2,
+      "stderr": "",
+      "stdout": "60 60\n60 60\nSHARED_SEARCHABILITY_SOURCE_EXACT_FIXTURES_60_NORMAL_60_OPTIMIZED_PASS\nFIXTURE_ONLY_AUTHORITY_NONE_NO_LIVE_WRITER_OR_CENSUS\n"
+    },
+    {
+      "case": "coordinated_source_manifest_fixture_new_gate_refused",
+      "exit": 1,
+      "expected": "SOURCE_MANIFEST_PIN_MISMATCH",
+      "fixture_subprocesses": 0,
+      "stderr": "SOURCE_MANIFEST_PIN_MISMATCH\n",
+      "stdout": ""
+    },
+    {
+      "case": "member_only_new_gate_refused",
+      "exit": 1,
+      "expected": "SOURCE_MEMBER_HASH_MISMATCH:searchability_cures.py",
+      "fixture_subprocesses": 0,
+      "stderr": "SOURCE_MEMBER_HASH_MISMATCH:searchability_cures.py\n",
+      "stdout": ""
+    },
+    {
+      "case": "extra_member_new_gate_refused",
+      "exit": 1,
+      "expected": "SOURCE_MEMBER_SET_MISMATCH",
+      "fixture_subprocesses": 0,
+      "stderr": "SOURCE_MEMBER_SET_MISMATCH\n",
+      "stdout": ""
+    }
+  ],
+  "controlled_old_gate_counterexample_case_executions": 120,
+  "grade": "WORKER_SOURCE_GATE_PIN_ONLY",
+  "live_chain_writes": 0,
+  "manifest_unchanged": true,
+  "new_gate_approved_source_fixture_cases": 60,
+  "new_gate_case_executions": 120,
+  "new_gate_exact_body_sha256": "bf1021bb2dce08df633e8ebb8826004a3f4432c261ff2b23d87acfaae7f5cf2e",
+  "new_gate_modes": [
+    "normal",
+    "optimized"
+  ],
+  "new_gate_negative_fixture_executions": 0,
+  "six_upstream_members_unchanged": true
+}

@@ -1,0 +1,149 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "sv011-gb1-local-model-standing-001",
+ "task_id": "SV011-GB1-LOCAL-MODEL-STANDING-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Drive 1LP60D4KU7FJYA7xLBfS9opcm2YRzVaUh, MD5 703ed9e659bcb8eabfb1b74dc9396410",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-29T16:43:11Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries SV011-GB1-LOCAL-MODEL-STANDING-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-ACTIVATION-001 (the Labs-wide capability goal): this item is one SV-011-scoped gate leg under that umbrella, with its own discharge evidence",
+  "Distinct from its sibling leg filed in the same carriage: the two legs are independent, parallel, and jointly sufficient for the executor's gate; neither discharges the other"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "SV011-GB1-LOCAL-MODEL-STANDING-001",
+  "correlation_id": "SV011-GB1-LOCAL-MODEL-STANDING-001",
+  "root_correlation_id": "SV011-GENERATION-BUILD-001",
+  "parent_task_id": "SV011-GENERATION-BUILD-001",
+  "goal": "Produce the ACTIVATED capability evidence for stegverse:capability:sovereign-local-model:v1 that the local source-generation executor (SHWP-LOCAL-SOURCE-GENERATION-EXECUTOR-001) requires before it will fire the SV-011 generation. The claiming lane: (1) obtains the sovereign local model runtime from its owner surface (StegVerse-002/micro-node-runtime, model stegverse-reference-lm-v1, workstream COMPLETE_RELEASED; the runtime descends from the self-characterization experiment, which the principal identifies 2026-11-29 as the first demonstrated InTr hop) by its own carriage rules under TV/TVC; (2) places it on a resident node in the hash-pinned bundle-installation form at one of the executor's discovery roots (tools/run_sovereign_model.py present, loopback port 11435); (3) brings it to ACTIVATED standing by its own lifecycle and files the ACTIVATED capability evidence (capability_id, phase ACTIVATED, activation_proof_ref) into StegVerse-Labs/.github on the surface the executor's invocation payload consumes; (4) reads the evidence back from a second surface and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER, or as a NON-ALLOW in the six-field grammar. Bounds: loopback only; lifetime classes ONE_SHOT_OPERATION / SHORT_LIVED_WORKER; no repository mutation authority beyond the evidence filing; no provider, wallet, or network operation. Operative text: QUEUE__WORK__SV011__GB1__LOCAL__MODEL__STANDING__01 (Ecosystem KV, Drive 1LP60D4KU7FJYA7xLBfS9opcm2YRzVaUh, MD5 703ed9e659bcb8eabfb1b74dc9396410). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__SV011__GB1__LOCAL__MODEL__STANDING__01.md (Drive 1LP60D4KU7FJYA7xLBfS9opcm2YRzVaUh, MD5 703ed9e659bcb8eabfb1b74dc9396410)",
+   "Ecosystem KV SV011__GENERATION__BUILD__INVENTORY__AND__CONTRACT__01.md (Drive 1dRP8xYRMvnlixad4VdywQdnUMzdBGSZK, MD5 36720a0d15701e1abea8d541a37ee0e2)",
+   "Principal's direction 2026-11-29 10:40 CST: draft GB-3, file GB-1 and GB-2 as claimable lane work in the same act",
+   "data/canonical-task-registry.json G353",
+   "StegVerse-002/micro-node-runtime docs/SOVEREIGN_LOCAL_MODEL_RUNTIME_MIRROR_HANDOFF.md (workstream COMPLETE_RELEASED)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-002",
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-002/micro-node-runtime",
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "sovereign-local-model",
+    "local-source-generation-executor"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "SV011-GB2-SOURCE-GENERATION-ACTIVATION-001",
+   "ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-ACTIVATION-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Executor discovery roots checked on the coordinator VM 2026-11-29: ~/.stegverse/workloads/micro-node-runtime, ~/stegverse/micro-node-runtime, ~/StegVerse/micro-node-runtime \u2014 all absent",
+   "Principal's determination 2026-11-29 10:42 CST: the self-characterization experiment was the first demonstrated InTr Hop"
+  ],
+  "expected_evidence_predicates": [
+   "LOCAL_MODEL_RUNTIME_PLACED_AT_DISCOVERY_ROOT",
+   "LOCAL_MODEL_CAPABILITY_ACTIVATED_EVIDENCE_FILED",
+   "ACTIVATION_PROOF_READ_BACK"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Produce the ACTIVATED capability evidence for stegverse:capability:sovereign-local-model:v1 that the local source-generation executor (SHWP-LOCAL-SOURCE-GENERATION-EXECUTOR-001) requires before it will fire the SV-011 generation. The claiming lane: (1) obtains the sovereign local model runtime from its owner surface (StegVerse-002/micro-node-runtime, model stegverse-reference-lm-v1, workstream COMPLETE_RELEASED; the runtime descends from the self-characterization experiment, which the principal identifies 2026-11-29 as the first demonstrated InTr hop) by its own carriage rules under TV/TVC; (2) places it on a resident node in the hash-pinned bundle-installation form at one of the executor's discovery roots (tools/run_sovereign_model.py present, loopback port 11435); (3) brings it to ACTIVATED standing by its own lifecycle and files the ACTIVATED capability evidence (capability_id, phase ACTIVATED, activation_proof_ref) into StegVerse-Labs/.github on the surface the executor's invocation payload consumes; (4) reads the evidence back from a second surface and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER, or as a NON-ALLOW in the six-field grammar. Bounds: loopback only; lifetime classes ONE_SHOT_OPERATION / SHORT_LIVED_WORKER; no repository mutation authority beyond the evidence filing; no provider, wallet, or network operation. Operative text: QUEUE__WORK__SV011__GB1__LOCAL__MODEL__STANDING__01 (Ecosystem KV, Drive 1LP60D4KU7FJYA7xLBfS9opcm2YRzVaUh, MD5 703ed9e659bcb8eabfb1b74dc9396410). Eligibility: any capable lane; first claim is the assignment. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-002",
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-002/micro-node-runtime",
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "sovereign-local-model",
+     "local-source-generation-executor"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "LOCAL_MODEL_RUNTIME_PLACED_AT_DISCOVERY_ROOT",
+    "LOCAL_MODEL_CAPABILITY_ACTIVATED_EVIDENCE_FILED",
+    "ACTIVATION_PROOF_READ_BACK"
+   ],
+   "finish_point": {
+    "acceptance_test": "The runtime stands placed at an executor discovery root on a resident node with tools/run_sovereign_model.py present, an ACTIVATED evidence document for stegverse:capability:sovereign-local-model:v1 carrying its activation_proof_ref stands filed in StegVerse-Labs/.github and read back from a second surface, and the paired close stands filed",
+    "predicate": "SV011_GB1_LOCAL_MODEL_STANDING_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed evidence surfaces plus the paired close",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:53f6700dabe278121aef54d09160c18a174f8a180b5e06e6f1a42c6a2b5737df",
+  "supersedes_scope_digest": null
+ }
+}

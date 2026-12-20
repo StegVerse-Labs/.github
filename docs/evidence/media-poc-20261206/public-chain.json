@@ -1,0 +1,490 @@
+{
+  "replay": {
+    "verdict": "MATCH",
+    "entries": 18,
+    "terminal_anchor": "905a606298708cf748586d0da32e52fe0c819f0b288ab33bd3b18e73b7299693"
+  },
+  "entries": [
+    {
+      "seq": 1,
+      "prev": "GENESIS",
+      "hash": "e7119ac7d651c39bb707c70f8795a68df30bb1a02e6f92a502d859bb4e38760a",
+      "payload": {
+        "kind": "MEDIA_ENTRY",
+        "entry_id": "chain-of-light",
+        "title": "Chain of Light - test media 01",
+        "media_digest": "ac03bba08fc42d6285bc6e04ea846cdf72ed60b509a206f024c132f1b11f0a8f",
+        "duration_s": 10,
+        "segments": [
+          {
+            "seq": 0,
+            "file": "seg-000.ts",
+            "sha256": "5560c4f3f31baa6918eb52ff42087c39868af27ab7f4239c96c6797fdda31e14",
+            "bytes": 592952
+          },
+          {
+            "seq": 1,
+            "file": "seg-001.ts",
+            "sha256": "4f80a736f782182394d23c4da6d680f3e12d0ce0d361b0ad3cfe4cf7a7a1ec52",
+            "bytes": 614948
+          },
+          {
+            "seq": 2,
+            "file": "seg-002.ts",
+            "sha256": "f75f5891f963281ba539fa456e17872f3e2d9282beb9e0263ea7306a2a6ef0bc",
+            "bytes": 561180
+          },
+          {
+            "seq": 3,
+            "file": "seg-003.ts",
+            "sha256": "30eed68dfb7f8be26fee0f569aa1f705c4c371bc9cf03591eb398b575cef2f7a",
+            "bytes": 529596
+          },
+          {
+            "seq": 4,
+            "file": "seg-004.ts",
+            "sha256": "cd46c9dc475a38ce480a8a81dea591fa6456b9a49b360f13f4c9bd649a6fe0b1",
+            "bytes": 536552
+          }
+        ],
+        "attribution": [
+          {
+            "name": "StegVerse LLC",
+            "share_bps": 10000,
+            "address": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be"
+          }
+        ],
+        "view_price_micro_usdc": 500,
+        "terms": "POC specimen. One settled view binds exactly one settled crossing at or above the receipt-only rung (500 micro-USDC) on an ecosystem rail. Plays with no bound crossing stand at payment standing NONE; their delivery receipts stand on their own. Delivery is complete only when every segment stands digest-verified at the destination.",
+        "at": "2026-12-06T18:25:52Z"
+      }
+    },
+    {
+      "seq": 2,
+      "prev": "e7119ac7d651c39bb707c70f8795a68df30bb1a02e6f92a502d859bb4e38760a",
+      "hash": "731e3a8cd291fb05ee098642410956017830fde55fbd6edd8e6bdef7cc5f632d",
+      "payload": {
+        "kind": "MEDIA_ENTRY",
+        "entry_id": "hill-country-drift",
+        "title": "Hill Country Drift - test media 02",
+        "media_digest": "f1b5b07847825c38b9f87afa045e4041c6808831563723896559b14a5f36c315",
+        "duration_s": 10,
+        "segments": [
+          {
+            "seq": 0,
+            "file": "seg-000.ts",
+            "sha256": "70a525bae0acc1afdceb15ffd5fa02444ff7442a774f5f5a14d2a57e0da8e2b6",
+            "bytes": 513428
+          },
+          {
+            "seq": 1,
+            "file": "seg-001.ts",
+            "sha256": "b3fa1fd70d9d69c2dec9c93048093ef3fba434afe50648d795e16d96801fe891",
+            "bytes": 542756
+          },
+          {
+            "seq": 2,
+            "file": "seg-002.ts",
+            "sha256": "d34364e21a94876c46be9d3623903196313d4b8b2c8a31a231859bf59e273d30",
+            "bytes": 540876
+          },
+          {
+            "seq": 3,
+            "file": "seg-003.ts",
+            "sha256": "6fde8e76afd84582e413b46bebc8c08401034131a96a7a1be609e2d9c3d70fa1",
+            "bytes": 526964
+          },
+          {
+            "seq": 4,
+            "file": "seg-004.ts",
+            "sha256": "2cb0659fc6df6671ebccd6024d36218c032d0b849448111f184390184c5498c3",
+            "bytes": 476768
+          }
+        ],
+        "attribution": [
+          {
+            "name": "StegVerse LLC",
+            "share_bps": 8500,
+            "address": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be"
+          },
+          {
+            "name": "Build Lanes collective",
+            "share_bps": 1500,
+            "address": null
+          }
+        ],
+        "view_price_micro_usdc": 500,
+        "terms": "POC specimen. One settled view binds exactly one settled crossing at or above the receipt-only rung (500 micro-USDC) on an ecosystem rail. Plays with no bound crossing stand at payment standing NONE; their delivery receipts stand on their own. Delivery is complete only when every segment stands digest-verified at the destination.",
+        "at": "2026-12-06T18:25:52Z"
+      }
+    },
+    {
+      "seq": 3,
+      "prev": "731e3a8cd291fb05ee098642410956017830fde55fbd6edd8e6bdef7cc5f632d",
+      "hash": "5f42adb709177a66e11db5661802bda4067f407e7a56fc4df8de5c3303a0655f",
+      "payload": {
+        "kind": "PLAY",
+        "entry_id": "chain-of-light",
+        "viewer_ref": "viewer-afe223a9",
+        "at": "2026-12-06T18:27:29Z"
+      }
+    },
+    {
+      "seq": 4,
+      "prev": "5f42adb709177a66e11db5661802bda4067f407e7a56fc4df8de5c3303a0655f",
+      "hash": "2a428ecce3b3af22c806b60ac64032d2f019d8478468be05497a90688264701a",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 0,
+        "sha256": "5560c4f3f31baa6918eb52ff42087c39868af27ab7f4239c96c6797fdda31e14",
+        "bytes": 592952,
+        "at": "2026-12-06T18:27:29Z"
+      }
+    },
+    {
+      "seq": 5,
+      "prev": "2a428ecce3b3af22c806b60ac64032d2f019d8478468be05497a90688264701a",
+      "hash": "5aa5e42e990e82ee0212948003d2f758bd6a45c7068ace747acda9f5cf49f3b7",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 1,
+        "sha256": "4f80a736f782182394d23c4da6d680f3e12d0ce0d361b0ad3cfe4cf7a7a1ec52",
+        "bytes": 614948,
+        "at": "2026-12-06T18:27:30Z"
+      }
+    },
+    {
+      "seq": 6,
+      "prev": "5aa5e42e990e82ee0212948003d2f758bd6a45c7068ace747acda9f5cf49f3b7",
+      "hash": "c17c12be2aa0e7dcf809fdef6812b47b426c2361aed81da799727073defa0e38",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 2,
+        "sha256": "f75f5891f963281ba539fa456e17872f3e2d9282beb9e0263ea7306a2a6ef0bc",
+        "bytes": 561180,
+        "at": "2026-12-06T18:27:30Z"
+      }
+    },
+    {
+      "seq": 7,
+      "prev": "c17c12be2aa0e7dcf809fdef6812b47b426c2361aed81da799727073defa0e38",
+      "hash": "cbeff9028a705d089ef03ccd3aa536d107959490e08c1a8e97691056cb8e2041",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 3,
+        "sha256": "30eed68dfb7f8be26fee0f569aa1f705c4c371bc9cf03591eb398b575cef2f7a",
+        "bytes": 529596,
+        "at": "2026-12-06T18:27:30Z"
+      }
+    },
+    {
+      "seq": 8,
+      "prev": "cbeff9028a705d089ef03ccd3aa536d107959490e08c1a8e97691056cb8e2041",
+      "hash": "ac5716d208dc6cd6f0c0cca613ec729e553f0c81948a6fdedc82b9ab77290425",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 4,
+        "sha256": "cd46c9dc475a38ce480a8a81dea591fa6456b9a49b360f13f4c9bd649a6fe0b1",
+        "bytes": 536552,
+        "at": "2026-12-06T18:27:31Z"
+      }
+    },
+    {
+      "seq": 9,
+      "prev": "ac5716d208dc6cd6f0c0cca613ec729e553f0c81948a6fdedc82b9ab77290425",
+      "hash": "9ff66177824157b076644aa5debb7d0130f026ca5e8760deedbb53b1b0243424",
+      "payload": {
+        "kind": "COMPLETE",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "segments_verified": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "segments_total": 5,
+        "delivery": "COMPLETE",
+        "view_price_micro_usdc": 500,
+        "split": [
+          {
+            "name": "StegVerse LLC",
+            "address": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+            "share_bps": 10000,
+            "amount_micro_usdc": 500
+          }
+        ],
+        "payment_standing": "NONE",
+        "payment_note": "SETTLED binds a verified rail crossing via a SETTLE entry; NONE means no payment crossing has been bound to this play - the delivery receipts stand on their own.",
+        "at": "2026-12-06T18:27:39Z"
+      }
+    },
+    {
+      "seq": 10,
+      "prev": "9ff66177824157b076644aa5debb7d0130f026ca5e8760deedbb53b1b0243424",
+      "hash": "033cb1d9d1949de99cd39f8a13a3482382bde244ee039703cd377ebe99a3ba5a",
+      "payload": {
+        "kind": "MEDIA_ENTRY",
+        "entry_id": "first-slide",
+        "title": "First Slide - family test media 03",
+        "media_digest": "36c78c35db1200f9e66466b5c2be6e8eeb489d7321003a03da41388efe63ff2a",
+        "duration_s": 10,
+        "segments": [
+          {
+            "seq": 0,
+            "file": "seg-000.ts",
+            "sha256": "7f60c6c0c09ccd628bcfb2c1ad83820750ad0722f2f8d9f1ac370b949924ca6c",
+            "bytes": 345356
+          },
+          {
+            "seq": 1,
+            "file": "seg-001.ts",
+            "sha256": "8a48fdf654012ff41dda9df0eaf19331535e4bfb5f54e49640a72b5328e97541",
+            "bytes": 543508
+          },
+          {
+            "seq": 2,
+            "file": "seg-002.ts",
+            "sha256": "f5e667bbee26c19fad552cb2fa1b4508f55f9d2207e2fef0bbfb948ac51f7371",
+            "bytes": 492372
+          },
+          {
+            "seq": 3,
+            "file": "seg-003.ts",
+            "sha256": "58e339cefc81cfa26e9b15274a1766f60326f22bb88d91ceb069f756c963e963",
+            "bytes": 434656
+          },
+          {
+            "seq": 4,
+            "file": "seg-004.ts",
+            "sha256": "53f16ba3bda2e71abc9950472f9cf4a41b422202de0c06f832934ced8050769e",
+            "bytes": 472820
+          },
+          {
+            "seq": 5,
+            "file": "seg-005.ts",
+            "sha256": "d214529caf3400a34657b8bd397981b76f30ed1d9c2677d08e8379f1760b81c5",
+            "bytes": 64484
+          }
+        ],
+        "attribution": [
+          {
+            "name": "Rigel Randolph (creator)",
+            "share_bps": 10000,
+            "address": null
+          }
+        ],
+        "view_price_micro_usdc": 500,
+        "terms": "POC specimen. Creator attribution stands on the entry; the creator USDC address is not yet bound, so any settled view would derive a balance owed to the named creator with distribution pending the address binding - the artist-kit address step, shown standing open.",
+        "at": "2026-12-06T18:41:26Z"
+      }
+    },
+    {
+      "seq": 11,
+      "prev": "033cb1d9d1949de99cd39f8a13a3482382bde244ee039703cd377ebe99a3ba5a",
+      "hash": "4f5c4a155030fea302f1a927a72981917914e99365c06a18d15ac189bfecb0de",
+      "payload": {
+        "kind": "MEDIA_ENTRY",
+        "entry_id": "vid-001",
+        "title": "VID-001 - the living-room disposition (group experiment specimen)",
+        "media_digest": "81ad49710899dd0847dbe161991fa6385ace662be2e3f7ced97ab9f771293edb",
+        "duration_s": 16,
+        "segments": [
+          {
+            "seq": 0,
+            "file": "seg-000.ts",
+            "sha256": "a7549a42cc52ba54c5f626f393a476d71e3d9168c98545452cf1755e26483f73",
+            "bytes": 435972
+          },
+          {
+            "seq": 1,
+            "file": "seg-001.ts",
+            "sha256": "b24a47ab606f68b0e62e0a69972b73ff31f14c7b2e11968562300ef40f290ffe",
+            "bytes": 534672
+          },
+          {
+            "seq": 2,
+            "file": "seg-002.ts",
+            "sha256": "74b14d0f25161ddde6d01f356674d94119ce16dc284bd827a9b0866bef3ce644",
+            "bytes": 589004
+          },
+          {
+            "seq": 3,
+            "file": "seg-003.ts",
+            "sha256": "6f27cd648db36966d1b55e9b28acfb2df293fdb7e16fd66c0716510bc4cc10da",
+            "bytes": 531476
+          },
+          {
+            "seq": 4,
+            "file": "seg-004.ts",
+            "sha256": "e3423e8e36a19bd2e532cecbf7b176ab065b79203253dabe6a4ea2f44f600e89",
+            "bytes": 529220
+          },
+          {
+            "seq": 5,
+            "file": "seg-005.ts",
+            "sha256": "3d12ca12f9019ffe8a0388008538ad80f250e9a9a30ca800be75bbdc3bb5b695",
+            "bytes": 521512
+          },
+          {
+            "seq": 6,
+            "file": "seg-006.ts",
+            "sha256": "dd0bfcd0e2d52bb1a2b4803e06894a718cea2269fad87168b89a8404ef1ece08",
+            "bytes": 598028
+          },
+          {
+            "seq": 7,
+            "file": "seg-007.ts",
+            "sha256": "a47d9e4019c503b29926bbd44f49849952d70c757e31452cd55a01d4017b6577",
+            "bytes": 518880
+          },
+          {
+            "seq": 8,
+            "file": "seg-008.ts",
+            "sha256": "19911e786e63161c0119bf4aace6f9fd9205f655f1d3acf664b3994543c0e2dd",
+            "bytes": 115620
+          }
+        ],
+        "attribution": [
+          {
+            "name": "Rigel Randolph (creator)",
+            "share_bps": 10000,
+            "address": null
+          }
+        ],
+        "view_price_micro_usdc": 500,
+        "terms": "Double-duty specimen. (1) Media POC: plays receipt at segment resolution like every entry. (2) Replay-fidelity experiment VID-001 (designed 2026-11-02): the same video exists as hashed frames (97 frames at 6 fps, frame manifest + 7-row transition table) in the shared experiment directory; any LLM can be run against the video as provided and against the transition decomposition, and the two returns compared - the conventional descriptions missed the dispositioned transition the decomposition catches. Register fencing from the 2026-11-02 design: use-case study, NOT PAT-003 physical evidence. Creator address unbound, as the kit leaves it standing open.",
+        "at": "2026-12-06T18:46:59Z"
+      }
+    },
+    {
+      "seq": 12,
+      "prev": "4f5c4a155030fea302f1a927a72981917914e99365c06a18d15ac189bfecb0de",
+      "hash": "93ca8a8675c001959f4c735d751a44947bf288188a9a6f00a3da6d069e41ef17",
+      "payload": {
+        "kind": "PLAY",
+        "entry_id": "hill-country-drift",
+        "viewer_ref": "viewer-569fedc0",
+        "at": "2026-12-06T18:59:10Z"
+      }
+    },
+    {
+      "seq": 13,
+      "prev": "93ca8a8675c001959f4c735d751a44947bf288188a9a6f00a3da6d069e41ef17",
+      "hash": "8ad6c1bdbe4116ce13ecb89f40b33133002f732db990511f8e08daaead81ecfe",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-12",
+        "entry_id": "hill-country-drift",
+        "seg": 0,
+        "sha256": "70a525bae0acc1afdceb15ffd5fa02444ff7442a774f5f5a14d2a57e0da8e2b6",
+        "bytes": 513428,
+        "at": "2026-12-06T18:59:11Z"
+      }
+    },
+    {
+      "seq": 14,
+      "prev": "8ad6c1bdbe4116ce13ecb89f40b33133002f732db990511f8e08daaead81ecfe",
+      "hash": "d92b1b41c21b54c527771129c0b4d95db57e830591ad904b2afd31c7fcfc905d",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-12",
+        "entry_id": "hill-country-drift",
+        "seg": 1,
+        "sha256": "b3fa1fd70d9d69c2dec9c93048093ef3fba434afe50648d795e16d96801fe891",
+        "bytes": 542756,
+        "at": "2026-12-06T18:59:11Z"
+      }
+    },
+    {
+      "seq": 15,
+      "prev": "d92b1b41c21b54c527771129c0b4d95db57e830591ad904b2afd31c7fcfc905d",
+      "hash": "e29c2dea1b0f2a27245e245cb4e8d93f37f731e9007cc58daea5a16ccf4646c5",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-12",
+        "entry_id": "hill-country-drift",
+        "seg": 2,
+        "sha256": "d34364e21a94876c46be9d3623903196313d4b8b2c8a31a231859bf59e273d30",
+        "bytes": 540876,
+        "at": "2026-12-06T18:59:12Z"
+      }
+    },
+    {
+      "seq": 16,
+      "prev": "e29c2dea1b0f2a27245e245cb4e8d93f37f731e9007cc58daea5a16ccf4646c5",
+      "hash": "edee3234ec892910c0d7f3935f02b91e5c0999e9e138da5cbb1b0a60a55fec04",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-12",
+        "entry_id": "hill-country-drift",
+        "seg": 3,
+        "sha256": "6fde8e76afd84582e413b46bebc8c08401034131a96a7a1be609e2d9c3d70fa1",
+        "bytes": 526964,
+        "at": "2026-12-06T18:59:12Z"
+      }
+    },
+    {
+      "seq": 17,
+      "prev": "edee3234ec892910c0d7f3935f02b91e5c0999e9e138da5cbb1b0a60a55fec04",
+      "hash": "ac6df1347944c1b1c7f7ed68ecbfb75a2b1ab0ecb1356f124ee385d818713457",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-12",
+        "entry_id": "hill-country-drift",
+        "seg": 4,
+        "sha256": "2cb0659fc6df6671ebccd6024d36218c032d0b849448111f184390184c5498c3",
+        "bytes": 476768,
+        "at": "2026-12-06T18:59:13Z"
+      }
+    },
+    {
+      "seq": 18,
+      "prev": "ac6df1347944c1b1c7f7ed68ecbfb75a2b1ab0ecb1356f124ee385d818713457",
+      "hash": "905a606298708cf748586d0da32e52fe0c819f0b288ab33bd3b18e73b7299693",
+      "payload": {
+        "kind": "COMPLETE",
+        "play_id": "play-12",
+        "entry_id": "hill-country-drift",
+        "segments_verified": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "segments_total": 5,
+        "delivery": "COMPLETE",
+        "view_price_micro_usdc": 500,
+        "split": [
+          {
+            "name": "StegVerse LLC",
+            "address": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+            "share_bps": 8500,
+            "amount_micro_usdc": 425
+          },
+          {
+            "name": "Build Lanes collective",
+            "address": null,
+            "share_bps": 1500,
+            "amount_micro_usdc": 75
+          }
+        ],
+        "payment_standing": "NONE",
+        "payment_note": "SETTLED binds a verified rail crossing via a SETTLE entry; NONE means no payment crossing has been bound to this play - the delivery receipts stand on their own.",
+        "at": "2026-12-06T18:59:21Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-PROTOCOL-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the 0R10N15 Protocol KV GEN 01 install (suite 0R10N15 Protocol KV, ProjectID PROTOCOL-KV-001) under BUILD__RECORD__PROTOCOL_RAILS_PRODUCTS_KV__01. BUILT, CONFORMANT in-suite, isolation-verified, filed to the Ecosystem KV (folder 1FKZxCeAAyhLQqfTc7f-gvvcm_UBnAN_w): the crossing protocol is held once, definition GEN 01 sha256:28a2aa619ebc2ff6a9d3bd00e251befe50f5a1713a763ff46a5ea3ea84741f68, rails bound by hash, the protocol KV holding no rail state. Remainder: establish the 0R10N15 location (label, account, Drive) and place the suite with readback; protocol amendments thereafter are new generations filed in this KV. GENESIS sha256:3630e4f31c5efe1c4b487fdcc6b48d4f0f0fa465d237e9abc2a68dc74a5e42a5. Eligibility: Build Lanes Gen 1, any capable lane. Parent MACHINE-ECONOMY-CHOICE-001 (G334).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "protocol-kv",
+        "machine-economy"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PROTOCOL_LOCATION_ESTABLISHED",
+      "PROTOCOL_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The placement discharge filing for this KV stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_PROTOCOL_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the placement filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:4f307d8e036fc98e520b983065cfa960b0ad3a8902913601f7ef5de2e5eb898b",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

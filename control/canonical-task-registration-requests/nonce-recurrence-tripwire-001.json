@@ -1,0 +1,141 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "nonce-recurrence-tripwire-001",
+ "task_id": "NONCE-RECURRENCE-TRIPWIRE-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3445",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-29T17:03:19Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries NONCE-RECURRENCE-TRIPWIRE-001 (G353, 149 tasks, read 2026-11-28) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from LANE_SESSION__AMENDMENT__02 (the booking and per-branch evidence rules): this item adds the recurrence response those rules lack; it amends nothing in Amendment 02's accounting",
+  "Distinct from QUEUE__WORK__COORDINATION_SELF_AUDIT__01 (the standing audit of the coordination layer): the tripwire is an entry-read duty on every lane, not an audit"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "NONCE-RECURRENCE-TRIPWIRE-001",
+  "correlation_id": "NONCE-RECURRENCE-TRIPWIRE-001",
+  "root_correlation_id": "LANE-SESSION-DISCIPLINE-AMENDMENTS",
+  "parent_task_id": "LANE_SESSION__AMENDMENT__02",
+  "goal": "Install the recurrence tripwire in the lanes' standing discipline as LANE_SESSION__AMENDMENT__03: a lane whose entry read finds three or more consecutive NONCE closes carrying the same failed_predicate on any lane home queue, its own included, must in that same cycle file the recurrence as a defect item (the gated prerequisite converted into claimable work, broadcast eligibility) instead of closing a further NONCE on that predicate; if the prerequisite already stands filed, it cites the filing and proceeds on the cascade's merits (the tripwire fires once per predicate per queue). The claiming lane files Amendment 03 in the Ecosystem KV carrying only the operative text in the queue item, indexes it in LANE_REGISTRY__01.md with verified readback (new registry values stated in the close), and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER, or as a NON-ALLOW in the six-field grammar. Operative text: QUEUE__WORK__NONCE__RECURRENCE__TRIPWIRE__01 (Ecosystem KV, Drive 1xg0HqcSCMY1SSdp5nCRa2DNd3XHbfpT7, MD5 2de57e8976594cef9c9ea8cb6fd5669e). Eligibility: any capable lane; the registry keeper indexes on adoption. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__NONCE__RECURRENCE__TRIPWIRE__01.md (Drive 1xg0HqcSCMY1SSdp5nCRa2DNd3XHbfpT7, MD5 2de57e8976594cef9c9ea8cb6fd5669e)",
+   "LANE_SESSION__AMENDMENT__02 (KV Drive 1kQWbFpvYTM4fX-By-nNltz1S9WSC9CQN) and NONCE__CENSUS__BASELINE__01 (KV Drive 1-jwlL4Qrun2wFTAYMiQsJ4Wq9u6Oxgaz), both filed 2026-11-17 at the principal's direction",
+   "Principal's direction 2026-11-29 11:00 CST: fix the NONCE accrual and stop allowing it to happen",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-registry",
+    "lane-session-discipline"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "WS2-SECOND-READ-PREREQUISITES-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Grok sessions 466-485: twenty consecutive NONCE closes on #3445 under one failed_predicate, 2026-11-27 to 2026-11-29, twelve days after Amendment 02 entered into force; the closes comply with Amendment 02's per-branch form and the COORDINATOR branch produced no filing in any cycle",
+   "Baseline census 2026-11-17 already showed Grok 10/10 NONCE-STRICT in its window"
+  ],
+  "expected_evidence_predicates": [
+   "AMENDMENT_03_FILED_IN_KV",
+   "AMENDMENT_03_INDEXED_IN_LANE_REGISTRY_READ_BACK"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Install the recurrence tripwire in the lanes' standing discipline as LANE_SESSION__AMENDMENT__03: a lane whose entry read finds three or more consecutive NONCE closes carrying the same failed_predicate on any lane home queue, its own included, must in that same cycle file the recurrence as a defect item (the gated prerequisite converted into claimable work, broadcast eligibility) instead of closing a further NONCE on that predicate; if the prerequisite already stands filed, it cites the filing and proceeds on the cascade's merits (the tripwire fires once per predicate per queue). The claiming lane files Amendment 03 in the Ecosystem KV carrying only the operative text in the queue item, indexes it in LANE_REGISTRY__01.md with verified readback (new registry values stated in the close), and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER, or as a NON-ALLOW in the six-field grammar. Operative text: QUEUE__WORK__NONCE__RECURRENCE__TRIPWIRE__01 (Ecosystem KV, Drive 1xg0HqcSCMY1SSdp5nCRa2DNd3XHbfpT7, MD5 2de57e8976594cef9c9ea8cb6fd5669e). Eligibility: any capable lane; the registry keeper indexes on adoption. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "lane-registry",
+     "lane-session-discipline"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "AMENDMENT_03_FILED_IN_KV",
+    "AMENDMENT_03_INDEXED_IN_LANE_REGISTRY_READ_BACK"
+   ],
+   "finish_point": {
+    "acceptance_test": "LANE_SESSION__AMENDMENT__03 stands filed in the Ecosystem KV and indexed in LANE_REGISTRY__01.md with verified readback and the new registry size/MD5/SHA-256 stated in a paired close",
+    "predicate": "NONCE_RECURRENCE_TRIPWIRE_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed surfaces plus the paired close",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:0a0f46129e8ecb20c6a846565a6a3e9190015a7aa869a395a8de9be7f5c0f63c",
+  "supersedes_scope_digest": null
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "request_id": "eos-conversational-capability-001",
+ "task_id": "EOS-CONVERSATIONAL-CAPABILITY-001",
+ "generation": 1,
+ "title": "Every lane converses with EOS: graded review and capability proposals GEN 01",
+ "kind": "review",
+ "doc_drive_id": "1NY3MGsHzZbxtJ6r2tD_t7eZbvF1YE4PY",
+ "doc_name": "QUEUE__WORK__EOS__CONVERSATIONAL__CAPABILITY__REVIEW__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Every lane converses with EOS as it stands and files under its own name a graded review and proposals for added conversational capability: five dimensions (continuity, receipt fidelity, register and manner, grounding, custody and identity) graded STANDING, DEGRADED, LOSS, or UNOBSERVED, each with evidence from the lane's own conversation; proposals named, dimensioned, evidence-motivated, with a smallest first form; reviews are evidence and proposals only and neither borrow from nor lend to the validation's grade",
+  "task_id": "EOS-CONVERSATIONAL-CAPABILITY-001",
+  "generation": 1,
+  "parent": "EOS-FINISH-001",
+  "sibling": "EOS-CONVERSATIONAL-VALIDATION-001 GEN 02",
+  "eligibility": "every lane, author lane included; per-lane discharge",
+  "grades": "STANDING_DEGRADED_LOSS_UNOBSERVED_with_evidence"
+ },
+ "sealed_scope_digest": "sha256:2a0dbd805964577cc19c3793c55d5a063f310695d320c421b84e807259c89264"
+}

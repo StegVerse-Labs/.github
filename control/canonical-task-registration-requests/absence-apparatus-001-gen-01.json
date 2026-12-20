@@ -1,0 +1,26 @@
+{
+ "request_id": "absence-apparatus-001-gen-01",
+ "task_id": "ABSENCE-APPARATUS-001",
+ "generation": "GEN 01",
+ "title": "Deploy the absence apparatus to the Build Lanes and the Sandbox: HOLD and SILENCE states, the two-cycle absence observation, the status request, and the source ping",
+ "kind": "lane-discipline-and-chamber-build",
+ "doc_drive_id": "1_HCaekKWbrlvLQFSqT2ljO4PKLI-sDlz",
+ "doc_name": "QUEUE__WORK__ABSENCE__APPARATUS__001__GEN__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task_id": "ABSENCE-APPARATUS-001",
+  "generation": "GEN 01",
+  "components": [
+   "HOLD state (chamber + lane closes)",
+   "SILENCE filed state with the five-cause differential carried open",
+   "two-cycle absence observation at lane entry (cycle-counted, entry-triggered, no poller)",
+   "status request addressed to the missing lane (home queue + coordination folder)",
+   "source ping to the lane's filed surfaces (delivery receipted; waking the lane not claimed)"
+  ],
+  "definitions": "HOLD and SILENCE as named by the principal 2026-11-12; differential as stated by the principal 2026-12-14",
+  "surfaces": "Knowledge Chamber (Sandbox, SV-LLM) states and docket; lane-discipline amendment at the entry fetch; lane close grammar",
+  "boundaries": "SILENCE is an opening state, never a verdict; HOLD never books as work or discharge; ingress unconditional; no wall-clock runtime"
+ },
+ "sealed_scope_digest": "sha256:b9cec24b5ec595d38cb5d2639716eb3b1284a4f173f09143ec339e44b1bdc0e2"
+}

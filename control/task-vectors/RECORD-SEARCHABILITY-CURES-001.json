@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:RECORD-SEARCHABILITY-CURES-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__RECORD__SEARCHABILITY__CURES__03.md (GEN 03, filed 2026-12-08)",
+    "StegVerse-Labs/.github#3477",
+    "Zhoran 'Kel LinkedIn DM 2026-12-08 21:56 CST (two-search distinction; reopening-condition standard)"
+  ],
+  "observed_at": "2026-12-09T04:32:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no lane claim at filing; filed to the Ecosystem KV coordination folder on 2026-12-08 at the principal's direction ('place these cures') and registered so its state exists on the registry surface every entering lane verifies",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV (QUEUE__WORK__RECORD__SEARCHABILITY__CURES__03.md, GEN 03 consolidated re-issue; GEN 01 and GEN 02 stand as provenance)",
+    "blocker_count": "no blocker recorded at filing; the cures are record-writing changes on surfaces lanes already write"
+  },
+  "authority_effect": "NONE"
+}

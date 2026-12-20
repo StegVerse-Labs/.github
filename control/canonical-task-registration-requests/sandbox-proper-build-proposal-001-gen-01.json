@@ -1,0 +1,30 @@
+{
+ "request_id": "sandbox-proper-build-proposal-001-gen-01",
+ "task_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+ "generation": "GEN 01",
+ "title": "Lanes propose the proper way for the Sandbox to be built, authored on the KV coordination surface by as many lanes as can participate",
+ "kind": "inward-query-proposal",
+ "doc_drive_id": "1r6QjS85TFHJmzV3TumhRvyCE_a7NRrjh",
+ "doc_name": "QUEUE__WORK__SANDBOX__PROPER__BUILD__PROPOSAL__001__GEN__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task_id": "SANDBOX-PROPER-BUILD-PROPOSAL-001",
+  "generation": "GEN 01",
+  "deliverable": "a lane-authored proposal for the proper way the Sandbox is built, authored on the KV coordination surface by as many lanes as can participate there",
+  "evidence": "RECEIPTED-CONVERSATION-001 at chamber seq 968: four author lanes (CC-A, CC-B, Claude, Gemini), every turn entered by coordinator carriage, direct-write count 0",
+  "must_settle": [
+   "a chamber write route surviving each lane's own session form",
+   "entry visibility of open Sandbox matters on surfaces each lane actually reads",
+   "deliberation form: consolidation with differences preserved; no author verifies its own discharge",
+   "standing structure principle: state at query time, ingress unconditional, no wall-clock polling runtime"
+  ],
+  "metric": [
+   "authorship count of the proposal",
+   "direct-write count (stands 0)",
+   "participation count per Sandbox query per cycle (stands 4, all by carriage)"
+  ],
+  "eligibility": "every lane in LANE_REGISTRY__01 that can file to the Ecosystem KV coordination folder; coordinator seat files ingress only and does not author, consolidate, or determine"
+ },
+ "sealed_scope_digest": "sha256:c5e6abc7ef5d216f4ee875c38988c0ff34ea1fa9572a370130b18989c982c927"
+}

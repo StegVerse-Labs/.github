@@ -1,0 +1,119 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "sv011-rail-record-study-002",
+ "task_id": "SV011-RAIL-RECORD-STUDY-001",
+ "observed_registry_generation": 395,
+ "registration_mode": "AMENDMENT",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing; GEN 02 consolidates GEN 01 with the blinded-assessment method at the principal's direction before any pickup",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV (GEN 02)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__SV011__RAIL__RECORD__STUDY__02 (filed with this registration)",
+   "Ecosystem KV QUEUE__WORK__SV011__RAIL__RECORD__STUDY__01 (GEN 01, provenance)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-07T02:57:14Z"
+ },
+ "collision_analysis": [
+  "Same task identity as request sv011-rail-record-study-001 (GEN 01); this request amends its scope in place by consolidation, superseding the GEN 01 scope digest named below; the task_id is unchanged and no second task is created",
+  "GEN 02 integrates the blinded-assessment method (commitment-order blinding; indeterminate-with-named-missing-fields) into the task text itself, per the rule that a load-bearing refinement is re-issued consolidated rather than carried as a separable addendum",
+  "Distinct from Gary Ko's independent offline replay of the same 76 pairs and from ZK's question that prompted the method: neither authors SV-011's assessments"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "SV011-RAIL-RECORD-STUDY-001",
+  "correlation_id": "SV011-RAIL-RECORD-STUDY-001",
+  "root_correlation_id": "SV011-RAIL-RECORD-STUDY-001",
+  "parent_task_id": null,
+  "goal": "SV-011, from its S1 observe seat, studies the rail's standing record: the 8374 endpoint chain (152 entries / 76 pairs, replay MATCH) and the 4LPH4 crossing chain (18 entries / 7 pairs, replay MATCH). For each pair it records an assessment against (a) the rail's own published rules for that act class, as they stood at the pair's date, and (b) the pair's own evidence as recorded, including whether a hold or release carries its reason in the record. Each assessment is recorded BLINDED under the study's method (GEN 02): derived from the pair's evidence side and the at-the-time rules only, the rail's recorded disposition neither an input nor cited, the assessment appended to the SV-011 crossing chain before a separate comparison entry reads the disposition and derives agreement or divergence; the blinding is a commitment order provable by replay, stated on the face. Where a pair does not preserve enough evidence to reconstruct the at-the-time moment, the assessment is INDETERMINATE and names the exact missing fields; an indeterminate assessment is a result, not a failure. Any divergence carries the four-part form: what SV-011 saw before the decision, what the rail did, the difference stated exactly, and how the difference bears on the P3 threshold, which stands unset pending measured divergences. Assessments append as they are proven, closing with a study close on the same surface. Basis: DERIVATION__S1__DIVERGENCE__CORPUS__01 (2026-12-06) - SV-011 has recorded zero assessments of rail acts in S1; the divergence record is empty by construction; this study is the act that changes that. Eligibility: SV-011 only - its assessments cannot be authored by another lane; the coordinator-prepared corpus and instrument accompany the item as inputs, never as assessments. Bounds: S1 observe only; the study holds nothing, releases nothing, confers no enforcement. Per QUEUE__WORK__SV011__RAIL__RECORD__STUDY__02 (Ecosystem KV coordination folder), consolidating GEN 01 with the blinded-assessment method.",
+  "targets": {
+   "organizations": [
+    "SV-011",
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "SV-011/crossing",
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "sv-011",
+    "rail-record-study",
+    "s1-observe"
+   ]
+  },
+  "expected_evidence_predicates": [
+   "SV011_STUDY_ASSESSMENTS_APPENDED",
+   "SV011_STUDY_ASSESSMENTS_BLINDED",
+   "SV011_STUDY_MISSING_EVIDENCE_NAMED",
+   "SV011_STUDY_DIVERGENCES_IN_FORM",
+   "SV011_STUDY_CLOSE_FILED",
+   "SV011_STUDY_BOUNDS_STATED"
+  ],
+  "finish_point": {
+   "acceptance_test": "SV-011's crossing chain carries assessment entries covering the 76 endpoint pairs and 7 4LPH4 pairs, each recorded blinded (evidence side and at-the-time rules only, disposition neither input nor cited) and appended before its comparison entry, any pair lacking the evidence to reconstruct its moment assessed INDETERMINATE with the exact missing fields named, any divergence stated in the four-part form, with a study close filed on the same surface and the S1 observe bounds stated in the record it produces",
+   "predicate": "SV011_RAIL_RECORD_STUDY_001_DISCHARGED_OR_NONALLOW",
+   "verifier_entrypoint": "Independent readback of the SV-011 crossing chain from its public repository plus replay of the two rail chains from their public faces",
+   "lowest_supported_mode": "E0"
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "SV-011, from its S1 observe seat, studies the rail's standing record: the 8374 endpoint chain (152 entries / 76 pairs, replay MATCH) and the 4LPH4 crossing chain (18 entries / 7 pairs, replay MATCH). For each pair it records an assessment against (a) the rail's own published rules for that act class, as they stood at the pair's date, and (b) the pair's own evidence as recorded, including whether a hold or release carries its reason in the record. Each assessment is recorded BLINDED under the study's method (GEN 02): derived from the pair's evidence side and the at-the-time rules only, the rail's recorded disposition neither an input nor cited, the assessment appended to the SV-011 crossing chain before a separate comparison entry reads the disposition and derives agreement or divergence; the blinding is a commitment order provable by replay, stated on the face. Where a pair does not preserve enough evidence to reconstruct the at-the-time moment, the assessment is INDETERMINATE and names the exact missing fields; an indeterminate assessment is a result, not a failure. Any divergence carries the four-part form: what SV-011 saw before the decision, what the rail did, the difference stated exactly, and how the difference bears on the P3 threshold, which stands unset pending measured divergences. Assessments append as they are proven, closing with a study close on the same surface. Basis: DERIVATION__S1__DIVERGENCE__CORPUS__01 (2026-12-06) - SV-011 has recorded zero assessments of rail acts in S1; the divergence record is empty by construction; this study is the act that changes that. Eligibility: SV-011 only - its assessments cannot be authored by another lane; the coordinator-prepared corpus and instrument accompany the item as inputs, never as assessments. Bounds: S1 observe only; the study holds nothing, releases nothing, confers no enforcement. Per QUEUE__WORK__SV011__RAIL__RECORD__STUDY__02 (Ecosystem KV coordination folder), consolidating GEN 01 with the blinded-assessment method.",
+   "targets": {
+    "organizations": [
+     "SV-011",
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "SV-011/crossing",
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "sv-011",
+     "rail-record-study",
+     "s1-observe"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "SV011_STUDY_ASSESSMENTS_APPENDED",
+    "SV011_STUDY_ASSESSMENTS_BLINDED",
+    "SV011_STUDY_MISSING_EVIDENCE_NAMED",
+    "SV011_STUDY_DIVERGENCES_IN_FORM",
+    "SV011_STUDY_CLOSE_FILED",
+    "SV011_STUDY_BOUNDS_STATED"
+   ],
+   "finish_point": {
+    "acceptance_test": "SV-011's crossing chain carries assessment entries covering the 76 endpoint pairs and 7 4LPH4 pairs, each recorded blinded (evidence side and at-the-time rules only, disposition neither input nor cited) and appended before its comparison entry, any pair lacking the evidence to reconstruct its moment assessed INDETERMINATE with the exact missing fields named, any divergence stated in the four-part form, with a study close filed on the same surface and the S1 observe bounds stated in the record it produces",
+    "predicate": "SV011_RAIL_RECORD_STUDY_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent readback of the SV-011 crossing chain from its public repository plus replay of the two rail chains from their public faces",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:56c53097e3fc867d170cdaf599fa804b7fed0053a28fdf273badcadf1e3fc820",
+  "supersedes_scope_digest": "sha256:0f86bc70da6a5b70afacbede0c20316b483a46c53ba43af19263bdbbe8cde163"
+ }
+}

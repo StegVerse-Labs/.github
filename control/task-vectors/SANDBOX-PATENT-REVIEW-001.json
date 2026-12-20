@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:SANDBOX-PATENT-REVIEW-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__SANDBOX__PATENT__REVIEW__01 (filed with this registration)",
+    "Sandbox chamber docket, eos.stegverse.org/docket.json (six PATENT-REVIEW matters OPEN, verified 2026-12-03)",
+    "SANDBOX-PATENT-DELIBERATION-001 (Ecosystem KV Drive 1zUUFy4SXgnPJHGxoIOuU_UN9WOmJqsBy)"
+  ],
+  "observed_at": "2026-12-03T21:47:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

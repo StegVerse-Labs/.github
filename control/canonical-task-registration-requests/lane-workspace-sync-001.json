@@ -1,0 +1,158 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "lane-workspace-sync-001",
+ "task_id": "LANE-WORKSPACE-SYNC-001",
+ "observed_registry_generation": 382,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's direction, 2026-12-03 12:49-13:43 CST"
+  ],
+  "observed_at": "2026-12-03T19:45:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries LANE-WORKSPACE-SYNC-001 and no task_id in G356 (152 tasks, read 2026-12-03) contains SYNC; the one WORKSPACE task, STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001, is the any-device KV surface - a different deliverable; control/canonical-task-registration-requests/ carries no other request for it"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "LANE-WORKSPACE-SYNC-001",
+  "correlation_id": "LANE-WORKSPACE-SYNC-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Build Lane WorkSpace Sync under QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (Ecosystem KV coordination folder): every workspace publishes its inventory and live state as a receipted record under the dual receipts system; agreement means the views replay MATCH with freshness carried; any workspace acts on any item with the same checkout/discharge/evidence, receipted dually on the acting and home chains; within the fleet the gate stands open, outward crossings only through governed doors. Offered as a service over a payment rail with a public contract face and priced, dual-receipted crossings; HIVE-TOGGLE-001 consumes the same shared history. A SANDBOX-PATENT-DELIBERATION-001 docket entry grades the mechanism's novelty (the principal, 2026-12-03 13:43 CST: patentable if built correctly with the dual receipts system); the vehicle decision remains the principal's. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's direction, 2026-12-03 12:49-13:43 CST"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-workspace-sync",
+    "dual-receipts",
+    "workspace-state",
+    "payment-rails"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "WORKSPACE-OFFLOAD-001",
+   "HIVE-TOGGLE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's direction, 2026-12-03 12:49-13:43 CST"
+  ],
+  "expected_evidence_predicates": [
+   "WORKSPACE_VIEWS_PUBLISHED_DUAL_RECEIPTS",
+   "WORKSPACE_VIEWS_REPLAY_MATCH_WITH_FRESHNESS",
+   "INTERCHANGEABLE_ACTION_PROOF_DUAL_CHAINS_MATCH",
+   "SYNC_SERVICE_FACE_CONTRACT_SERVED",
+   "SYNC_PRICED_CROSSING_SETTLED_WITH_DUAL_RECEIPTS",
+   "SYNC_PATENT_DELIBERATION_DOCKET_ENTRY_FILED",
+   "SYNC_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (filed with this registration)",
+   "WORKSPACE-OFFLOAD-001 (Ecosystem KV Drive 1QNFtws8E0uvZJI6LlMLkb7hDHPPT2nCG)",
+   "Principal's direction, 2026-12-03 12:49-13:43 CST",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Build Lane WorkSpace Sync under QUEUE__WORK__LANE__WORKSPACE__SYNC__01 (Ecosystem KV coordination folder): every workspace publishes its inventory and live state as a receipted record under the dual receipts system; agreement means the views replay MATCH with freshness carried; any workspace acts on any item with the same checkout/discharge/evidence, receipted dually on the acting and home chains; within the fleet the gate stands open, outward crossings only through governed doors. Offered as a service over a payment rail with a public contract face and priced, dual-receipted crossings; HIVE-TOGGLE-001 consumes the same shared history. A SANDBOX-PATENT-DELIBERATION-001 docket entry grades the mechanism's novelty (the principal, 2026-12-03 13:43 CST: patentable if built correctly with the dual receipts system); the vehicle decision remains the principal's. Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "lane-workspace-sync",
+     "dual-receipts",
+     "workspace-state",
+     "payment-rails"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "WORKSPACE_VIEWS_PUBLISHED_DUAL_RECEIPTS",
+    "WORKSPACE_VIEWS_REPLAY_MATCH_WITH_FRESHNESS",
+    "INTERCHANGEABLE_ACTION_PROOF_DUAL_CHAINS_MATCH",
+    "SYNC_SERVICE_FACE_CONTRACT_SERVED",
+    "SYNC_PRICED_CROSSING_SETTLED_WITH_DUAL_RECEIPTS",
+    "SYNC_PATENT_DELIBERATION_DOCKET_ENTRY_FILED",
+    "SYNC_INDEPENDENT_VERIFICATION_FILED"
+   ],
+   "finish_point": {
+    "acceptance_test": "Two workspaces' views replay MATCH, an interchangeable action stands dually receipted on both chains, one priced sync crossing stands settled with dual receipts, the deliberation entry is filed, and a non-author verification stands",
+    "predicate": "LANE_WORKSPACE_SYNC_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed evidence plus live replay and search checks from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:ee315303c0460f42ad87e29a671244c60f1c6348c61245a56985f0baf37b8ab6",
+  "supersedes_scope_digest": null
+ }
+}

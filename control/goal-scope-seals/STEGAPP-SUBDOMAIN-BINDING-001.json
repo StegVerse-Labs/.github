@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGAPP-SUBDOMAIN-BINDING-001",
+  "scope": {
+    "goal": "Bind only stegapp.stegverse.org to the existing StegApp fleet origin at http://127.0.0.1:8836 using a proxied CNAME and a hostname-specific ingress on the same remotely managed Cloudflare Tunnel as StegLearn. Verify public DoH, direct HTTPS, served bytes, service-page replay and unchanged sibling baselines, then pair the activation evidence. Scope is DNS and ingress for StegApp and its binding acceptance checks. An eligible lane other than CODEX or the coordinator performs independent verification after activation.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "stegapp-first-party-hostname",
+        "cloudflare-dns",
+        "cloudflare-tunnel-ingress"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "STEGAPP_DOH_A_ANSWER",
+      "STEGAPP_DIRECT_HTTPS_AND_LANDING_CONTENT",
+      "STEGAPP_MESSAGING_AND_CONTACTS_REPLAY_MATCH",
+      "STEGAPP_NO_EXTERNAL_LOCATION",
+      "STEGAPP_SIBLING_BASELINES_AND_OTHER_RECORDS_PRESERVED",
+      "STEGAPP_PAIRED_ACTIVATION_RECEIPT_READBACK"
+    ],
+    "finish_point": {
+      "acceptance_test": "V1–V4 with observed public HTTPS evidence and confirmed size, MD5 and reader access of the paired receipt.",
+      "predicate": "STEGAPP_DOMAIN_BINDING_ACCEPTANCE_AND_PAIRED_RECEIPT",
+      "verifier_entrypoint": "docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md#cutover",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:d17f81ad8a82b27a02f2e889113577e39e77deed98b0d1b770ea588f9718bd14",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

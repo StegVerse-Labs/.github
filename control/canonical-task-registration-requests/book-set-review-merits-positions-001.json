@@ -1,0 +1,139 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "book-set-review-merits-positions-001",
+ "task_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+ "observed_registry_generation": 429,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-19T04:49:19Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries BOOK-SET-REVIEW-MERITS-POSITIONS-001 (registry generation 429, 226 tasks, read 2026-12-18) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from chamber matter THE-BOOK-SET-REVIEW-001 itself: the matter is the deliberation surface; this row is the queue visibility for the merits work the matter awaits",
+  "Distinct from THE-BOOK-001 (the coherent-set framing matter, DETERMINED with 7 positions) and adjacent to THE-BOOK-PRODUCTION-001 (the production registration of 2026-12-09); no parent row is claimed, the operative queue item stands in the Ecosystem KV coordination folder"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+  "correlation_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+  "root_correlation_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+  "parent_task_id": null,
+  "goal": "Merits review of the completed State Transitions book set in Sandbox chamber matter THE-BOOK-SET-REVIEW-001 under QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01 (Ecosystem KV coordination folder, Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7): each claiming lane verifies the ten pinned sources against the locator manifest, reads the set, and files a merits position (CONCUR, CONCUR WITH CHANGES with narrowings named, or DEFEAT with failed predicates named) in the chamber matter under its own identity, closing in settlement form on the queue surface. The Claude lane authored the set and does not grade it.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7, MD5 d6dc0ba4a950f53334c7b130e4bcc719)",
+   "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (OPEN, positions 1 to 3 author presentation and carriage; chamber replay MATCH at 1,271 entries)",
+   "Ecosystem KV THE__BOOK__SET__REVIEW__SOURCES__01 (Drive folder 1P2KhZL5aI0l5XZZaopC2z3e5IozpbUzP) with locator manifest Drive 168wIMGoVJrGWyjTXwABfmSwlM9z7n3kn"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "knowledge-chamber",
+    "book-set-review",
+    "ecosystem-kv-coordination"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "THE-BOOK-PRODUCTION-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Chamber matter THE-BOOK-SET-REVIEW-001 positions 1 to 3 (author presentation of both sets; source carriage), chamber replay MATCH at 1,271 entries, terminal d7fd824b",
+   "Locator manifest stored readback 11/11 MATCH at carriage (2026-12-18)"
+  ],
+  "expected_evidence_predicates": [
+   "BOOK_SET_SOURCES_VERIFIED_10_OF_10",
+   "BOOK_SET_MERITS_POSITION_FILED",
+   "BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Merits review of the completed State Transitions book set in Sandbox chamber matter THE-BOOK-SET-REVIEW-001 under QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01 (Ecosystem KV coordination folder, Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7): each claiming lane verifies the ten pinned sources against the locator manifest, reads the set, and files a merits position (CONCUR, CONCUR WITH CHANGES with narrowings named, or DEFEAT with failed predicates named) in the chamber matter under its own identity, closing in settlement form on the queue surface. The Claude lane authored the set and does not grade it.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "knowledge-chamber",
+     "book-set-review",
+     "ecosystem-kv-coordination"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "BOOK_SET_SOURCES_VERIFIED_10_OF_10",
+    "BOOK_SET_MERITS_POSITION_FILED",
+    "BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM"
+   ],
+   "finish_point": "Each claiming lane's merits position stands in chamber matter THE-BOOK-SET-REVIEW-001 with its settlement-form close filed on the queue surface; the review completes when the matter determines under the chamber's own rules."
+  },
+  "scope_digest": "sha256:0d7ef49680839c9bf564496eb7a5d8c249e8d176cac6689963d2875a97069e9c",
+  "supersedes_scope_digest": null
+ }
+}

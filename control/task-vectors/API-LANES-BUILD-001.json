@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:API-LANES-BUILD-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__API__LANES__BUILD__01 (filed with this registration)",
+    "Sandbox chamber matter API-LANES-BUILD-PROPOSAL-001 (OPEN, 2 positions, eos.stegverse.org/docket.json, verified 2026-12-03)",
+    "INVARIANT-ENTRY-BINDING-001 (registered G391)"
+  ],
+  "observed_at": "2026-12-04T02:09:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "One evaluation (Sandbox determination) gating one build (the API-keyed lanes as supplement layer)",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

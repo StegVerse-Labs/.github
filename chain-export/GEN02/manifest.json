@@ -1,0 +1,36 @@
+{
+  "document": "8374 receipt-chain export bundle",
+  "generation": "GEN 02",
+  "generated_at": "2026-12-11T21:20:00-06:00",
+  "source": "the production endpoint receipt segments, stored lines verbatim, in chain order",
+  "entries": 792,
+  "pairs_distinct_ids": 261,
+  "pairs_appended": 262,
+  "single_entry_records": 268,
+  "terminal_anchor": "5455956cf9f0651f088156b00c7c2333e12a9abb47572eba36d6d48529178c30",
+  "replay_verdict_at_snapshot": "MISMATCH (directed standing state; see READER__NOTE__GEN02.md)",
+  "files": {
+    "export.ndjson": {
+      "bytes": 1704792,
+      "sha256": "91805d715d119b497fd0ff934331c29f6a49044cffb4f5b33371c05cc405b67c"
+    },
+    "verify_chain.py": {
+      "bytes": 15515,
+      "sha256": "24669106d134b607dc7b707568c303e368ff99018d2c5ed7c45dab67a4dffe25"
+    },
+    "verifier_output.txt": {
+      "bytes": 16009,
+      "sha256": "c74447caffb903b00de2611cd713024edf830dea635d855a729f17bfdc619de2"
+    },
+    "READER__NOTE__GEN02.md": {
+      "bytes": 4471,
+      "sha256": "e8ea19d4a32a6f4dae98d4d3c980c4cb451d3452c4fd65d121c81a5bffe1873f"
+    }
+  },
+  "supersedes": {
+    "generation": "GEN 01",
+    "entries": 744,
+    "terminal_anchor_prefix": "16e5ec5e"
+  },
+  "note": "the live chain continues past this snapshot; the chain service serves the current export at request time"
+}

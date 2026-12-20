@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-SUITES-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the Suites KV GEN 01 install (suite Suites KV, ProjectID SUITES-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 1RElGSsU0D-16TCwDICuIsiNDdPns1Oyk, 13/13 stored MD5 MATCH), founding suites@stegverse.ai as the keeper of equivalence and redundancy, with the conformance census of record as its standing work list (cures owed: Build Lane suite E2b/E3/E4, Pantheon E2/E2b, disposition-proof all elements). Standing remainder: establish the suites location (label, account, Drive) and place the suite with readback; the census cures proceed as new generations under the keeper. GENESIS receipt sha256:755c232ac2db497341d3e981b892ef96eaf76d9bccaea5812dca6d6c8a6b59c2. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is STANDING-QUEUE-EVALUATION-001 (registered row, G344).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "suites-kv",
+        "suite-keeping",
+        "gen2-locations"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SUITES_LOCATION_ESTABLISHED",
+      "SUITES_KV_PLACEMENT_READBACK_MATCH",
+      "SUITES_CENSUS_CURES_AS_NEW_GENERATIONS"
+    ],
+    "finish_point": {
+      "acceptance_test": "The discharge filing for this location stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_SUITES_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the discharge filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:029d97ec89769a3ecaa2c850fa395c894fa13b08f8bf3b7c74cf80363364d9cd",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

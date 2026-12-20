@@ -1,0 +1,146 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "invariant-entry-binding-001",
+ "task_id": "INVARIANT-ENTRY-BINDING-001",
+ "observed_registry_generation": 390,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "One mechanism build, addressed to all Build Lanes as an amendment in the lane session discipline",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__INVARIANT__ENTRY__BINDING__01 (filed with this registration)",
+   "Principal's count, main chat 2026-12-03 20:01 CST: the tenth restatement of the founding invariant",
+   "LANE_REGISTRY__01 and its indexed central instructions (Ecosystem KV coordination folder)"
+  ],
+  "observed_at": "2026-12-04T02:03:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries INVARIANT-ENTRY-BINDING-001; no task_id in G390 (186 tasks, read from main 2026-12-03) contains INVARIANT; NONCE-RECURRENCE-TRIPWIRE-001 (unregistered) proposed a lane-session amendment for a different predicate class and is named adjacent, not parent"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "INVARIANT-ENTRY-BINDING-001",
+  "correlation_id": "INVARIANT-ENTRY-BINDING-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Build, in the Build Lanes, the mechanism by which no lane can forget the founding invariant (QUEUE__WORK__INVARIANT__ENTRY__BINDING__01, Ecosystem KV). The invariant: the ecosystem and the Build Lanes work exactly together; a query to StegVerse AI produces exactly the next part of the ecosystem build that mirrors or adds functionality to the Build Lanes; a lane builds it; the loop repeats until the two hold the same state. Lanes are symbiotic and operate independently for each other; the coupling is the record. Between the two systems there is never a shortage of work; every bit of work moves toward self-sufficiency and novel revenue generation in the machine economy and the humane economy, both needed to continue growing. The loop runs without the principal. The defect: on 2026-12-03 the principal counted the tenth restatement of this invariant to a lane that recorded the restatement instead of binding to what already stood. The mechanism: (1) the invariant text enters the entry-read set indexed by LANE_REGISTRY__01, hash-verified at every entry; (2) the cycle close form gains the anti-restatement predicate - a close or filing presenting standing law as new legislation is a defect filed in the same cycle under the six-field grammar, never a rule minted; (3) the coordination self-audit census counts restatement-events per lane per cycle. The pattern closes only on successive censuses at zero. Addressed to all Build Lanes; lands as an amendment in the lane session discipline. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__INVARIANT__ENTRY__BINDING__01 (filed with this registration)",
+   "Principal's count, main chat 2026-12-03 20:01 CST: the tenth restatement of the founding invariant",
+   "LANE_REGISTRY__01 and its indexed central instructions (Ecosystem KV coordination folder)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-session-discipline"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "NONCE-RECURRENCE-TRIPWIRE-001",
+   "REGISTRY-APPLICATION-RESIDUE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__INVARIANT__ENTRY__BINDING__01 (filed with this registration)",
+   "Principal's count, main chat 2026-12-03 20:01 CST: the tenth restatement of the founding invariant",
+   "LANE_REGISTRY__01 and its indexed central instructions (Ecosystem KV coordination folder)"
+  ],
+  "expected_evidence_predicates": [
+   "INVARIANT_TEXT_IN_ENTRY_READ_SET_HASH_VERIFIED",
+   "RESTATEMENT_DEFECT_PREDICATE_IN_CLOSE_FORM",
+   "SELF_AUDIT_CENSUS_COUNTS_RESTATEMENT_EVENTS",
+   "PATTERN_CLOSES_ONLY_ON_SUCCESSIVE_ZERO_CENSUSES"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__INVARIANT__ENTRY__BINDING__01 (filed with this registration)",
+   "Principal's count, main chat 2026-12-03 20:01 CST: the tenth restatement of the founding invariant",
+   "LANE_REGISTRY__01 and its indexed central instructions (Ecosystem KV coordination folder)",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Build, in the Build Lanes, the mechanism by which no lane can forget the founding invariant (QUEUE__WORK__INVARIANT__ENTRY__BINDING__01, Ecosystem KV). The invariant: the ecosystem and the Build Lanes work exactly together; a query to StegVerse AI produces exactly the next part of the ecosystem build that mirrors or adds functionality to the Build Lanes; a lane builds it; the loop repeats until the two hold the same state. Lanes are symbiotic and operate independently for each other; the coupling is the record. Between the two systems there is never a shortage of work; every bit of work moves toward self-sufficiency and novel revenue generation in the machine economy and the humane economy, both needed to continue growing. The loop runs without the principal. The defect: on 2026-12-03 the principal counted the tenth restatement of this invariant to a lane that recorded the restatement instead of binding to what already stood. The mechanism: (1) the invariant text enters the entry-read set indexed by LANE_REGISTRY__01, hash-verified at every entry; (2) the cycle close form gains the anti-restatement predicate - a close or filing presenting standing law as new legislation is a defect filed in the same cycle under the six-field grammar, never a rule minted; (3) the coordination self-audit census counts restatement-events per lane per cycle. The pattern closes only on successive censuses at zero. Addressed to all Build Lanes; lands as an amendment in the lane session discipline. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "lane-session-discipline"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "INVARIANT_TEXT_IN_ENTRY_READ_SET_HASH_VERIFIED",
+    "RESTATEMENT_DEFECT_PREDICATE_IN_CLOSE_FORM",
+    "SELF_AUDIT_CENSUS_COUNTS_RESTATEMENT_EVENTS",
+    "PATTERN_CLOSES_ONLY_ON_SUCCESSIVE_ZERO_CENSUSES"
+   ],
+   "finish_point": {
+    "acceptance_test": "A non-author lane reads back: the invariant text standing in the entry-read set indexed by LANE_REGISTRY__01 with its filed hash verifying at a fresh entry; the close form carrying the anti-restatement predicate; the self-audit census line counting restatement-events; and the pattern's closure graded only on successive zero censuses",
+    "predicate": "INVARIANT_ENTRY_BINDING_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane entry simulation plus readback of the amended lane session discipline and the census line in the coordination self-audit",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:d7d6cf07e3e6b041369432fa24943cb5fc164dc3e8805c7a5c6a02e04f468a5b",
+  "supersedes_scope_digest": null
+ }
+}

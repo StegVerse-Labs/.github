@@ -1,0 +1,26 @@
+{
+ "request_id": "eos-conversation-native-sync-001",
+ "task_id": "EOS-CONVERSATION-NATIVE-SYNC-001",
+ "title": "EOS conversation projection layer and native messaging sync (outbound)",
+ "kind": "build",
+ "doc_drive_id": "15dr9iU2iGGit_4qMODuVUZDaKvY7q4Ai",
+ "doc_name": "QUEUE__WORK__EOS__CONVERSATION__NATIVE__SYNC__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "EOS conversation projection layer and native messaging sync, outbound direction only",
+  "task_id": "EOS-CONVERSATION-NATIVE-SYNC-001",
+  "views": [
+   "message",
+   "receipt",
+   "combined"
+  ],
+  "faces": [
+   "eos-window",
+   "native-messaging-thread"
+  ],
+  "exports_carry_anchor": true,
+  "inbound_native_import": false
+ },
+ "sealed_scope_digest": "sha256:1c710f27d803ec6b36209e704f6e5757599ccd885c89a2ff7625776be95a8019"
+}

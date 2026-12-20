@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:DFIR-EVIDENCE-REPLAY-PILOT-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3550",
+    "Principal direct instruction in ChatGPT Work 2026-12-09; current conversation prompt 2 (research prompt 1 retained)",
+    "docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md"
+  ],
+  "observed_at": "2026-12-09T06:26:01Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED registration-only; coordination source claim at #3477/7542489756 grants no native claim/fence",
+    "unassigned_work": "Reference pilot awaits canonical registration and then bounded source implementation under principal direct instruction #3550",
+    "blocker_count": "No external machine, subscription or credential prerequisite; dataset selection resolves through publicly accessible permitted artifacts"
+  },
+  "authority_effect": "NONE"
+}

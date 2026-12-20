@@ -1,0 +1,23 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "consequence_committed": false,
+  "detail": "record.parent_task_id='SV011-GENERATION-BUILD-001' is not a task on data/canonical-task-registry.json; record.root_correlation_id='SV011-GENERATION-BUILD-001' is not a task on data/canonical-task-registry.json (predecessor registry generation 353)",
+  "disposition": "FAIL_CLOSED",
+  "execution_authority_minted": false,
+  "failed_predicate": "REGISTRATION_PARENT_NOT_REGISTERED",
+  "failure_code": "REGISTRATION_PARENT_NOT_REGISTERED",
+  "intr_admission_minted": false,
+  "mode": "plan",
+  "next_attempt": "on the next registration request event after the repair is recorded",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "owning_existing_goal": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+  "request_id": "sv011-gb1-local-model-standing-001",
+  "request_sha256": "sha256:a946110fe26fe78ad8cf8eb75449b4301bb2859f50ccf08d6b3c1558cbb17eb9",
+  "required_evidence_or_repair": "register the parent goal first (its own registration request through this transition), or set parent_task_id/root_correlation_id to a task already on the Registry; then re-plan against the new generation",
+  "retry_entrypoint": ".github/workflows/canonical-task-registration-transition.yml / python scripts/canonical_task_registration_transition.py plan",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}

@@ -1,0 +1,820 @@
+{
+ "cases": 60,
+ "grade": "FIXTURE",
+ "module_sha256": "23e168205bfb11a7e8a62ece80e71d159004bf359604df0c57928a6d7de25fe8",
+ "passed": 60,
+ "results": [
+  {
+   "case": "F01_back_reference_full",
+   "expected": [
+    true,
+    [],
+    false
+   ],
+   "got": [
+    true,
+    [],
+    false
+   ],
+   "pass": true
+  },
+  {
+   "case": "F02_back_reference_without_hash_is_weak",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "pass": true
+  },
+  {
+   "case": "F03_back_reference_empty_list",
+   "expected": false,
+   "got": false,
+   "pass": true
+  },
+  {
+   "case": "F04_back_reference_prose_is_not_a_reference",
+   "expected": false,
+   "got": false,
+   "pass": true
+  },
+  {
+   "case": "F05_governing_rule_two_artifacts",
+   "expected": [
+    true,
+    [],
+    false
+   ],
+   "got": [
+    true,
+    [],
+    false
+   ],
+   "pass": true
+  },
+  {
+   "case": "F06_governing_rule_absent_names_gap",
+   "expected": true,
+   "got": true,
+   "pass": true
+  },
+  {
+   "case": "F07_governing_rule_absent_silent",
+   "expected": [
+    "GOVERNING_RULE_ABSENT_WITHOUT_NAMED_GAP"
+   ],
+   "got": [
+    "GOVERNING_RULE_ABSENT_WITHOUT_NAMED_GAP"
+   ],
+   "pass": true
+  },
+  {
+   "case": "F08_governing_rule_without_date",
+   "expected": false,
+   "got": false,
+   "pass": true
+  },
+  {
+   "case": "F09_reopening_condition_full",
+   "expected": true,
+   "got": true,
+   "pass": true
+  },
+  {
+   "case": "F10_reopening_condition_no_evidence",
+   "expected": false,
+   "got": false,
+   "pass": true
+  },
+  {
+   "case": "W01_writer_refused_settlement_without_back_reference",
+   "expected": [
+    false,
+    [
+     "SETTLEMENT_ENTRY_LACKS_BACK_REFERENCE"
+    ]
+   ],
+   "got": [
+    false,
+    [
+     "SETTLEMENT_ENTRY_LACKS_BACK_REFERENCE"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "case": "W02_writer_accepts_complete_entry",
+   "expected": true,
+   "got": true,
+   "pass": true
+  },
+  {
+   "case": "W03_unclassified_entry_requires_nothing",
+   "expected": [
+    true,
+    []
+   ],
+   "got": [
+    true,
+    []
+   ],
+   "pass": true
+  },
+  {
+   "case": "W04_kinds_table_classifier",
+   "expected": [
+    "SETTLEMENT_ENTRY_LACKS_BACK_REFERENCE"
+   ],
+   "got": [
+    "SETTLEMENT_ENTRY_LACKS_BACK_REFERENCE"
+   ],
+   "pass": true
+  },
+  {
+   "case": "W05_cure_entry_must_itself_validate",
+   "expected": true,
+   "got": true,
+   "pass": true
+  },
+  {
+   "case": "N01_uncured_population_counts",
+   "expected": [
+    10,
+    10,
+    2,
+    1
+   ],
+   "got": [
+    10,
+    10,
+    2,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "case": "N02_pairs_lacking_named",
+   "expected": [
+    5,
+    [
+     "FIX-PAIR-03",
+     "FIX-PAIR-04"
+    ],
+    [
+     "FIX-PAIR-05"
+    ]
+   ],
+   "got": [
+    5,
+    [
+     "FIX-PAIR-03",
+     "FIX-PAIR-04"
+    ],
+    [
+     "FIX-PAIR-05"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "case": "N03_cure_with_hash_counts_as_cured",
+   "expected": [
+    "CURED_BY fix#11",
+    "CURED_BY fix#11"
+   ],
+   "got": [
+    "CURED_BY fix#11",
+    "CURED_BY fix#11"
+   ],
+   "pass": true
+  },
+  {
+   "case": "N04_cure_without_hash_is_weak",
+   "expected": "CURED_WEAK_BY fix#12",
+   "got": "CURED_WEAK_BY fix#12",
+   "pass": true
+  },
+  {
+   "case": "N05_originals_never_edited",
+   "expected": [
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "937074ffb2d4afaf8af25d3b7622fe896554cf67fba5081d2c434b83ead4f6bb",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-01",
+     "seq": 1
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "36f07e59e619c4b2783ce091f82cd69c947c0f13d2e47fd587fd520c1834e424",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-01",
+     "seq": 2
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "96e2ec0deca16e3694f37548494b0547d4223fcb089ea74666893fef87c159b8",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-02",
+     "seq": 3
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "2d1147ce244494523c2568921f374974044adae9c6417b431fc0cb9240123db0",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-02",
+     "seq": 4
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "3d7808bbe6810807187efb1f23b9bed3a919b49e09de20525f5c226bfbd3e5f9",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-03",
+     "seq": 5
+    },
+    {
+     "entry_class": [
+      "governed",
+      "indeterminate"
+     ],
+     "hash": "0d7d5a98dfcffb52b88540f730ae273e2c4ace348945311d5af90d26ab135db6",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-03",
+     "seq": 6
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "ddd352d1dc97d267b26cf1277aabfee30c232f3ee93db9425166bcc1d2ac29a2",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-04",
+     "seq": 7
+    },
+    {
+     "entry_class": [
+      "governed",
+      "indeterminate"
+     ],
+     "hash": "2e445d40835bfa5c4ab3fba650d68b5f8662ab0de43625a8f843c3cd1a969b56",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-04",
+     "seq": 8
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "7f336686f902c0e22bb358799da9158c10f0b84f3be457ff057f04ccc9bea8a0",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-05",
+     "seq": 9
+    },
+    {
+     "entry_class": [
+      "governed",
+      "settlement"
+     ],
+     "hash": "a3e8c154e53d929cd394e9feac3dd7d327fe6bad3caa04e44dca5fa0e45fa560",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-05",
+     "seq": 10
+    }
+   ],
+   "got": [
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "937074ffb2d4afaf8af25d3b7622fe896554cf67fba5081d2c434b83ead4f6bb",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-01",
+     "seq": 1
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "36f07e59e619c4b2783ce091f82cd69c947c0f13d2e47fd587fd520c1834e424",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-01",
+     "seq": 2
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "96e2ec0deca16e3694f37548494b0547d4223fcb089ea74666893fef87c159b8",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-02",
+     "seq": 3
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "2d1147ce244494523c2568921f374974044adae9c6417b431fc0cb9240123db0",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-02",
+     "seq": 4
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "3d7808bbe6810807187efb1f23b9bed3a919b49e09de20525f5c226bfbd3e5f9",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-03",
+     "seq": 5
+    },
+    {
+     "entry_class": [
+      "governed",
+      "indeterminate"
+     ],
+     "hash": "0d7d5a98dfcffb52b88540f730ae273e2c4ace348945311d5af90d26ab135db6",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-03",
+     "seq": 6
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "ddd352d1dc97d267b26cf1277aabfee30c232f3ee93db9425166bcc1d2ac29a2",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-04",
+     "seq": 7
+    },
+    {
+     "entry_class": [
+      "governed",
+      "indeterminate"
+     ],
+     "hash": "2e445d40835bfa5c4ab3fba650d68b5f8662ab0de43625a8f843c3cd1a969b56",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-04",
+     "seq": 8
+    },
+    {
+     "entry_class": [
+      "governed"
+     ],
+     "hash": "7f336686f902c0e22bb358799da9158c10f0b84f3be457ff057f04ccc9bea8a0",
+     "kind": "request",
+     "pair_id": "FIX-PAIR-05",
+     "seq": 9
+    },
+    {
+     "entry_class": [
+      "governed",
+      "settlement"
+     ],
+     "hash": "a3e8c154e53d929cd394e9feac3dd7d327fe6bad3caa04e44dca5fa0e45fa560",
+     "kind": "result",
+     "pair_id": "FIX-PAIR-05",
+     "seq": 10
+    }
+   ],
+   "pass": true
+  },
+  {
+   "case": "N06_totals_move_only_by_the_cures",
+   "expected": [
+    0,
+    2,
+    9
+   ],
+   "got": [
+    0,
+    2,
+    9
+   ],
+   "pass": true
+  },
+  {
+   "case": "N07_pair_rollup_after_cure",
+   "expected": [],
+   "got": [],
+   "pass": true
+  },
+  {
+   "case": "N08_cure_naming_wrong_hash_not_counted",
+   "expected": "LACKING",
+   "got": "LACKING",
+   "pass": true
+  },
+  {
+   "case": "N09_cure_standing_before_its_entry_not_counted",
+   "expected": "LACKING",
+   "got": "LACKING",
+   "pass": true
+  },
+  {
+   "case": "N10_cross_chain_cure_counted_and_located",
+   "expected": "CURED_BY fix-annotations#1",
+   "got": "CURED_BY fix-annotations#1",
+   "pass": true
+  },
+  {
+   "case": "N11_cure_for_another_chain_ignored",
+   "expected": "LACKING",
+   "got": "LACKING",
+   "pass": true
+  },
+  {
+   "case": "N12_entry_written_with_fields_is_present",
+   "expected": {
+    "back_reference": "PRESENT",
+    "governing_rule": "PRESENT"
+   },
+   "got": {
+    "back_reference": "PRESENT",
+    "governing_rule": "PRESENT"
+   },
+   "pass": true
+  },
+  {
+   "case": "N13_malformed_field_is_invalid_not_present",
+   "expected": [
+    "INVALID",
+    1
+   ],
+   "got": [
+    "INVALID",
+    1
+   ],
+   "pass": true
+  },
+  {
+   "case": "N14_open_count",
+   "expected": [
+    13,
+    10
+   ],
+   "got": [
+    13,
+    10
+   ],
+   "pass": true
+  },
+  {
+   "case": "N15_empty_chain",
+   "expected": 0,
+   "got": 0,
+   "pass": true
+  },
+  {
+   "case": "G2A_cure_with_null_hash_refused",
+   "expected": [
+    false,
+    [
+     "CURE_HASH_NOT_A_NON_EMPTY_STRING"
+    ]
+   ],
+   "got": [
+    false,
+    [
+     "CURE_HASH_NOT_A_NON_EMPTY_STRING"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2B_null_hash_cure_not_counted_against_unhashed_entry",
+   "expected": "LACKING",
+   "got": "LACKING",
+   "pass": true
+  },
+  {
+   "case": "G2C_hashed_cure_cannot_bind_to_an_unhashed_entry",
+   "expected": "LACKING",
+   "got": "LACKING",
+   "pass": true
+  },
+  {
+   "case": "G2D_hashless_cure_of_unhashed_entry_is_weak_not_strong",
+   "expected": "CURED_WEAK_BY fix#2",
+   "got": "CURED_WEAK_BY fix#2",
+   "pass": true
+  },
+  {
+   "case": "G2E_bool_is_not_a_reference",
+   "expected": [
+    "CURE_LACKS_CHAIN_OR_REF"
+   ],
+   "got": [
+    "CURE_LACKS_CHAIN_OR_REF"
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2F_whitespace_ref_refused",
+   "expected": false,
+   "got": false,
+   "pass": true
+  },
+  {
+   "case": "G2G_back_reference_null_hash_refused",
+   "expected": false,
+   "got": false,
+   "pass": true
+  },
+  {
+   "case": "G2H_governed_cure_entry_owes_its_own_rule_reference",
+   "expected": [
+    false,
+    [
+     "GOVERNED_ENTRY_LACKS_GOVERNING_RULE"
+    ]
+   ],
+   "got": [
+    false,
+    [
+     "GOVERNED_ENTRY_LACKS_GOVERNING_RULE"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2I_governed_cure_entry_with_rule_accepted",
+   "expected": [
+    true,
+    []
+   ],
+   "got": [
+    true,
+    []
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2J_unclassed_cure_entry_still_accepted",
+   "expected": [
+    true,
+    []
+   ],
+   "got": [
+    true,
+    []
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2K_alias_reported_apart_from_lacking",
+   "expected": [
+    [
+     "UNDER_ALIAS settles_pair_id",
+     "LACKING",
+     "LACKING"
+    ],
+    1,
+    2
+   ],
+   "got": [
+    [
+     "UNDER_ALIAS settles_pair_id",
+     "LACKING",
+     "LACKING"
+    ],
+    1,
+    2
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2L_alias_still_open_until_standardized",
+   "expected": [
+    3,
+    "IN_PROGRESS"
+   ],
+   "got": [
+    3,
+    "IN_PROGRESS"
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2M_standardizing_cure_closes_the_alias",
+   "expected": [
+    "CURED_WEAK_BY fix#4",
+    0
+   ],
+   "got": [
+    "CURED_WEAK_BY fix#4",
+    0
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2N_without_alias_table_it_reads_lacking",
+   "expected": 3,
+   "got": 3,
+   "pass": true
+  },
+  {
+   "case": "G2O_population_table_states",
+   "expected": [
+    [
+     "fix",
+     "HELD"
+    ],
+    [
+     "empty-chain",
+     "CURED"
+    ],
+    [
+     "fix-foreign",
+     "HELD"
+    ]
+   ],
+   "got": [
+    [
+     "fix",
+     "HELD"
+    ],
+    [
+     "empty-chain",
+     "CURED"
+    ],
+    [
+     "fix-foreign",
+     "HELD"
+    ]
+   ],
+   "pass": true
+  },
+  {
+   "case": "G2P_held_unread_chain_has_no_counts",
+   "expected": null,
+   "got": null,
+   "pass": true
+  },
+  {
+   "case": "G3A_cure_refused_by_its_own_chains_classifier_is_not_credited",
+   "expected": [
+    [
+     "LACKING",
+     "LACKING"
+    ],
+    2
+   ],
+   "got": [
+    [
+     "LACKING",
+     "LACKING"
+    ],
+    2
+   ],
+   "pass": true
+  },
+  {
+   "case": "G3B_valid_control_cure_is_credited",
+   "expected": [
+    [
+     "CURED_BY fixture#2",
+     "PRESENT"
+    ],
+    0
+   ],
+   "got": [
+    [
+     "CURED_BY fixture#2",
+     "PRESENT"
+    ],
+    0
+   ],
+   "pass": true
+  },
+  {
+   "case": "G3C_default_classifier_unaffected",
+   "expected": "CURED_BY fixture#2",
+   "got": "CURED_BY fixture#2",
+   "pass": true
+  },
+  {
+   "case": "G3D_foreign_cure_without_classifier_refused",
+   "expected": "OTHER_CHAIN_CLASSIFIER_REQUIRED:ann",
+   "got": "OTHER_CHAIN_CLASSIFIER_REQUIRED:ann",
+   "pass": true
+  },
+  {
+   "case": "G3E_noncallable_foreign_classifier_refused",
+   "expected": "OTHER_CHAIN_CLASSIFIER_REQUIRED:ann",
+   "got": "OTHER_CHAIN_CLASSIFIER_REQUIRED:ann",
+   "pass": true
+  },
+  {
+   "case": "G3F_foreign_chain_may_not_carry_target_id",
+   "expected": "OTHER_CHAIN_ID_COLLIDES_WITH_TARGET",
+   "got": "OTHER_CHAIN_ID_COLLIDES_WITH_TARGET",
+   "pass": true
+  },
+  {
+   "case": "G3G_originating_strict_policy_rejects_though_target_is_lax",
+   "expected": "LACKING",
+   "got": "LACKING",
+   "pass": true
+  },
+  {
+   "case": "G3H_originating_lax_policy_accepts_though_target_is_strict",
+   "expected": "CURED_BY ann#1",
+   "got": "CURED_BY ann#1",
+   "pass": true
+  },
+  {
+   "case": "G3I_unrelated_foreign_chain_needs_no_classifier",
+   "expected": "LACKING",
+   "got": "LACKING",
+   "pass": true
+  },
+  {
+   "case": "G3J_malformed_cures_field_on_foreign_chain_ignored",
+   "expected": 1,
+   "got": 1,
+   "pass": true
+  },
+  {
+   "case": "G3K_governing_rule_null_hash_refused",
+   "expected": [
+    false,
+    [
+     "GOVERNING_RULE_0_HASH_NOT_A_NON_EMPTY_STRING"
+    ],
+    false
+   ],
+   "got": [
+    false,
+    [
+     "GOVERNING_RULE_0_HASH_NOT_A_NON_EMPTY_STRING"
+    ],
+    false
+   ],
+   "pass": true
+  },
+  {
+   "case": "G3L_governing_rule_without_hash_key_still_weak",
+   "expected": [
+    true,
+    [],
+    true
+   ],
+   "got": [
+    true,
+    [],
+    true
+   ],
+   "pass": true
+  },
+  {
+   "case": "G3M_blank_and_boolean_alias_values_are_not_information",
+   "expected": [
+    "LACKING",
+    "LACKING",
+    "LACKING",
+    "LACKING",
+    "LACKING",
+    "LACKING"
+   ],
+   "got": [
+    "LACKING",
+    "LACKING",
+    "LACKING",
+    "LACKING",
+    "LACKING",
+    "LACKING"
+   ],
+   "pass": true
+  },
+  {
+   "case": "G3N_real_alias_values_are_information",
+   "expected": [
+    "UNDER_ALIAS settles_pair_id",
+    "UNDER_ALIAS settles_pair_id",
+    "UNDER_ALIAS settles_pair_id",
+    "UNDER_ALIAS settles_pair_id"
+   ],
+   "got": [
+    "UNDER_ALIAS settles_pair_id",
+    "UNDER_ALIAS settles_pair_id",
+    "UNDER_ALIAS settles_pair_id",
+    "UNDER_ALIAS settles_pair_id"
+   ],
+   "pass": true
+  }
+ ]
+}

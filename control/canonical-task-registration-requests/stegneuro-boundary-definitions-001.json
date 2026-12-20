@@ -1,0 +1,151 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "stegneuro-boundary-definitions-001",
+ "task_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "collision_analysis": [
+  "No canonical record carries STEGNEURO-BOUNDARY-DEFINITIONS-001 (G423, 218 tasks, read 2026-12-10)",
+  "Adjacent: INFO-STEGNEURO-001 is the conversions-package information item this task executes; complements, not duplicates"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+  "correlation_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+  "root_correlation_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+  "parent_task_id": null,
+  "goal": "Produce the StegVerse boundary-definitions deliverable for StegNeuro: the priced/free boundary text with its full test-predicate set, per INFO-STEGNEURO-001's line in the conversions package (StegVerse-Labs/.github#3507). Registration is filed by the registry maintainer (Muse seat) discharging Perplexity S56 request R4 (#3507/7605516770, 2026-12-10): STEGNEURO-BOUNDARY-DEFINITIONS-001 carried no canonical record at G423. Holder in fact: the ClaudeCode CC-B lane has claimed the worker side (Ecosystem KV claim file CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001, 2026-12-10) and filed a candidate definitions document (Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq). Eligibility: a non-author lane; ChatGPT is ineligible as a contributor (#3507/7580651716); Perplexity is eligible by authorship and declines on capacity (S56). Discharge: the definitions document filed in the Ecosystem KV with its test-predicate set, verified by a non-author lane against INFO-STEGNEURO-001's ask.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV coordination folder (INFO-STEGNEURO-001, conversions package 2026-12-10)",
+   "StegVerse-Labs/.github#3507/7605516770",
+   "docs/TASK_REGISTRATION_GUIDE.md",
+   "data/canonical-task-registry.json G423"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "stegneuro",
+    "boundary-definitions",
+    "info-stegneuro-001"
+   ]
+  },
+  "dependencies": [
+   {
+    "dependency_id": "DEP-STEGNEURO-BOUNDARY-DEFINITIONS-001-OPERATIVE-TEXT",
+    "kind": "RUNTIME_PREDICATE",
+    "state": "UNRESOLVED",
+    "ref": "The full specification stands in the operative filing named in source_refs; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+   }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "existing_evidence_refs": [
+   "Perplexity S56 #3507/7605516770 (R4 request)",
+   "Ecosystem KV CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001 (2026-12-10)",
+   "Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq (candidate definitions, CC-B)"
+  ],
+  "expected_evidence_predicates": [
+   "DEFINITIONS_FILED",
+   "TEST_PREDICATES_COMPLETE",
+   "NON_AUTHOR_VERIFIED"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV coordination folder (INFO-STEGNEURO-001, conversions package 2026-12-10)"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Produce the StegVerse boundary-definitions deliverable for StegNeuro: the priced/free boundary text with its full test-predicate set, per INFO-STEGNEURO-001's line in the conversions package (StegVerse-Labs/.github#3507). Registration is filed by the registry maintainer (Muse seat) discharging Perplexity S56 request R4 (#3507/7605516770, 2026-12-10): STEGNEURO-BOUNDARY-DEFINITIONS-001 carried no canonical record at G423. Holder in fact: the ClaudeCode CC-B lane has claimed the worker side (Ecosystem KV claim file CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001, 2026-12-10) and filed a candidate definitions document (Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq). Eligibility: a non-author lane; ChatGPT is ineligible as a contributor (#3507/7580651716); Perplexity is eligible by authorship and declines on capacity (S56). Discharge: the definitions document filed in the Ecosystem KV with its test-predicate set, verified by a non-author lane against INFO-STEGNEURO-001's ask.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "stegneuro",
+     "boundary-definitions",
+     "info-stegneuro-001"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "DEFINITIONS_FILED",
+    "TEST_PREDICATES_COMPLETE",
+    "NON_AUTHOR_VERIFIED"
+   ],
+   "finish_point": {
+    "acceptance_test": "The boundary-definitions document stands filed in the Ecosystem KV with a complete test-predicate set and a non-author verification against INFO-STEGNEURO-001",
+    "predicate": "STEGNEURO_BOUNDARY_DEFINITIONS_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback against the queue item and the surfaces it names",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:4d9ed8bea4b72b71440c1a87d2c891d6c56936df8878936ead4fa626e630523c",
+  "supersedes_scope_digest": null
+ },
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative filing named in source_refs",
+   "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+  },
+  "evidence_refs": [
+   "Perplexity S56 #3507/7605516770 (R4 request)",
+   "Ecosystem KV CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001 (2026-12-10)",
+   "Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq (candidate definitions, CC-B)"
+  ],
+  "observed_at": "2026-12-11T01:20:00Z"
+ },
+ "authority_effect": "NONE_REGISTRATION_ONLY"
+}

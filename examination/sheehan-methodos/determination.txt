@@ -1,0 +1,13 @@
+SYNTHETIC DETERMINATION D-01
+Workflow: SYNTH-TEST-01
+Expert: E. Marlowe (synthetic)
+
+Determination: the synthetic component designated SC-1 conforms to its
+governing specification and may proceed to release.
+
+This determination rests on the measured value recorded in the supporting
+evidence memo at reference SYNTH-EV-01. If that measured value does not
+stand as approved, this determination does not stand.
+
+Issued for the joint synthetic test (StegVerse / MethodOS). No real
+person, organisation, or component is named or described.

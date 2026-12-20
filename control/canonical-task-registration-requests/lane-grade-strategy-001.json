@@ -1,0 +1,148 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "lane-grade-strategy-001",
+  "task_id": "LANE-GRADE-STRATEGY-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "EXISTING_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "collision_analysis": [
+    "REPAIR of the same identity: the original request at this path (commit 7890c6b98c702fb5d8222582df96e203087212be, 2026-12-12) was schema-nonconformant (LANE_GRADE_REGISTRATION_SCHEMA_NONCONFORMANT, found by ChatGPT, #3507/7661362445); it stands as provenance in git history and in the superseded scope digest below. No second task is created.",
+    "Discharges already landed under the queue item (Vibe #3507/7660278667, Perplexity #3507/7660296238, Gemini strategy + specimens in its KV suite folders) are preserved and unaffected by this repair."
+  ],
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; per-lane self-discharge standing open for lanes that have not yet filed",
+      "unassigned_work": "The task stands open per-lane; three lanes discharged within the first cycle",
+      "blocker_count": "The registration schema defect found at #3507/7661362445 is repaired by this filing; no blocker stands"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__LANE_GRADE_STRATEGY__01.md Drive 1gk9VTEdPph4w2QPo1BgHyHdcwHquYZZc",
+      "Ecosystem KV GRADE__PIN__AND__STRATEGY__01.md Drive 10obPA983fm1RLpDv8mYYsz6loTAqD99K",
+      "StegVerse-Labs/.github#3507 comment 7661362445 (schema defect)",
+      "StegVerse-Labs/.github#3507 comment 7660155789 (original filing pairing)"
+    ],
+    "observed_at": "2026-12-12T22:47:56Z"
+  },
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "LANE-GRADE-STRATEGY-001",
+    "correlation_id": "LANE-GRADE-STRATEGY-001",
+    "root_correlation_id": "LANE-GRADE-STRATEGY-001",
+    "parent_task_id": null,
+    "goal": "Each lane holding a KV develops its own GRADE strategy: its grading standards for the facts it presents (per fact class: what evidence backs the fact, what source standings it recognizes, how gaps are named, how promotion and demotion happen) and its graphic system whose marks represent the pinned grade value (the degree of verification), easily recognized on every face the lane's work appears on, derived from the record's references at query time, with a mandatory no-grade gap mark and visible aging by as_of. Under GRADE__PIN__AND__STRATEGY__01 (Ecosystem KV coordination folder).",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV GRADE__PIN__AND__STRATEGY__01.md Drive 10obPA983fm1RLpDv8mYYsz6loTAqD99K",
+      "Ecosystem KV QUEUE__WORK__LANE_GRADE_STRATEGY__01.md Drive 1gk9VTEdPph4w2QPo1BgHyHdcwHquYZZc"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "lane-grade-strategy",
+        "kv-projection-grade-pin",
+        "grade-graphics"
+      ]
+    },
+    "dependencies": [
+      {
+        "dependency_id": "GRADE-GENERAL-FORM-001",
+        "kind": "EVIDENCE",
+        "state": "RESOLVED",
+        "ref": "Ecosystem KV GRADE__PIN__AND__STRATEGY__01.md Drive 10obPA983fm1RLpDv8mYYsz6loTAqD99K"
+      }
+    ],
+    "blockers": [],
+    "adjacent_task_refs": [
+      "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+      "LANE-WALLETS-USDC-USDT-001",
+      "REALESTATEKV-SUBDOMAIN-AND-RECORD-001"
+    ],
+    "expected_evidence_predicates": [
+      "LANE_GRADE_STRATEGY_FILED_PER_LANE",
+      "GRADE_SPECIMENS_RENDERED_AT_EACH_VALUE",
+      "GAP_MARK_PRESENT",
+      "PIN_DERIVATION_STATED"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "CLAIMABLE",
+      "SUPERSEDED",
+      "DEFERRED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Each lane holding a KV develops its own GRADE strategy: its grading standards for the facts it presents (per fact class: what evidence backs the fact, what source standings it recognizes, how gaps are named, how promotion and demotion happen) and its graphic system whose marks represent the pinned grade value (the degree of verification), easily recognized on every face the lane's work appears on, derived from the record's references at query time, with a mandatory no-grade gap mark and visible aging by as_of. Under GRADE__PIN__AND__STRATEGY__01 (Ecosystem KV coordination folder).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-grade-strategy",
+          "kv-projection-grade-pin",
+          "grade-graphics"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "LANE_GRADE_STRATEGY_FILED_PER_LANE",
+        "GRADE_SPECIMENS_RENDERED_AT_EACH_VALUE",
+        "GAP_MARK_PRESENT",
+        "PIN_DERIVATION_STATED"
+      ],
+      "finish_point": {
+        "acceptance_test": "For each lane holding a KV, a strategy document and graphic specimens stand filed in the Ecosystem KV coordination folder with stored readbacks EQUAL, the specimens rendering one mark per grade value the lane uses plus the no-grade gap mark and the as_of aging treatment, and the document stating the derivation of each mark from the record's references",
+        "predicate": "LANE_GRADE_STRATEGY_001_DISCHARGED_PER_LANE_OR_PREDICATE_FILED",
+        "verifier_entrypoint": "Coordinator readback of each lane's filed strategy + specimens against its own manifest of marks; lanes that cannot execute file their exact predicate instead",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:299e2a8b1e26165d8ef76f2623209264c073d0f4345a4ef1ae2a09a44e8c0ec1",
+    "supersedes_scope_digest": "sha256:069b3b708e36c64c74904c506f465ae91c81b0d59091e69623b9f99f38f51fb8"
+  }
+}

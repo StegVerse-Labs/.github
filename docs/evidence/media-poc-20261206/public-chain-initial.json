@@ -1,0 +1,234 @@
+{
+  "replay": {
+    "verdict": "MATCH",
+    "entries": 9,
+    "terminal_anchor": "9ff66177824157b076644aa5debb7d0130f026ca5e8760deedbb53b1b0243424"
+  },
+  "entries": [
+    {
+      "seq": 1,
+      "prev": "GENESIS",
+      "hash": "e7119ac7d651c39bb707c70f8795a68df30bb1a02e6f92a502d859bb4e38760a",
+      "payload": {
+        "kind": "MEDIA_ENTRY",
+        "entry_id": "chain-of-light",
+        "title": "Chain of Light - test media 01",
+        "media_digest": "ac03bba08fc42d6285bc6e04ea846cdf72ed60b509a206f024c132f1b11f0a8f",
+        "duration_s": 10,
+        "segments": [
+          {
+            "seq": 0,
+            "file": "seg-000.ts",
+            "sha256": "5560c4f3f31baa6918eb52ff42087c39868af27ab7f4239c96c6797fdda31e14",
+            "bytes": 592952
+          },
+          {
+            "seq": 1,
+            "file": "seg-001.ts",
+            "sha256": "4f80a736f782182394d23c4da6d680f3e12d0ce0d361b0ad3cfe4cf7a7a1ec52",
+            "bytes": 614948
+          },
+          {
+            "seq": 2,
+            "file": "seg-002.ts",
+            "sha256": "f75f5891f963281ba539fa456e17872f3e2d9282beb9e0263ea7306a2a6ef0bc",
+            "bytes": 561180
+          },
+          {
+            "seq": 3,
+            "file": "seg-003.ts",
+            "sha256": "30eed68dfb7f8be26fee0f569aa1f705c4c371bc9cf03591eb398b575cef2f7a",
+            "bytes": 529596
+          },
+          {
+            "seq": 4,
+            "file": "seg-004.ts",
+            "sha256": "cd46c9dc475a38ce480a8a81dea591fa6456b9a49b360f13f4c9bd649a6fe0b1",
+            "bytes": 536552
+          }
+        ],
+        "attribution": [
+          {
+            "name": "StegVerse LLC",
+            "share_bps": 10000,
+            "address": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be"
+          }
+        ],
+        "view_price_micro_usdc": 500,
+        "terms": "POC specimen. One settled view binds exactly one settled crossing at or above the receipt-only rung (500 micro-USDC) on an ecosystem rail. Plays with no bound crossing stand at payment standing NONE; their delivery receipts stand on their own. Delivery is complete only when every segment stands digest-verified at the destination.",
+        "at": "2026-12-06T18:25:52Z"
+      }
+    },
+    {
+      "seq": 2,
+      "prev": "e7119ac7d651c39bb707c70f8795a68df30bb1a02e6f92a502d859bb4e38760a",
+      "hash": "731e3a8cd291fb05ee098642410956017830fde55fbd6edd8e6bdef7cc5f632d",
+      "payload": {
+        "kind": "MEDIA_ENTRY",
+        "entry_id": "hill-country-drift",
+        "title": "Hill Country Drift - test media 02",
+        "media_digest": "f1b5b07847825c38b9f87afa045e4041c6808831563723896559b14a5f36c315",
+        "duration_s": 10,
+        "segments": [
+          {
+            "seq": 0,
+            "file": "seg-000.ts",
+            "sha256": "70a525bae0acc1afdceb15ffd5fa02444ff7442a774f5f5a14d2a57e0da8e2b6",
+            "bytes": 513428
+          },
+          {
+            "seq": 1,
+            "file": "seg-001.ts",
+            "sha256": "b3fa1fd70d9d69c2dec9c93048093ef3fba434afe50648d795e16d96801fe891",
+            "bytes": 542756
+          },
+          {
+            "seq": 2,
+            "file": "seg-002.ts",
+            "sha256": "d34364e21a94876c46be9d3623903196313d4b8b2c8a31a231859bf59e273d30",
+            "bytes": 540876
+          },
+          {
+            "seq": 3,
+            "file": "seg-003.ts",
+            "sha256": "6fde8e76afd84582e413b46bebc8c08401034131a96a7a1be609e2d9c3d70fa1",
+            "bytes": 526964
+          },
+          {
+            "seq": 4,
+            "file": "seg-004.ts",
+            "sha256": "2cb0659fc6df6671ebccd6024d36218c032d0b849448111f184390184c5498c3",
+            "bytes": 476768
+          }
+        ],
+        "attribution": [
+          {
+            "name": "StegVerse LLC",
+            "share_bps": 8500,
+            "address": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be"
+          },
+          {
+            "name": "Build Lanes collective",
+            "share_bps": 1500,
+            "address": null
+          }
+        ],
+        "view_price_micro_usdc": 500,
+        "terms": "POC specimen. One settled view binds exactly one settled crossing at or above the receipt-only rung (500 micro-USDC) on an ecosystem rail. Plays with no bound crossing stand at payment standing NONE; their delivery receipts stand on their own. Delivery is complete only when every segment stands digest-verified at the destination.",
+        "at": "2026-12-06T18:25:52Z"
+      }
+    },
+    {
+      "seq": 3,
+      "prev": "731e3a8cd291fb05ee098642410956017830fde55fbd6edd8e6bdef7cc5f632d",
+      "hash": "5f42adb709177a66e11db5661802bda4067f407e7a56fc4df8de5c3303a0655f",
+      "payload": {
+        "kind": "PLAY",
+        "entry_id": "chain-of-light",
+        "viewer_ref": "viewer-afe223a9",
+        "at": "2026-12-06T18:27:29Z"
+      }
+    },
+    {
+      "seq": 4,
+      "prev": "5f42adb709177a66e11db5661802bda4067f407e7a56fc4df8de5c3303a0655f",
+      "hash": "2a428ecce3b3af22c806b60ac64032d2f019d8478468be05497a90688264701a",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 0,
+        "sha256": "5560c4f3f31baa6918eb52ff42087c39868af27ab7f4239c96c6797fdda31e14",
+        "bytes": 592952,
+        "at": "2026-12-06T18:27:29Z"
+      }
+    },
+    {
+      "seq": 5,
+      "prev": "2a428ecce3b3af22c806b60ac64032d2f019d8478468be05497a90688264701a",
+      "hash": "5aa5e42e990e82ee0212948003d2f758bd6a45c7068ace747acda9f5cf49f3b7",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 1,
+        "sha256": "4f80a736f782182394d23c4da6d680f3e12d0ce0d361b0ad3cfe4cf7a7a1ec52",
+        "bytes": 614948,
+        "at": "2026-12-06T18:27:30Z"
+      }
+    },
+    {
+      "seq": 6,
+      "prev": "5aa5e42e990e82ee0212948003d2f758bd6a45c7068ace747acda9f5cf49f3b7",
+      "hash": "c17c12be2aa0e7dcf809fdef6812b47b426c2361aed81da799727073defa0e38",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 2,
+        "sha256": "f75f5891f963281ba539fa456e17872f3e2d9282beb9e0263ea7306a2a6ef0bc",
+        "bytes": 561180,
+        "at": "2026-12-06T18:27:30Z"
+      }
+    },
+    {
+      "seq": 7,
+      "prev": "c17c12be2aa0e7dcf809fdef6812b47b426c2361aed81da799727073defa0e38",
+      "hash": "cbeff9028a705d089ef03ccd3aa536d107959490e08c1a8e97691056cb8e2041",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 3,
+        "sha256": "30eed68dfb7f8be26fee0f569aa1f705c4c371bc9cf03591eb398b575cef2f7a",
+        "bytes": 529596,
+        "at": "2026-12-06T18:27:30Z"
+      }
+    },
+    {
+      "seq": 8,
+      "prev": "cbeff9028a705d089ef03ccd3aa536d107959490e08c1a8e97691056cb8e2041",
+      "hash": "ac5716d208dc6cd6f0c0cca613ec729e553f0c81948a6fdedc82b9ab77290425",
+      "payload": {
+        "kind": "SEGMENT",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "seg": 4,
+        "sha256": "cd46c9dc475a38ce480a8a81dea591fa6456b9a49b360f13f4c9bd649a6fe0b1",
+        "bytes": 536552,
+        "at": "2026-12-06T18:27:31Z"
+      }
+    },
+    {
+      "seq": 9,
+      "prev": "ac5716d208dc6cd6f0c0cca613ec729e553f0c81948a6fdedc82b9ab77290425",
+      "hash": "9ff66177824157b076644aa5debb7d0130f026ca5e8760deedbb53b1b0243424",
+      "payload": {
+        "kind": "COMPLETE",
+        "play_id": "play-3",
+        "entry_id": "chain-of-light",
+        "segments_verified": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "segments_total": 5,
+        "delivery": "COMPLETE",
+        "view_price_micro_usdc": 500,
+        "split": [
+          {
+            "name": "StegVerse LLC",
+            "address": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+            "share_bps": 10000,
+            "amount_micro_usdc": 500
+          }
+        ],
+        "payment_standing": "NONE",
+        "payment_note": "SETTLED binds a verified rail crossing via a SETTLE entry; NONE means no payment crossing has been bound to this play - the delivery receipts stand on their own.",
+        "at": "2026-12-06T18:27:39Z"
+      }
+    }
+  ]
+}

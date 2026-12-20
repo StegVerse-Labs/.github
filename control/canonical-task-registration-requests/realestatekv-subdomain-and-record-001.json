@@ -1,0 +1,151 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "realestatekv-subdomain-and-record-001",
+  "task_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "EXISTING_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "collision_analysis": [
+    "REPIN of the same identity: the original request (commit 3ae426a63a93b3da84913dadd04ad53f3ace5202, 2026-12-12) pinned GEN 01 of the work order; GEN 02 (filed 2026-12-12, Drive 1BgGeZAgEdq8TrZ_t4sWRFGf0BrRXYg_P) supersedes it and is pinned here, per the repin referral confirmed at #3507/7660308811 (CODEX). The original stands as provenance in git history and in the superseded scope digest below. No second task is created.",
+    "The original request's home-grown form is replaced by the canonical schema form in this same repair (same cure as LANE-GRADE-STRATEGY-001)."
+  ],
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; addressed to CODEX or any lane holding both a Cloudflare-capable and a node-capable surface",
+      "unassigned_work": "Open; CODEX engaged on the GEN 02 pin at #3507/7660308811",
+      "blocker_count": "No blocker recorded; the GEN 01 pin defect is cured by this repin"
+    },
+    "evidence_refs": [
+      "Ecosystem KV REALESTATEKV__WORK__02.json Drive 1BgGeZAgEdq8TrZ_t4sWRFGf0BrRXYg_P",
+      "Ecosystem KV REALESTATEKV__SPECIMEN__FOUNDING__RECORDS__01.md Drive 1SKmx4Gk_vyBEQdN8Dho5I7PLZYTpzc9g",
+      "StegVerse-Labs/.github#3507 comment 7659296550 (original filing pairing)",
+      "StegVerse-Labs/.github#3507 comment 7660308811 (CODEX repin referral)"
+    ],
+    "observed_at": "2026-12-12T22:47:56Z"
+  },
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+    "correlation_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+    "root_correlation_id": "REALESTATEKV-SUBDOMAIN-AND-RECORD-001",
+    "parent_task_id": null,
+    "goal": "Make the RealEstateKV class live on StegVerse.me under the GEN 02 work order (REALESTATEKV__WORK__02.json, which pins the grade to public projections): the realestatekv subdomain proxied to the StegNode origin with the full multi-segment path <sector>/<title-reference> preserved; the property-KV record form implemented at the node as a query-time derivation; one specimen property KV founded from the filed public-record specimens (Bell CAD 0000473812, 0000170831, 0000458077, Lubbock CAD R351203) with its projection served at its class address carrying its pinned grade.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV REALESTATEKV__WORK__02.json Drive 1BgGeZAgEdq8TrZ_t4sWRFGf0BrRXYg_P",
+      "Ecosystem KV QUEUE__WORK__REALESTATEKV_SUBDOMAIN_AND_RECORD__02.md (GEN 02 queue item, filed with this repin)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "realestatekv-subdomain",
+        "property-kv-record-form",
+        "stegnode-projection",
+        "grade-pin"
+      ]
+    },
+    "dependencies": [
+      {
+        "dependency_id": "CLOUDFLARE-KV-DISTRIBUTION-GEN02",
+        "kind": "EVIDENCE",
+        "state": "RESOLVED",
+        "ref": "Ecosystem KV CLOUDFLARE__KV_DISTRIBUTION__WORK__02.json Drive 1Jmolhy8FvxBOQFWCv2RCvYyKtqlcCY7X"
+      }
+    ],
+    "blockers": [],
+    "adjacent_task_refs": [
+      "LANE-GRADE-STRATEGY-001",
+      "CLOUDFLARE-VISUALIZER-HOSTNAME-01"
+    ],
+    "expected_evidence_predicates": [
+      "REALESTATEKV_SUBDOMAIN_LIVE",
+      "MULTISEGMENT_PATH_PRESERVED",
+      "SPECIMEN_KV_FOUNDED_FROM_PUBLIC_RECORDS",
+      "PROJECTION_SERVED_WITH_PINNED_GRADE",
+      "SECTOR_AGREEMENT_VERIFIED"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "CLAIMABLE",
+      "SUPERSEDED",
+      "DEFERRED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Make the RealEstateKV class live on StegVerse.me under the GEN 02 work order (REALESTATEKV__WORK__02.json, which pins the grade to public projections): the realestatekv subdomain proxied to the StegNode origin with the full multi-segment path <sector>/<title-reference> preserved; the property-KV record form implemented at the node as a query-time derivation; one specimen property KV founded from the filed public-record specimens (Bell CAD 0000473812, 0000170831, 0000458077, Lubbock CAD R351203) with its projection served at its class address carrying its pinned grade.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "realestatekv-subdomain",
+          "property-kv-record-form",
+          "stegnode-projection",
+          "grade-pin"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "REALESTATEKV_SUBDOMAIN_LIVE",
+        "MULTISEGMENT_PATH_PRESERVED",
+        "SPECIMEN_KV_FOUNDED_FROM_PUBLIC_RECORDS",
+        "PROJECTION_SERVED_WITH_PINNED_GRADE",
+        "SECTOR_AGREEMENT_VERIFIED"
+      ],
+      "finish_point": {
+        "acceptance_test": "GET https://realestatekv.stegverse.me/residential/<specimen title reference> returns 200 with the specimen's projection derived from its record and its pinned grade on the face; an unknown title reference returns the node's own unknown-KV response; the specimen under a wrong sector does not serve; the stegverse.org zone is read back untouched",
+        "predicate": "REALESTATEKV_SUBDOMAIN_AND_RECORD_001_DISCHARGED_OR_STOP_PREDICATE",
+        "verifier_entrypoint": "Claiming lane's discharge on #3507 with the work order's verification readbacks; coordinator verifies the public readbacks",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:1c8d4259381834533101cb424cf31a7ffd6eb041dccf607d4e23902eabf10b0c",
+    "supersedes_scope_digest": "sha256:e78fb0f70f08e949a4b0ec3654a372a05162392680d2ae8f8747fbd6df79f7a3"
+  }
+}

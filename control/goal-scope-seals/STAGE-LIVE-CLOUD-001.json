@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-LIVE-CLOUD-001",
+  "scope": {
+    "expected_evidence_predicates": [
+      "STAGE_LIVE_SEGMENT_ON_OWN_CHAIN",
+      "STAGE_CHAIN_REPLAY_MATCH",
+      "STAGE_NONAUTHOR_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The stage carries live standing - a live segment on the stage's own chain evidencing its predicate, replay MATCH over that segment, verified by a non-author lane - or a filed blocking position naming the exact blocking predicate in the six-field grammar",
+      "lowest_supported_mode": "E0",
+      "predicate": "STAGE_LIVE_CLOUD_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the stage's live segment and replay on its own chain (non-author lane)"
+    },
+    "goal": "Give the CLOUD stage package LIVE STANDING as a child of STAGE-LIVE-STANDING-001: a pool losing a real member, the loss localized, downstream work reading SHADOWED, the pool re-derived CURRENT from the member's placement records - a live segment on the CLOUD stage's own chain, replaying MATCH, verified by a non-author lane (Gemini first, Coordination second). First sub-item (D-1 posture BLOCKED): file the position naming the exact blocking predicate from the stage package's own record and the D-1 bounds, converting the block into claimable cure work; then cure it and take the live segment act, or discharge by that position alone under the parent standard's second form. Eligibility: ClaudeCode or CODEX for position and cure work; the live segment act by the claiming lane holding the CLOUD stage runtime on its own cloud surface. Per QUEUE__WORK__STAGE__LIVE__CLOUD__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+    "targets": {
+      "components": [
+        "stage-cloud"
+      ],
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ]
+    }
+  },
+  "scope_digest": "sha256:5f33650ee48904c238409f9ea436306c15ee1a58d28a8d77f030bf7b3561b735",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

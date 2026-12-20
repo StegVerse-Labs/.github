@@ -1,0 +1,56 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "derived_files": {
+    "control/goal-scope-seals/EOS-CLOUDFLARE-HOSTNAME-001.json": "sha256:66da7f5453acca0abfaae711541ac139c34b820a337936f2d1bd034ce75371d3",
+    "control/task-vector-index.d/EOS-CLOUDFLARE-HOSTNAME-001.json": "sha256:f62daa17cefff656ea940adeededdbbca14d508bf5b6d9ec9699226515476d7e",
+    "control/task-vectors/EOS-CLOUDFLARE-HOSTNAME-001.json": "sha256:9e141190401933e88b8bec5cb58e95da7a4c1b95b6bd4d230df13ceaa3c8ec6e",
+    "data/canonical-task-records/EOS-CLOUDFLARE-HOSTNAME-001.json": "sha256:57818d49d6064b21fc38edcb0bfb06d0a96f2cd58a44c64f2983ab589b69cd88",
+    "data/canonical-task-registry.json": "sha256:9406eb6c5db6d1f297cae6f2b606a6ab420ce697bb0f0a74f4697e6f3b251b65"
+  },
+  "disposition": "ALLOW",
+  "evidence": {
+    "allocation": null,
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "cosv_task_vector": "10100000110010",
+    "finish_point": {
+      "acceptance_test": "python scripts/verify_eos_hostname_registration.py --root .",
+      "lowest_supported_mode": "E0",
+      "predicate": "EOS_REGISTRATION_DERIVES_AND_RETAINED_PUBLIC_BINDING_RECEIPTS_PASS",
+      "verifier_entrypoint": "python scripts/verify_eos_hostname_registration.py --root ."
+    },
+    "lowest_supported_mode": "E0",
+    "predecessor_registry_generation": 355,
+    "predecessor_registry_sha256": "sha256:3d537d62a42024494249248e0ad16ea0a54bd744c162ea25ae4b1391af808693",
+    "registration_mode": "NEW_IDENTITY",
+    "row_equals_record": true,
+    "scope_digest": "sha256:2ffbb32d92e826d73dde8022a1ef99cf36b0b1fb17980430a80d72105e94c484",
+    "successor_registry_generation": 356,
+    "task_id": "EOS-CLOUDFLARE-HOSTNAME-001",
+    "workercoordinator_claim_request": {
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY",
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "claim_ref": null,
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "fence_ref": null,
+      "registry_generation": 356,
+      "registry_row_sha256": "sha256:0cd7861473889aa93859db8d908cdfcf0d796831e900f90951f64bd0b5db9e85",
+      "request_grants_claim_authority": false,
+      "requested_of": "WORKERCOORDINATOR",
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "state": "REQUESTED",
+      "task_id": "EOS-CLOUDFLARE-HOSTNAME-001"
+    }
+  },
+  "execution_authority_minted": false,
+  "intr_admission_minted": false,
+  "mode": "verify",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "request_id": "EOS__CLOUDFLARE__HOSTNAME__CODEX__01",
+  "request_sha256": "sha256:25f6d342bcccc61a4f20d75e4a504390b99a21d9cf12c897d948dac6890ede10",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}

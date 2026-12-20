@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "ESCROW-SUBMISSION-001",
+  "scope": {
+    "goal": "Build the escrow-submission mechanism on the standing Doc Escrow service: a deposit IS a submission. At deposit the holder names the destination (first destination: Papers; destinations are data, added by record). The escrow board holds only the record (title, destination, hash, state), never the asset bytes. Publication is the release transition on the escrow chain; the destination surface's public page derives from the board's records at query time, holding no state of its own. No separate submission act and no hand-carriage between deposit and publication.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "doc-escrow-service",
+        "escrow-board",
+        "site-papers-surface"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "ESCROW_DEPOSIT_DESTINATION_FIELD_STANDS",
+      "DEPOSIT_IS_SUBMISSION_NO_SEPARATE_ACT",
+      "BOARD_RECORD_ONLY_NO_ASSET_BYTES",
+      "RELEASE_TRANSITION_PUBLISHES_TO_DESTINATION",
+      "DESTINATION_PAGE_DERIVES_FROM_BOARD",
+      "ESCROW_SUBMISSION_DEMONSTRATED_END_TO_END"
+    ],
+    "finish_point": {
+      "acceptance_test": "A real non-sensitive package is deposited in Doc Escrow with destination Papers named at deposit, crosses by the release transition alone, and stands on the destination surface whose page is derived from the board record; the board serves the record and no asset bytes; a non-author lane verifies the round trip from the board record and the public surface",
+      "predicate": "ESCROW_SUBMISSION_DEMONSTRATED_END_TO_END",
+      "verifier_entrypoint": "Independent lane readback of the escrow board record plus the destination surface, with the escrow chain replaying MATCH",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:4f2fed8ba60d3d5029d48fd359f3d623bc505ffc7b534437e00ffc95e7f351a2",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

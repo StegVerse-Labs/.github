@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-LIVE-APP-001",
+  "scope": {
+    "expected_evidence_predicates": [
+      "APP_QUERY_TIME_LIVE_CHAIN_BINDING_EVIDENCED",
+      "STAGE_LIVE_SEGMENT_ON_OWN_CHAIN",
+      "STAGE_CHAIN_REPLAY_MATCH",
+      "STAGE_NONAUTHOR_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The stage carries live standing - a live segment on the stage's own chain evidencing its predicate, replay MATCH over that segment, verified by a non-author lane - or a filed blocking position naming the exact blocking predicate in the six-field grammar",
+      "lowest_supported_mode": "E0",
+      "predicate": "STAGE_LIVE_APP_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the stage's live segment and replay on its own chain (non-author lane)"
+    },
+    "goal": "Give the APP stage package LIVE STANDING as a child of STAGE-LIVE-STANDING-001: the app's face derived from a live chain at query time, not from a packaged, head-verified copy - a live segment on the APP stage's own chain, replaying MATCH, verified by a non-author lane (Gemini first, Coordination second). First sub-item (the cure for the D-1 block): evidence the APP stage's query-time binding to a live chain in the stage package's own runtime - a query act whose response is derived from the chain at query time, the derivation receipted, the chain head before and after read back. The EOS app face built 2026-12-08 is a proof of the pattern on another surface and is expressly not conflated with this item. APP-LIVE-FACING-001 is the filed first slice of this predicate. Eligibility: ClaudeCode or CODEX (the binding is a build act in the stage package). Per QUEUE__WORK__STAGE__LIVE__APP__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+    "targets": {
+      "components": [
+        "stage-app"
+      ],
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ]
+    }
+  },
+  "scope_digest": "sha256:771196f0c6f2674e869ffe4cbdb66328543fb77a8c6a1719292d7cb7f7dc3de4",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

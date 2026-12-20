@@ -1,0 +1,57 @@
+{
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "clock_read": false,
+  "derived_files": {
+    "control/goal-scope-seals/DFIR-EVIDENCE-REPLAY-PILOT-001.json": "sha256:d512c8a5913b2f9c5d0d11ad28f6e96f38efef6d5f8418f88bdbf7193224b1b4",
+    "control/task-vector-index.d/DFIR-EVIDENCE-REPLAY-PILOT-001.json": "sha256:1cc37e27997a2827170c1c34b801b7a9fe1a1962a6fbcb27be233a0d65f0b03c",
+    "control/task-vectors/DFIR-EVIDENCE-REPLAY-PILOT-001.json": "sha256:f7a0e091bfefa4dcf3ff49ad73d62d14d7cfa6b0551d38cb1e6482d429a88b16",
+    "data/canonical-task-records/DFIR-EVIDENCE-REPLAY-PILOT-001.json": "sha256:6290f2aedd06af55018f47e2c00bb8f8f006533b24341895fb44d82b5acbc11d",
+    "data/canonical-task-registry.json": "sha256:daa26d9826a6918c250880c5fa37c9c59701f5282c23a1fe2396e6b4f447de95"
+  },
+  "disposition": "ALLOW",
+  "evidence": {
+    "allocation": null,
+    "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)",
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "cosv_task_vector": "10100000110000",
+    "finish_point": {
+      "acceptance_test": "Run python -m unittest tests.test_dfir_fixture_pilot and python scripts/dfir_fixture_pilot.py run --manifest data/dfir-pilot/manifest.json --expected data/dfir-pilot/expected.json; require three fixture results, digest and evidence locator validation, deterministic replay equality, a bounded scorecard and retained negative controls. Independent reviewer reproduces the same pinned outputs; registry promotion remains separate.",
+      "lowest_supported_mode": "E0",
+      "predicate": "DFIR_THREE_FIXTURE_REFERENCE_PILOT_REPLAY_PASS",
+      "verifier_entrypoint": "scripts/dfir_fixture_pilot.py and tests/test_dfir_fixture_pilot.py at the filed source commit, with data/dfir-pilot/README.md"
+    },
+    "lowest_supported_mode": "E0",
+    "predecessor_registry_generation": 422,
+    "predecessor_registry_sha256": "sha256:117751747772564f31ab5c22fb32299fff86a46c2b253350fa93749ef516ef92",
+    "registration_mode": "NEW_IDENTITY",
+    "row_equals_record": true,
+    "scope_digest": "sha256:beb43b4883b09a5cab951f6947240c07b16c5a795d1b34487d9761dc132fc417",
+    "successor_registry_generation": 423,
+    "task_id": "DFIR-EVIDENCE-REPLAY-PILOT-001",
+    "workercoordinator_claim_request": {
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY",
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "claim_ref": null,
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "fence_ref": null,
+      "registry_generation": 423,
+      "registry_row_sha256": "sha256:eaf351bcaa8f2a002848b6fa422215287602f47b5f9ac8e1615d644c5d5e7f7a",
+      "request_grants_claim_authority": false,
+      "requested_of": "WORKERCOORDINATOR",
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "state": "REQUESTED",
+      "task_id": "DFIR-EVIDENCE-REPLAY-PILOT-001"
+    }
+  },
+  "execution_authority_minted": false,
+  "intr_admission_minted": false,
+  "mode": "apply",
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "request_id": "dfir-evidence-replay-pilot-001",
+  "request_sha256": "sha256:495add78e81c0628342e6f92d0cdac9cdb048eed510f23b8f9de8a8a42729cc0",
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "workercoordinator_claim_or_fence_minted": false
+}

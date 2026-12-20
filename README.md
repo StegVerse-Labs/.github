@@ -1,3 +1,7 @@
+## Stage conformance diagnostic — evidence continuity
+
+`STAGE-CONFORM-DIAGNOSTIC-001` tracks the offline GEN02 diagnostic census, successor cure generations, independent replay, and authorized SDK landing. [Mirror handoff](docs/STAGE_CONFORM_DIAGNOSTIC_MIRROR_HANDOFF.md) retains bounded VM, CLOUD and DNS review receipts and remaining landing/registration predicates. This documentation neither admits the proposed Registry task nor grants native or live-stage authority.
+
 ## System division — owner statement
 
 The [system-division record](docs/SYSTEM_DIVISION.md) documents the roles of StegGovernance, manifests, InTr, StegCore and Organization ingress. Governance applies to the data carried by the manifest. InTr transfers between Organizations; each Organization admits at its own ingress under established rules. StegCore applies those rules and records the application. Matched receipts in both Organizations evidence continuity. Tags and published releases identify the SDK of record.
@@ -13,6 +17,22 @@ Validation on main `6b13c3a749b2940d6142644196a8302823c1f45a`: 41 tests and 3 su
 ## Registering a canonical Goal Task
 
 Start at [Task Registration Guide](docs/TASK_REGISTRATION_GUIDE.md). The canonical Task Registry owns identity and coordination; a worker admission review is not task registration, a WorkerCoordinator claim, or a governed execution authorization.
+
+## Forensic evidence and replay reference pilot
+
+`DFIR-EVIDENCE-REPLAY-PILOT-001` registers a bounded offline three-fixture intake/replay/scoring pilot, separate from production network detectors and the completed volatile-memory acquisition contract. [Canonical handoff](docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md). Registration is proposal-only; no runtime claim or admission is inferred. The [three-fixture pilot](data/dfir-pilot/README.md) provides pinned public evidence, exact finding locators, replay and a bounded scorecard; run `python -m unittest tests.test_dfir_fixture_pilot` for its evidence-boundary checks.
+
+## StegLearn hostname registration proposal
+
+The [StegLearn subdomain handoff](docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records preflight and the proposed exact-host HTTPS redirect to Hash Check. Registration and activation are pending in [Muse queue #3507](https://github.com/StegVerse-Labs/.github/issues/3507).
+
+## StegLearn first-party binding
+
+The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md) records the exact-host tunnel cutover to the coordinator's existing fleet origin, the retirement of the [staging redirect](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181), and the nine public response hash checks.
+
+## StegApp first-party hostname binding
+
+[StegApp](https://stegapp.stegverse.org/) serves from the fleet tunnel. The [StegApp hostname handoff](docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records the DNS and ingress placement, public acceptance checks, and pending independent verification. [Activation filing](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7697304773).
 
 ## Real governance assessment sample (#3393)
 
@@ -2335,6 +2355,102 @@ This repair restores collection of `test_task8_scope_matches_current_iphone_proj
 ### SKAP Vault placement hostname — 2026-11-26
 
 The principal-authorized API binding exposes [skap.stegverse.org](https://skap.stegverse.org/) through existing tunnel `8374` to `http://localhost:8812`. Configuration readback conserves all prior ingress entries; proxied CNAME, public vault health and placement-page HTTP 200 checks passed. [Handoff](docs/SKAP_HOSTNAME_BINDING_MIRROR_HANDOFF.md) and [provider evidence](docs/evidence/skap-hostname-binding-20261126.json) retain the result. This operation places no credential. Native hostname Goal/COSV registration remains unbound pending the existing request schema/identity repair; provider success does not imply a Task Registry transition.
+
+
+### SV011 GB registration recovery — 2026-11-29
+
+[Executable repair candidates and planner receipts](docs/evidence/sv011-gb-registration-repair-20261129/README.md) correct the GB1/GB2 scope-seal schema without changing their live registration requests. Both candidates pass schema/seal checks and retain the planner's missing-parent refusal at G353. Registry owner #3195 must resolve the parent before sequential native registration. The [Socials handoff](docs/SOCIAL_POSTING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) preserves its PROPOSED state, 20/20 cap, GB3 source-hash return and pending registered rollover; no activation or production discharge is claimed.
+
+
+## MyKV and KV Family hostname routing — 2026-11-29
+
+Five product hostnames now use the existing Cloudflare tunnel and local `mykv-page.service` at `127.0.0.1:8824`: [MyKV](https://mykv.stegverse.org/), [OrgKV](https://orgkv.stegverse.org/), [CompanyKV](https://companykv.stegverse.org/), [GovKV](https://govkv.stegverse.org/), and [EDUKV](https://edukv.stegverse.org/). External public HTTPS checks passed11/11 including MyKV `/paper`, the five pages and five health endpoints. Provider config17→18 preserves all32 prior ingress entries and adds exactly five; no origin content or hosting changed. [Routing handoff](docs/MYKV_KV_FAMILY_DOMAIN_BINDING_MIRROR_HANDOFF.md) and [literal verification](evidence/mykv-kv-family-domain-binding-20261129/public-verification.json) retain the observations. Requested source task identities remain native UNBOUND; [existing Registry-owner reconciliation](https://github.com/StegVerse-Labs/.github/issues/3195#issuecomment-7265006048) is queued. Optional apex `/mykv` redirect was deferred to preserve existing DNS-only GitHub Pages/EOS routing. No native admission, non-author acceptance, tag or release is claimed.
+
+
+## Gig Board public binding — 2026-12-02
+
+`GIG-BOARD-DOMAIN-BINDING-001` is registered at G354 (150 tasks), COSV `10100000111000`, canonical state `PROPOSED`. The principal directs the additions-only Cloudflare binding of `gig-board.stegverse.com` to the existing tunnel and origin `127.0.0.1:8831`. The [canonical handoff](docs/GIG_BOARD_DOMAIN_BINDING_001_MIRROR_HANDOFF.md) records current authorization, checkout, acceptance and receipts. Canonical completion requires owner reconciliation and the coordinator's independent four-endpoint readback.
+
+Binding receipts now show DNS `21c5678f3fabecef380926f2d0ae611e` and tunnel v19, preserving all 37 prior rules/settings. Four fresh public reads returned HTTP 502, so the existing origin owner has [actionable repair feedback](https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7351026048); public acceptance remains open. [Literal receipts](evidence/gig-board-domain-binding-20261202/provider-and-public-readback.json) and [40 G354 plan dispositions](evidence/gig-board-domain-binding-20261202/g354-registration-plan-dispositions.json) retain replayable evidence. The paired existing Healer repair regenerates the stale test-set manifest without changing test membership or baseline; its main ratchet result is reported on #3477.
+
+
+## EOS public hostname and registration repair — 2026-12-03
+
+`EOS-CLOUDFLARE-HOSTNAME-001` is derived through the native registration transition at G356/152, COSV `10100000110010`, initial canonical state `PROPOSED`, completion flags false and no native claim/fence. [PR3492](https://github.com/StegVerse-Labs/.github/pull/3492) carries the repaired request, exact-byte original directions, derived record/vector/index/scope seal, native ALLOW receipts and [canonical EOS handoff](docs/EOS_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md). Main readback and the PR merge record establish publication. Native registration tests pass130/130; collision/scope checks and retained-executor-evidence verification pass. The existing Registry-owner queue3443 retains the principal-directed task in its body after the comment cap refused a new comment.
+
+The original EOS-only provider addition remains discharged: retained non-node DNS, EOS /health and /api.json, and existing8374 /health checks all passed200 at2026-12-03T04:13:40-41Z; all38 prior rules/order and other tunnel settings were preserved. [Exact original provider/public receipts](evidence/eos-hostname-20261202/provider-and-public-readback.json) are unchanged. This registration repair performs zero Cloudflare changes and does not claim fresh public or independent validation.
+
+## Receipted media POC handoff
+
+The owner-delivered media POC routing and independent replay work is tracked in [its canonical handoff](docs/MEDIA_POC_ROUTING_AND_VERIFICATION_001_MIRROR_HANDOFF.md). Payment remains NONE until a verified paid crossing is bound. YouTube upload and later commercial development retain their stated boundaries.
+
+Media POC T1/T2 technical proof is now [filed](docs/evidence/media-poc-20261206/README.md): public hostname200, independent18-entry replay MATCH, original10 segment digests/byte counts MATCH, and unpaid Hill Country Drift play-12 delivery5/5. Canonical G395 remains PROPOSED; paymentNONE.
+
+
+## Doc Escrow public hostname
+
+The original escrow-only routing result remains in [the escrow hostname handoff](docs/ESCROW_CLOUDFLARE_HOSTNAME_001_MIRROR_HANDOFF.md). It records the prior discharge and its remaining metadata-policy condition, without claiming a new runtime result.
+
+## Registration intake residue E17
+
+[REGISTRY-APPLICATION-RESIDUE-001](docs/REGISTRY_APPLICATION_RESIDUE_MIRROR_HANDOFF.md) covers the source cleanup of the discharged CODEX escrow instruction. Its [unchanged instruction bytes](docs/instructions/ESCROW__CLOUDFLARE__HOSTNAME__CODEX__01.json) are retained outside registration intake; the instruction is historical material and must not be executed as a registration request. Canonical state remains PROPOSED, COSV 10900000110000. This change covers E17 only; the other residue items retain their original owners and completion conditions.
+
+E17's original source cleanup is merged in [PR3493](https://github.com/StegVerse-Labs/.github/pull/3493), commit `2ac7ac82fcadad1c6fd19fd7a6b2678b7c072787`, with seven successful exact-head checks. The [current handoff receipt](docs/REGISTRY_APPLICATION_RESIDUE_MIRROR_HANDOFF.md#current-receipt--e17-source-cure-merged-parent-remains-open) carries the later bounded Kimi and Coordination reviews, original claim release, and keeper-fold route. This closes the E17 source cleanup only; the parent remains PROPOSED and the other 16 residues retain their owners.
+
+
+## Registry carry G396–G403 — source coordination
+
+The existing registry carry publishes the eight derived generations in order, preserving exact file identities and newer main registration requests. [Carry handoff](docs/REGISTRY_CARRY_G403_MIRROR_HANDOFF.md) records source pins and discharge criteria. Source registration grants no task admission, execution claim, runtime activation or stage clearance.
+
+
+## Registry record reissue — source coordination
+
+The [reissue handoff](docs/REGISTRY_RECORD_REISSUE_MIRROR_HANDOFF.md) records the published G404 registration, exact public hash, divided placement/merge ownership, and the remaining G405–G413 sequence. The conflicting generator generations retain their original ruling path. Source registration confers no native admission or runtime authority.
+
+
+### Registry source registration: G405
+
+Registry G405 is published after PR #3528: 200 tasks, SHA-256 `4fdbcf00d07e4339e1e469a3bd8d5e05b3846584bc6703f495513889623b6b83`. The six changed file blobs match the checked PR head. This is source registration only; continuation and existing bounds are recorded in [the registry reissue handoff](docs/REGISTRY_RECORD_REISSUE_MIRROR_HANDOFF.md).
+
+
+### Registry source reissue: G413 published
+
+The G404–G413 source registration chain is published: 208 tasks, 51 derived files byte-equal to the prepared source, aggregate SHA-256 `7f8f7bf5258335def020cf46151941c6243288b336c2bcca9e44c8c5832d493d`. Every registration PR passed its required checks. [The canonical reissue handoff](docs/REGISTRY_RECORD_REISSUE_MIRROR_HANDOFF.md) records the exact merges and held predicates. This is source registration only.
+
+
+## Existing Task Registry owner-return reconciliation (CODEX S13)
+
+The current G413 source preflight exposes a three-owner return cycle and an unregistered held-shard branch. The canonical [session-return handoff](docs/TASK_REGISTRY_SESSION_RETURN_ORCHESTRATION_MIRROR_HANDOFF.md) now pins the exact graph, proof and existing-owner repair path. Source validation and documentation grant no claim release, task admission, runtime completion or enforcement.
+
+
+## Stage live-standing source-registration handoff
+
+[STAGE-LIVE-STANDING-001 handoff](docs/STAGE_LIVE_STANDING_MIRROR_HANDOFF.md) records the exact eight-request scope, preparation/merge ownership, first public OS carry, remaining source steps and resume checks. Registration remains separate from native claim, runtime execution and live standing. Read the actual Task Registry and current filed receipt before continuing.
+
+
+## Record searchability cures registration (GEN 03)
+
+The author-issued GEN 03 proposal is derived through the existing canonical registration transition, with its sealed scope preserved. See [the registration mirror handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) and [the source ALLOW receipt](evidence/record-searchability-registration/GEN03_G422_ALLOW.json). The proposed Goal covers settlement back-references, governing-rule references and reopening conditions across ecosystem chains. Registration supplies no native execution claim, writer/census completion, or runtime authority.
+
+### Searchability source repair independently verified
+
+CC-B's immutable GEN03 and the separate CODEX classifier candidate now have Gemini's filed VERIFIED_BOUNDED execution receipts. The original author adopted the shared classifier interface and repaired the two additional field-validation findings. The [canonical handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) records exact source hashes, original-author response, task-return comments and production remainder. This is fixture-grade source verification; the registered Goal remains PROPOSED, and live writer rollout plus the all-chain additive census still belong to the original GEN03 queue.
+
+### Shared field source for record writers
+
+The unchanged, independently fixture-verified CC-B GEN03 source is available at [tools/record_searchability_cures](tools/record_searchability_cures/README.md), with its six original files, source hashes and a deterministic CI check. Writers can pin this versioned source while completing the existing record-side cures queue. Repository placement and fixture success do not install a live writer or complete the all-chain census.
+
+### Source manifest pin
+
+The record-searchability source CI now pins the approved GEN03 manifest before parsing it. Worker checks show that approved fixtures still pass and coordinated manifest/member/retained-fixture rewrites are refused before execution. The original CC-B source and manifest remain unchanged. The [canonical handoff](docs/RECORD_SEARCHABILITY_CURES_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) records Perplexity's earlier bounded placement verification, the new guard's review status, and the unmerged writer adapter's existing TVC receipt requirement.
+
+## Lane reseat v1.1
+
+[Review handoff](docs/LANE_RESEAT_V1_1_REVIEW_001_MIRROR_HANDOFF.md) for the frozen Draft 06 circulation, evidence and outstanding chamber checks.
+
+## Registry derivation
+
+[Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
 
 ### EVM rail domain bindings
 

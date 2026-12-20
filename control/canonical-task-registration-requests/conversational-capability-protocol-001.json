@@ -1,0 +1,21 @@
+{
+ "request_id": "conversational-capability-protocol-001",
+ "task_id": "CONVERSATIONAL-CAPABILITY-PROTOCOL-001",
+ "generation": 1,
+ "title": "Conversational Capability Protocol candidate GEN 01",
+ "kind": "protocol_candidate",
+ "doc_drive_id": "1ab_AnrZie2vsdWj_9Sv4yOKAak_lStP-",
+ "doc_name": "CONVERSATIONAL__CAPABILITY__PROTOCOL__CANDIDATE__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Candidate for Sandbox determination: the Conversational Capability Protocol in general form, population-neutral \u2014 a run is a real conversation whose record every party grades from inside (continuity, account fidelity, register and manner, grounding, custody and identity; STANDING / DEGRADED / LOSS / UNOBSERVED with evidence), closing with proposals for added capability; human-form terms (consent, named custody with replay rights, grades published only as their author directs) required before the first exchange; determinations asked on the general form, the human terms, and whether the lane census stands as the protocol's first runs",
+  "task_id": "CONVERSATIONAL-CAPABILITY-PROTOCOL-001",
+  "generation": 1,
+  "kind": "protocol_candidate",
+  "derived_from": "EOS-CONVERSATIONAL-CAPABILITY-001 GEN 01",
+  "determination": "sandbox_knowledge_chamber",
+  "author_lane_determines": false
+ },
+ "sealed_scope_digest": "sha256:8c1d83e6097dcd8ac3b266198969d481b22cdaec3d1a197e735e4512262ca09b"
+}

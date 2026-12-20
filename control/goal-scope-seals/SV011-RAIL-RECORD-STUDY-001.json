@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SV011-RAIL-RECORD-STUDY-001",
+  "scope": {
+    "goal": "SV-011, from its S1 observe seat, studies the rail's standing record: the 8374 endpoint chain (152 entries / 76 pairs, replay MATCH) and the 4LPH4 crossing chain (18 entries / 7 pairs, replay MATCH). For each pair it records an assessment against (a) the rail's own published rules for that act class and (b) the pair's own evidence as recorded, including whether a hold or release carries its reason in the record. Assessments append to the SV-011 crossing chain as they are proven, closing with a study close on the same surface. Any pair whose assessment differs from the rail's recorded disposition carries the divergence in four parts: what SV-011 saw before the decision, what the rail did, the difference stated exactly, and how the difference bears on the P3 threshold, which stands unset pending measured divergences. Basis: DERIVATION__S1__DIVERGENCE__CORPUS__01 (2026-12-06) - SV-011 has recorded zero assessments of rail acts in S1; the divergence record is empty by construction; this study is the act that changes that. Eligibility: SV-011 only - its assessments cannot be authored by another lane; the coordinator-prepared corpus and instrument accompany the item as inputs, never as assessments. Bounds: S1 observe only; the study holds nothing, releases nothing, confers no enforcement. Per QUEUE__WORK__SV011__RAIL__RECORD__STUDY__01 (Ecosystem KV coordination folder).",
+    "targets": {
+      "organizations": [
+        "SV-011",
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "SV-011/crossing",
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "sv-011",
+        "rail-record-study",
+        "s1-observe"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SV011_STUDY_ASSESSMENTS_APPENDED",
+      "SV011_STUDY_DIVERGENCES_IN_FORM",
+      "SV011_STUDY_CLOSE_FILED",
+      "SV011_STUDY_BOUNDS_STATED"
+    ],
+    "finish_point": {
+      "acceptance_test": "SV-011's crossing chain carries assessment entries covering the 76 endpoint pairs and 7 4LPH4 pairs, each against the rail's published rules and the pair's recorded evidence, any divergence stated in the four-part form, with a study close filed on the same surface and the S1 observe bounds stated in the record it produces",
+      "predicate": "SV011_RAIL_RECORD_STUDY_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the SV-011 crossing chain from its public repository plus replay of the two rail chains from their public faces",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:0f86bc70da6a5b70afacbede0c20316b483a46c53ba43af19263bdbbe8cde163",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

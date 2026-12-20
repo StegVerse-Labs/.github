@@ -1,0 +1,156 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "STEGLEARN__SUBDOMAIN__BINDING__CODEX__01",
+  "task_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+  "observed_registry_generation": 424,
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "No matching task in the G424 aggregate and no exact shard. The candidate targets a single DNS hostname and redirect.",
+    "The older StegLearn Site preflight covers the orientation page at stegverse.org/steglearn. Its target and acceptance differ from the Hash Check redirect.",
+    "Existing EOS and Gig Board binding tasks name different hostnames and services and use tunnel ingress."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+    "correlation_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+    "root_correlation_id": "STEGLEARN-SUBDOMAIN-BINDING-001",
+    "parent_task_id": null,
+    "goal": "Bind steglearn.stegverse.org to the existing public Hash Check page with a proxied DNS record and one host-exact HTTPS 302, preserving the query string from root and subpaths. Execute V1-V5, then pair the sanitized activation evidence with the Muse coordination issue. Scope excludes all other hostnames and rules, hosted page content, the later self-served face, and independent validation.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md",
+      "control/canonical-task-registration-requests/STEGLEARN__SUBDOMAIN__BINDING__CODEX__01.json",
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7670885395",
+      "https://github.com/StegVerse-Labs/.github/pull/3568"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "steglearn-hash-check-subdomain"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [],
+    "existing_evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7670885395",
+      "https://github.com/StegVerse-Labs/.github/pull/3568"
+    ],
+    "expected_evidence_predicates": [
+      "STEGLEARN_PROXIED_DNS_AND_PUBLIC_DOH_ANSWER",
+      "STEGLEARN_EXACT_HOST_HTTPS_302_PRESERVES_QUERY",
+      "STEGLEARN_REDIRECT_TERMINATES_AT_HASH_CHECK_200_WITH_EXERCISE",
+      "STEGLEARN_HASH_CHECK_DIRECT_200",
+      "STEGLEARN_SIBLINGS_AND_PRIOR_ZONE_OBJECTS_PRESERVED",
+      "STEGLEARN_BINDING_ONLY_AND_PAIRED_SANITIZED_RECEIPT"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [
+      "docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Bind steglearn.stegverse.org to the existing public Hash Check page with a proxied DNS record and one host-exact HTTPS 302, preserving the query string from root and subpaths. Execute V1-V5, then pair the sanitized activation evidence with the Muse coordination issue. Scope excludes all other hostnames and rules, hosted page content, the later self-served face, and independent validation.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "steglearn-hash-check-subdomain"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "STEGLEARN_PROXIED_DNS_AND_PUBLIC_DOH_ANSWER",
+        "STEGLEARN_EXACT_HOST_HTTPS_302_PRESERVES_QUERY",
+        "STEGLEARN_REDIRECT_TERMINATES_AT_HASH_CHECK_200_WITH_EXERCISE",
+        "STEGLEARN_HASH_CHECK_DIRECT_200",
+        "STEGLEARN_SIBLINGS_AND_PRIOR_ZONE_OBJECTS_PRESERVED",
+        "STEGLEARN_BINDING_ONLY_AND_PAIRED_SANITIZED_RECEIPT"
+      ],
+      "finish_point": {
+        "acceptance_test": "Run V1–V5: public DoH, HTTPS root and query-bearing subpath, direct destination and rendered exercise, sibling/provider comparisons, and evidence filing readback.",
+        "predicate": "STEGLEARN_BINDING_V1_TO_V5_AND_PAIRED_RECEIPT_READBACK",
+        "verifier_entrypoint": "docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md#execute-after-canonical-identity-readback",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:817dabd4ed40040486b28ee33cb8cf43ecb91c0ec208ef5312cb1fe0c92ab99d",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED source registration with no issued claim or fence.",
+      "archive_ready": "Activation and independent validation are pending.",
+      "unassigned_work": "One unassigned exact-host binding and executor acceptance package.",
+      "chat_owned_implementation": "No active implementation claim.",
+      "chat_owned_validation": "No active validation claim.",
+      "chat_owned_integration": "No active integration claim.",
+      "chat_owned_observation": "Preflight is recorded; no active observation claim.",
+      "chat_owned_credentials": "No credential work is claimed.",
+      "canonical_owner_installed": "The proposed registration is routed to the existing Registry owner on #3507; source publication remains that owner’s act.",
+      "thread_required": "The work order requires the paired disposition on #3507.",
+      "blocker_count": "No external dependency blocks proposal adoption; execution follows Registry publication and established authority.",
+      "evidence_complete": "Only preflight is available; no activation acceptance receipt.",
+      "activated": "Cloudflare DNS and exact-host rule readbacks were empty.",
+      "propagated": "No public activation or propagation is established."
+    },
+    "evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7670885395",
+      "https://github.com/StegVerse-Labs/.github/pull/3568"
+    ],
+    "observed_at": "2026-12-13T11:01:43.690184+00:00"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "registration_mode": "NEW_IDENTITY"
+}

@@ -1,0 +1,11 @@
+SYNTHETIC EVIDENCE MEMO
+Reference: SYNTH-EV-01
+Workflow: SYNTH-TEST-01
+Prepared for: E. Marlowe (synthetic)
+
+Measured value: 43.9 mm
+Measurement method: synthetic gauge SG-1, single reading
+Reading state: settled
+
+This memo is the supporting evidence for determination D-01. It is
+entirely synthetic and describes no real measurement.

@@ -1,0 +1,151 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "mailed-spend-instrument-001",
+ "task_id": "MAILED-SPEND-INSTRUMENT-001",
+ "observed_registry_generation": 394,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__MAILED__SPEND__INSTRUMENT__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-04T21:10:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries MAILED-SPEND-INSTRUMENT-001 at G394 (189 tasks) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Targets (the Mailed service vendor lane and its two standing orders) are not the target of any ACTIVE or CHECKED_OUT task at G394, so no STOP_COLLISION; the item is self-rooted and takes no target away from any checked-out task"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "MAILED-SPEND-INSTRUMENT-001",
+  "correlation_id": "MAILED-SPEND-INSTRUMENT-001",
+  "root_correlation_id": "MAILED-SPEND-INSTRUMENT-001",
+  "parent_task_id": null,
+  "goal": "Give the Mailed service a dollar spend path so settled orders can pay a print-and-mail vendor: a live Lob vendor account held by the service with its key sealed in the SKAP Vault and released only through the governed component path; the vendor account funded from the service's own settled funds per the treasury conversion form, with vendor cost booked in the Mailed ledger against each order's settled obligation and never charged to a customer a second time; the two standing settled orders (SVM-000020-6FB18226, DTPA notice as ordered; SVM-000022-3874F3A8, Texas AG complaint with the GEN 02 packet as the document of record, GEN 01 never mailing) discharged through /fulfill/vendor-submit with tracking captured and booked into the Mailed chain and the household complaints register; and a standing guard so a settled order can never again sit unsubmitted past one USPS operating day without a named defect on the service's own face.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__MAILED__SPEND__INSTRUMENT__01",
+   "Mailed order records SVM-000020-6FB18226 and SVM-000022-3874F3A8 (state/orders, read 2026-12-04)",
+   "MONDAY__MAILING__STAGING__NOTE__01 (the principal's 2026-11-29 decision of record: mail both directly; cost is the service's, booked against the settled obligations)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "mailed-service-vendor-lane",
+    "mailhub-dispatch",
+    "skap-release-wiring",
+    "mailed-ledger-accounting"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_identity": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "SVM-000020-6FB18226: fulfillment_stage RECEIVED since 2026-11-25, settlement_state SETTLED $14.00, rail usdc, obligation SPAY-000024-A7BC68D5, tracking null",
+   "SVM-000022-3874F3A8: fulfillment_stage RECEIVED since 2026-11-26, settlement_state SETTLED $14.00, rail usdc, obligation SPAY-000029-0B4B69B2, tracking null; stored document is GEN 01 (fd52010d...) which must never mail; document of record is GEN 02 (a26d04a8...)",
+   "stegverse-mail.service environment carries no SVMAIL_LOB_API_KEY (verified 2026-12-04); fulfill_vendor.enabled() is false in production; the tree only ever used a drill TEST_KEY",
+   "MailHub BUILD__MAILHUB__GEN__01: courier lane DECLARED, NOT INTEGRATED; the usps lane (Mailed itself) is the only performing lane"
+  ],
+  "expected_evidence_predicates": [
+   "MAILED_VENDOR_LANE_LIVE_AND_KEY_GOVERNED",
+   "VENDOR_COST_BOOKED_AGAINST_SETTLED_OBLIGATIONS_NO_SECOND_CHARGE",
+   "SVM_000020_MAILED_WITH_TRACKING_ON_RECORD",
+   "SVM_000022_GEN02_MAILED_WITH_TRACKING_ON_RECORD",
+   "SETTLED_ORDER_STALL_GUARD_ON_SERVICE_FACE"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__MAILED__SPEND__INSTRUMENT__01.md",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Give the Mailed service a dollar spend path so settled orders can pay a print-and-mail vendor: a live Lob vendor account held by the service with its key sealed in the SKAP Vault and released only through the governed component path; the vendor account funded from the service's own settled funds per the treasury conversion form, with vendor cost booked in the Mailed ledger against each order's settled obligation and never charged to a customer a second time; the two standing settled orders (SVM-000020-6FB18226, DTPA notice as ordered; SVM-000022-3874F3A8, Texas AG complaint with the GEN 02 packet as the document of record, GEN 01 never mailing) discharged through /fulfill/vendor-submit with tracking captured and booked into the Mailed chain and the household complaints register; and a standing guard so a settled order can never again sit unsubmitted past one USPS operating day without a named defect on the service's own face.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "mailed-service-vendor-lane",
+     "mailhub-dispatch",
+     "skap-release-wiring",
+     "mailed-ledger-accounting"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "MAILED_VENDOR_LANE_LIVE_AND_KEY_GOVERNED",
+    "VENDOR_COST_BOOKED_AGAINST_SETTLED_OBLIGATIONS_NO_SECOND_CHARGE",
+    "SVM_000020_MAILED_WITH_TRACKING_ON_RECORD",
+    "SVM_000022_GEN02_MAILED_WITH_TRACKING_ON_RECORD",
+    "SETTLED_ORDER_STALL_GUARD_ON_SERVICE_FACE"
+   ],
+   "finish_point": {
+    "acceptance_test": "fulfill_vendor.enabled() is true and test_mode() is false in the production stegverse-mail environment with the key proven to arrive via SKAP release; both standing orders show vendor_fulfillment submitted with letter ids and USPS tracking numbers on their order records, the Mailed chain replays MATCH including both fulfillment records, the ledger shows vendor cost booked against SPAY-000024-A7BC68D5 and SPAY-000029-0B4B69B2 with no second customer charge, COMPLAINTS__REGISTER__01.md carries both tracking numbers and mailing dates, and the stall guard fires on a drill settled order left unsubmitted past one operating day; a non-author lane verifies each predicate from the filed evidence",
+    "predicate": "SVM_000022_GEN02_MAILED_WITH_TRACKING_ON_RECORD",
+    "verifier_entrypoint": "Independent lane readback of the two order records, the Mailed chain replay, the ledger entries, and the household register",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:93b18ab16676f91fcac1844ebba62d935d6c34e21e11c17a6e4e3a5dd2429332",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+ }
+}
