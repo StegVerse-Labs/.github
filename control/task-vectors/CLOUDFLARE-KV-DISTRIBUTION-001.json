@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:CLOUDFLARE-KV-DISTRIBUTION-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV Drive 1Jmolhy8FvxBOQFWCv2RCvYyKtqlcCY7X",
+    "StegVerse-Labs/.github#3507/7659293420",
+    "StegVerse-Labs/.github#3567/7878092961"
+  ],
+  "observed_at": "2026-12-20T03:55:26Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; registrar candidate only; null claim/fence",
+    "unassigned_work": "one exact-scope provider distribution work order, no execution receipt",
+    "blocker_count": "no canonical blocker row; named preconditions remain in goal"
+  },
+  "authority_effect": "NONE"
+}

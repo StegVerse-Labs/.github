@@ -1,0 +1,83 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+  "correlation_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+  "root_correlation_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+  "parent_task_id": null,
+  "goal": "Publish the seven exact class hostnames mykv.stegverse.me, devkv.stegverse.me, orgkv.stegverse.me, companykv.stegverse.me, govkv.stegverse.me, edukv.stegverse.me, realestatekv.stegverse.me under CLOUDFLARE__KV_DISTRIBUTION__WORK__02.json (Gen 02 amendment to Gen 01): address-preserving proxied distribution to existing fixed 8374.stegverse.org HTTPS StegNode origin. Preserve query, GET/POST method/body, upstream status and JSON refusal. For MyKV, DevKV, OrgKV and EDUKV use the Gen 01 allowed single-ID and suffix route shapes plus /node/ pass-through; for GovKV and CompanyKV pass jurisdictional multi-segment paths and every prefix whole, and for RealEstateKV pass sector/title-reference paths whole, never flatten. Node-side record derivation, property specimen founding and renderer adoption remain with their separate owners. Serialize the shared RealEstateKV hostname with REALESTATEKV-SUBDOMAIN-AND-RECORD-001; one installation, no conflicting owner or duplicate mutation. Preserve apex, www, other classes, .org DNS/rules/routes/tunnel and provider plan. TLS Full (strict)/Always Use HTTPS scope conflict requires an explicit coordinator determination or approved seven-exact-host scoped equivalent before provider changes; if path preservation, safe TLS scope, or shared-host serialization is unavailable, stop and file the exact predicate. Refresh the dated Dec 12 baseline and perform per-class readbacks and unchanged .org comparison. No provider act or admission in this registration request.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7655522743",
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7659293420",
+    "https://github.com/StegVerse-Labs/.github/pull/3567#issuecomment-7878092961",
+    "Ecosystem KV Drive 1Jmolhy8FvxBOQFWCv2RCvYyKtqlcCY7X (6692 B MD5 3aacb15f5b1685cb226b53741eb88cd5)"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "mykv.stegverse.me-cloudflare-distribution",
+      "devkv.stegverse.me-cloudflare-distribution",
+      "orgkv.stegverse.me-cloudflare-distribution",
+      "companykv.stegverse.me-cloudflare-distribution",
+      "govkv.stegverse.me-cloudflare-distribution",
+      "edukv.stegverse.me-cloudflare-distribution",
+      "realestatekv.stegverse.me-cloudflare-distribution"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "KV-PROJECTION-RENDERER-001",
+    "HUB-PROJECTION-AT-LOCATION-001",
+    "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+  ],
+  "existing_evidence_refs": [
+    "docs/CLOUDFLARE_KV_DISTRIBUTION_001_MIRROR_HANDOFF.md",
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7655522743",
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7659296550",
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7663770726"
+  ],
+  "expected_evidence_predicates": [
+    "SEVEN_EXACT_HOSTS_PROXY_DNS_HTTPS_READBACK",
+    "GEN02_WHOLE_PATH_AND_QUERY_METHOD_BODY_PRESERVED",
+    "NODE_ORIGIN_REFUSAL_STATUS_JSON_AND_NO_EXTERNAL_LOCATION",
+    "CLASS_PATH_AND_PREFIX_ACCEPTANCE",
+    "TLS_SCOPE_AND_SHARED_HOST_SERIALIZATION_DETERMINED",
+    "EXCLUDED_ZONE_AND_SHARED_TUNNEL_UNCHANGED",
+    "PAIRED_DISTRIBUTION_DISCHARGE"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+    "docs/CLOUDFLARE_KV_DISTRIBUTION_001_MIRROR_HANDOFF.md"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/CLOUDFLARE-KV-DISTRIBUTION-001.json"
+}
