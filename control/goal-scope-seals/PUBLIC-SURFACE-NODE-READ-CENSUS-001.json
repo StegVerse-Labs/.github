@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+  "scope": {
+    "goal": "Census of all public StegVerse surfaces against the standing node-read rule, and claimable cures for every surface that fails it. The rule (standing doctrine: the structure principle of 2026-11-25 and the node doctrine of 2026-12-18) is that a public surface's read requires a healthy node connection, health being a checkable state (the node stands on a chain that replays MATCH, its head accounted for against the anchors), and that a fresh read takes exactly two forms: delta from the last-read state for a known nodeID, or a full read from genesis for a new nodeID. The claiming lane enumerates every public surface (the Site and its pages including /interlacing/, ac and dcac chain faces, the 8374 endpoint faces and public routes, 4LPH4, StegLearn, the suites/hub/legal-briefs/mailed faces, 0r10n15, and any further public name in the fleet manifest or the Site index), checks each read as a reader meets it (node connection or bare fetch; health required and stated; nodeID delta/full forms; every value that can change between reads itself a recorded entry), verifies the invisible machine-readable compliance marker (serving nodeID, read form, health verdict — invisible on the face, checkable at query time, its claims recomputing against the chains), and grades each surface COMPLIANT or NON-COMPLIANT on the check evidence. For every NON-COMPLIANT surface the census files a separate self-contained cure task with canonical registration in the same carriage act. A lane does not grade its own surface. The Interlacing page's cure is already directed and in build (2026-12-19) and is graded at census time, not re-tasked. Operative text: Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "public-surface-census",
+        "node-read-rule",
+        "compliance-marker"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PUBLIC_SURFACE_CENSUS_FILED",
+      "NODE_READ_RULE_VERIFIED_PER_SURFACE",
+      "COMPLIANCE_MARKER_VERIFIED_PER_SURFACE",
+      "CURE_TASK_FILED_PER_NONCOMPLIANT_SURFACE"
+    ],
+    "finish_point": {
+      "acceptance_test": "The census filing stands in the Ecosystem KV coordination folder with every enumerated public surface graded on replayable check evidence, and one registered cure task stands filed for every surface graded NON-COMPLIANT. Each grade contains the actual signed-out response headers or machine-readable meta/read receipt, nodeID, full/delta and health reconstruction evidence, and recorded-change evidence; owner-built surfaces are independently graded. The already-directed Interlacing cure is referenced, not retasked.",
+      "predicate": "PUBLIC_SURFACE_CENSUS_FILED AND NODE_READ_RULE_VERIFIED_PER_SURFACE AND COMPLIANCE_MARKER_VERIFIED_PER_SURFACE AND CURE_TASK_FILED_PER_NONCOMPLIANT_SURFACE",
+      "verifier_entrypoint": "Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.md (Drive 1fZtIpF-akNddebl2rKTeJBwmSkZaikLe; MD5 1554172d5eb6dbff807c6592d1b3e3a1), THE WORK steps 1–4: independent reader replays retained raw HTTP responses and node chains, compares complete enumeration and canonical cure records. No automated verifier is asserted.",
+      "lowest_supported_mode": "Independent manual read-and-replay with raw HTTP headers/body, public node chain/anchor reads and canonical Registry readback; not E0 or automated execution."
+    }
+  },
+  "scope_digest": "sha256:4b3ea88d591f7dc43b9e360ca4b60d56bdf63337ad0a842ed2fce3c6f633f65d",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

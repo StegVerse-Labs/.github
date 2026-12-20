@@ -2451,3 +2451,8 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ## Registry derivation
 
 [Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
+
+
+## Public surface node-read census registration candidate — 2026-12-19
+
+See [the bounded registration handoff](docs/PUBLIC_SURFACE_NODE_READ_CENSUS_001_MIRROR_HANDOFF.md) for the original queue item, G430 request correction and producer/registrar review. This candidate is not census execution, admission, or a release.
