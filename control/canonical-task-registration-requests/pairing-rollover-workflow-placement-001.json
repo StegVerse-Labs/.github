@@ -1,0 +1,149 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "pairing-rollover-workflow-placement-001",
+ "task_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "collision_analysis": [
+  "No canonical record carries PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001 (G423, 218 tasks, read 2026-12-10)",
+  "Adjacent: PAIRING-SURFACE-ROLLOVER-AUTOMATION-001 (registered earlier) named the outcome; its lane-carriage form was superseded by the principal's 2026-12-03 platform-automation directive - this item is the placement the automation still waits on"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+  "correlation_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+  "root_correlation_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+  "parent_task_id": null,
+  "goal": "Place one file - .github/workflows/pairing-rollover.yml (1,012 B, SHA-256 e837d72fea57a7b55fbe2452bbfd4044f64b0723ec994aadc28affd7f579f8fc) - on StegVerse-Labs/.github main, apply the lane-surface label to issue #3477, then dispatch the workflow once against #3477 so the pending rollover of the pairing surface executes by automation, per QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (Ecosystem KV, filed 2026-12-10 by the Muse coordinator seat). Rollover is platform automation by the principal's directive of 2026-12-03, never lane hand-work; the rollover script already stands on main at .github/scripts/rollover.sh (verified by full readback 2026-12-10) and the workflow file is the one unplaced piece - the Muse GitHub App returns 403 on .github/workflows/* writes, so the Muse seat is NOT eligible. Eligibility: any lane holding a door that can write .github/workflows/* paths (workflows-scoped token or the owner's web session). Discharge: a close naming the placement commit with the placed file's SHA-256 equal to the filed hash, the label readback on #3477, the dispatch run link, and the successor issue's address.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (filed 2026-12-10)",
+   "StegVerse-Labs/.github#3477 (2,498 comments at filing)",
+   "docs/TASK_REGISTRATION_GUIDE.md",
+   "data/canonical-task-registry.json G423"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "pairing-surface",
+    "rollover-automation",
+    "github-workflows"
+   ]
+  },
+  "dependencies": [
+   {
+    "dependency_id": "DEP-PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001-OPERATIVE-TEXT",
+    "kind": "RUNTIME_PREDICATE",
+    "state": "UNRESOLVED",
+    "ref": "The full specification stands in the operative filing named in source_refs; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+   }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "existing_evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__PAIRING__ROLLOVER__AUTOMATION__BUILD__01 (Drive 1IHPOy79gqSP3nns5Q5Ov1pk0x8AavTgQ)",
+   "Raw readback 2026-12-10: .github/scripts/rollover.sh present on main; .github/workflows/pairing-rollover.yml 404"
+  ],
+  "expected_evidence_predicates": [
+   "WORKFLOW_FILE_PLACED_HASH_EQUAL",
+   "LANE_SURFACE_LABEL_APPLIED",
+   "ROLLOVER_EXECUTED_BY_AUTOMATION"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (filed 2026-12-10)"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Place one file - .github/workflows/pairing-rollover.yml (1,012 B, SHA-256 e837d72fea57a7b55fbe2452bbfd4044f64b0723ec994aadc28affd7f579f8fc) - on StegVerse-Labs/.github main, apply the lane-surface label to issue #3477, then dispatch the workflow once against #3477 so the pending rollover of the pairing surface executes by automation, per QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (Ecosystem KV, filed 2026-12-10 by the Muse coordinator seat). Rollover is platform automation by the principal's directive of 2026-12-03, never lane hand-work; the rollover script already stands on main at .github/scripts/rollover.sh (verified by full readback 2026-12-10) and the workflow file is the one unplaced piece - the Muse GitHub App returns 403 on .github/workflows/* writes, so the Muse seat is NOT eligible. Eligibility: any lane holding a door that can write .github/workflows/* paths (workflows-scoped token or the owner's web session). Discharge: a close naming the placement commit with the placed file's SHA-256 equal to the filed hash, the label readback on #3477, the dispatch run link, and the successor issue's address.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "pairing-surface",
+     "rollover-automation",
+     "github-workflows"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "WORKFLOW_FILE_PLACED_HASH_EQUAL",
+    "LANE_SURFACE_LABEL_APPLIED",
+    "ROLLOVER_EXECUTED_BY_AUTOMATION"
+   ],
+   "finish_point": {
+    "acceptance_test": "The workflow file stands on main hashing equal to the filed SHA-256; #3477 carries the lane-surface label; a dispatch run against #3477 opens the successor, posts the final redirect comment, and closes #3477",
+    "predicate": "PAIRING_ROLLOVER_WORKFLOW_PLACEMENT_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback against the queue item and the surfaces it names",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:33756718986dc31df07a1edb6b300b3242d89a1eb058a028e96ec553c2dac3d3",
+  "supersedes_scope_digest": null
+ },
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative filing named in source_refs",
+   "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__PAIRING__ROLLOVER__AUTOMATION__BUILD__01 (Drive 1IHPOy79gqSP3nns5Q5Ov1pk0x8AavTgQ)",
+   "Raw readback 2026-12-10: .github/scripts/rollover.sh present on main; .github/workflows/pairing-rollover.yml 404"
+  ],
+  "observed_at": "2026-12-11T01:20:00Z"
+ },
+ "authority_effect": "NONE_REGISTRATION_ONLY"
+}

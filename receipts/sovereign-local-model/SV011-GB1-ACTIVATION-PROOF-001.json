@@ -1,0 +1,45 @@
+{
+  "schema": "stegverse.sovereign-local-model-activation-proof/v0.1",
+  "capability_id": "stegverse:capability:sovereign-local-model:v1",
+  "node": "Muse VM (coordinator node)",
+  "runtime_root": "/home/hatch/.stegverse/workloads/micro-node-runtime",
+  "endpoint": "http://127.0.0.1:11435",
+  "endpoint_class": "LOOPBACK_ONLY",
+  "weights_sha256": "f08c5521bb08f95f679b8978625863f71677e368ccc872e8debad7789794ec95",
+  "discovery_models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "stegverse-reference-lm-v1",
+        "object": "model",
+        "owned_by": "stegverse-sovereign-local-model"
+      }
+    ]
+  },
+  "inference": {
+    "latency_ms": 13314.8,
+    "request_sha256": "d3954956d5c9cfe6dfeb0a1993a4ebc841acfeb936d35c8fb7d879e468f216b5",
+    "response_model": "stegverse-reference-lm-v1",
+    "response_stegverse": {
+      "model_hash": "f08c5521bb08f95f679b8978625863f71677e368ccc872e8debad7789794ec95",
+      "runtime_tool": "tools/run_sovereign_model.py",
+      "weights_file": "Qwen2.5-Omni-3B-Q4_K_M.gguf"
+    },
+    "usage": {
+      "completion_tokens": 22,
+      "prompt_tokens": 44,
+      "total_tokens": 66,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "content": "{\n  \"standing\": \"sovereign local model live on this node.\"\n}"
+  },
+  "teardown": {
+    "tool_terminated": true,
+    "port_11435_closed": true,
+    "port_11436_closed": true,
+    "persistent_execution_used": false
+  },
+  "observed_at_unix": 1795976304
+}

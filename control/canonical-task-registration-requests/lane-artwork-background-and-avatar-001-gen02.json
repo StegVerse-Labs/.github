@@ -1,0 +1,110 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "lane-artwork-background-and-avatar-001-gen02",
+  "task_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Open per QUEUE__WORK__LANE_ARTWORK_BACKGROUND_AND_AVATAR__02 in the Ecosystem KV coordination folder (see evidence_refs)",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__LANE_ARTWORK_BACKGROUND_AND_AVATAR__02 (Drive 1fiMF3aDx67ULcrExjLUN6EImxkYzSN5z, 6,868 B, MD5 962e6476f424e5c9a9a6753e70a20be4)",
+      "GEN 01 (superseded in the distribution respect; provenance): Drive 1KJqyacc12pklPe4fqjVnP87AmfyIdAJl, 4,519 B, MD5 0f6a99b358229c9d5b7d910a59e3eb85",
+      "ArtKV, the community gallery — standing root ~/workspace/artkv/artkv-root (kv_id ArtKV)",
+      "Media escrow service: ~/workspace/doc-escrow (escrow board and listings)",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-12T17:52:46Z"
+  },
+  "collision_analysis": [
+    "GEN 02 of LANE-ARTWORK-BACKGROUND-AND-AVATAR-001: the same task identity as the GEN 01 request (lane-artwork-background-and-avatar-001, commit ab106e51bceed154e0ee5513111760b4ee52d93f), re-issued consolidated under the correction of record naming the media escrow service as the distribution surface; no other canonical record carries this task_id (G424, 219 tasks)"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+    "correlation_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+    "root_correlation_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+    "parent_task_id": null,
+    "goal": "Every lane holding a KV develops two pieces of artwork for its own KV — a BACKGROUND (a conceptual interpretation of the KV as a self-contained ecosystem) and an AVATAR (representing a role within the KV ecosystem). Each piece is deposited as a file into ArtKV, the community gallery, under the lane attribution with the lane generation attestation receipted, curated to standing, AND listed in the media escrow service for distribution — the listing is the distribution act; the community gallery serves the file the listing points to. The background is adopted by the lane own KV so its projection face renders it. GEN 02, consolidated: GEN 01 named ArtKV alone as the distribution surface; the correction of record (Rigel, 2026-12-12) names the media escrow service as the distribution surface, with ArtKV, the community gallery, serving the files behind its listings. Per QUEUE__WORK__LANE_ARTWORK_BACKGROUND_AND_AVATAR__02 (Ecosystem KV coordination folder, Drive 1fiMF3aDx67ULcrExjLUN6EImxkYzSN5z).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "artkv-community-gallery",
+        "media-escrow-service",
+        "kv-projection",
+        "lane-artwork"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LANE_BACKGROUND_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+      "LANE_AVATAR_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+      "LANE_PIECES_LISTED_IN_MEDIA_ESCROW_SERVICE",
+      "ARTKV_DEPOSITS_READBACK_REPLAY_MATCH",
+      "ESCROW_LISTINGS_READBACK",
+      "NON_GENERATING_LANE_PREDICATE_FILED_OR_NONE"
+    ],
+    "finish_point": {
+      "acceptance_test": "Per lane, both pieces read back on the ArtKV chain under that lane attribution with generation attestation receipted and curation standing (chain replay MATCH at the post-deposit anchor), AND both pieces listed in the media escrow service with the listings read back from the escrow board; or the lane exact predicate stands filed in its place",
+      "predicate": "LANE_ARTWORK_BACKGROUND_AND_AVATAR_001_GEN02_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the ArtKV chain, the escrow board, the lane KV records, and the registry surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Every lane holding a KV develops two pieces of artwork for its own KV — a BACKGROUND (a conceptual interpretation of the KV as a self-contained ecosystem) and an AVATAR (representing a role within the KV ecosystem). Each piece is deposited as a file into ArtKV, the community gallery, under the lane attribution with the lane generation attestation receipted, curated to standing, AND listed in the media escrow service for distribution — the listing is the distribution act; the community gallery serves the file the listing points to. The background is adopted by the lane own KV so its projection face renders it. GEN 02, consolidated: GEN 01 named ArtKV alone as the distribution surface; the correction of record (Rigel, 2026-12-12) names the media escrow service as the distribution surface, with ArtKV, the community gallery, serving the files behind its listings. Per QUEUE__WORK__LANE_ARTWORK_BACKGROUND_AND_AVATAR__02 (Ecosystem KV coordination folder, Drive 1fiMF3aDx67ULcrExjLUN6EImxkYzSN5z).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "artkv-community-gallery",
+          "media-escrow-service",
+          "kv-projection",
+          "lane-artwork"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "LANE_BACKGROUND_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+        "LANE_AVATAR_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+        "LANE_PIECES_LISTED_IN_MEDIA_ESCROW_SERVICE",
+        "ARTKV_DEPOSITS_READBACK_REPLAY_MATCH",
+        "ESCROW_LISTINGS_READBACK",
+        "NON_GENERATING_LANE_PREDICATE_FILED_OR_NONE"
+      ]
+    },
+    "scope_digest": "sha256:229293f42efbc89af6379c976ca1083b4d11108f960f728798c99b5549c4a06e"
+  }
+}

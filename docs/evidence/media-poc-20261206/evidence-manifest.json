@@ -1,0 +1,100 @@
+{
+  "schema": "stegverse.media-poc.evidence-manifest.v1",
+  "members": [
+    {
+      "path": "CODEX_MEDIA_POC_CLOSE_20261206.json",
+      "bytes": 4754,
+      "sha256": "c80215917d96a2ffa32dab82fd99197da388883ea27eee8171f36bb29e6f977e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2713,
+      "sha256": "06c2035a2aa3767c628d154ca69ae5e24acc94b07b8f38fda53bb0169dd05ab4"
+    },
+    {
+      "path": "browser-playback.json",
+      "bytes": 881,
+      "sha256": "9ab74a0e1bbe4ead1446793b1d61b529d1b897bd2b8db1f788428ae8e606e8fa"
+    },
+    {
+      "path": "canonical-readback.json",
+      "bytes": 3883,
+      "sha256": "73461ea6b48c3f6c16fc15fb15b60fe52702d57cc918d290a66082dcf6531829"
+    },
+    {
+      "path": "ci-checks.json",
+      "bytes": 56000,
+      "sha256": "00fd488b8008c0497bff92f6d7d7667617981c6d738018a6ff930dd6a2d6c472"
+    },
+    {
+      "path": "client-source-checks.json",
+      "bytes": 262,
+      "sha256": "e4b83fc5867b918d0869dddc09c4d4703905abe5d3f9650c849df8733223d71c"
+    },
+    {
+      "path": "independent-verdict.json",
+      "bytes": 408,
+      "sha256": "ce373b7257abfb50fa6ca2af34a3ddd84698bd7cf914908bb046b3ea1451cf7e"
+    },
+    {
+      "path": "playlists.json",
+      "bytes": 616,
+      "sha256": "933154748b27d671656a97626930a99b519386d9f00bbebe9f87858c4941486e"
+    },
+    {
+      "path": "public-chain-initial.json",
+      "bytes": 8242,
+      "sha256": "8a2bade7807308f67eaeccbf5e858119bfd4461e9be72324c1e8ee3246c5d2c0"
+    },
+    {
+      "path": "public-chain.json",
+      "bytes": 17665,
+      "sha256": "5003489907033e77b451313e0e57ead278d3f367646f5b6bd21ee8a93e6131a3"
+    },
+    {
+      "path": "public-host-capture.json",
+      "bytes": 39622,
+      "sha256": "e9e247702ea217e93bd77de0fa512925ec5d576cb6bd5b279ccb7f395c7bda3d"
+    },
+    {
+      "path": "registration-apply.json",
+      "bytes": 3549,
+      "sha256": "29ce2dff690b1f4a1d3316fcdb625d18de4ff8cb5ae1e661ecd7b3cb183bcbc4"
+    },
+    {
+      "path": "registration-plan.json",
+      "bytes": 3548,
+      "sha256": "b02f6b557ae07b4c1be71ccc779a4c201cdedad6159928ac706cc585c1a6816d"
+    },
+    {
+      "path": "registration-verify.json",
+      "bytes": 3432,
+      "sha256": "7f2d8c863033d11009016b4a69eaeb637e43a013fbe55c8631899bb897729bc7"
+    },
+    {
+      "path": "routing-receipt.json",
+      "bytes": 11160,
+      "sha256": "e7d6757d6d9ee284d6b36d914a30bf4d2f44637d460742a2e48c82c63fcd2e99"
+    },
+    {
+      "path": "segment-verification.json",
+      "bytes": 4459,
+      "sha256": "583012beaecca257e92ee52b0b43d5b3e6b19728e87cab3e4438b9672937e5fa"
+    },
+    {
+      "path": "source-findings.json",
+      "bytes": 826,
+      "sha256": "01f1a1a55e73263df14b6059291a21159434272cc5a3d84ec87d5807898ea76e"
+    },
+    {
+      "path": "verifier-controls.json",
+      "bytes": 125,
+      "sha256": "9011875bdfdfc2ffda433da47522bd62ca7a222ca054e3dfa6f4e52f202c8f96"
+    },
+    {
+      "path": "verify_chain.py",
+      "bytes": 1879,
+      "sha256": "f4470e44a11d7bc26235f99d51df2fc9dfe22b6d07873009fe7f79fd82a65ecc"
+    }
+  ]
+}

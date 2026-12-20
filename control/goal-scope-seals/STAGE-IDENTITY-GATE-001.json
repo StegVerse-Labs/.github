@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-IDENTITY-GATE-001",
+  "scope": {
+    "goal": "Make the identity-derivation gate explicit and uniform across the eight GEN 02 stage segments: census each packaged replay for an explicit gate recomputing sha256(table_digest | birth act) against the packaged identity (independent of regeneration byte-equality), and cure each package lacking it by a new segment generation whose replay fails on that gate itself under the coherently-resealed-wrong-identity control. The OS package is named lacking the gate by Coordination S465; the network package is named as already carrying explicit gates - verify per package from the public source, never presume. Per QUEUE__WORK__STAGE__IDENTITY__GATE__01 (Ecosystem KV coordination folder).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "stage-ladder",
+        "identity-gate",
+        "replay-gates"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "IDENTITY_GATE_CENSUS_FILED",
+      "IDENTITY_GATE_CURE_GENERATIONS_CARRIED",
+      "IDENTITY_GATE_RESEALED_CONTROL_FAILS_ON_GATE",
+      "IDENTITY_GATE_PUBLIC_BYTES_VERIFIED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The gate census stands filed from the public packaged sources, and every package it found ABSENT carries a cure generation in the SDK whose replay fails on the explicit identity-derivation gate itself under the coherently-resealed-wrong-identity control, public-bytes verified - or carries a named reason a cure cannot be built",
+      "predicate": "STAGE_IDENTITY_GATE_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed census and cure records plus public-bytes replay from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:02cb78f55577c15d9bf7aa52626c353533f1c21fece32a7928374f2ad5b14765",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

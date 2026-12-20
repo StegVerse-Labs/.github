@@ -1,0 +1,12 @@
+{
+  "issuance": {
+    "entries": 1,
+    "terminal_anchor": "5657fbac4489b70f81b763236c33d3674b139a63ad98d7b3ad63f9a4c60a20c3",
+    "verdict": "MATCH"
+  },
+  "refusals": {
+    "entries": 1,
+    "terminal_anchor": "4cd95387e4eb4746b9a84e70306b3a601d51930f22ed78fde07ec57695272fa5",
+    "verdict": "MATCH"
+  }
+}

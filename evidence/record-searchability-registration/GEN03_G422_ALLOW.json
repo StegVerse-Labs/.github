@@ -1,0 +1,93 @@
+{
+  "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+  "transition": "CANONICAL_TASK_REGISTRATION",
+  "mode": "apply",
+  "request_id": "record-searchability-cures-001",
+  "request_sha256": "sha256:083d167ee96272802d78e7f0d0103ff71e093a27192d510be18e803bf949825a",
+  "disposition": "ALLOW",
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "workercoordinator_claim_or_fence_minted": false,
+  "intr_admission_minted": false,
+  "execution_authority_minted": false,
+  "clock_read": false,
+  "organization_ledger_appended": false,
+  "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+  "evidence": {
+    "task_id": "RECORD-SEARCHABILITY-CURES-001",
+    "cosv_task_vector": "10100000110000",
+    "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+    "predecessor_registry_generation": 421,
+    "successor_registry_generation": 422,
+    "predecessor_registry_sha256": "sha256:44a54ef7f619467e9bdcf1b64be87dbd78dd32def9203f8bf50599f675db2505",
+    "row_equals_record": true,
+    "registration_mode": "NEW_IDENTITY",
+    "lowest_supported_mode": "E0",
+    "allocation": null,
+    "scope_digest": "sha256:a244be4e460aa3381ededb8630a5f8046c5d90e319670f710175a7ac8bfcf403",
+    "finish_point": {
+      "acceptance_test": "The three fields stand in the entry writers of the named chains; a census over every chain in the ecosystem record names every entry lacking each field, with additive cure entries landed population by population (pairs 50 and 51 first) and a per-chain update state stated; a non-author lane verifies - or a filed blocking position names the exact blocking predicate in the six-field grammar",
+      "predicate": "RECORD_SEARCHABILITY_CURES_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of writer outputs and the census filing (non-author lane)",
+      "lowest_supported_mode": "E0"
+    },
+    "workercoordinator_claim_request": {
+      "schema": "stegverse.workercoordinator-claim-request/v1",
+      "requested_of": "WORKERCOORDINATOR",
+      "state": "REQUESTED",
+      "task_id": "RECORD-SEARCHABILITY-CURES-001",
+      "registry_row_sha256": "sha256:7f54efc34ca39bad43bba55e985ab14ef8be116220423efeee2b4d1f9eaa56d4",
+      "registry_generation": 422,
+      "canonical_allocator": "scripts/allocate_claims.py",
+      "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+      "claim_ref": null,
+      "fence_ref": null,
+      "request_grants_claim_authority": false,
+      "allocator_remains_claim_authority": true,
+      "authority_effect": "NONE_REQUEST_ONLY"
+    },
+    "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)"
+  },
+  "derived_files": {
+    "control/goal-scope-seals/RECORD-SEARCHABILITY-CURES-001.json": "sha256:8d21ece92692e77b03e7a7839ad196d3f312dd2ef2cf897be54db24100258863",
+    "control/task-vector-index.d/RECORD-SEARCHABILITY-CURES-001.json": "sha256:803e4b785ce3cd19fc1b53fe92443b1789a78518991d3ea06e3e566de8ea4ca2",
+    "control/task-vectors/RECORD-SEARCHABILITY-CURES-001.json": "sha256:39fc564ebd37005fe334ca8c01652f165942bf42aca0c1f273328ca4f051952d",
+    "data/canonical-task-records/RECORD-SEARCHABILITY-CURES-001.json": "sha256:f190f542161a47a88191b1ffc9d4596ea4c52b6c0f1fa663b53d26faaae984fb",
+    "data/canonical-task-registry.json": "sha256:117751747772564f31ab5c22fb32299fff86a46c2b253350fa93749ef516ef92"
+  },
+  "carrier_validation": {
+    "predecessor_commit": "caf609fad055fcc008313e3d5dcb04763f822663",
+    "source_blobs_verified": 330,
+    "predecessor_shards_verified": 309,
+    "old_rows_preserved": 216,
+    "plan": "ALLOW",
+    "verify": "ALLOW",
+    "request_scope_unchanged": true,
+    "envelope_changes": [
+      "observed_registry_generation:413->421",
+      "sealed_scope.schema:stegverse.dual-scope-seal/v1->stegverse.goal-scope-seal/v1"
+    ],
+    "negative_probes": [
+      {
+        "case": "stale_generation",
+        "disposition": "FAIL_CLOSED",
+        "failure_code": "REGISTRY_GENERATION_NOT_OBSERVED_TIP",
+        "predicate": "REGISTRY_GENERATION_NOT_OBSERVED_TIP"
+      },
+      {
+        "case": "tampered_scope",
+        "disposition": "FAIL_CLOSED",
+        "failure_code": "GOAL_SCOPE_DIGEST_MISMATCH",
+        "predicate": "GOAL_SCOPE_SEALED"
+      },
+      {
+        "case": "duplicate_identity",
+        "disposition": "FAIL_CLOSED",
+        "failure_code": "TASK_IDENTITY_NOT_UNIQUE",
+        "predicate": "TASK_IDENTITY_NOT_UNIQUE"
+      }
+    ],
+    "coordination_claim": "https://github.com/StegVerse-Labs/.github/issues/3477#issuecomment-7541909440",
+    "source_queue": "Ecosystem KV Drive18LC8ST45aeI7sqioQ5i3eL58gumG7hgX",
+    "live_census_or_writer_execution_claimed": false
+  }
+}

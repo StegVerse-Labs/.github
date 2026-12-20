@@ -1,0 +1,181 @@
+{
+  "schema": "stegverse.dfir-fixture-manifest/v1",
+  "goal_task_id": "DFIR-EVIDENCE-REPLAY-PILOT-001",
+  "authority_effect": "NONE",
+  "evidence_class": "PUBLIC_DATASET_REFERENCE_TEST",
+  "fixtures": [
+    {
+      "fixture_id": "network-control",
+      "kind": "pcap-ethernet",
+      "path": "fixtures/nitroba-control.pcap",
+      "byte_length": 540,
+      "sha256": "e61b933532585d8cf3d62e846d855733542184a802b5f56c6286586f60ca3c3b",
+      "authorization_ref": "https://github.com/StegVerse-Labs/.github/issues/3550",
+      "source": {
+        "file": "nitroba.pcap",
+        "source_url": "https://digitalcorpora.s3.amazonaws.com/corpora/scenarios/2008-nitroba/nitroba.pcap",
+        "sha256": "2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb",
+        "byte_length": 56180821,
+        "retrieved_at": "2026-12-09T06:28:48.198792+00:00",
+        "headers": {
+          "ETag": "\"f1bcad3df4986e3b1c0f9047efb5a49f-7\"",
+          "Last-Modified": "Sun, 22 Nov 2020 03:36:00 GMT",
+          "Content-Length": "56180821"
+        },
+        "published_checksums": [
+          {
+            "algorithm": "SHA-256",
+            "value": "2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb",
+            "reference": "https://digitalcorpora.org/corpora/scenarios/nitroba-university-harassment-scenario/"
+          }
+        ]
+      },
+      "rights": {
+        "reference": "https://digitalcorpora.org/about-digitalcorpora/terms-of-use/",
+        "basis": "Provider original scenario/test data policy; embedded third-party copyright exclusions retained",
+        "permitted_use": [
+          "research",
+          "education"
+        ],
+        "redistribution": "Only selected scenario/test-data bytes; no third-party software or protected solutions"
+      },
+      "original_acquisition": {
+        "collector": null,
+        "acquired_at": null,
+        "authorization_ref": null,
+        "status": "PROVIDER_ORIGINAL_ACQUISITION_NOT_AUTHENTICATED"
+      },
+      "derivation": {
+        "operation": "pcap_select_records",
+        "record_indices": [
+          1,
+          2,
+          4,
+          6,
+          7,
+          8
+        ],
+        "source_mapping": [
+          {
+            "fixture_record": 1,
+            "source_record": 1,
+            "source_byte_offset": 24,
+            "source_record_byte_length": 86
+          },
+          {
+            "fixture_record": 2,
+            "source_record": 2,
+            "source_byte_offset": 110,
+            "source_record_byte_length": 86
+          },
+          {
+            "fixture_record": 3,
+            "source_record": 4,
+            "source_byte_offset": 1633,
+            "source_record_byte_length": 86
+          },
+          {
+            "fixture_record": 4,
+            "source_record": 6,
+            "source_byte_offset": 3019,
+            "source_record_byte_length": 86
+          },
+          {
+            "fixture_record": 5,
+            "source_record": 7,
+            "source_byte_offset": 3105,
+            "source_record_byte_length": 86
+          },
+          {
+            "fixture_record": 6,
+            "source_record": 8,
+            "source_byte_offset": 3191,
+            "source_record_byte_length": 86
+          }
+        ],
+        "global_header_preserved": true,
+        "packet_records_preserved": true
+      }
+    },
+    {
+      "fixture_id": "host-secure",
+      "kind": "syslog-rfc3164",
+      "path": "fixtures/localpits-secure.log",
+      "byte_length": 1850,
+      "sha256": "1b74eadf6e753111ad292b51e4b916ed6f739fe7280ffacbea90c8bf667947ff",
+      "authorization_ref": "https://github.com/StegVerse-Labs/.github/issues/3550",
+      "source": {
+        "file": "internaldns_logs.zip",
+        "source_url": "https://digitalcorpora.s3.amazonaws.com/corpora/scenarios/2020-linux-threat-analysis/Stage2/internaldns_logs.zip",
+        "sha256": "63a0f1928b15e52f178db52c33e2aaaf7f75046a62149e01a0ead42262bf4c49",
+        "byte_length": 1741837,
+        "retrieved_at": "2026-12-09T06:28:53.902470+00:00",
+        "headers": {
+          "ETag": "\"64bae13811b1cc5f03ab194fd787ddf5\"",
+          "Last-Modified": "Wed, 28 Jul 2021 22:28:27 GMT",
+          "Content-Length": "1741837"
+        },
+        "published_checksums": []
+      },
+      "rights": {
+        "reference": "https://digitalcorpora.org/about-digitalcorpora/terms-of-use/",
+        "basis": "Provider original scenario/test data policy; embedded third-party copyright exclusions retained",
+        "permitted_use": [
+          "research",
+          "education"
+        ],
+        "redistribution": "Only selected scenario/test-data bytes; no third-party software or protected solutions"
+      },
+      "original_acquisition": {
+        "collector": null,
+        "acquired_at": null,
+        "authorization_ref": null,
+        "status": "PROVIDER_ORIGINAL_ACQUISITION_NOT_AUTHENTICATED"
+      },
+      "derivation": {
+        "operation": "zip_member",
+        "member": "dnspits-logs-day2/log/secure"
+      }
+    },
+    {
+      "fixture_id": "file-email",
+      "kind": "utf8-email",
+      "path": "fixtures/textedit-email.txt",
+      "byte_length": 24,
+      "sha256": "ea0e6d4665e6bf6816de9f31c5f014ab5eb7894541c681dd01dae6112951545d",
+      "authorization_ref": "https://github.com/StegVerse-Labs/.github/issues/3550",
+      "source": {
+        "file": "nps-2010-emails.zip",
+        "source_url": "https://digitalcorpora.s3.amazonaws.com/corpora/drives/nps-2010-emails/nps-2010-emails.zip",
+        "sha256": "94d84f69f39eb418be16085426a1719e01f696568c37e7523f4254f5ece2807d",
+        "byte_length": 475856,
+        "retrieved_at": "2026-12-09T06:28:56.928905+00:00",
+        "headers": {
+          "ETag": "\"41737641eaf4724e856171eb0229ac30\"",
+          "Last-Modified": "Sat, 21 Nov 2020 20:18:48 GMT",
+          "Content-Length": "475856"
+        },
+        "published_checksums": []
+      },
+      "rights": {
+        "reference": "https://digitalcorpora.org/about-digitalcorpora/terms-of-use/",
+        "basis": "Provider original scenario/test data policy; embedded third-party copyright exclusions retained",
+        "permitted_use": [
+          "research",
+          "education"
+        ],
+        "redistribution": "Only selected scenario/test-data bytes; no third-party software or protected solutions"
+      },
+      "original_acquisition": {
+        "collector": null,
+        "acquired_at": null,
+        "authorization_ref": null,
+        "status": "PROVIDER_ORIGINAL_ACQUISITION_NOT_AUTHENTICATED"
+      },
+      "derivation": {
+        "operation": "zip_member",
+        "member": "Apple TextEdit/document1.txt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "determination-conversion-at-close-001",
+ "task_id": "DETERMINATION-CONVERSION-AT-CLOSE-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV; adoption carriage claimable by any lane",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1IQXOoxuMPMZAJByME5os7Y799Ub5J1An",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-10T04:50:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries DETERMINATION-CONVERSION-AT-CLOSE-001 (G423, 218 tasks) and control/canonical-task-registration-requests/ carries no other request for it",
+  "No parent row identified in G423; proposed as its own root, parent to be derived by the carrier lane at registration"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "DETERMINATION-CONVERSION-AT-CLOSE-001",
+  "correlation_id": "DETERMINATION-CONVERSION-AT-CLOSE-001",
+  "root_correlation_id": "DETERMINATION-CONVERSION-AT-CLOSE-001",
+  "parent_task_id": "DETERMINATION-CONVERSION-AT-CLOSE-001",
+  "goal": "Adopt the conversion-at-close rule as ecosystem discipline: (1) every determination, at filing, either mints its conversion items (each cure, check, or change as claimable queue work with eligibility and discharge form) or states NO_CONVERSION_REQUIRED on its face with the reason; (2) a determination with neither is an INCOMPLETE CLOSE \u2014 the next entering lane treats it under the recorder cascade as a gap and mints the conversion from the determination's own text before taking new work; (3) the rule extends the G-DET-5 conversion branch from queue items to determinations. Specimen evidence: the six PATENT-REVIEW determinations (chamber seqs 462-478) sat unconverted until converted by hand 2026-12-09. Adoption path: registry change note plus circulation, or a chamber determination adopting or amending the candidate. Eligibility: any lane for the adoption carriage; the chamber route belongs to the deliberating lanes. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__DETERMINATION_CONVERSION_AT_CLOSE__AMENDMENT_CANDIDATE__01.md (Drive 1IQXOoxuMPMZAJByME5os7Y799Ub5J1An, 2,454 B, MD5 8eee1952c55de8eff96f77f7b3771092)",
+   "StegVerse-Labs/.github#3507 comment 7574165573 (candidate posting)",
+   "data/canonical-task-registry.json G423 (no exact row \u2014 this request)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-session-discipline",
+    "knowledge-chamber"
+   ]
+  }
+ }
+}

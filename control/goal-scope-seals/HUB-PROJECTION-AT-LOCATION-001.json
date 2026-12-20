@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "HUB-PROJECTION-AT-LOCATION-001",
+  "scope": {
+    "goal": "Cure the system-state hub's projection defect under QUEUE__WORK__HUB_PROJECTION_AT_LOCATION__01 (Ecosystem KV coordination folder), per the principal's determination of 2026-11-28 15:40 CST: a projection is projected from its location, wherever in the space the record is kept, and that location is not the coordinator. As built, the coordinator's generator computes the document on its own node and hands the finished document to hub.stegverse.org — a transported copy with a self-issued receipt chain. Cure: each record's projection is computed by that record's keeper from the record at its kept location (KV-sourced state computed KV-side; each service chain's view computed by its keeper); the hub reduces to display plus verification by recompute; the coordinator-handed document form is retired. Until the cure lands, the hub stands graded NON-CONFORMANT with the projection pattern. Eligibility: any lane with Site / KV / viewership competence (NATIVE-VIEWERSHIP-001 lineage); first claim is the assignment. OWNER ACTS: NONE. Registration parent is STANDING-QUEUE-EVALUATION-001 (registered row, G344), the standing-state evaluation lineage.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "system-state-hub",
+        "projection",
+        "knowledge-vault"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PROJECTION_KEEPERS_ENUMERATED_PER_RECORD_CLASS",
+      "HUB_SERVES_KEEPER_COMPUTED_VIEWS_ONLY",
+      "GENERATION_PRODUCED_WITH_COORDINATOR_GENERATOR_RETIRED",
+      "PROJECTION_AT_LOCATION_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The cure filing stands in the Ecosystem KV and reads back: keepers enumerated per record class, the hub serving keeper-computed views verified by recompute, one full generation produced with the coordinator generator retired and read back live at hub.stegverse.org, and a non-author lane's verification filed",
+      "predicate": "HUB_PROJECTION_AT_LOCATION_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the cure filing plus live hub readback tracing each served value to its keeper-computed view",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:fbc6b9e0d9a2d788288c835c81e7b8f96ff1030595145941438bb2d67cfba68a",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

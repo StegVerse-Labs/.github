@@ -1,0 +1,10 @@
+{
+  "basis": "resident ledger alone (HEAD + receipts), projections recomputed and compared byte-for-byte",
+  "binding_receipt": "5d85073187662b4df2820229e620d4808e2dec34d66f05aedec3ee21d283e3e2",
+  "ledger_head": "5d85073187662b4df2820229e620d4808e2dec34d66f05aedec3ee21d283e3e2",
+  "mirror_handoff_sha256": "b23f60acdf16485b509387ec580ee4d7f27f8cd2d9415a32548dca92fae7366e",
+  "projections_match": true,
+  "schema": "stegverse.sv011-generation-reconstruction/v0.1",
+  "standing_sha256": "343a1a998e29299508bee010943756b917887da07be55efdcae0015604f481a5",
+  "verdict": "RECONSTRUCTED"
+}

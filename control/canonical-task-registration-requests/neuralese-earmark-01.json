@@ -1,0 +1,28 @@
+{
+ "task_id": "NEURALESE-EARMARK-001",
+ "kind": "understanding-earmark",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "request_id": "neuralese-earmark-01",
+ "generation": "GEN 01",
+ "title": "Earmark - Neuralese, first contact, and the shaping asymmetry (Andreas, Dragan, Klein 2017, read in Diathesis)",
+ "doc_drive_id": "1Sd_xfX1GSierzBmlb1mZDB-r4wWXO51p",
+ "doc_name": "EARMARK__NEURALESE__FIRST__CONTACT__ASYMMETRY__01.md",
+ "doc_size": 2830,
+ "doc_md5": "73c8ab904471a1ad228631d639bcf25f",
+ "doc_sha256": "0fb8dba49839e9fdfaf96df5caaede8290cf10df9486b0b2c6819e74a6aa9691",
+ "sealed_scope": {
+  "task_id": "NEURALESE-EARMARK-001",
+  "generation": "GEN 01",
+  "deliverable": "EARMARK__NEURALESE__FIRST__CONTACT__ASYMMETRY__01.md - an understanding earmark for the build lanes and the ecosystem: the Translating Neuralese reference (Andreas, Dragan, Klein, arXiv:1704.06960v5), the principal's reading of it in Diathesis, the thought-experiment tie, and the asymmetric shaping case; it decides nothing and builds nothing",
+  "evidence": "principal's statements 2026-12-15: the paper named with the reading 'Neuralese written in Diathesis' (18:43 CST); the tie to the entities-meeting thought experiment (18:46 CST); the asymmetry sentence, verbatim: 'Either could recognize the intellectual advantage and influence the relationship accordingly.' (18:46 CST); the direction to earmark it for understanding within the build lanes and ecosystem (18:49 CST); the paper's own criterion (a message and a natural language string mean the same thing if they induce the same belief about the world in a listener) and its reward-preservation result for translation",
+  "must_settle": [
+   "nothing - this earmark settles nothing; it places the reference and the principal's reading on the record, for the lanes to read when first-contact, emergent-protocol, or cross-format communication questions arise"
+  ],
+  "metric": [
+   "lane filings citing this earmark in first-contact or emergent-protocol work (stands: none at filing)"
+  ],
+  "eligibility": "every lane in LANE_REGISTRY__01, for understanding; this filing authorizes no build, determines no matter, and binds no lane's position"
+ },
+ "sealed_scope_digest": "sha256:30dcc416c8ad26835e0eb6b4a22a7c11bf233ce1fd843e6cbaddee356c474f44"
+}

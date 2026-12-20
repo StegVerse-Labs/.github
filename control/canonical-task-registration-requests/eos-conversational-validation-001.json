@@ -1,0 +1,23 @@
+{
+ "request_id": "eos-conversational-validation-001-gen02",
+ "task_id": "EOS-CONVERSATIONAL-VALIDATION-001",
+ "generation": 2,
+ "title": "Validate the EOS conversational version GEN 02",
+ "kind": "validation",
+ "doc_drive_id": "1xom3STsEzeGTMFO7kPwEiEZ_j8SClNxD",
+ "doc_name": "QUEUE__WORK__EOS__CONVERSATIONAL__VALIDATION__02.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Validate the EOS conversational version (EOS-FINISH-001 build, GEN 06 messaging component) under criteria frozen in the item, before any App Announcement: reconstruction from the chain alone across thread/receipt/combined views; pair-form states derived from the record only with non-receipt as UNOBSERVED and the sender notice derived sender-side; the import anchor with pre-anchor history device-attested; per-contact terms binding later segments only and multi-device reconstruction identical; personalities formed per person on the local open-weights model, labeled, selectable, custody-bounded, and manner-only over an identical record; the founder specimen as a named input; graded by a non-author examiner; the announcement licensed only to the verdict's exact statement",
+  "task_id": "EOS-CONVERSATIONAL-VALIDATION-001",
+  "generation": 2,
+  "parent": "EOS-FINISH-001",
+  "component": "EOS-NATIVE-MESSAGING-INTEGRATION-001 GEN 06",
+  "criteria": "frozen_at_filing_amended_only_by_new_generation",
+  "examiner": "non_author_lane",
+  "announcement_gate": "app_announcement_states_only_what_the_verdict_carries",
+  "supersedes": "GEN 01 filed same cycle as provenance"
+ },
+ "sealed_scope_digest": "sha256:0d5de6d334c5c9eb138050c29bb0a7a35c46345a4f39a48c4f0db703650e2425"
+}

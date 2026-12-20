@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SPACES-PRESENTATION-DERIVATION-001",
+  "scope": {
+    "goal": "Derive the presentation of each space under QUEUE__WORK__SPACES__PRESENTATION__DERIVATION__01 (Ecosystem KV coordination folder), per the principal's rule of 2026-12-03: analyze the top 5 apps for each space's category and combine the highest-rated layout schema attributes into the space; file per-space presentation schemas with exemplars, ratings evidence, and traceable attributes, handed to the app build pass (Class F of WORKSPACE-OFFLOAD-001). Local extraction and comparison by the local models under lane direction. Eligibility: all Build Lanes, any seat; spaces claimable individually. OWNER ACTS: NONE. Operative parent item: WORKSPACE-OFFLOAD-001 (registration filed 2026-12-03, commit 2d72bcbb); registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356, so this row carries now.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "kv-apps",
+        "presentation",
+        "layout-derivation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PRESENTATION_SCHEMA_FILED_PER_SPACE",
+      "PRESENTATION_EXEMPLARS_RATINGS_EVIDENCE_CITED",
+      "PRESENTATION_ATTRIBUTES_TRACE_TO_EVIDENCE",
+      "PRESENTATION_SCHEMA_HANDED_TO_BUILD_PASS",
+      "PRESENTATION_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every space in the set stands with a filed presentation schema whose attributes trace to cited ratings evidence, handed to the build pass and independently verified",
+      "predicate": "SPACES-PRESENTATION-DERIVATION_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed evidence plus live replay and search checks from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:4e3679330e374527869c193ee328b0b69d5919fdfaec221fe74505e055d32953",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

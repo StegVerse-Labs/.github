@@ -1,0 +1,64 @@
+{
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "collision_analysis": [
+  "No task identity KV-WORKSPACE-APP-TESTFLIGHT-001 exists on the surfaces read at filing (canonical registry G353, 149 tasks; Ecosystem KV head). The app repo and its build stand outside the registry; this proposal closes that gap."
+ ],
+ "issue": "StegVerse-Labs/.github#3477",
+ "observed_registry_generation": 353,
+ "record": {
+  "coordination_state": "PROPOSED",
+  "eligibility": "Any lane whose GitHub route can write .github/workflows/* in StegVerse-Labs/kv-workspace-app through its own authenticated session. The Muse GitHub App cannot (403 Resource not accessible by integration on workflow paths).",
+  "filing": "QUEUE__WORK__KV_WORKSPACE_APP__TESTFLIGHT_BUILD_RESOLUTION__01.md, Ecosystem KV coordination folder",
+  "summary": "Take the KV WorkSpace iOS build from two failed GitHub Actions runs to a successful TestFlight upload, with the signing key released per run from the SKAP Vault warrant door (GitHub OIDC) and never stored in GitHub.",
+  "task_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+  "title": "KV WorkSpace app: resolve the TestFlight build to green"
+ },
+ "registration_mode": "NEW_IDENTITY",
+ "request_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "expected_evidence_predicates": [
+    "TESTFLIGHT_RUN_SUCCESS_ON_MAIN",
+    "BUILD_PRESENT_IN_APP_STORE_CONNECT_TESTFLIGHT",
+    "VAULT_CHAIN_SHOWS_WARRANT_RELEASE_PAIR_FOR_RUN",
+    "NO_SECRET_STORED_IN_GITHUB"
+   ],
+   "finish_point": {
+    "acceptance_test": "Read the Actions run for the head commit of main: conclusion SUCCESS. Open App Store Connect TestFlight for KV WorkSpace: the uploaded build is listed. Replay the SKAP vault chain: a release pair exists whose warrant run_id equals the successful run's id.",
+    "lowest_supported_mode": "E0",
+    "predicate": "TESTFLIGHT_RUN_SUCCESS_AND_BUILD_LISTED_AND_RELEASE_RECEIPTED",
+    "verifier_entrypoint": "GitHub Actions run page; App Store Connect TestFlight; GET https://skap.stegverse.org/replay"
+   },
+   "goal": "KV WorkSpace iOS app builds green to TestFlight: the TestFlight workflow on StegVerse-Labs/kv-workspace-app main concludes SUCCESS and the build stands in App Store Connect TestFlight, with the signing key released per run from the SKAP Vault warrant door and never stored in GitHub.",
+   "targets": {
+    "app_store_connect_app": "KV WorkSpace (org.stegverse.kvworkspace)",
+    "branch": "main",
+    "repository": "StegVerse-Labs/kv-workspace-app",
+    "vault_credential_ref": "SKAP://ecosystem/apple-asc-api-key",
+    "workflow": ".github/workflows/testflight.yml"
+   }
+  },
+  "scope_digest": "sha256:035e1cba331439a5473bf2bd698ef43d446d4e52a0faa8fcceafd304b2848572",
+  "supersedes_scope_digest": null
+ },
+ "task_id": "KV-WORKSPACE-APP-TESTFLIGHT-001",
+ "vector": {
+  "evidence_refs": [
+   "https://github.com/StegVerse-Labs/kv-workspace-app/actions/runs/46374011857",
+   "https://github.com/StegVerse-Labs/kv-workspace-app"
+  ],
+  "exact_metrics": {
+   "failed_runs": 2,
+   "successful_runs": 0,
+   "vault_warrant_production_redemptions": 0
+  },
+  "metric_evidence": {
+   "failed_runs": "Actions run 46374011857 (commit 8d2cf01) failed at job setup: macos-14-arm64-us-default configuration not supported; the run on commit bd0ab14 failed in 6s with exit code 1, failing step not identifiable from public reads.",
+   "successful_runs": "Actions list for StegVerse-Labs/kv-workspace-app, read 2026-11-30."
+  },
+  "observed_at": "2026-11-30T07:36:00Z"
+ }
+}

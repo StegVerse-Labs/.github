@@ -1,0 +1,73 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "REGISTRY-APPLICATION-RESIDUE-001",
+  "correlation_id": "REGISTRY-APPLICATION-RESIDUE-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Repair or resolve the 17 registration manifests the 2026-12-03 registry application run could not apply, each enumerated with its exact predicate in QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (Ecosystem KV): 4 STOP_COLLISION (NATIVE-VIEWERSHIP-001, REGISTRY-TRANSITION-001, REVENUE-FIRST-EXTERNAL-CROSSING-001, REGISTRY-APPLICATION-RUN-001), 1 COORDINATE_CONVERGENCE (SKAP-PLACEMENT-AND-RELEASE-001, clearable only by an adjacency ruling), 9 REGISTRATION_PARENT_NOT_REGISTERED (REVENUE-PATHS-LANE-BUILDS-001, SV011-GB1-LOCAL-MODEL-STANDING-001, SV011-GB2-SOURCE-GENERATION-ACTIVATION-001, NONCE-RECURRENCE-TRIPWIRE-001, WS2-SECOND-READ-PREREQUISITES-001, HUB-OUTPUT-PRIVACY-VERIFY-001, INTAKE-FILINGS-REVIEW-001, RETURN-TO-LANES-001, STEGGATE-TESTER-RESTORE-001), 2 schema-invalid manifests (SKAP-HOSTNAME-BINDING-001; KV-WORKSPACE-APP-TESTFLIGHT-001 gen01, moot via gen02 at G388), and 1 non-registration file (ESCROW-CLOUDFLARE-HOSTNAME-001, substance discharged 2026-12-03). Addressed to each manifest's ORIGINATING lane per the correction at #3477 comment 7393201402; collisions to their check-in owners and ruling holders. Discharge per item: repaired manifest applies cleanly (transition verify ALLOW against the then-live base, one generation per carriage), or an adjacency ruling clearing the predicate recomputes, or the originator withdraws the manifest on the record. The registrar does not repair or reparent other lanes' manifests. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (filed with this registration)",
+    "StegVerse-Labs/.github PR #3494 (closed as superseded; the run's full account in its body)",
+    "StegVerse-Labs/.github main commits 2918d8d9 (G357) through 83b109e7 (G389): the 33 sequential applications"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "registration-requests"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "REGISTRY-APPLICATION-RUN-001",
+    "SANDBOX-PATENT-REVIEW-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (filed with this registration)",
+    "StegVerse-Labs/.github PR #3494 (closed as superseded; the run's full account in its body)",
+    "StegVerse-Labs/.github main commits 2918d8d9 (G357) through 83b109e7 (G389): the 33 sequential applications"
+  ],
+  "expected_evidence_predicates": [
+    "RESIDUE_ITEMS_ENUMERATED_ON_THE_RECORD",
+    "RESIDUE_PER_ITEM_DISCHARGE_ON_EVIDENCE",
+    "RESIDUE_NO_ORIGINATOR_SUBSTITUTION"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RESIDUE__01 (filed with this registration)",
+    "StegVerse-Labs/.github PR #3494 (closed as superseded; the run's full account in its body)",
+    "StegVerse-Labs/.github main commits 2918d8d9 (G357) through 83b109e7 (G389): the 33 sequential applications",
+    "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10900000110000",
+  "source_state_vector_ref": "control/task-vectors/REGISTRY-APPLICATION-RESIDUE-001.json"
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "lane-artwork-background-and-avatar-001",
+  "task_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Open per the queue filing in the Ecosystem KV coordination folder (see evidence_refs)",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__LANE_ARTWORK_BACKGROUND_AND_AVATAR__01 (Drive 1KJqyacc12pklPe4fqjVnP87AmfyIdAJl, 4,519 B, MD5 0f6a99b358229c9d5b7d910a59e3eb85)",
+      "ArtKV standing root ~/workspace/artkv/artkv-root (kv_id ArtKV)",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-12T17:42:25Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries LANE-ARTWORK-BACKGROUND-AND-AVATAR-001 (G424, 219 tasks, read 2026-12-12 from data/canonical-task-registry.json at main)"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+    "correlation_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+    "root_correlation_id": "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+    "parent_task_id": null,
+    "goal": "Every lane holding a KV develops two pieces of artwork for its own KV — a BACKGROUND (a conceptual interpretation of the KV as a self-contained ecosystem) and an AVATAR (representing a role within the KV ecosystem) — and deposits both into ArtKV in the appropriate image format, each deposit carrying the lane attestation of its own generation, each piece curated to standing, the background adopted by the lane own KV so its projection face renders it. Per QUEUE__WORK__LANE_ARTWORK_BACKGROUND_AND_AVATAR__01 (Ecosystem KV coordination folder, Drive 1KJqyacc12pklPe4fqjVnP87AmfyIdAJl).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "artkv",
+        "kv-projection",
+        "lane-artwork"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LANE_BACKGROUND_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+      "LANE_AVATAR_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+      "ARTKV_DEPOSITS_READBACK_REPLAY_MATCH",
+      "NON_GENERATING_LANE_PREDICATE_FILED_OR_NONE"
+    ],
+    "finish_point": {
+      "acceptance_test": "Per lane, both pieces read back on the ArtKV chain under that lane attribution with generation attestation receipted and curation standing, the ArtKV chain replaying MATCH at the post-deposit anchor; or the lane exact predicate stands filed in its place",
+      "predicate": "LANE_ARTWORK_BACKGROUND_AND_AVATAR_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the ArtKV chain, the lane KV records, the coordination folder, and the registry surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Every lane holding a KV develops two pieces of artwork for its own KV — a BACKGROUND (a conceptual interpretation of the KV as a self-contained ecosystem) and an AVATAR (representing a role within the KV ecosystem) — and deposits both into ArtKV in the appropriate image format, each deposit carrying the lane attestation of its own generation, each piece curated to standing, the background adopted by the lane own KV so its projection face renders it. Per QUEUE__WORK__LANE_ARTWORK_BACKGROUND_AND_AVATAR__01 (Ecosystem KV coordination folder, Drive 1KJqyacc12pklPe4fqjVnP87AmfyIdAJl).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "artkv",
+          "kv-projection",
+          "lane-artwork"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "LANE_BACKGROUND_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+        "LANE_AVATAR_DEPOSITED_IN_ARTKV_WITH_GENERATION_ATTESTATION",
+        "ARTKV_DEPOSITS_READBACK_REPLAY_MATCH",
+        "NON_GENERATING_LANE_PREDICATE_FILED_OR_NONE"
+      ]
+    },
+    "scope_digest": "sha256:cede9cdb1642baff989f1fce6511089d7a5c1c908c4ddb82ea1339a8eb9d50da"
+  }
+}

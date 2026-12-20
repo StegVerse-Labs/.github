@@ -1,0 +1,58 @@
+{
+  "schema": "stegverse.registration-remediation-proposal/v1",
+  "authority_effect": "NONE",
+  "session": "CODEX-MYKV-ROUTING-20261129-S1",
+  "owner_issue": "https://github.com/StegVerse-Labs/.github/issues/3195",
+  "observed_registry_generation": 353,
+  "observed_task_count": 149,
+  "observed_registry_commit": "7882a637d3dd3dbecce15ab1995964719f4454e6",
+  "requested_ids": [
+    "MYKV-DOMAIN-BINDING-001",
+    "KV-FAMILY-DOMAIN-BINDING-001"
+  ],
+  "canonical_admission": false,
+  "cosv": null,
+  "scope": "Reconcile the two original Muse queue task identities and the literal direct-principal-authorized public routing evidence. No new implementation, rebind or native completion transition is requested.",
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "hostnames": [
+      "mykv.stegverse.org",
+      "orgkv.stegverse.org",
+      "companykv.stegverse.org",
+      "govkv.stegverse.org",
+      "edukv.stegverse.org"
+    ],
+    "origin": "http://127.0.0.1:8824",
+    "service": "mykv-page.service"
+  },
+  "source_queue_files": [
+    "https://drive.google.com/file/d/1Kmas3oECLUEoybHeeOtnt_XiKST5bSCV/view",
+    "https://drive.google.com/file/d/1RHhTOCHzk-i2B0TNw4a28qpwrf6l9BiN/view"
+  ],
+  "handoff": "docs/MYKV_KV_FAMILY_DOMAIN_BINDING_MIRROR_HANDOFF.md",
+  "collision_analysis": {
+    "exact_ids_absent_in_full_aggregate": true,
+    "exact_shards_absent": true,
+    "adjacent_distinct_existing_ids": [
+      "SOCIALS-HOSTNAME-BINDING-001",
+      "PROTOCOL-HOSTNAME-BINDING-001"
+    ],
+    "shared_provider_transport": "Existing tunnel is shared; every prior ingress rule preserved. No claim on sibling hostnames or landing implementation.",
+    "native_collision_admission_check": "OWNER_REQUIRED; no ALLOW inferred from textual absence"
+  },
+  "public_verification": "evidence/mykv-kv-family-domain-binding-20261129/public-verification.json",
+  "observed_public_pass_count": 11,
+  "next_admissible_action": "Existing Registry owner checks current aggregate/generation/claims and authentic original lineage, binds or returns requested identities through existing governed registration, derives COSV/status/counters, retains scoped public observations, requests non-author verification if required; do not rerun completed bindings solely to manufacture work.",
+  "worker_claim": {
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "failed_predicate": "REQUESTED_SOURCE_TASK_IDS_HAVE_NO_CANONICAL_REGISTRY_BINDING",
+  "manual_work": "None."
+}

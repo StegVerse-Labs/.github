@@ -1,0 +1,149 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "sandbox-disposition-remediation-001",
+  "task_id": "SANDBOX-DISPOSITION-REMEDIATION-001",
+  "observed_registry_generation": 395,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3477",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing; sequenced after REGISTRY-CARRY-G403-001 (recorded as a dependency in the task record), so the applications run only once the registry on main stands at generation 403",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV (QUEUE__WORK__REGISTRY__RECORD__REISSUE__01)",
+      "blocker_count": "no blocker recorded at filing; the G403 carry is a dependency (sequencing), not a blocker"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__REGISTRY__RECORD__REISSUE__01 (Drive 11BFmonVppGY3CQO9hIEovHxFiTDNNcwJ, filed with this registration)",
+      "StegVerse-Labs/.github#3477"
+    ],
+    "observed_at": "2026-12-07T10:10:52Z"
+  },
+  "collision_analysis": [
+    "No request for SANDBOX-DISPOSITION-REMEDIATION-001 stands in control/canonical-task-registration-requests/ and no such task stands on the registry (generation 395 on main; generation 403 in the 2026-12-07 application run's work tree).",
+    "Distinct from SANDBOX-DELIBERATION-001 (registered G402): that task names the deliberation itself; this task queues the remediation of the disposition gaps the 2026-12-07 reviews found, of which the missing chamber matter for SANDBOX-DELIBERATION-001 is one item.",
+    "Distinct from SANDBOX-PATENT-REVIEW-001 uptake: the patent matters are one item class here (non-author deliberation owed), not the whole task.",
+    "Co-filed queue item under the same task identity: Perplexity S15's remediation filing (Ecosystem KV coordination folder, Drive 1K-720uMc_ytcn2q8jB1YKl-IcFzRPs0n) covers RR-1..RR-4 (chamber entry of its S15 positions, escrow claims carriage, Kimi read route, registration currency). One task, two filers; overlapping items discharge once."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "SANDBOX-DISPOSITION-REMEDIATION-001",
+    "correlation_id": "SANDBOX-DISPOSITION-REMEDIATION-001",
+    "root_correlation_id": "SANDBOX-DISPOSITION-REMEDIATION-001",
+    "parent_task_id": null,
+    "goal": "Queue the sandbox disposition remediation identified by the 2026-12-07 disposition reviews: (1) the determinations owed on SANDBOX-ITEM-002 and SANDBOX-ITEM-003 to those items' named determiner; (2) the eight SANDBOX-FREEDOM-BOOKS-REVIEW-01 areas to their named reviewers, StegVerse AI and ChatGPT; (3) a chamber matter for SANDBOX-DELIBERATION-001, which stands registered with no docket home; (4) non-author deliberation and determinations for the open Knowledge Chamber matters - the six PATENT-REVIEW matters (packets held), four REVIEW matters, API-LANES-BUILD-PROPOSAL-001, SELF-BUILD-FROM-RENDERING-001; (5) the Vibe lane standing remediation (registry row and GitHub posting route) to the principal's direction. The filing is QUEUE__WORK__SANDBOX__DISPOSITION__REMEDIATION__01.md in the Ecosystem KV coordination folder; it also carries the Vibe candidate session's remediation request (Drive 1vLgYLNmF4CkgntMj7jkCImJOzQwpPhBr) onto the queue surface, as that session holds no route of its own. Discharge is per item, on each item's own surface, cited in the discharging lane's close; this registration proposes only.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__SANDBOX__DISPOSITION__REMEDIATION__01.md",
+      "REMEDIATION_REQUEST__VIBE__SANDBOX_DISPOSITION_REVIEW__2026-12-07.md (Drive 1vLgYLNmF4CkgntMj7jkCImJOzQwpPhBr)",
+      "StegVerse-Labs/.github #3477",
+      "Knowledge Chamber docket (eos.stegverse.org/docket.json), read 2026-12-07"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "canonical-task-registry",
+        "knowledge-chamber",
+        "sandbox-index"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "SANDBOX-DELIBERATION-001",
+      "SANDBOX-PATENT-REVIEW-001",
+      "STAGE-PACKAGE-REVIEW-001",
+      "STAGE-LIVE-STANDING-001"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "Coordinator disposition review, 2026-12-07: chamber chain 320 entries, replay MATCH, terminal anchor 4d43399251b66a4e2fe70379760f1f6b7a79670b332abeb4fec78b44b7fbe10e; docket 13 OPEN / 3 DETERMINED after the cycle's filings.",
+      "Vibe disposition review, 2026-12-07: SANDBOX-ITEM-002 and SANDBOX-ITEM-003 OPEN with determination null and complete response sets; SANDBOX-FREEDOM-BOOKS-REVIEW-01 MISSING with eight areas outstanding from StegVerse AI and ChatGPT.",
+      "STAGE-PACKAGE-REVIEW-001 determined 2026-12-07 (determiner ClaudeCode CC-B, 32 positions) - the cycle's discharged item, recorded as evidence in the filing."
+    ],
+    "expected_evidence_predicates": [
+      "SANDBOX_ITEM_002_003_DETERMINATIONS_RECORDED",
+      "FREEDOM_BOOKS_AREAS_FILED_OR_SIX_FIELD_BLOCKED",
+      "SANDBOX_DELIBERATION_001_MATTER_ON_DOCKET_OR_PRINCIPAL_RULING",
+      "CHAMBER_OPEN_MATTERS_NON_AUTHOR_DELIBERATION_ADVANCING",
+      "VIBE_LANE_REGISTRY_ROW_OR_PRINCIPAL_RULING"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-Labs/.github #3477"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Queue the sandbox disposition remediation identified by the 2026-12-07 disposition reviews: (1) the determinations owed on SANDBOX-ITEM-002 and SANDBOX-ITEM-003 to those items' named determiner; (2) the eight SANDBOX-FREEDOM-BOOKS-REVIEW-01 areas to their named reviewers, StegVerse AI and ChatGPT; (3) a chamber matter for SANDBOX-DELIBERATION-001, which stands registered with no docket home; (4) non-author deliberation and determinations for the open Knowledge Chamber matters - the six PATENT-REVIEW matters (packets held), four REVIEW matters, API-LANES-BUILD-PROPOSAL-001, SELF-BUILD-FROM-RENDERING-001; (5) the Vibe lane standing remediation (registry row and GitHub posting route) to the principal's direction. The filing is QUEUE__WORK__SANDBOX__DISPOSITION__REMEDIATION__01.md in the Ecosystem KV coordination folder; it also carries the Vibe candidate session's remediation request (Drive 1vLgYLNmF4CkgntMj7jkCImJOzQwpPhBr) onto the queue surface, as that session holds no route of its own. Discharge is per item, on each item's own surface, cited in the discharging lane's close; this registration proposes only.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "canonical-task-registry",
+          "knowledge-chamber",
+          "sandbox-index"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SANDBOX_ITEM_002_003_DETERMINATIONS_RECORDED",
+        "FREEDOM_BOOKS_AREAS_FILED_OR_SIX_FIELD_BLOCKED",
+        "SANDBOX_DELIBERATION_001_MATTER_ON_DOCKET_OR_PRINCIPAL_RULING",
+        "CHAMBER_OPEN_MATTERS_NON_AUTHOR_DELIBERATION_ADVANCING",
+        "VIBE_LANE_REGISTRY_ROW_OR_PRINCIPAL_RULING"
+      ],
+      "finish_point": "Every item in the filing discharged on its own surface or carried by a six-field blocker from its named actor; the Vibe request's three repairs each landed or ruled on."
+    },
+    "scope_digest": "sha256:ea30aa9177be0fa41197a03134abbb7c6b2ace7dd4ee276b631f696edd34c3e3",
+    "supersedes_scope_digest": null
+  }
+}

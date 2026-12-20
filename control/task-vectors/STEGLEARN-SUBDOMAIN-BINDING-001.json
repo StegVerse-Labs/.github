@@ -1,0 +1,45 @@
+{
+  "identity": "StegVerse-Labs/.github:task:STEGLEARN-SUBDOMAIN-BINDING-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7670885395",
+    "https://github.com/StegVerse-Labs/.github/pull/3568"
+  ],
+  "observed_at": "2026-12-13T11:01:43.690184+00:00",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED source registration with no issued claim or fence.",
+    "archive_ready": "Activation and independent validation are pending.",
+    "unassigned_work": "One unassigned exact-host binding and executor acceptance package.",
+    "chat_owned_implementation": "No active implementation claim.",
+    "chat_owned_validation": "No active validation claim.",
+    "chat_owned_integration": "No active integration claim.",
+    "chat_owned_observation": "Preflight is recorded; no active observation claim.",
+    "chat_owned_credentials": "No credential work is claimed.",
+    "canonical_owner_installed": "The proposed registration is routed to the existing Registry owner on #3507; source publication remains that owner’s act.",
+    "thread_required": "The work order requires the paired disposition on #3507.",
+    "blocker_count": "No external dependency blocks proposal adoption; execution follows Registry publication and established authority.",
+    "evidence_complete": "Only preflight is available; no activation acceptance receipt.",
+    "activated": "Cloudflare DNS and exact-host rule readbacks were empty.",
+    "propagated": "No public activation or propagation is established."
+  },
+  "authority_effect": "NONE"
+}

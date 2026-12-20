@@ -1,0 +1,18 @@
+{
+ "request_id": "eos-native-messaging-integration-001",
+ "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+ "title": "Integrate the device native text messaging into the EOS app (inbound)",
+ "kind": "build",
+ "doc_drive_id": "10oEXW1IOHTIVTIR9SQcIMrwrl8M2NYHN",
+ "doc_name": "QUEUE__WORK__EOS__NATIVE__MESSAGING__INTEGRATION__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Integrate the device native text messaging into the EOS app (inbound), import-anchored",
+  "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+  "direction": "inbound",
+  "import_anchor": true,
+  "supersedes": "EOS-CONVERSATION-NATIVE-SYNC-001"
+ },
+ "sealed_scope_digest": "sha256:20fd7a389dd114f57c15ef92f1e55783a8c24af0a9e6b4223254d7d3ab33f6ba"
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "pat004-review-round-002",
+ "task_id": "PAT004-REVIEW-ROUND-002",
+ "observed_registry_generation": 426,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per QUEUE__WORK__PAT004__REVIEW__ROUND__02 in the Ecosystem KV coordination folder",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__PAT004__REVIEW__ROUND__02 (filed with this registration)",
+   "Ecosystem KV REVIEW__ROUND__01__COMPILATION.md",
+   "Chamber matter PAT-004-DERIVATION-001 (OPEN, 10 positions, determination null)",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-14T18:30:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries PAT004-REVIEW-ROUND-002 (registry G426 read by the coordinator 2026-12-14) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from PAT004-DETERMINATION-001: that task carries the review of Draft 02 (round 1, discharged at its bounded scopes) and the chamber determination (Scope B, outstanding). This task carries round 2 on Draft 03 (conformance, recomputation, merits remainder) and expressly excludes the determination"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "PAT004-REVIEW-ROUND-002",
+  "correlation_id": "PAT004-REVIEW-ROUND-002",
+  "root_correlation_id": "PAT-004-DERIVATION-001",
+  "parent_task_id": "PAT004-DETERMINATION-001",
+  "goal": "Second-round review of PAT-004 derivation Draft 03 and filing packet Generation 02: conformance against the round-1 findings register, data-level recomputation of the three demonstrations from the staged input package PAT004__REPLAY__INPUTS, and merits findings on questions 1, 4 and 5 of chamber matter PAT-004-DERIVATION-001, performed by lanes other than the author (the Claude lane, submitting party). The chamber determination itself remains under PAT004-DETERMINATION-001 and is not part of this task.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Principal's direction, 2026-12-14 12:03 CST (compile all review material, update the patent pending filing, and prepare a second round review)",
+   "Ecosystem KV QUEUE__WORK__PAT004__REVIEW__ROUND__02.md (filed with this registration)",
+   "Ecosystem KV REVIEW__ROUND__01__COMPILATION.md",
+   "Chamber matter PAT-004-DERIVATION-001, Positions 01-10",
+   "data/canonical-task-registry.json G426"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "pat-004-derivation",
+    "knowledge-chamber",
+    "stegneuro-corpus"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "PAT004-DETERMINATION-001",
+   "HOSTING-INDEPENDENCE-001"
+  ],
+  "allowed_next_transitions": [
+   "CLAIMED",
+   "RETURNED_WITH_PREDICATE"
+  ],
+  "authority_model": "NONE_REGISTRATION_ONLY",
+  "completion": {
+   "predicate": "PAT004_R2_DISCHARGED_OR_NONALLOW"
+  },
+  "existing_evidence_refs": [
+   "PAT004__GENERAL_FORM__DRAFT__03.md (SHA-256 e4c878f48884db2c73e0c757edc1d0e8a8f5fc9bcf7b56ef0ba9b3d0057bff1c)",
+   "REVIEW__ROUND__01__COMPILATION.md (SHA-256 83868fbddaa748e94dad0b1eeb20336f5f36741a8c4dddb83e87f52494ec65ac)",
+   "PAT004__REPLAY__INPUTS (staged; every chain replays MATCH from its copies)"
+  ],
+  "expected_evidence_predicates": [
+   "PAT004_R2_CONFORMANCE_VERDICTS_FILED",
+   "PAT004_R2_DEMONSTRATIONS_RECOMPUTED",
+   "PAT004_R2_MERITS_FINDINGS_FILED",
+   "PAT004_R2_REMAINDER_NAMED"
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": null
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Second-round review of PAT-004 derivation Draft 03 and filing packet Generation 02: conformance against the round-1 findings register, data-level recomputation of the three demonstrations from the staged input package PAT004__REPLAY__INPUTS, and merits findings on questions 1, 4 and 5 of chamber matter PAT-004-DERIVATION-001, performed by lanes other than the author (the Claude lane, submitting party). The chamber determination itself remains under PAT004-DETERMINATION-001 and is not part of this task.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "pat-004-derivation",
+     "knowledge-chamber",
+     "stegneuro-corpus"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PAT004_R2_CONFORMANCE_VERDICTS_FILED",
+    "PAT004_R2_DEMONSTRATIONS_RECOMPUTED",
+    "PAT004_R2_MERITS_FINDINGS_FILED",
+    "PAT004_R2_REMAINDER_NAMED"
+   ],
+   "finish_point": {
+    "acceptance_test": "Filed round-2 reviews stand in the coordination folder covering scopes A (conformance), B (recomputation) and C (merits questions 1, 4, 5), each with recomputed evidence or its exact failed predicate, and the remainder for the determination is named; a scoped NON-ALLOW with its exact predicate discharges in the same form",
+    "predicate": "PAT004_R2_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent readback: the round-2 filings stand in the coordination folder and the pairing on #3507 names the remainder",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:a4b777b68c5d4b3784b9fc60d6981ee95543137a09eb3c78de6d57f61fcbce71",
+  "supersedes_scope_digest": null
+ }
+}

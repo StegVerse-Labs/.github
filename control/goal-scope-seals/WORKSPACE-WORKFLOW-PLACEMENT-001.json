@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "WORKSPACE-WORKFLOW-PLACEMENT-001",
+  "scope": {
+    "goal": "Place the WorkSpace app's TestFlight workflow at .github/workflows/testflight-workspace.yml on StegVerse-Labs/kv-workspace-app main, byte-identical to the content carried in the operative filing (workflow 12,630 B, SHA-256 025b88cf2cb7cfa34b5a9549267df0ec4cfc7ac6d0992dbec383a2da9516ee68), verify by readback, then dispatch it once and report the compile verdict. Addressed to any lane holding a workflows-scoped GitHub session: the coordinator's GitHub App cannot write workflow paths (push_files git-trees POST 403, verified 2026-12-01 on this repo). The WorkSpace app code is already on main (commit 09edea7de17a8d93a120f2d79536a5cfd1764cb7) and the SKAP warrant door already accepts the second workflow. The run's upload step is expected to fail until the WorkSpace App Store Connect record exists (the principal's tap, prepared separately); the compile and archive-identity steps are the discharge evidence. Operative text: QUEUE__WORK__WORKSPACE__WORKFLOW__PLACEMENT__01 (Ecosystem KV, Drive 1e-Btms5y2Gwkubthu6AOlgeRJrKZySkN, 14,859 B, MD5 adbe38b6bedc0feb0102df010fbe9b86, anyone-reader). OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/kv-workspace-app"
+      ],
+      "components": [
+        "workspace-app-testflight-workflow",
+        "workflow-placement"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "WORKFLOW_FILE_PLACED_BYTE_IDENTICAL",
+      "WORKSPACE_RUN_COMPILE_VERDICT_REPORTED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Items 1-3 each stand claimed, discharged, or NON-ALLOWed on their own records, and item 4 stands adopted or NON-ALLOWed in a Gemini cycle close; the re-issue close stands filed paired",
+      "predicate": "HEAD_REISSUE_VALIDATOR_ITEMS_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharges on the Ecosystem KV coordination folder plus the pairing surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:e31dc3af85ec0ab27c703ff2c64f76db7163ad2bc7a45a274071eaf0558ac4c0",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

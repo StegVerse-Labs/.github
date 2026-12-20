@@ -1,0 +1,28 @@
+{
+ "request_id": "eos-native-messaging-integration-001-gen06",
+ "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+ "generation": 6,
+ "title": "Integrate the device native text messaging into the EOS app (inbound) GEN 06",
+ "kind": "build",
+ "doc_drive_id": "1iDDHLURoxesCih0HQdRhVuOD3dgbhqhX",
+ "doc_name": "QUEUE__WORK__EOS__NATIVE__MESSAGING__INTEGRATION__06.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task": "Integrate the device native text messaging into the EOS app (inbound), import-anchored, contact Node ID binding by messaging act, app container as the default informal KV, KV format at a chosen cloud location, multi-device sync by the storage login alone, SKAP Vault credentials optional but offered, the StegNeuro messaging layer (pair-form segment states unsent/sending/closed, sender non-receipt notification derived from the sender's own record), per-contact terms for the Signal and Snapchat capability set bound at the crossing, and the settled surface form (no standalone messaging app; MyKV and StegWS primary KV surfaces; StegBrowser carries the KV as a native page)",
+  "task_id": "EOS-NATIVE-MESSAGING-INTEGRATION-001",
+  "generation": 6,
+  "direction": "inbound",
+  "import_anchor": true,
+  "contact_node_id_binding": "by_messaging_exchange",
+  "default_kv": "informal_app_container",
+  "formalization": "kv_format_at_chosen_location",
+  "multi_device": "storage_login_only_no_intermediary",
+  "skap_vault_credentials": "optional_offered",
+  "stegneuro_messaging_layer": "pair_form_states_and_sender_notification",
+  "per_contact_terms": "signal_snapchat_capabilities_bound_at_crossing",
+  "surface_form": "no_standalone_messaging_app_kv_surfaces_primary",
+  "supersedes_generation": 5
+ },
+ "sealed_scope_digest": "sha256:6839ccbe857d5738c2de5ce8b7ef63958d2a140931560c7fe0a6f719ba72f430"
+}

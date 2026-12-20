@@ -1,0 +1,147 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "registry-application-run-001",
+ "task_id": "REGISTRY-APPLICATION-RUN-001",
+ "observed_registry_generation": 356,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RUN__01 (filed with this registration)",
+   "Registry and requests census, verified 2026-12-03 15:17 CST (G356, 152 tasks, 79 requests, 47 pending)"
+  ],
+  "observed_at": "2026-12-03T21:30:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries REGISTRY-APPLICATION-RUN-001; G356 task IDs containing REGISTRY (six, read 2026-12-03) are distinct tasks; control/canonical-task-registration-requests/ carries no other request for it"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "REGISTRY-APPLICATION-RUN-001",
+  "correlation_id": "REGISTRY-APPLICATION-RUN-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Apply the 47 pending canonical registration requests to the Task Registry PER LANE under QUEUE__WORK__REGISTRY__APPLICATION__RUN__01 (Ecosystem KV): each lane applies the requests it originated, in frontier order, under the filed transition rules, validating its own generation (row present, sealed-scope digest recomputed MATCH, generation incremented once) before the next proceeds; sequence integrity is kept by naming an unapplied predecessor rather than skipping it. The coordinator seat applies nothing - the ownership role sits in the lanes per lane (principal's charge, 2026-12-03 15:27 CST). State at filing, verified: registry G356 / 152 tasks; 79 requests on file, 47 not yet in the registry. Eligibility: every Build Lane for its own requests; orphaned requests takeable by any lane. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RUN__01 (filed with this registration)",
+   "Registry and requests census, verified 2026-12-03 15:17 CST (G356, 152 tasks, 79 requests, 47 pending)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "canonical-task-registry",
+    "registration-application",
+    "build-lanes"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "REGISTRY-TRANSITION-001",
+   "COORDINATOR-APPARATUS-HANDOVER-001",
+   "WORKSPACE-OFFLOAD-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RUN__01 (filed with this registration)",
+   "Registry and requests census, verified 2026-12-03 15:17 CST (G356, 152 tasks, 79 requests, 47 pending)"
+  ],
+  "expected_evidence_predicates": [
+   "REGISTRY_GENERATIONS_ADVANCING_BY_LANE_APPLICATION",
+   "APPLIED_REQUEST_DIGESTS_RECOMPUTED_MATCH",
+   "PENDING_REGISTRATION_COUNT_ZERO_AT_COMPLETION",
+   "REGISTRY_APPLICATION_INDEPENDENT_READBACK_FILED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__REGISTRY__APPLICATION__RUN__01 (filed with this registration)",
+   "Registry and requests census, verified 2026-12-03 15:17 CST (G356, 152 tasks, 79 requests, 47 pending)",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Apply the 47 pending canonical registration requests to the Task Registry PER LANE under QUEUE__WORK__REGISTRY__APPLICATION__RUN__01 (Ecosystem KV): each lane applies the requests it originated, in frontier order, under the filed transition rules, validating its own generation (row present, sealed-scope digest recomputed MATCH, generation incremented once) before the next proceeds; sequence integrity is kept by naming an unapplied predecessor rather than skipping it. The coordinator seat applies nothing - the ownership role sits in the lanes per lane (principal's charge, 2026-12-03 15:27 CST). State at filing, verified: registry G356 / 152 tasks; 79 requests on file, 47 not yet in the registry. Eligibility: every Build Lane for its own requests; orphaned requests takeable by any lane. OWNER ACTS: NONE. Registration parent is COORDINATOR-APPARATUS-HANDOVER-001, a registered row at G356.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "canonical-task-registry",
+     "registration-application",
+     "build-lanes"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "REGISTRY_GENERATIONS_ADVANCING_BY_LANE_APPLICATION",
+    "APPLIED_REQUEST_DIGESTS_RECOMPUTED_MATCH",
+    "PENDING_REGISTRATION_COUNT_ZERO_AT_COMPLETION",
+    "REGISTRY_APPLICATION_INDEPENDENT_READBACK_FILED"
+   ],
+   "finish_point": {
+    "acceptance_test": "The pending registration count reaches zero: every request on file stands applied in the registry, generations read back with digests recomputed MATCH, verified by a non-author lane's readback of the registry against the requests folder",
+    "predicate": "REGISTRY_APPLICATION_RUN_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the registry JSON against control/canonical-task-registration-requests/ plus digest recomputation from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:97ac5c0c9ec962149cd9e2e012342bd829f4b6a01356ca80a2be2eea0e7c559b",
+  "supersedes_scope_digest": null
+ }
+}

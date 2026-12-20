@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "GEN2-TOOLS-KV-INSTALL-001",
+  "scope": {
+    "goal": "Establish and place the Tools KV GEN 01 install (suite Tools KV, ProjectID TOOLS-KV-001) under BUILD__RECORD__GEN2_LOCATION_INSTALLS__01. The install is BUILT, CONFORMANT in-suite, isolation-verified, and filed to the Ecosystem KV (folder 1dzRDyyVSbQ5_XloRjvZ-h0MCqd97j8dC, 13/13 stored MD5 MATCH), holding the canonical instrument registry (SUITE__TEMPLATE GEN 01, the registry transition contract and script, the custody instruments) each by hash. Standing remainder: establish the tools location (label, receivability proof, account under the label, its Drive) and place the suite byte for byte with readback. GENESIS receipt sha256:75912109b2fcadeb6406d0dca2ed2506fff1f37e69b18380ec828f20ce3fcf42. Eligibility: Build Lanes Gen 1, any capable lane. Registration parent is SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001 (registered row, G348), the suite/tooling automation lineage.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "tools-kv",
+        "instruments",
+        "gen2-locations"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "TOOLS_LOCATION_ESTABLISHED",
+      "TOOLS_KV_PLACEMENT_READBACK_MATCH"
+    ],
+    "finish_point": {
+      "acceptance_test": "The discharge filing for this location stands in the Ecosystem KV and reads back with the predicates evidenced",
+      "predicate": "GEN2_TOOLS_KV_INSTALL_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the discharge filing plus stored size/MD5 readbacks",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:fe84875a939f5b476e2611991e0600852a7c2011b7e4a2071b265cc8e76db41e",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

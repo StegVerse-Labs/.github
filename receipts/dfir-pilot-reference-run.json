@@ -1,0 +1,579 @@
+{
+  "schema": "stegverse.dfir-pilot-run/v1",
+  "authority_effect": "NONE",
+  "disposition": "PASS",
+  "evidence_class": "LOCAL_REFERENCE_TEST",
+  "deterministic_result": {
+    "analysis": {
+      "schema": "stegverse.dfir-reference-result/v1",
+      "goal_task_id": "DFIR-EVIDENCE-REPLAY-PILOT-001",
+      "authority_effect": "NONE",
+      "evidence_class": "PUBLIC_DATASET_REFERENCE_TEST",
+      "manifest_sha256": "aa30e73cf37062d24fc877aa3454c3ef591f1472566c4057abe6cfae23eeaaea",
+      "fixtures": [
+        {
+          "fixture_id": "network-control",
+          "input_sha256": "e61b933532585d8cf3d62e846d855733542184a802b5f56c6286586f60ca3c3b",
+          "byte_length": 540,
+          "findings": [
+            {
+              "kind": "ipv4_packet",
+              "value": {
+                "src_ipv4": "192.168.1.64",
+                "dst_ipv4": "74.125.19.83",
+                "ip_protocol": 6,
+                "captured_bytes": 70,
+                "original_wire_bytes": 70,
+                "timestamp_utc": "2008-07-22T01:51:07.095278Z",
+                "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 24,
+                "byte_length": 86,
+                "sha256": "d83fe141f2a235e16540d0c194432ce45447e672c9cc50861e42c03c75bb57c7",
+                "packet_index": 1
+              }
+            },
+            {
+              "kind": "ipv4_packet",
+              "value": {
+                "src_ipv4": "74.125.19.83",
+                "dst_ipv4": "192.168.1.64",
+                "ip_protocol": 6,
+                "captured_bytes": 70,
+                "original_wire_bytes": 70,
+                "timestamp_utc": "2008-07-22T01:51:07.103728Z",
+                "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 110,
+                "byte_length": 86,
+                "sha256": "9ce0ed90c7a78cdb8fdec1fc2ff8e02da1ff00b633d5b7bdd2904ddf929d4509",
+                "packet_index": 2
+              }
+            },
+            {
+              "kind": "ipv4_packet",
+              "value": {
+                "src_ipv4": "74.125.19.19",
+                "dst_ipv4": "192.168.1.64",
+                "ip_protocol": 6,
+                "captured_bytes": 70,
+                "original_wire_bytes": 70,
+                "timestamp_utc": "2008-07-22T01:51:07.139448Z",
+                "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 196,
+                "byte_length": 86,
+                "sha256": "282ba5ddf64624ddb59913aa09003b44ec61d7a7ee0adfb1db464b572f26fbd2",
+                "packet_index": 3
+              }
+            },
+            {
+              "kind": "ipv4_packet",
+              "value": {
+                "src_ipv4": "192.168.1.64",
+                "dst_ipv4": "74.125.19.19",
+                "ip_protocol": 6,
+                "captured_bytes": 70,
+                "original_wire_bytes": 70,
+                "timestamp_utc": "2008-07-22T01:51:07.321990Z",
+                "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 282,
+                "byte_length": 86,
+                "sha256": "415c7d6aa82d91ae5e213631a0562b8a19c5d170c57643142b73e29ccfa225b5",
+                "packet_index": 4
+              }
+            },
+            {
+              "kind": "ipv4_packet",
+              "value": {
+                "src_ipv4": "192.168.1.64",
+                "dst_ipv4": "74.125.19.19",
+                "ip_protocol": 6,
+                "captured_bytes": 70,
+                "original_wire_bytes": 70,
+                "timestamp_utc": "2008-07-22T01:51:07.326517Z",
+                "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 368,
+                "byte_length": 86,
+                "sha256": "7e414193ed0ef3e1eec712856d1d037ae275c04c96f33eaeeeb7d58b7dbe58de",
+                "packet_index": 5
+              }
+            },
+            {
+              "kind": "ipv4_packet",
+              "value": {
+                "src_ipv4": "74.125.19.19",
+                "dst_ipv4": "192.168.1.64",
+                "ip_protocol": 6,
+                "captured_bytes": 70,
+                "original_wire_bytes": 70,
+                "timestamp_utc": "2008-07-22T01:51:07.335554Z",
+                "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 454,
+                "byte_length": 86,
+                "sha256": "02979beaceda083b8ccd31ae03a4a9cdb49e2611075b84d50de33a04203b784d",
+                "packet_index": 6
+              }
+            }
+          ],
+          "interpretation": "NO_INCIDENT_OR_ATTRIBUTION_INFERENCE"
+        },
+        {
+          "fixture_id": "host-secure",
+          "input_sha256": "1b74eadf6e753111ad292b51e4b916ed6f739fe7280ffacbea90c8bf667947ff",
+          "byte_length": 1850,
+          "findings": [
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:39:32",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/yum install epel-release"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 0,
+                "byte_length": 115,
+                "sha256": "bfab5b510a5b3d5e2a585275bbbb4475d4d9f7a6980dbcf756c6834d9ffb08f9",
+                "line_number": 1
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:39:32",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 115,
+                "byte_length": 100,
+                "sha256": "9d3a4722d0069bd335e8a751a0c1db84383152f401cbb22ad2b8b865b200aab7",
+                "line_number": 2
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:41:58",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session closed for user root"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 215,
+                "byte_length": 85,
+                "sha256": "9a6f79619322c41bdf34c96629505a4790693cfc444b8fad4697c4e3496bece3",
+                "line_number": 3
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:42:56",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/rpm -v --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 300,
+                "byte_length": 155,
+                "sha256": "d33ccf5b12c5a4151ded51a9f9660c3657660d83e6433c7f99306c0a3c145d4e",
+                "line_number": 4
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:42:56",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 455,
+                "byte_length": 100,
+                "sha256": "dfc2556808e8de420b44e75c0b270006ddc9adb8aa2375833dee9c3e5971a1a1",
+                "line_number": 5
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:43:02",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session closed for user root"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 555,
+                "byte_length": 85,
+                "sha256": "5f3b0c5e5e1068221abe58002ca9e6289f50bd1233eb210b76c0e83f67d17967",
+                "line_number": 6
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:44:10",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/rpm -Uvh http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 640,
+                "byte_length": 189,
+                "sha256": "f5818179bf142551be24c18423e28ef5d925b3917277460745f690dfe6c51d67",
+                "line_number": 7
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:44:10",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 829,
+                "byte_length": 100,
+                "sha256": "78d73aa974553f3f12ff3fdb744ab667974d23e1976d00fcce4ab97af0e5639f",
+                "line_number": 8
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:44:11",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session closed for user root"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 929,
+                "byte_length": 85,
+                "sha256": "1c35ea32d5b0f8a858a5e79bc3c369e5ef518c6c940c1d5f4db84c8df5f96889",
+                "line_number": 9
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:44:25",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/yum install exfat-utils fuse-exfat"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1014,
+                "byte_length": 125,
+                "sha256": "3731a380463dc595cc74e04f135c3a4fd6e2444365db9ef6096176e33cd6d074",
+                "line_number": 10
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:44:25",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1139,
+                "byte_length": 100,
+                "sha256": "bee343cc29f5273131ad1c3073a2c60b26653ca7ff4c23dafdc927c5bc1a2c80",
+                "line_number": 11
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:44:50",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session closed for user root"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1239,
+                "byte_length": 85,
+                "sha256": "a2d64c3918210028d10a2a7e093344cd8c7b27432361f940cf56e910d8cf8752",
+                "line_number": 12
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:48:19",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/mkdir /media/USB/dns-pits"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1324,
+                "byte_length": 116,
+                "sha256": "86cf90cd7a87b35905a181d568ad36e1effa2ab9f32327d0826625631df52a28",
+                "line_number": 13
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:48:19",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1440,
+                "byte_length": 100,
+                "sha256": "d4738f1d6c103b013ed7f34919c95c70801c26e4571cb40db7f5ed3158261c81",
+                "line_number": 14
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:48:19",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session closed for user root"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1540,
+                "byte_length": 85,
+                "sha256": "e94b3c5790b17f515c6c0c9e3353a7d7ebbffbcbc2c03ca1ca5ce87cc93330ff",
+                "line_number": 15
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:48:38",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/cp -r /var/log /media/USB/dns-pits"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1625,
+                "byte_length": 125,
+                "sha256": "ce62f96479a457023f6127a5c6c9fe774438566c5b9e8a8271a58b24694a7caf",
+                "line_number": 16
+              }
+            },
+            {
+              "kind": "host_event",
+              "value": {
+                "source_timestamp": "Sep 22 03:48:38",
+                "year": null,
+                "timezone": null,
+                "timestamp_utc": null,
+                "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+                "host": "localpits",
+                "process": "sudo",
+                "pid": null,
+                "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+              },
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 1750,
+                "byte_length": 100,
+                "sha256": "4d164acfa49b0c4f1d69cb49577e5407417c63c448842a96817040b3c32cce36",
+                "line_number": 17
+              }
+            }
+          ],
+          "interpretation": "NO_INCIDENT_OR_ATTRIBUTION_INFERENCE"
+        },
+        {
+          "fixture_id": "file-email",
+          "input_sha256": "ea0e6d4665e6bf6816de9f31c5f014ab5eb7894541c681dd01dae6112951545d",
+          "byte_length": 24,
+          "findings": [
+            {
+              "kind": "email_address",
+              "value": "plain_text@textedit.com",
+              "evidence_status": "OBSERVED_BYTES",
+              "locator": {
+                "byte_offset": 0,
+                "byte_length": 23,
+                "sha256": "084074e90cf194cee5036b1ca59d94f5977eebfb2fcde42e417dca48bda5c15d"
+              }
+            }
+          ],
+          "interpretation": "NO_INCIDENT_OR_ATTRIBUTION_INFERENCE"
+        }
+      ]
+    },
+    "parser_sha256": "7bae80401ca95f4ff50cc3405b1fc7c0c012dba19b494d91d35ea1a630fcf136",
+    "candidate_sha256": "e04007d687fe07fab1cff41baf5bcc16fd80713404c1b663eb9889962c21b9b4",
+    "expected_sha256": "2a7cc6b0b0ba46bd4ad3948f2db7bd53cae4c648093489a45397a9d6d7864004",
+    "scorecard": {
+      "fixtures": [
+        {
+          "fixture_id": "network-control",
+          "true_positive": 6,
+          "false_positive": 0,
+          "false_negative": 0,
+          "expected": 6
+        },
+        {
+          "fixture_id": "host-secure",
+          "true_positive": 17,
+          "false_positive": 0,
+          "false_negative": 0,
+          "expected": 17
+        },
+        {
+          "fixture_id": "file-email",
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 0,
+          "expected": 1
+        }
+      ],
+      "true_positive": 24,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "all_expected_observations_match": true,
+      "interpretation": "AUTHOR_REFERENCE_FIXTURE_CONFORMANCE_ONLY_NOT_UNSEEN_AGENT_ACCURACY"
+    },
+    "replay": {
+      "equal": true,
+      "first_sha256": "e04007d687fe07fab1cff41baf5bcc16fd80713404c1b663eb9889962c21b9b4",
+      "second_sha256": "e04007d687fe07fab1cff41baf5bcc16fd80713404c1b663eb9889962c21b9b4"
+    }
+  },
+  "result_sha256": "a2af1e85823973047de3f1b45427d9ed5956acbbbc45d2863ca238c5f60b7e59",
+  "lineage": {
+    "parser_sha256": "7bae80401ca95f4ff50cc3405b1fc7c0c012dba19b494d91d35ea1a630fcf136",
+    "python": "3.12.16",
+    "network_used_by_runner": false
+  },
+  "measurements": {
+    "wall_time_ns": 5080510,
+    "fixture_bytes": 2414,
+    "external_api_calls": 0,
+    "monetary_compute_cost": "NOT_MEASURED"
+  },
+  "nonclaims": [
+    "No sovereign runtime/admission/claim/fence",
+    "No incident/attribution conclusion",
+    "No independent review, certification, publication or deployment"
+  ]
+}

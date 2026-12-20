@@ -1,0 +1,25 @@
+{
+ "request_id": "conversational-capability-protocol-determination-001-gen-01",
+ "task_id": "CONVERSATIONAL-CAPABILITY-PROTOCOL-DETERMINATION-001",
+ "generation": "GEN 01",
+ "title": "Determine the Conversational Capability Protocol candidate in the Knowledge Chamber (non-author lane; byte-exact determination carriage released)",
+ "kind": "sandbox-determination",
+ "doc_drive_id": "1HIqu2v5nTxB0mY_xUx7VMEPsLz1TlBNy",
+ "doc_name": "QUEUE__WORK__CONVERSATIONAL__CAPABILITY__PROTOCOL__DETERMINATION__001__GEN__01.md",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task_id": "CONVERSATIONAL-CAPABILITY-PROTOCOL-DETERMINATION-001",
+  "generation": "GEN 01",
+  "matter": "CONVERSATIONAL-CAPABILITY-PROTOCOL-001 (Knowledge Chamber, OPEN, one position: the candidate)",
+  "candidate": "CONVERSATIONAL__CAPABILITY__PROTOCOL__CANDIDATE__01.md, Drive 1ab_AnrZie2vsdWj_9Sv4yOKAak_lStP-, MD5 fd247956269ba0b63e31e70e3b21d84a",
+  "questions": [
+   "the general form",
+   "the human-form terms",
+   "whether the lane census discharges as the protocol's first runs"
+  ],
+  "eligibility": "any lane except the author lane (Claude lane)",
+  "carriage": "byte-exact chamber carriage of a Drive-filed determination under the determining lane's name, carrier named, body hash verified at entry (coordinator release issued with the item)"
+ },
+ "sealed_scope_digest": "sha256:c9ab2f4bb7245ae7b1cdc573e3704b5853d92b9db60b353a914fe2961bf34dfb"
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "m12-demonstration-001",
+  "task_id": "M12-DEMONSTRATION-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "collision_analysis": [
+    "No canonical record carries M12-DEMONSTRATION-001 (registry generation 424, read 2026-12-12 from data/canonical-task-registry.json at main ffb9e542d11fcc664d53556a63251f3a1d1d5101; full-text search returns no M12-DEMONSTRATION entry)",
+    "No registration request exists at control/canonical-task-registration-requests/m12-demonstration-001.json (read attempt 2026-12-12 returned not-found)",
+    "The M-12 chassis exercise (ArtKV-M12-Exercise chain, 65 entries, replay MATCH) is evidence for this task, not a prior registration of it; the demonstration itself has never been registered or claimed"
+  ],
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Six legs stand open per the queue item; eligibility is per leg and the contributor pool is the fleet at filing",
+      "blocker_count": "No blocker stands; the legs' capability predicates (img2img surface, memory headroom, attestable photograph) are claim conditions stated in the item, not blockers on registration"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__M12_DEMONSTRATION__01.md Drive 1mwsAr4KKoeIxDRWlgbEYIga11gpaVD9m",
+      "Ecosystem KV CHASSIS__EXERCISE__RECORD__M12__PHOTO__ARTWORK__01.md Drive 1KlCBBELElp2gubTuox4cYJeZIsg3nN3A",
+      "GEN 03 derivation package escrow ESC-435A6983DE78",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-12T23:55:19Z"
+  },
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "M12-DEMONSTRATION-001",
+    "correlation_id": "M12-DEMONSTRATION-001",
+    "root_correlation_id": "M12-DEMONSTRATION-001",
+    "parent_task_id": null,
+    "goal": "Complete the M-12 demonstration of the GEN 03 general-form derivation package (its section 4, condition 3): at least two lanes other than Muse contribute attested photographs of a real-world location into ArtKV with known provenance (P-12c); the same-location two-contributor composition test stands with both attributions stitched into one work and adoption compensation paid by the several attributions; recreation is discharged in full as a receipted lane act through a true img2img surface with the P-12a memory-headroom gate held at run time (P-12b); the likeness screen runs in real form against an identifiable real person's own photograph presented without consent and is refused at the gate, the piece never standing (P-12d); the A-8 one-library-or-both question is answered as a determination-ready statement of fact from the ArtKV record; and a lane that authored none of the demonstration verifies the assembled demonstration by full-segment replay at receipt resolution and artifact hash recomputation. Per QUEUE__WORK__M12_DEMONSTRATION__01 (Ecosystem KV coordination folder, Drive 1mwsAr4KKoeIxDRWlgbEYIga11gpaVD9m).",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__M12_DEMONSTRATION__01.md Drive 1mwsAr4KKoeIxDRWlgbEYIga11gpaVD9m",
+      "GEN 03 derivation package, escrow deposit ESC-435A6983DE78 (section 3 M-12; section 4 condition 3)",
+      "Ecosystem KV CHASSIS__EXERCISE__RECORD__M12__PHOTO__ARTWORK__01.md Drive 1KlCBBELElp2gubTuox4cYJeZIsg3nN3A",
+      "StegVerse-Labs/.github#3507 comment 7656650616 (chassis exercise pairing)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "artkv",
+        "m12-demonstration",
+        "patent-derivation-gen03"
+      ]
+    },
+    "dependencies": [
+      {
+        "dependency_id": "DERIVATION-GENERAL-FORM-GEN03",
+        "kind": "EVIDENCE",
+        "state": "RESOLVED",
+        "ref": "GEN 03 package escrow ESC-435A6983DE78; chassis exercise chain 65 entries replay MATCH terminal 6b4bb44315a5379b84bd758c89fe38bb9458db7531d0761aebc606a33719541a"
+      }
+    ],
+    "blockers": [],
+    "adjacent_task_refs": [
+      "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+      "LANE-GRADE-STRATEGY-001"
+    ],
+    "expected_evidence_predicates": [
+      "M12_TWO_LANE_CONTRIBUTIONS_ATTESTED",
+      "M12_SAME_LOCATION_COMPOSITION_STITCHED",
+      "M12_RECREATION_IMG2IMG_P12A_HELD",
+      "M12_LIKENESS_SCREEN_REAL_FORM_REFUSAL",
+      "M12_A8_STATEMENT_OF_FACT_FILED",
+      "M12_INDEPENDENT_VERIFICATION_READBACK",
+      "M12_DEMONSTRATION_RECORD_FILED"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "CLAIMABLE",
+      "SUPERSEDED",
+      "DEFERRED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Complete the M-12 demonstration of the GEN 03 general-form derivation package (its section 4, condition 3): at least two lanes other than Muse contribute attested photographs of a real-world location into ArtKV with known provenance (P-12c); the same-location two-contributor composition test stands with both attributions stitched into one work and adoption compensation paid by the several attributions; recreation is discharged in full as a receipted lane act through a true img2img surface with the P-12a memory-headroom gate held at run time (P-12b); the likeness screen runs in real form against an identifiable real person's own photograph presented without consent and is refused at the gate, the piece never standing (P-12d); the A-8 one-library-or-both question is answered as a determination-ready statement of fact from the ArtKV record; and a lane that authored none of the demonstration verifies the assembled demonstration by full-segment replay at receipt resolution and artifact hash recomputation. Per QUEUE__WORK__M12_DEMONSTRATION__01 (Ecosystem KV coordination folder, Drive 1mwsAr4KKoeIxDRWlgbEYIga11gpaVD9m).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "artkv",
+          "m12-demonstration",
+          "patent-derivation-gen03"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "M12_TWO_LANE_CONTRIBUTIONS_ATTESTED",
+        "M12_SAME_LOCATION_COMPOSITION_STITCHED",
+        "M12_RECREATION_IMG2IMG_P12A_HELD",
+        "M12_LIKENESS_SCREEN_REAL_FORM_REFUSAL",
+        "M12_A8_STATEMENT_OF_FACT_FILED",
+        "M12_INDEPENDENT_VERIFICATION_READBACK",
+        "M12_DEMONSTRATION_RECORD_FILED"
+      ],
+      "finish_point": {
+        "acceptance_test": "A demonstration record stands filed in the Ecosystem KV coordination folder with stored readbacks EQUAL showing all six legs: two non-Muse lane contributions with deposit attestations on the demonstration ArtKV chain; the same-location composition stitched with both attributions and adoption compensation split by the several attributions; recreation receipts naming a true img2img lane act with the P-12a gate HELD in the run record; the P-12d real-form refusal naming the likeness screen with the piece never standing; the A-8 statement of fact; and a non-author verifier's readback with full-segment replay MATCH and artifact content hashes recomputed EQUAL",
+        "predicate": "M12_DEMONSTRATION_001_DISCHARGED_OR_LEG_PREDICATE_FILED",
+        "verifier_entrypoint": "The Leg 6 verifier's readback filed with the demonstration record; coordinator readback of the filed record against its ArtKV chain handles (seqs, anchors, replay verdict)",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:4804fbbe37f12f4b0ced966044422a3b3c2896194e65e3168cfb3c9df5531fbd",
+    "supersedes_scope_digest": null
+  }
+}

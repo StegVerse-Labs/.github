@@ -1,0 +1,42 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-LIVE-STANDING-001",
+  "scope": {
+    "goal": "Take each of the eight stages of the GEN 02 stage ladder - node, app, browser, OS, network, VM, cloud, DNS, each VERIFIED_BOUNDED as a fixture-grade derivation over packaged chains (ladder review 2026-12-06) - from fixture-grade standing to LIVE standing, one stage at a time, in ladder order where a stage depends on the ones below it. The principal named live standing as the next trajectory on 2026-12-07. Per-stage live predicates: NODE - real InTr crossings receipted on a live node and replaying end to end; APP - the app's face derived from the live SV-011 / crossing chain at query time, not from a packaged, head-verified copy (APP-LIVE-FACING-001 is the filed first slice of this predicate); BROWSER - projections opened over live chains, tab state derived from the browser's own live acts; OS - a StegOS hosting live crossings, real acts crossing under its governance and receipted on its chain; NETWORK - live mesh traffic between real nodes, crossings receipted on both sides; VM - a live instance replaced mid-life from its restore record, standings taken before the replacement still standing after, against real work not fixtures; CLOUD - a pool losing a real member, the loss localized, downstream work reading SHADOWED, the pool re-derived CURRENT from placement records; DNS - a StegDNS answering real lookups, the name reading STALE when the bound record moves and re-derived CURRENT. Eligibility: every entering lane; a stage's own author lane builds its live segment and a non-author lane verifies it. Per QUEUE__WORK__STAGE__LIVE__STANDING__01 (Ecosystem KV coordination folder, Drive 1ot058qNTVoO7LnswxX9tkyfGxZD7MiqR). OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "stage-node",
+        "stage-app",
+        "stage-browser",
+        "stage-os",
+        "stage-network",
+        "stage-vm",
+        "stage-cloud",
+        "stage-dns"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "STAGE_LIVE_SEGMENTS_REPLAY_MATCH",
+      "STAGE_LIVE_STANDING_NONAUTHOR_VERIFIED",
+      "STAGE_LIVE_BLOCKING_POSITIONS_FILED",
+      "STAGE_LIVE_STANDING_TRAJECTORY_CLOSE_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "All eight stages carry live standing - a live segment on the stage's own chain evidencing its predicate, replay MATCH over that segment, verified by a non-author lane - or a filed blocking position naming the exact blocking predicate in the six-field grammar",
+      "predicate": "STAGE_LIVE_STANDING_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of each stage's live segment and replay on its own chain (non-author lane)",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:7c2ef6aa8cb83ed10ecaa1f2d01a6039dd532d00ff22d81b11381ee69dab2b60",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

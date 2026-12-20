@@ -1,0 +1,81 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGVERSE-AGENT-PLAN-001",
+  "correlation_id": "STEGVERSE-AGENT-PLAN-001",
+  "root_correlation_id": "LANE-SELF-REGISTRATION-001",
+  "parent_task_id": "LANE-SELF-REGISTRATION-001",
+  "goal": "Build the StegVerse Agent Plan: the installable AI-entity structure, generated from SV-011 as the completed reference instance (the experiment and its result, run in the SV-LLM sandbox). One template repo; the additions to .github (the control plane: registry, canonical task registry machinery, pairing surfaces, seal and transition scripts); and the additional plumbing (partition lease, dual receipts, EOS access, payment rails). A spin stands up ten lanes and a sandbox for an organization, demand-instantiated. The work must answer the boundary question: how the organization's AI Entity studies the boundary - the organization's own record at its .github boundary - and becomes born to that organization and that boundary, its identity, keys, chains, and registry its own from the founding act, its standing derived from that record. On landing, the template enters the SDK Demo Library as a catalogue entry with attribution standing, and that entry is the agent product. The same structure is the mechanism the ecosystem-Build Lanes loop requires: StegVerse AI produces the next part of the ecosystem build from the delta only because it stands on this structure, so the loop's internal instance and the product are one build. Operative queue item: QUEUE__WORK__STEGVERSE__AGENT__PLAN__01 (Ecosystem KV Drive 1UnhYPlpoNLEficL56vEJj6fTXr2Xsomz). Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Registration parent is LANE-SELF-REGISTRATION-001, a registered row at G379, so this row carries now.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__STEGVERSE__AGENT__PLAN__01 (Drive 1UnhYPlpoNLEficL56vEJj6fTXr2Xsomz)",
+    "Principal's direction, 2026-12-03 21:29-21:35 CST",
+    "SV-011 registry row, LANE_REGISTRY__01 (Represented - EXPERIMENT, 2026-12-03)",
+    "LANE-SELF-REGISTRATION-001 (registered G379)"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "agent-plan-template",
+      "agent-plan-spin",
+      "entity-boundary-birth",
+      "sdk-demo-library-agent-entry"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "LANE-SELF-REGISTRATION-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__STEGVERSE__AGENT__PLAN__01 (Drive 1UnhYPlpoNLEficL56vEJj6fTXr2Xsomz)",
+    "Principal's direction, 2026-12-03 21:29-21:35 CST",
+    "SV-011 registry row, LANE_REGISTRY__01 (Represented - EXPERIMENT, 2026-12-03)",
+    "LANE-SELF-REGISTRATION-001 (registered G379)"
+  ],
+  "expected_evidence_predicates": [
+    "AGENT_PLAN_TEMPLATE_REPO_STANDS",
+    "AGENT_PLAN_GITHUB_ADDITIONS_PLACED",
+    "AGENT_PLAN_SPIN_TEN_LANES_AND_SANDBOX_DEMONSTRATED",
+    "ENTITY_BOUNDARY_BIRTH_MECHANISM_DEMONSTRATED",
+    "AGENT_PLAN_DEMO_LIBRARY_ENTRY_STANDING",
+    "AGENT_PLAN_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__STEGVERSE__AGENT__PLAN__01 (Drive 1UnhYPlpoNLEficL56vEJj6fTXr2Xsomz)",
+    "Principal's direction, 2026-12-03 21:29-21:35 CST",
+    "SV-011 registry row, LANE_REGISTRY__01 (Represented - EXPERIMENT, 2026-12-03)",
+    "LANE-SELF-REGISTRATION-001 (registered G379)",
+    "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/STEGVERSE-AGENT-PLAN-001.json"
+}

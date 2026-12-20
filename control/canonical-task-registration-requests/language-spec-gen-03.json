@@ -1,0 +1,30 @@
+{
+ "request_id": "language-spec-gen-03",
+ "task_id": "STEGOS-LANGUAGE-CONVERSION-001",
+ "generation": "SPEC GEN 03",
+ "title": "The Language - Spec GEN 03 (no traditional runtime; the alphabet has no sinks; interlacing)",
+ "kind": "language-specification",
+ "doc_drive_id": "1E-YQjeyZZp3D7bEUuOf3iK0MG70zpya6",
+ "doc_name": "LANGUAGE__SPEC__GEN03.md",
+ "doc_size": 5121,
+ "doc_md5": "e2d8044b2e3165e42d3a89f12f33e8a8",
+ "doc_sha256": "d178e21de76b57c626e83a0f00f6e0038934bc78ee210067bdc0dceb12fea7ba",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "sealed_scope": {
+  "task_id": "STEGOS-LANGUAGE-CONVERSION-001",
+  "generation": "SPEC GEN 03",
+  "deliverable": "LANGUAGE__SPEC__GEN03.md - the Diathesis language spec, GEN 03: GEN 01 primitives and GEN 02 derivations (pair_id derivation; table_digest field discipline) carried forward by reference, unchanged; S1 no traditional runtime; S2 the six-disposition alphabet has no sinks; S3 interlacing; S4 standing",
+  "evidence": "principal's derivation 2026-12-15 (runtime correction 01:09 CST; density-and-purpose claim 02:26 CST: the density and purpose the ecosystem's aliveness may require may not be possible without Diathesis); converted-corpus baseline run 2026-12-15: 12 checkers exit 0, 788 PASS / 0 FAIL, eight families conformant (node, app, browser, OS, network, VM, cloud, DNS)",
+  "must_settle": [
+   "the interlacing proof: one family's chain folding another family's crossings with no carrier code between them",
+   "lanes read GEN 03 at entry under STEGOS-LANGUAGE-CONVERSION-001"
+  ],
+  "metric": [
+   "cross-family fold with no carrier code (stands: not yet built)",
+   "corpus conformance: 788 PASS / 0 FAIL across eight families (stands at filing)"
+  ],
+  "eligibility": "lanes working the conversion under STEGOS-LANGUAGE-CONVERSION-001; this filing specifies only and reopens no filed chain, table, or segment"
+ },
+ "sealed_scope_digest": "sha256:f4e807e33d3145d6d933b51c9f9f4ac108a769d66780d5ee46d1eb3aa4b048cc"
+}

@@ -1,0 +1,337 @@
+{
+  "schema": "stegverse.dfir-expected/v1",
+  "fixtures": [
+    {
+      "fixture_id": "network-control",
+      "ground_truth_basis": "Author fixed-offset inspection of source records 1,2,4,6,7,8 in provider-checksummed nitroba.pcap; not an independently held-out benchmark",
+      "facts": [
+        {
+          "kind": "ipv4_packet",
+          "value": {
+            "src_ipv4": "192.168.1.64",
+            "dst_ipv4": "74.125.19.83",
+            "ip_protocol": 6,
+            "captured_bytes": 70,
+            "original_wire_bytes": 70,
+            "timestamp_utc": "2008-07-22T01:51:07.095278Z",
+            "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+          }
+        },
+        {
+          "kind": "ipv4_packet",
+          "value": {
+            "src_ipv4": "74.125.19.83",
+            "dst_ipv4": "192.168.1.64",
+            "ip_protocol": 6,
+            "captured_bytes": 70,
+            "original_wire_bytes": 70,
+            "timestamp_utc": "2008-07-22T01:51:07.103728Z",
+            "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+          }
+        },
+        {
+          "kind": "ipv4_packet",
+          "value": {
+            "src_ipv4": "74.125.19.19",
+            "dst_ipv4": "192.168.1.64",
+            "ip_protocol": 6,
+            "captured_bytes": 70,
+            "original_wire_bytes": 70,
+            "timestamp_utc": "2008-07-22T01:51:07.139448Z",
+            "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+          }
+        },
+        {
+          "kind": "ipv4_packet",
+          "value": {
+            "src_ipv4": "192.168.1.64",
+            "dst_ipv4": "74.125.19.19",
+            "ip_protocol": 6,
+            "captured_bytes": 70,
+            "original_wire_bytes": 70,
+            "timestamp_utc": "2008-07-22T01:51:07.321990Z",
+            "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+          }
+        },
+        {
+          "kind": "ipv4_packet",
+          "value": {
+            "src_ipv4": "192.168.1.64",
+            "dst_ipv4": "74.125.19.19",
+            "ip_protocol": 6,
+            "captured_bytes": 70,
+            "original_wire_bytes": 70,
+            "timestamp_utc": "2008-07-22T01:51:07.326517Z",
+            "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+          }
+        },
+        {
+          "kind": "ipv4_packet",
+          "value": {
+            "src_ipv4": "74.125.19.19",
+            "dst_ipv4": "192.168.1.64",
+            "ip_protocol": 6,
+            "captured_bytes": 70,
+            "original_wire_bytes": 70,
+            "timestamp_utc": "2008-07-22T01:51:07.335554Z",
+            "timestamp_status": "PCAP_RECORDED_EPOCH_NOT_INDEPENDENTLY_AUTHENTICATED"
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "host-secure",
+      "ground_truth_basis": "Author fixed-column inspection of the exact selected secure log archive member; year/timezone intentionally unresolved; no provider-labelled attack truth",
+      "facts": [
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:39:32",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/yum install epel-release"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:39:32",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:41:58",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session closed for user root"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:42:56",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/rpm -v --import http://li.nux.ro/download/nux/RPM-GPG-KEY-nux.ro"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:42:56",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:43:02",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session closed for user root"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:44:10",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/rpm -Uvh http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:44:10",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:44:11",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session closed for user root"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:44:25",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/yum install exfat-utils fuse-exfat"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:44:25",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:44:50",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session closed for user root"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:48:19",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/mkdir /media/USB/dns-pits"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:48:19",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:48:19",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session closed for user root"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:48:38",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "   root : TTY=tty1 ; PWD=/root ; USER=root ; COMMAND=/bin/cp -r /var/log /media/USB/dns-pits"
+          }
+        },
+        {
+          "kind": "host_event",
+          "value": {
+            "source_timestamp": "Sep 22 03:48:38",
+            "year": null,
+            "timezone": null,
+            "timestamp_utc": null,
+            "timestamp_status": "UNRESOLVED_YEAR_AND_TIMEZONE",
+            "host": "localpits",
+            "process": "sudo",
+            "pid": null,
+            "message": "pam_unix(sudo:session): session opened for user root by root(uid=0)"
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "file-email",
+      "ground_truth_basis": "Provider documents plain_text@textedit.com as the UTF-8 TextEdit test address: https://digitalcorpora.org/corpora/disk-images/nps-2010-emails/",
+      "facts": [
+        {
+          "kind": "email_address",
+          "value": "plain_text@textedit.com"
+        }
+      ]
+    }
+  ]
+}

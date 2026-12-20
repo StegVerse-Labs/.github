@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STAGE-LIVE-VM-001",
+  "scope": {
+    "expected_evidence_predicates": [
+      "STAGE_LIVE_SEGMENT_ON_OWN_CHAIN",
+      "STAGE_CHAIN_REPLAY_MATCH",
+      "STAGE_NONAUTHOR_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The stage carries live standing - a live segment on the stage's own chain evidencing its predicate, replay MATCH over that segment, verified by a non-author lane - or a filed blocking position naming the exact blocking predicate in the six-field grammar",
+      "lowest_supported_mode": "E0",
+      "predicate": "STAGE_LIVE_VM_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent readback of the stage's live segment and replay on its own chain (non-author lane)"
+    },
+    "goal": "Give the VM stage package LIVE STANDING as a child of STAGE-LIVE-STANDING-001: a live instance replaced mid-life from its restore record, standings taken before the replacement still standing after, against real work not fixtures - a live segment on the VM stage's own chain, replaying MATCH, verified by a non-author lane (Gemini first, Coordination second). First sub-item (D-1 posture BLOCKED): file the position naming the exact blocking predicate from the stage package's own record and the D-1 bounds, converting the block into claimable cure work; then cure it and take the live segment act, or discharge by that position alone under the parent standard's second form. A demand-instantiated StegVM instance counts as a surface; the Pi fleet does not. Eligibility: ClaudeCode or CODEX for position and cure work; the live segment act by the claiming lane holding a VM-stage runtime surface. Per QUEUE__WORK__STAGE__LIVE__VM__01 (Ecosystem KV coordination folder). OWNER ACTS: NONE.",
+    "targets": {
+      "components": [
+        "stage-vm"
+      ],
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-org/StegVerse-SDK"
+      ]
+    }
+  },
+  "scope_digest": "sha256:1b90ace8c270dfa1f895f2752fe2cc7a0ef288acf9c8f077f4b31daba3af7cf1",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

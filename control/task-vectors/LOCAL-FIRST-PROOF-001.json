@@ -1,0 +1,37 @@
+{
+  "identity": "StegVerse-Labs/.github:task:LOCAL-FIRST-PROOF-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__LOCAL__FIRST__PROOF__01 (Drive 1DrHIA2FsgZKFOQ6ACcW7HDv0wlK76hCe)",
+    "Principal's direction, 2026-12-03 22:22 CST",
+    "STEGOS-LANGUAGE-CONVERSION-001 (registration filed 2026-12-03, commit ea5382c5)",
+    "SV-011 generation contract GB-1/GB-2 (2026-11-29 inventory)",
+    "LANE-SELF-REGISTRATION-001 (registered G379)"
+  ],
+  "observed_at": "2026-12-04T04:22:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

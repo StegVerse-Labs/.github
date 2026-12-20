@@ -1,0 +1,12 @@
+{"entry_class": ["governed"], "hash": "937074ffb2d4afaf8af25d3b7622fe896554cf67fba5081d2c434b83ead4f6bb", "kind": "request", "pair_id": "FIX-PAIR-01", "seq": 1}
+{"entry_class": ["governed"], "hash": "36f07e59e619c4b2783ce091f82cd69c947c0f13d2e47fd587fd520c1834e424", "kind": "result", "pair_id": "FIX-PAIR-01", "seq": 2}
+{"entry_class": ["governed"], "hash": "96e2ec0deca16e3694f37548494b0547d4223fcb089ea74666893fef87c159b8", "kind": "request", "pair_id": "FIX-PAIR-02", "seq": 3}
+{"entry_class": ["governed"], "hash": "2d1147ce244494523c2568921f374974044adae9c6417b431fc0cb9240123db0", "kind": "result", "pair_id": "FIX-PAIR-02", "seq": 4}
+{"entry_class": ["governed"], "hash": "3d7808bbe6810807187efb1f23b9bed3a919b49e09de20525f5c226bfbd3e5f9", "kind": "request", "pair_id": "FIX-PAIR-03", "seq": 5}
+{"entry_class": ["governed", "indeterminate"], "hash": "0d7d5a98dfcffb52b88540f730ae273e2c4ace348945311d5af90d26ab135db6", "kind": "result", "pair_id": "FIX-PAIR-03", "seq": 6}
+{"entry_class": ["governed"], "hash": "ddd352d1dc97d267b26cf1277aabfee30c232f3ee93db9425166bcc1d2ac29a2", "kind": "request", "pair_id": "FIX-PAIR-04", "seq": 7}
+{"entry_class": ["governed", "indeterminate"], "hash": "2e445d40835bfa5c4ab3fba650d68b5f8662ab0de43625a8f843c3cd1a969b56", "kind": "result", "pair_id": "FIX-PAIR-04", "seq": 8}
+{"entry_class": ["governed"], "hash": "7f336686f902c0e22bb358799da9158c10f0b84f3be457ff057f04ccc9bea8a0", "kind": "request", "pair_id": "FIX-PAIR-05", "seq": 9}
+{"entry_class": ["governed", "settlement"], "hash": "a3e8c154e53d929cd394e9feac3dd7d327fe6bad3caa04e44dca5fa0e45fa560", "kind": "result", "pair_id": "FIX-PAIR-05", "seq": 10}
+{"cures": {"chain": "fix", "hash": "0d7d5a98dfcffb52b88540f730ae273e2c4ace348945311d5af90d26ab135db6", "ref": 6}, "hash": "f1c75f4626e96f6ab08179714157faf5c23bbffa51dd65e89a147eb28ad83e64", "kind": "searchability_cure", "seq": 11, "supplies": {"governing_rule": {"gap": "no rule generation preserved for the pair's date", "status": "ABSENT"}, "reopening_condition": {"evidence": ["a later entry citing FIX-PAIR-03 under the linkage field"], "reopens": "settlement leg"}}}
+{"cures": {"chain": "fix", "ref": 8}, "hash": "5d4a9d0fe98d741413e33fe161dd31565c7174a3804d21389e54c16ab4d90c9f", "kind": "searchability_cure", "seq": 12, "supplies": {"reopening_condition": {"evidence": ["e"], "reopens": "r"}}}

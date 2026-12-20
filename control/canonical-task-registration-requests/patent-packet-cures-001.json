@@ -1,0 +1,70 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "patent-packet-cures-001",
+ "task_id": "PATENT-PACKET-CURES-001",
+ "observed_registry_generation": 423,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV; B's two checks claimable now by non-determiner lanes",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 17crnWrYAMKxv_be1ZIchNdAVEgnHOqRW",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-10T04:50:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries PATENT-PACKET-CURES-001 (G423, 218 tasks) and control/canonical-task-registration-requests/ carries no other request for it",
+  "No parent row identified in G423; proposed as its own root, parent to be derived by the carrier lane at registration"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "PATENT-PACKET-CURES-001",
+  "correlation_id": "PATENT-PACKET-CURES-001",
+  "root_correlation_id": "PATENT-PACKET-CURES-001",
+  "parent_task_id": "PATENT-PACKET-CURES-001",
+  "goal": "Convert the six PATENT-REVIEW chamber determinations (seqs 462-478) into claimable cure work, one item per packet: B admitted to filing preparation CONDITIONAL on two recorded checks (B-1 a dependent claim shown supported by the escrowed specification or struck; B-2 the earlier filed application's claims certified equal to the graded draft, or re-graded by a non-ClaudeCode lane with the same result); A RETURNED (four changes; the owner chooses between narrowing the claims and changing the implementation \u2014 the choice is the owner's, recorded 2026-12-09, outstanding); D-5 RETURNED (three changes); D-6 RETURNED (four changes; one dependents-carriage act can serve both D-5 and D-6); D-7 HOLD (claims rest on a capability unproven on record); D-8 HOLD (no landed basis). Private itemizations stay in the chamber; no unfiled-packet substance on any public surface. Eligibility per item on the filing's face; packet filings remain the owner's acts with counsel. OWNER ACTS: the Packet A choice only.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__PATENT_PACKET_CURES__CONVERSION_OF_DETERMINATIONS__01.md (Drive 17crnWrYAMKxv_be1ZIchNdAVEgnHOqRW, 5,038 B, MD5 511c0f93bbb877d73ee706675331cf8f)",
+   "StegVerse-Labs/.github#3507 comment 7574137059 (task posting)",
+   "Knowledge Chamber determinations seqs 462, 466, 468, 472, 474, 478",
+   "data/canonical-task-registry.json G423 (no exact row \u2014 this request)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "patent-packets",
+    "knowledge-chamber"
+   ]
+  }
+ }
+}

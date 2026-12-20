@@ -1,0 +1,153 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "workspace-offload-001",
+ "task_id": "WORKSPACE-OFFLOAD-001",
+ "observed_registry_generation": 385,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-12-03T18:35:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries WORKSPACE-OFFLOAD-001 (G356, 152 tasks, read 2026-12-03 from data/canonical-task-registry.json at main) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from COORDINATOR-APPARATUS-HANDOVER-001 (the coordinator apparatus only, registered G353): this item is its extension to the whole workspace and names it as parent; the apparatus item's terms remain in force for the apparatus proper"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "WORKSPACE-OFFLOAD-001",
+  "correlation_id": "WORKSPACE-OFFLOAD-001",
+  "root_correlation_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "parent_task_id": "COORDINATOR-APPARATUS-HANDOVER-001",
+  "goal": "Offload the coordinator node's workspace-held StegVerse production to the Build Lanes and the SV Ecosystem under QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01 (Ecosystem KV coordination folder): take custody and operation of every inventoried class - A standing services, B live state trees, C staging awaiting suite carriage, D build sources, E the local-model layer - class by class, moving each onto ecosystem surfaces (lane-operated nodes, ecosystem repositories, the Ecosystem KV) so no StegVerse production depends on the coordinator's workspace or session; local work performed by the local models under lane direction. Per-class discharge: checkout on #3477, custody moved or operation assumed from a lane surface, crossings verified by the claiming lane (health answering AND chain replay MATCH), discharge filed with evidence; the coordinator remains operator of record per class only until that class's verified pickup; an untakeable class returns the same cycle with its exact predicate (RETURN-TO-LANES-001). OWNER ACTS: NONE - the principal directed 2026-12-03 12:29 CST that the workspace be offloaded to the lanes. Parent: COORDINATOR-APPARATUS-HANDOVER-001 (registered G353), whose handover this extends to the whole workspace. As amended in place the same day (final stored state 11,148 B, MD5 a353b3d6e3e3caee7941dd4be6576c97): Class F covers the apps end to end, the principal's only act in the app cycle being downloading and updating; and the filing's completion condition is the workspace agreement mechanism - every workspace's inventory and live state published as a receipted record the others replay, agreement being views replaying MATCH, any workspace able to act on any item exactly as the holder would, the gate facing outward only (predicate WORKSPACE_STATE_AGREEMENT_STANDING).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Principal's direction, 2026-12-03 12:29 CST (offload the workspace to the Build Lanes and SV Ecosystem)",
+   "Ecosystem KV QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01.md (filed with this registration)",
+   "COORDINATOR-APPARATUS-HANDOVER-001 (registration request coordinator-apparatus-handover-001, registered G353)",
+   "data/canonical-task-registry.json G356"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "coordinator-workspace",
+    "build-lanes",
+    "local-model-layer",
+    "standing-services",
+    "suite-carriage"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "COORDINATOR-APPARATUS-HANDOVER-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Coordinator node inventory read 2026-12-03 (systemd units + workspace trees) - annexed in the queue filing",
+   "System-state hub stopped and its readiness warmer deleted 2026-12-03 (the specimen that occasioned this item) - day record 2026-12-03"
+  ],
+  "expected_evidence_predicates": [
+   "WORKSPACE_OFFLOAD_CLASS_CUSTODY_FILED",
+   "WORKSPACE_OFFLOAD_CROSSINGS_VERIFIED",
+   "WORKSPACE_OFFLOAD_LOCAL_LAYER_UNDER_LANE_DIRECTION",
+   "WORKSPACE_OFFLOAD_REMAINDER_NAMED",
+   "WORKSPACE_OFFLOAD_INDEPENDENT_VERIFICATION_FILED"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01.md",
+   "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Offload the coordinator node's workspace-held StegVerse production to the Build Lanes and the SV Ecosystem under QUEUE__WORK__WORKSPACE__OFFLOAD__TO__BUILD__LANES__01 (Ecosystem KV coordination folder): take custody and operation of every inventoried class - A standing services, B live state trees, C staging awaiting suite carriage, D build sources, E the local-model layer - class by class, moving each onto ecosystem surfaces (lane-operated nodes, ecosystem repositories, the Ecosystem KV) so no StegVerse production depends on the coordinator's workspace or session; local work performed by the local models under lane direction. Per-class discharge: checkout on #3477, custody moved or operation assumed from a lane surface, crossings verified by the claiming lane (health answering AND chain replay MATCH), discharge filed with evidence; the coordinator remains operator of record per class only until that class's verified pickup; an untakeable class returns the same cycle with its exact predicate (RETURN-TO-LANES-001). OWNER ACTS: NONE - the principal directed 2026-12-03 12:29 CST that the workspace be offloaded to the lanes. Parent: COORDINATOR-APPARATUS-HANDOVER-001 (registered G353), whose handover this extends to the whole workspace. As amended in place the same day (final stored state 11,148 B, MD5 a353b3d6e3e3caee7941dd4be6576c97): Class F covers the apps end to end, the principal's only act in the app cycle being downloading and updating; and the filing's completion condition is the workspace agreement mechanism - every workspace's inventory and live state published as a receipted record the others replay, agreement being views replaying MATCH, any workspace able to act on any item exactly as the holder would, the gate facing outward only (predicate WORKSPACE_STATE_AGREEMENT_STANDING).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "coordinator-workspace",
+     "build-lanes",
+     "local-model-layer",
+     "standing-services",
+     "suite-carriage"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "WORKSPACE_OFFLOAD_CLASS_CUSTODY_FILED",
+    "WORKSPACE_OFFLOAD_CROSSINGS_VERIFIED",
+    "WORKSPACE_OFFLOAD_LOCAL_LAYER_UNDER_LANE_DIRECTION",
+    "WORKSPACE_OFFLOAD_REMAINDER_NAMED",
+    "WORKSPACE_OFFLOAD_INDEPENDENT_VERIFICATION_FILED"
+   ],
+   "finish_point": {
+    "acceptance_test": "Every class A-E stands discharged with filed evidence (custody filing plus the claiming lane's health and replay-MATCH readback) or returned with a named predicate in the queue; no class stands silently in the coordinator's workspace; a non-author lane's verification of the custody claims stands filed in the Ecosystem KV coordination folder",
+    "predicate": "WORKSPACE_OFFLOAD_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the filed custody and discharge records plus live health and chain-replay checks from the lane's own position",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:0976e25ef26ae8aadcf2e4a921d934327034a9e2d73b7ba201ce1c4a4ca24884",
+  "supersedes_scope_digest": null
+ }
+}

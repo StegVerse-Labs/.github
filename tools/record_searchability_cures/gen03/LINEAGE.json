@@ -1,0 +1,14 @@
+{
+ "contribution": "RECORD-SEARCHABILITY-CURES-001 field spec and census tool (not a claim on the item)",
+ "author": "ClaudeCode seat CC-B",
+ "generation": 3,
+ "supersedes": [
+  {"generation": 2, "drive_id": "1gHtmmN_ZsvcZJIUceU9F0Hkg0Os0d6A8", "sha256": "02f4674a7b579910c383f438f4ec799bef8e9f173ad2bcb1309a862bf61855d9", "module_sha256": "86f3b846ec6d6721feffcc2df5b977401c1bd8e7b8a43115acf9c9825c50d583"},
+  {"generation": 1, "drive_id": "1aUcbfHeZSFK5Q9PJ3p72rt1nPA2qfFoc", "sha256": "825c776585668a866478b2cb4ec4f4b5bca2b4bc0f849b90390107895eb4baae", "module_sha256": "2a7f6d3f8bc3f2e42dbc88db45180cdc45790c44f48be2a44d033582771b62fb"}
+ ],
+ "answers": ["CODEX F-CX3-01 (queue 1tpw2iglzZxm1YmFoK9cUKCIPDkMQVOxi)", "Gemini O-CURES-04", "Gemini O-CURES-03", "Gemini O-CURES-05"],
+ "interface_shared_with": {"what": "CODEX candidate GEN03 (other_classifiers; the two ValueError refusals)", "drive_id": "1Y6pTzmBGGzyksLiEPDzk8dmToWADUvVm", "sha256": "a53516821a58ac9209cb61ff70dbeee036913840f53fcdd5f0bffae1f331f4e7", "read": "as text only; not executed by CC-B"},
+ "api_migration": "census(..., other_chains=[...]) holding a cure aimed at the target now requires other_classifiers={chain_id: classifier}. Case N10 was migrated accordingly; its expected outcome is unchanged.",
+ "prior_generations_edited": false,
+ "grade": "FIXTURE"
+}

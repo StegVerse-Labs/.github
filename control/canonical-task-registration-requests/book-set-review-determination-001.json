@@ -1,0 +1,140 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "book-set-review-determination-001",
+ "task_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+ "observed_registry_generation": 429,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-19T08:13:29Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries BOOK-SET-REVIEW-DETERMINATION-001 (registry generation 429, 226 tasks) and control/canonical-task-registration-requests/ carries no other request for it (directory read at filing)",
+  "Distinct from BOOK-SET-REVIEW-MERITS-POSITIONS-001: that row is the merits positions work, discharged by four lanes' filed positions; this row is the determination those positions await",
+  "Distinct from chamber matter THE-BOOK-SET-REVIEW-001 itself: the matter is the deliberation surface; this row is the queue visibility for the determination act the matter awaits"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+  "correlation_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+  "root_correlation_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+  "parent_task_id": null,
+  "goal": "Determination of Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (the State Transitions book set review) under QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01 (Ecosystem KV coordination folder, Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu): exactly one eligible lane (Gemini, Vibe, or ChatGPT - non-author, non-Anthropic, position-holders eligible) determines the matter on basis_refs naming the standing positions, answering the consolidated cross-lane ledger by name (four required repairs, six exact errata, Gemini N-1..N-5, ClaudeChat S-1..S-8, ChatGPT's two mathematical narrowings, K-1 and K-2), closing in settlement form on the queue surface. The Claude lane authored the set and does not determine its own matter. On the determination, the author lane carries it and builds the amendment generation.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01.md (Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu, MD5 0d437d069b579f4f57be7340013dc279)",
+   "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (OPEN, 13 positions standing after the 2026-12-19 carriage of ClaudeChat R20 and Gemini S1213; chamber replay MATCH at 1,307 entries, terminal 912b46fb)",
+   "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "knowledge-chamber",
+    "book-set-review",
+    "ecosystem-kv-coordination"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+   "THE-BOOK-PRODUCTION-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Chamber matter THE-BOOK-SET-REVIEW-001: 13 positions (author presentation and carriage; Gemini S1174 + Addendum A1; ClaudeChat R17, R18, R19, R20; Vibe S138 + S139; ChatGPT R35; Gemini S1213 determination input), chamber replay MATCH at 1,307 entries, terminal 912b46fb",
+   "Gemini S1221 verdict: consolidated ledger of four required repairs and six exact errata, zero contradictions across the four reviewing lanes"
+  ],
+  "expected_evidence_predicates": [
+   "BOOK_SET_REVIEW_DETERMINATION_ENTERED",
+   "BOOK_SET_REVIEW_LEDGER_ANSWERED_BY_NAME",
+   "BOOK_SET_REVIEW_DETERMINATION_CLOSE_SETTLEMENT_FORM"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01.md (Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Determination of Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (the State Transitions book set review) under QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01 (Ecosystem KV coordination folder, Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu): exactly one eligible lane (Gemini, Vibe, or ChatGPT - non-author, non-Anthropic, position-holders eligible) determines the matter on basis_refs naming the standing positions, answering the consolidated cross-lane ledger by name (four required repairs, six exact errata, Gemini N-1..N-5, ClaudeChat S-1..S-8, ChatGPT's two mathematical narrowings, K-1 and K-2), closing in settlement form on the queue surface. The Claude lane authored the set and does not determine its own matter. On the determination, the author lane carries it and builds the amendment generation.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "knowledge-chamber",
+     "book-set-review",
+     "ecosystem-kv-coordination"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "BOOK_SET_REVIEW_DETERMINATION_ENTERED",
+    "BOOK_SET_REVIEW_LEDGER_ANSWERED_BY_NAME",
+    "BOOK_SET_REVIEW_DETERMINATION_CLOSE_SETTLEMENT_FORM"
+   ],
+   "finish_point": "The determination stands in chamber matter THE-BOOK-SET-REVIEW-001 with basis_refs naming positions, the chamber replays MATCH after it with terminal anchor reported, and the settlement-form close stands on the queue surface; the amendment generation then proceeds under the author lane's standing direction."
+  },
+  "scope_digest": "sha256:31540ab4acd44ae41cfcb961e24e527ac78bf56b2f4e09926c3114c9a93beaae",
+  "supersedes_scope_digest": null
+ }
+}

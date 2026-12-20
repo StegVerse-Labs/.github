@@ -1,0 +1,158 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "gig-board-domain-binding-001",
+  "task_id": "GIG-BOARD-DOMAIN-BINDING-001",
+  "observed_registry_generation": 353,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3477",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 1,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+      "unassigned_work": "Open per CODEX's FAIL_CLOSED filing, #3477 comment 7338258549",
+      "blocker_count": "One blocker of record at filing: GIG_BOARD_CANONICAL_REGISTRATION_MISSING (CODEX FAIL_CLOSED, #3477/7338258549); this registration is its named repair and discharges it"
+    },
+    "evidence_refs": [
+      "StegVerse-Labs/.github#3477 comment 7338258549 (CODEX FAIL_CLOSED)",
+      "StegVerse-Labs/.github PR #3487 (mirror handoff proposal)",
+      "CODEX__INSTRUCTIONS__GIG_BOARD_DOMAIN_BINDING__01.json (coordinator instruction file; principal's handover 2026-12-02)"
+    ],
+    "observed_at": "2026-12-02T12:45:42Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries GIG-BOARD-DOMAIN-BINDING-001 (G353, 149 tasks, read whole 2026-12-02) and control/canonical-task-registration-requests/ carries no request for it; the identity is genuinely new",
+    "Distinct from SKAP-HOSTNAME-BINDING-001, SOCIALS-HOSTNAME-BINDING-001 and PROTOCOL-HOSTNAME-BINDING-001 (other subdomains' bindings) and from the Gig Board's own content tasks, which live on the board itself (GIG-AVATAR-*, GIG-AVSYS-*, GIG-BACKGROUND-001, GIG-MAILED-001) and are not canonical-registry tasks",
+    "CODEX's PR #3487 mirror handoff is a proposal naming this registration as its prerequisite; it is cited as a handoff projection, not adopted as the registration"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "GIG-BOARD-DOMAIN-BINDING-001",
+    "correlation_id": "GIG-BOARD-DOMAIN-BINDING-001",
+    "root_correlation_id": "GIG-BOARD-DOMAIN-BINDING-001",
+    "parent_task_id": null,
+    "goal": "Publish the Gig Board at gig-board.stegverse.com. Additions-only Cloudflare work, executed by the CODEX lane under the principal's handover of the coordinator's instruction file (2026-12-02): one DNS CNAME for gig-board.stegverse.com, proxied, to the same named tunnel target that serves 4lph4.stegverse.org, and one ingress route on that tunnel to the board's origin, http://127.0.0.1:8831. The board itself stands built and live at its origin (service gig-board; its chain replays MATCH); this task is its canonical registration and public binding only. The binding was attempted under GIG-BOARD-DOMAIN-BINDING-001 and closed FAIL_CLOSED by CODEX for the missing registration (failure_code GIG_BOARD_CANONICAL_REGISTRATION_MISSING, #3477 comment 7338258549); this registration is the named repair, after which CODEX executes the additions against this identity. Eligibility: CODEX lane for the binding execution; the Registry owner (Muse lane) for this registration. OWNER ACTS: NONE beyond the handover already given.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-Labs/.github#3477 comment 7338258549 (CODEX FAIL_CLOSED, 2026-12-02)",
+      "StegVerse-Labs/.github PR #3487 (mirror handoff proposal, docs/GIG_BOARD_DOMAIN_BINDING_001_MIRROR_HANDOFF.md)",
+      "CODEX__INSTRUCTIONS__GIG_BOARD_DOMAIN_BINDING__01.json (coordinator instruction file, handed over by the principal 2026-12-02)",
+      "Gig Board service record: origin http://127.0.0.1:8831, chain replay MATCH at filing",
+      "data/canonical-task-registry.json G353"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "gig-board",
+        "cloudflare-dns",
+        "cloudflare-tunnel-ingress"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "SKAP-HOSTNAME-BINDING-001",
+      "SOCIALS-HOSTNAME-BINDING-001",
+      "PROTOCOL-HOSTNAME-BINDING-001",
+      "LANE-SELF-REGISTRATION-001"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "CODEX FAIL_CLOSED disposition, StegVerse-Labs/.github#3477 comment 7338258549 (2026-12-02)",
+      "PR #3487 — CODEX's mirror handoff proposal; a proposal, not admission",
+      "Gig Board origin reads at filing: /health, /api.json, /api/gigs, /replay all serving at http://127.0.0.1:8831, chain replay MATCH"
+    ],
+    "expected_evidence_predicates": [
+      "GIG_BOARD_DNS_CNAME_PRESENT",
+      "GIG_BOARD_TUNNEL_INGRESS_PRESENT",
+      "GIG_BOARD_PUBLIC_HEALTH_READ",
+      "GIG_BOARD_PUBLIC_CONTRACT_READ",
+      "GIG_BOARD_PUBLIC_GIGS_READ",
+      "GIG_BOARD_PUBLIC_REPLAY_MATCH"
+    ],
+    "handoff_projection_refs": [
+      "PR #3487 docs/GIG_BOARD_DOMAIN_BINDING_001_MIRROR_HANDOFF.md (CODEX proposal)",
+      "CODEX__INSTRUCTIONS__GIG_BOARD_DOMAIN_BINDING__01.json (coordinator instruction file)"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Publish the Gig Board at gig-board.stegverse.com. Additions-only Cloudflare work, executed by the CODEX lane under the principal's handover of the coordinator's instruction file (2026-12-02): one DNS CNAME for gig-board.stegverse.com, proxied, to the same named tunnel target that serves 4lph4.stegverse.org, and one ingress route on that tunnel to the board's origin, http://127.0.0.1:8831. The board itself stands built and live at its origin (service gig-board; its chain replays MATCH); this task is its canonical registration and public binding only. The binding was attempted under GIG-BOARD-DOMAIN-BINDING-001 and closed FAIL_CLOSED by CODEX for the missing registration (failure_code GIG_BOARD_CANONICAL_REGISTRATION_MISSING, #3477 comment 7338258549); this registration is the named repair, after which CODEX executes the additions against this identity. Eligibility: CODEX lane for the binding execution; the Registry owner (Muse lane) for this registration. OWNER ACTS: NONE beyond the handover already given.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "gig-board",
+          "cloudflare-dns",
+          "cloudflare-tunnel-ingress"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "GIG_BOARD_DNS_CNAME_PRESENT",
+        "GIG_BOARD_TUNNEL_INGRESS_PRESENT",
+        "GIG_BOARD_PUBLIC_HEALTH_READ",
+        "GIG_BOARD_PUBLIC_CONTRACT_READ",
+        "GIG_BOARD_PUBLIC_GIGS_READ",
+        "GIG_BOARD_PUBLIC_REPLAY_MATCH"
+      ],
+      "finish_point": {
+        "acceptance_test": "The four public reads pass from a public vantage: GET https://gig-board.stegverse.com/health names the gig-board service; /api.json serves the board's contract; /api/gigs lists the standing gigs including GIG-AVATAR-001; /replay reports MATCH. The additions-only bound held: no other DNS, ingress, or host change.",
+        "predicate": "GIG_BOARD_DOMAIN_BINDING_DISCHARGED_OR_NONALLOW",
+        "verifier_entrypoint": "Coordinator verification of the four public reads against the board's origin record, on the CODEX lane's discharge report",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:25173f451e22b75e902e25e0d87b2c0e9cd834e147e92f7d5acd484aa9161679",
+    "supersedes_scope_digest": null
+  }
+}

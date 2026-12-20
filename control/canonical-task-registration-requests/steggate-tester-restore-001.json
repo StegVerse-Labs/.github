@@ -1,0 +1,142 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "steggate-tester-restore-001",
+ "task_id": "STEGGATE-TESTER-RESTORE-001",
+ "observed_registry_generation": 353,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3477",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3477"
+  ],
+  "observed_at": "2026-11-29T17:39:25Z"
+ },
+ "collision_analysis": [
+  "Scope supersession of this same task identity: the GEN 01 request (scope_digest sha256:37799a6d3a277849ed6788690b0d5a5564935ddb64bdc02880e39e044103ac0c, pushed earlier 2026-11-29) offered restore-on-Render as a route; the principal's prohibition strikes that route. This request supersedes that scope via supersedes_scope_digest; the task_id is unchanged and no second identity is created",
+  "Distinct from SV011-GB2-SOURCE-GENERATION-ACTIVATION-001 (the StegCore capability lifecycle): this item repoints a tester endpoint and censuses a prohibited platform"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGGATE-TESTER-RESTORE-001",
+  "correlation_id": "STEGGATE-TESTER-RESTORE-001",
+  "root_correlation_id": "STEGGATE-TESTER",
+  "parent_task_id": "STEGGATE-TESTER",
+  "goal": "Repoint the Headless Cmd Tester off Render permanently. Render is prohibited for any StegVerse use (principal's determination 2026-11-29: 'Render is not supposed to be used anywhere. For anything. Ever.'); the suspended steggate-api-tp4t service is abandoned, never restored. The claiming lane binds the tester to a live endpoint on an allowed surface serving the canonical evaluator contract (stegcore.steggate.evaluate_admissibility; no parallel evaluator), proves a green tester run read back from the tester's own output, censuses the surfaces of record for any other Render reference and returns each as its own claimable removal item, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the bound endpoint and the census. Operative text: QUEUE__WORK__STEGGATE__TESTER__RESTORE__02.md GEN 02 (Ecosystem KV, Drive 1KWS37V3rxZyTBBNCvJWZWTZU6ybsFzxA, MD5 5512d266b57cd436bcc910f3d1404328), superseding GEN 01 (Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn) in the restore route. Eligibility: any capable lane holding a StegCore/evaluator hosting surface; first claim is the assignment. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__STEGGATE__TESTER__RESTORE__02.md (Drive 1KWS37V3rxZyTBBNCvJWZWTZU6ybsFzxA, MD5 5512d266b57cd436bcc910f3d1404328)",
+   "Principal's determination 2026-11-29 11:38 CST: Render is not supposed to be used anywhere, for anything, ever",
+   "GEN 01 filing (Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn) stands as provenance; its restore route is struck",
+   "data/canonical-task-registry.json G353"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/StegCore"
+   ],
+   "components": [
+    "steggate",
+    "headless-cmd-tester",
+    "render-prohibition"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "RETURN-TO-LANES-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Exhibit claim: steggate-api-tp4t suspended on Render; the tester fails on every run. Under the prohibition the suspension is immaterial: the service is abandoned, not restored"
+  ],
+  "expected_evidence_predicates": [
+   "TESTER_GREEN_RUN_ON_NON_RENDER_ENDPOINT",
+   "RENDER_CENSUS_IN_CLOSE",
+   "BOUND_ENDPOINT_NAMED_IN_CLOSE"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3477"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Repoint the Headless Cmd Tester off Render permanently. Render is prohibited for any StegVerse use (principal's determination 2026-11-29: 'Render is not supposed to be used anywhere. For anything. Ever.'); the suspended steggate-api-tp4t service is abandoned, never restored. The claiming lane binds the tester to a live endpoint on an allowed surface serving the canonical evaluator contract (stegcore.steggate.evaluate_admissibility; no parallel evaluator), proves a green tester run read back from the tester's own output, censuses the surfaces of record for any other Render reference and returns each as its own claimable removal item, and closes paired (KV + pairing notice) as CHECKED OUT / DISCHARGED / EVIDENCE / REMAINDER naming the bound endpoint and the census. Operative text: QUEUE__WORK__STEGGATE__TESTER__RESTORE__02.md GEN 02 (Ecosystem KV, Drive 1KWS37V3rxZyTBBNCvJWZWTZU6ybsFzxA, MD5 5512d266b57cd436bcc910f3d1404328), superseding GEN 01 (Drive 1jcGNbJEnp3DumpLwKfTaWAV-_DVwRhGn) in the restore route. Eligibility: any capable lane holding a StegCore/evaluator hosting surface; first claim is the assignment. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/StegCore"
+    ],
+    "components": [
+     "steggate",
+     "headless-cmd-tester",
+     "render-prohibition"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "TESTER_GREEN_RUN_ON_NON_RENDER_ENDPOINT",
+    "RENDER_CENSUS_IN_CLOSE",
+    "BOUND_ENDPOINT_NAMED_IN_CLOSE"
+   ],
+   "finish_point": {
+    "acceptance_test": "The Headless Cmd Tester completes a green run against a non-Render endpoint serving the canonical evaluator, read back from the tester's own output; the close names the endpoint and carries the Render census with every other Render reference removed or returned as its own item",
+    "predicate": "STEGGATE_TESTER_RESTORE_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane readback of the tester output plus the paired close",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:9054d77713af7146a436928d3f69351959c7beb48fbc2a356063e97ffcee1a14",
+  "supersedes_scope_digest": "sha256:37799a6d3a277849ed6788690b0d5a5564935ddb64bdc02880e39e044103ac0c"
+ }
+}

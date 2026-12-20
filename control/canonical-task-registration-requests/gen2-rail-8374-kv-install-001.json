@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "gen2-rail-8374-kv-install-001",
  "task_id": "GEN2-RAIL-8374-KV-INSTALL-001",
- "observed_registry_generation": 353,
+ "observed_registry_generation": 366,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3477",
  "allocation_request_ref": null,

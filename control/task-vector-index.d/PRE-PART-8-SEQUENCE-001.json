@@ -1,0 +1,11 @@
+{
+  "schema": "stegverse.cosv-task-vector-index-entry/v1",
+  "task_id": "PRE-PART-8-SEQUENCE-001",
+  "repository": "StegVerse-Labs/.github",
+  "registry_ref": "data/canonical-task-records/PRE-PART-8-SEQUENCE-001.json",
+  "source_state_vector_ref": "control/task-vectors/PRE-PART-8-SEQUENCE-001.json",
+  "vector": "10200000110000",
+  "vector_state": "EMITTED",
+  "profile": "task.v1",
+  "authority_effect": "NONE"
+}

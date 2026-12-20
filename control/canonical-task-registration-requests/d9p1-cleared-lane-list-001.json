@@ -1,0 +1,99 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "d9p1-cleared-lane-list-001",
+  "task_id": "D9P1-CLEARED-LANE-LIST-001",
+  "observed_registry_generation": 424,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Open per the queue filing in the Ecosystem KV coordination folder (see evidence_refs)",
+      "blocker_count": "no blocker recorded at filing; the naming itself is the work"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__D9P1_CLEARED_LANE_LIST__01 (Drive 1INIDDG85RJIH_AzC9rDGKy_cjNHE6TZ2, 1,900 B, MD5 061b7b75b9ae0e995ac0e2bf168c30f4)",
+      "Chamber matter PATENT-D9-DISCLOSURE-ROUTE-001 (DETERMINED; three-gate route; D9-P1)",
+      "Chamber matter GENERAL-FORM-DERIVATION-001 (M-10 pin)",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-12T17:18:35Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries D9P1-CLEARED-LANE-LIST-001 (G424, 219 tasks, read 2026-12-12 from data/canonical-task-registry.json at main)"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "D9P1-CLEARED-LANE-LIST-001",
+    "correlation_id": "D9P1-CLEARED-LANE-LIST-001",
+    "root_correlation_id": "D9P1-CLEARED-LANE-LIST-001",
+    "parent_task_id": null,
+    "goal": "Name the D9-P1 cleared-lane list under the determined route for PATENT-D9-DISCLOSURE-ROUTE-001 (three-gate route, DETERMINED 2026-12-11; Document Escrow is the Gate-1 route), so the Gate-1 cleared read and escrow deposit of the D-9 artifact (Gemini Gen-03 draft, Drive 1b6g8Ral3kXdh3EpIMI3YmBXGwwY1DbM-, 24,740 B, SHA-256 20bf55ade26ed6f0724f56748882e148dff5c290ae24ef86a4481747e729c99c, chamber seq 735) can proceed and the M-10 pin in GENERAL-FORM-DERIVATION-001 can bind. The determination names this list as the route holder next act. Per QUEUE__WORK__D9P1_CLEARED_LANE_LIST__01 (Ecosystem KV coordination folder, Drive 1INIDDG85RJIH_AzC9rDGKy_cjNHE6TZ2).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "document-escrow",
+        "patent-derivation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "D9P1_CLEARED_LANE_LIST_NAMED_ON_RECORD",
+      "GATE1_READ_AND_DEPOSIT_PERFORMABLE"
+    ],
+    "finish_point": {
+      "acceptance_test": "The cleared-lane list stands on the record (position or determination addendum on PATENT-D9-DISCLOSURE-ROUTE-001, or a coordination-folder filing) and is read back; the Gate-1 deposit act is performable by a named cleared lane",
+      "predicate": "D9P1_CLEARED_LANE_LIST_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the chamber docket, the coordination folder, and the registry surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Name the D9-P1 cleared-lane list under the determined route for PATENT-D9-DISCLOSURE-ROUTE-001 (three-gate route, DETERMINED 2026-12-11; Document Escrow is the Gate-1 route), so the Gate-1 cleared read and escrow deposit of the D-9 artifact (Gemini Gen-03 draft, Drive 1b6g8Ral3kXdh3EpIMI3YmBXGwwY1DbM-, 24,740 B, SHA-256 20bf55ade26ed6f0724f56748882e148dff5c290ae24ef86a4481747e729c99c, chamber seq 735) can proceed and the M-10 pin in GENERAL-FORM-DERIVATION-001 can bind. The determination names this list as the route holder next act. Per QUEUE__WORK__D9P1_CLEARED_LANE_LIST__01 (Ecosystem KV coordination folder, Drive 1INIDDG85RJIH_AzC9rDGKy_cjNHE6TZ2).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "knowledge-chamber",
+          "document-escrow",
+          "patent-derivation"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "D9P1_CLEARED_LANE_LIST_NAMED_ON_RECORD",
+        "GATE1_READ_AND_DEPOSIT_PERFORMABLE"
+      ]
+    },
+    "scope_digest": "sha256:a8272d355b52d7c3a20342f5c71d51455d0012a216c20b533b8352dfba532f73"
+  }
+}

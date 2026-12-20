@@ -1,0 +1,56 @@
+{
+  "base_ref": "main",
+  "commit_message": "Update generation files to mirror the latest version",
+  "consumer_credential_present": false,
+  "credential_authority": "TV/TVC",
+  "delta_id": "SV011-GENERATION-001",
+  "execution_identity": "local-source-generation:SV011-GENERATION-001",
+  "expected_base_sha": "631ec53b3b8cf5c3e9f9dc731905a50170d4e753",
+  "files": [
+    {
+      "content_utf8": "```json\n// This file is a mirror of generation-standing.json\n{\n  \"key\": \"value\",  // Example JSON content\n  \"updated_at\": \"2023-10-25T14:30:00Z\"\n}\n```\n",
+      "expected_source_sha256": null,
+      "path": "SV011_GENERATION_MIRROR_HANDOFF.md",
+      "replacement_sha256": "41ff844e36f9fe31685d0100ce1d2473b167c19655d7ac39eccb8c5f5ef82e04"
+    },
+    {
+      "content_utf8": "```json\n{\n  \"key\": \"value\",  // Example JSON content\n  \"updated_at\": \"2023-10-25T14:30:00Z\"\n}\n```\n",
+      "expected_source_sha256": null,
+      "path": "resident-runtime/generation-standing.json",
+      "replacement_sha256": "47835d99482e2e18114f24365160503b5da72ef25276973de22c7e3f4eda60c2"
+    }
+  ],
+  "generator_activation_proof_ref": "StegVerse-Labs/.github:receipts/admissible-source-generation-capability/SV011-GB2-ACTIVATION-EVALUATION-001.json",
+  "generator_authority_ref": "handoffs/SHWP-ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-001.json#authority",
+  "generator_capability_id": "stegverse:capability:formalism-source-generation:v1",
+  "generator_capability_version": "1.0.0",
+  "generator_existence_hash": "5d6c4976e69fa958ddacc417195a9c8604a79931fbe0689a3e469e34064690ca",
+  "generator_integration_evidence_refs": [
+    "StegVerse-Labs/.github:receipts/sovereign-local-model/SV011-GB1-ACTIVATED-EVIDENCE-001.json",
+    "StegVerse-Labs/.github:receipts/admissible-source-generation-capability/SV011-GB2-ACTIVATION-EVALUATION-001.json",
+    "StegVerse-Labs/StegCore#123",
+    "StegVerse-Labs/StegCore#124"
+  ],
+  "generator_phase": "ACTIVATED",
+  "generator_profile_ref": "handoffs/SHWP-ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-001.json#execution",
+  "github_token_runtime_authority": false,
+  "lifetime_class": "ONE_SHOT_OPERATION",
+  "local_model_activation_proof_ref": "StegVerse-Labs/.github:receipts/sovereign-local-model/SV011-GB1-ACTIVATION-PROOF-001.json",
+  "local_model_capability_id": "stegverse:capability:sovereign-local-model:v1",
+  "local_model_phase": "ACTIVATED",
+  "model_runtime_proof_ref": "receipts/local-source-generation-executor/SV011-GENERATION-001-22d86260d37f002e-runtime.json",
+  "new_branch": "main",
+  "non_tv_tvc_secret_or_token_used": false,
+  "owner_repository": "SV-011/.github",
+  "persistent_execution_used": false,
+  "schema": "stegverse.local-source-generation-result/v0.1",
+  "teardown_or_reconstruction_evidence_ref": "receipts/local-source-generation-executor/SV011-GENERATION-001-22d86260d37f002e-teardown.json",
+  "usage": {
+    "completion_tokens": 203,
+    "prompt_tokens": 290,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 493
+  }
+}

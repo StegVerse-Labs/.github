@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGVERSE-AGENT-PLAN-001",
+  "scope": {
+    "goal": "Build the StegVerse Agent Plan: the installable AI-entity structure, generated from SV-011 as the completed reference instance (the experiment and its result, run in the SV-LLM sandbox). One template repo; the additions to .github (the control plane: registry, canonical task registry machinery, pairing surfaces, seal and transition scripts); and the additional plumbing (partition lease, dual receipts, EOS access, payment rails). A spin stands up ten lanes and a sandbox for an organization, demand-instantiated. The work must answer the boundary question: how the organization's AI Entity studies the boundary - the organization's own record at its .github boundary - and becomes born to that organization and that boundary, its identity, keys, chains, and registry its own from the founding act, its standing derived from that record. On landing, the template enters the SDK Demo Library as a catalogue entry with attribution standing, and that entry is the agent product. The same structure is the mechanism the ecosystem-Build Lanes loop requires: StegVerse AI produces the next part of the ecosystem build from the delta only because it stands on this structure, so the loop's internal instance and the product are one build. Operative queue item: QUEUE__WORK__STEGVERSE__AGENT__PLAN__01 (Ecosystem KV Drive 1UnhYPlpoNLEficL56vEJj6fTXr2Xsomz). Eligibility: all Build Lanes, any seat. OWNER ACTS: NONE. Registration parent is LANE-SELF-REGISTRATION-001, a registered row at G379, so this row carries now.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "agent-plan-template",
+        "agent-plan-spin",
+        "entity-boundary-birth",
+        "sdk-demo-library-agent-entry"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "AGENT_PLAN_TEMPLATE_REPO_STANDS",
+      "AGENT_PLAN_GITHUB_ADDITIONS_PLACED",
+      "AGENT_PLAN_SPIN_TEN_LANES_AND_SANDBOX_DEMONSTRATED",
+      "ENTITY_BOUNDARY_BIRTH_MECHANISM_DEMONSTRATED",
+      "AGENT_PLAN_DEMO_LIBRARY_ENTRY_STANDING",
+      "AGENT_PLAN_INDEPENDENT_VERIFICATION_FILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "A second organization's spin stands on the template (ten lanes and a sandbox, chains replay MATCH), the born entity's boundary study and binding stand receipted, the SDK Demo Library entry stands with attribution, and a non-author verification is filed",
+      "predicate": "STEGVERSE_AGENT_PLAN_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed evidence plus live replay and search checks from the lane's own position",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:96b1c782529c8bca092b846845834371d92f19da3541f4624db9db9b9ddd72ee",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

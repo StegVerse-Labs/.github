@@ -1,0 +1,71 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "DFIR-EVIDENCE-REPLAY-PILOT-001",
+  "correlation_id": "DFIR-EVIDENCE-REPLAY-PILOT-001",
+  "root_correlation_id": "DFIR-EVIDENCE-REPLAY-PILOT-001",
+  "parent_task_id": null,
+  "goal": "Implement a bounded offline three-fixture forensic evidence intake and deterministic replay reference pilot: one network capture, one host/log artifact, and one disk/file artifact with source and rights provenance, SHA-256/byte-count binding, exact finding locators, separate expected observations, measured scoring and negative controls. Preserve original bytes and unknown acquisition provenance; distinguish observations from interpretations. No production detectors, collector acquisition, hosted training integration, new runtime, subscription, release certification or legal-admissibility claim.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3550",
+    "Principal direct instruction in ChatGPT Work 2026-12-09; current conversation prompt 2 (research prompt 1 retained)",
+    "docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "dfir-fixture-evidence-intake",
+      "dfir-reference-parser-replay",
+      "dfir-fixture-scorecard"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "existing_evidence_refs": [
+    "StegVerse-Labs/.github#3201 (distinct unregistered production network-detector intake)",
+    "StegVerse-Labs/admissibility-wiki#119 (completed volatile-memory contract, read-only predecessor reference)"
+  ],
+  "expected_evidence_predicates": [
+    "THREE_FIXTURE_SOURCE_PROVENANCE_AND_DIGESTS_BOUND",
+    "FINDINGS_HAVE_RESOLVABLE_EVIDENCE_LOCATORS",
+    "DETERMINISTIC_REPLAY_EQUAL",
+    "GROUND_TRUTH_SCORING_BOUNDED_AND_REPORTED",
+    "NEGATIVE_CONTROLS_FAIL_OR_ABSTAIN_EXPLICITLY",
+    "README_HANDOFF_AND_NONAUTHOR_REVIEW_PATH_FILED"
+  ],
+  "handoff_projection_refs": [
+    "docs/DFIR_EVIDENCE_REPLAY_PILOT_MIRROR_HANDOFF.md"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/DFIR-EVIDENCE-REPLAY-PILOT-001.json"
+}

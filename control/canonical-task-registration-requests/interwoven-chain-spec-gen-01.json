@@ -1,0 +1,31 @@
+{
+ "task_id": "INTERWOVEN-CHAIN-001",
+ "kind": "architecture-specification",
+ "observed_registry_generation": "G426",
+ "authority": "NONE_REGISTRATION_ONLY",
+ "request_id": "interwoven-chain-spec-gen-01",
+ "generation": "GEN 01",
+ "title": "The Interwoven Chain - Spec GEN 01 (each lane its own chain; the interwoven chain of intersections)",
+ "doc_drive_id": "1LY3HZzcRZ-odJo5CYgGAQMsruRJX1RvH",
+ "doc_name": "INTERWOVEN__CHAIN__SPEC__GEN__01.md",
+ "doc_size": 11169,
+ "doc_md5": "03b492501d88752ae19975eef85bd45f",
+ "doc_sha256": "ff5a40263402fa5fa0e004a4970ea6b421cb23977ef1bc67e82e67c650845ce6",
+ "sealed_scope": {
+  "task_id": "INTERWOVEN-CHAIN-001",
+  "generation": "GEN 01",
+  "deliverable": "INTERWOVEN__CHAIN__SPEC__GEN__01.md - the required form of the build lanes' component of the Sandbox: each lane holds its own accessible receipt chain; a formal interwoven chain consisting only of the intersections (ANCHOR / CITE / RECEIPT) of the individual lane chains; derived entry, ordering, and three-pass verification mechanics; conformance C1-C5",
+  "evidence": "principal's statements 2026-12-15: the Sandbox defined as the current receipt chains in their interconnection (09:52 CST); the build lanes and the GitHub ecosystem as additional Sandbox components limited by cadence (09:53 CST); the required form, one shared chain to each lane's own chain wired by a formal interwoven chain of intersections (09:57 CST); measured specimen: Sandbox-proper proposal participation 4, all by carriage, direct-write count 0",
+  "must_settle": [
+   "the interlacing proof for lanes: two lane chains folding each other's crossings directly, intersections deriving the interwoven chain, coordinator seat absent from the path (discharges C3 for its two lanes)",
+   "each lane's own receipt chain standing in its own custody, readable by the other lanes at query time (C1-C2)"
+  ],
+  "metric": [
+   "direct-write count per lane (stands 0 at filing)",
+   "intersections standing in the interwoven chain, by kind (stands: none - no interwoven chain stands yet)",
+   "PASS 3 completeness: folding the lane chains yields exactly the interwoven chain (stands: not yet runnable)"
+  ],
+  "eligibility": "every lane in LANE_REGISTRY__01; the author lane does not verify its own conformance (same-hand rule); this filing specifies only and creates, migrates, and retires no chain"
+ },
+ "sealed_scope_digest": "sha256:605a657a6acc86615991ab69813ef0293bfc4bfcf5bc3b4c7bed2ec5a7f9a05c"
+}
