@@ -1,0 +1,39 @@
+{
+  "authority_effect": "NONE",
+  "boundary_evidence": {
+    "communication_id": "main-merge-transfer:StegVerse-Labs/.github@d9938cfaa6acaa92462853d192ccb4265240d850",
+    "disposition": "ALLOW",
+    "merge_commit": "d9938cfaa6acaa92462853d192ccb4265240d850",
+    "operation": "ORGANIZATION_MAIN_MERGE_TRANSFER",
+    "profile_id": "main-merge-transfer",
+    "repository": "StegVerse-Labs/.github"
+  },
+  "canonical_state_transition_receipt_sha256": null,
+  "custody_authority_basis": "PRE_EXISTING_MATERIALIZATION_UNAUTHENTICATED; LOCATION_CHECK_IS_ANOMALY_DETECTION_ONLY",
+  "custody_generation": 0,
+  "hb_reference": {
+    "authority_effect": "NONE",
+    "derived_from_clock": false,
+    "epoch": 574296107,
+    "frequency_hz": 100,
+    "generation": 574296107,
+    "heartbeat_id": "HB:574296107",
+    "phase_offset_ns": 0,
+    "progression_dependency": "OSCILLATOR_ONLY"
+  },
+  "observed_at": "HB:574296107",
+  "org_transition_class": "REPO_STATE_PROPAGATION",
+  "organization": "StegVerse-Labs",
+  "predecessor_org_state_sha256": "sha256:cebacfa12e84816ff976a0656aa6f382adc30f4e0e642ab6d9a3441e62820316",
+  "previous_receipt_sha256": "sha256:f492b94091df8080e5c7e0e515c41b8125769c42d77f4ac0a5e873bdaa758daa",
+  "receipt_sha256": "sha256:a63e082f682d316ebaf4b40f27503fde413e268d4b0bfdfacab06cf2311b36da",
+  "repo_receipt_sha256": "sha256:38b90cb0fa7b354691e871e6c3b7536dcd0a846fa788987a483469747b4a2bc1",
+  "repo_transition_id": "ORGANIZATION_MAIN_MERGE_TRANSFER:d9938cfaa6acaa92462853d192ccb4265240d850",
+  "schema": "stegverse.organization-transition-receipt/v1",
+  "source_receipt_schema": "stegverse.repo-transition-receipt/v1",
+  "source_repository": "StegVerse-Labs/.github",
+  "source_transition_id": "ORGANIZATION_MAIN_MERGE_TRANSFER:d9938cfaa6acaa92462853d192ccb4265240d850",
+  "source_transition_sha256": "sha256:38b90cb0fa7b354691e871e6c3b7536dcd0a846fa788987a483469747b4a2bc1",
+  "subject_or_correlation_id": null,
+  "successor_org_state_sha256": "sha256:fa8800d3a54b1d80caeb2ed26010ae180b770bf8cf9c5ddf8032afb208fe1c59"
+}
