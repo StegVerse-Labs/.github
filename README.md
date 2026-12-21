@@ -34,6 +34,8 @@ The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF
 
 [StegApp](https://stegapp.stegverse.org/) serves from the fleet tunnel. The [StegApp hostname handoff](docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records the DNS and ingress placement, public acceptance checks, and pending independent verification. [Activation filing](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7697304773).
 
+The separate [OFFLOAD F07 handoff](docs/OFFLOAD_F07_STEGAPP_MIRROR_HANDOFF.md) designates the KV WorkSpace app-family repository as StegApp's home; source carriage and coordinator-VM-independent operation remain unverified.
+
 ## Real governance assessment sample (#3393)
 
 Registered as `REAL-GOVERNANCE-ASSESSMENT-SAMPLE-001` (COSV 10500000110000, PROPOSED, registration only) by StegVerse-Labs/.github#3412. Canonical handoff: [docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md](docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md). The report is consolidated revision 2 at https://github.com/StegVerse-Labs/.github/issues/3396#issuecomment-6502814562; source-use, independent acceptance and public publication remain pending with their owning lanes.
