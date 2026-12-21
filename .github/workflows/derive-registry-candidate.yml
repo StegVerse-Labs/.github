@@ -1,0 +1,151 @@
+name: Derive canonical registry candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_path:
+        description: Committed registration request path
+        required: true
+        type: string
+      queue_issue:
+        description: Queue issue to receive the derivation receipt
+        required: true
+        type: number
+      repair_legacy:
+        description: Apply bounded legacy seal repair to the staged copy
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  derive:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate request and queue inputs
+        id: inputs
+        env:
+          REQUEST_PATH: ${{ inputs.request_path }}
+          QUEUE_ISSUE: ${{ inputs.queue_issue }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import re
+
+          root = Path.cwd().resolve()
+          request = Path(os.environ["REQUEST_PATH"])
+          if request.is_absolute() or ".." in request.parts:
+              raise SystemExit("request path must be a repository-relative request path")
+          if (len(request.parts) != 3
+                  or request.parts[:2] != ("control", "canonical-task-registration-requests")
+                  or request.suffix != ".json"):
+              raise SystemExit("request path must name a committed canonical registration request")
+          source = (root / request).resolve()
+          if root not in source.parents or not source.is_file():
+              raise SystemExit("request path is not a file in the checked-out repository")
+          if not re.fullmatch(r"[1-9][0-9]*", os.environ["QUEUE_ISSUE"]):
+              raise SystemExit("queue_issue must be a positive issue number")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"request={source}\n")
+          PY
+      - name: Derive candidate without modifying the checkout
+        id: derive
+        env:
+          REQUEST: ${{ steps.inputs.outputs.request }}
+          REPAIR_LEGACY: ${{ inputs.repair_legacy }}
+        run: |
+          set -euo pipefail
+          args=(python3 -B scripts/derive_registry_candidate.py
+            --request "$REQUEST"
+            --out "$RUNNER_TEMP/registry-candidate")
+          if [[ "$REPAIR_LEGACY" == "true" ]]; then
+            args+=(--repair-legacy)
+          fi
+          set +e
+          "${args[@]}" > "$RUNNER_TEMP/derivation-receipt.json" 2>&1
+          status=$?
+          set -e
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          python - "$RUNNER_TEMP/derivation-receipt.json" "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json
+          import sys
+
+          receipt_path, summary_path = sys.argv[1:]
+          with open(receipt_path, encoding="utf-8") as source:
+              receipt = json.load(source)
+          with open(summary_path, "a", encoding="utf-8") as summary:
+              summary.write("## Registry candidate derivation\n\n```json\n")
+              summary.write(json.dumps(receipt, sort_keys=True, indent=2))
+              summary.write("\n```\n")
+          PY
+      - name: Upload candidate and receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-derivation-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/derivation-receipt.json
+            ${{ runner.temp }}/registry-candidate/
+          if-no-files-found: warn
+      - name: File receipt on the queue issue
+        if: always() && steps.derive.outputs.exit_code != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST_PATH: ${{ inputs.request_path }}
+          QUEUE_ISSUE: ${{ inputs.queue_issue }}
+          EXIT_CODE: ${{ steps.derive.outputs.exit_code }}
+          RECEIPT_PATH: ${{ runner.temp }}/derivation-receipt.json
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python - "$RECEIPT_PATH" "$RUN_URL" "$REQUEST_PATH" "$EXIT_CODE" "$RUNNER_TEMP/queue-comment.md" <<'PY'
+          import json
+          import sys
+
+          receipt_path, run_url, request_path, exit_code, comment_path = sys.argv[1:]
+          with open(receipt_path, encoding="utf-8") as source:
+              receipt = json.load(source)
+          published = {
+              "disposition": receipt.get("disposition", "FAIL_CLOSED"),
+              "authority": receipt.get("authority", "NONE"),
+              "source_sha256": receipt.get("source_sha256"),
+              "phases": {
+                  phase: {
+                      "disposition": receipt[phase].get("disposition"),
+                      "derived_files": receipt[phase].get("derived_files"),
+                  }
+                  for phase in ("plan", "apply", "verify")
+                  if isinstance(receipt.get(phase), dict)
+              },
+          }
+          body = (
+              "Canonical registry derivation receipt\n\n"
+              f"Request: `{request_path}`\n"
+              f"Workflow run: {run_url}\n"
+              f"Exit code: {exit_code}\n\n"
+              "```json\n"
+              f"{json.dumps(published, sort_keys=True, indent=2)}\n"
+              "```\n"
+          )
+          with open(comment_path, "w", encoding="utf-8") as comment:
+              comment.write(body)
+          PY
+          gh issue comment "$QUEUE_ISSUE" --repo "$GITHUB_REPOSITORY" \
+            --body-file "$RUNNER_TEMP/queue-comment.md"
+      - name: Fail the run when derivation is refused
+        if: steps.derive.outputs.exit_code != '0'
+        run: exit 1
