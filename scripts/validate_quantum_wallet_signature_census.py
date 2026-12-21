@@ -11,6 +11,7 @@ REQUIRED = {
     "STEGFIN-EIP1193-USER-WALLET-HANDOFF",
     "STEGID-DEVICE-WALLET-CAPABILITY",
 }
+BASE_ENUMERATED_PATHS_RESOLVED = "BASE_ENUMERATED_PATHS_QUANTUM_VULNERABLE_CHAIN_CONSTRAINED"
 
 
 def require(condition: bool, message: str) -> None:
@@ -49,7 +50,16 @@ def validate() -> dict:
     wallet = by_id["STEGFIN-EIP1193-USER-WALLET-HANDOFF"]
     require(wallet["signer_execution_location"] == "EXTERNAL_INJECTED_EIP1193_WALLET_PROVIDER", "invalid wallet signer_execution_location")
     require(wallet["signature_algorithm"] == "NOT_ESTABLISHED_BY_STEGVERSE_SOURCE", "invalid wallet signature_algorithm")
-    require(wallet["quantum_state"] == "QUANTUM_SAFETY_UNKNOWN", "invalid wallet quantum_state")
+    require(
+        wallet["quantum_state"] in {"QUANTUM_SAFETY_UNKNOWN", BASE_ENUMERATED_PATHS_RESOLVED},
+        "invalid wallet quantum_state",
+    )
+    if wallet["quantum_state"] == BASE_ENUMERATED_PATHS_RESOLVED:
+        finding = wallet["base_finding"]
+        require(finding["chain_id"] == "0x2105", "invalid Base finding chain_id")
+        require(finding["scope"] == "ENUMERATED_PATHS_ONLY", "invalid Base finding scope")
+        for field in ("finding", "signer_paths", "eoa_public_key_exposure", "erc1271_scope", "migration_lever"):
+            require(bool(finding[field]), f"missing Base finding {field}")
 
     capability = by_id["STEGID-DEVICE-WALLET-CAPABILITY"]
     require(capability["signer_execution_location"] == "NO_SIGNING_PERFORMED_BY_CAPABILITY_DECISION", "invalid capability signer_execution_location")
