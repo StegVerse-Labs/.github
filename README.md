@@ -2451,3 +2451,11 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ## Registry derivation
 
 [Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
+
+### EVM rail domain bindings
+
+[Ethereum and Polygon rail binding evidence](docs/evidence/evm-rails-domain-binding-20261128.json): ethereum.stegverse.org -> 127.0.0.1:8818 and polygon.stegverse.org -> 127.0.0.1:8819 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; prior DNS and ingress, including Solana, preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
+
+### Arbitrum and BNB rail domain bindings
+
+[Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
