@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 430,
+  "generation": 431,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30968,6 +30968,83 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGAPP-SUBDOMAIN-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-PROGRAM-001",
+      "correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": null,
+      "goal": "EOS Device Program — suite of record and Stage S0 work program. The EOS Device Program Suite GEN 01 stands filed in the Ecosystem KV coordination folder (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752; conformance proof in-suite, CONFORMANT, self-check 29 PASS / 0 FAIL). This parent carries the ten S0 queue items EOS-DEVICE-S0-1…S0-10, each filed as a single self-contained queue document in the same folder.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV EOS__DEVICE__PROGRAM__SUITE__GEN__01 (Drive folder 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device-program",
+          "suite-of-record",
+          "stage-s0"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Suite filed in the Ecosystem KV coordination folder: 11 files, stored size/MD5 verified byte-identical to the local suite; anyone-with-link reader set on the suite folder and verified by permissions readback",
+        "In-suite CONFORMANCE__PROOF__01.json verdict CONFORMANT (E1/E2/E2b/E3/E4/E5 PASS; self-check 29 PASS / 0 FAIL); PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752"
+      ],
+      "expected_evidence_predicates": [
+        "SUITE_CONFORMANT_IN_SUITE_PROOF",
+        "SUITE_FILED_KV_VERIFIED",
+        "S0_ITEMS_FILED_AND_REGISTERED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV EOS__DEVICE__PROGRAM__SUITE__GEN__01 (Drive folder 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-PROGRAM-001.json"
     }
   ],
   "human_actions": [],

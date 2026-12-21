@@ -117,7 +117,8 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
+  "supersedes_scope_digest": null,
   "scope": {
    "goal": "EOS Device Program \u2014 suite of record and Stage S0 work program. The EOS Device Program Suite GEN 01 stands filed in the Ecosystem KV coordination folder (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752; conformance proof in-suite, CONFORMANT, self-check 29 PASS / 0 FAIL). This parent carries the ten S0 queue items EOS-DEVICE-S0-1\u2026S0-10, each filed as a single self-contained queue document in the same folder.",
    "targets": {
