@@ -1,6 +1,6 @@
 # StegVerse WorkSpace Any-Device KV Surface Mirror Handoff
 
-Updated: 2026-10-17
+Updated: 2026-12-22
 
 Goal Task ID: `STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001`  
 Handoff: `docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md`  
@@ -101,3 +101,15 @@ Open items and their owners are recorded on Site#1509 (comments 6168883346 and 6
 This handoff does not claim runtime execution, provider execution, WorkSpace deployment, InTr admission, a WorkerCoordinator claim, or completion of any WorkSpace evidence predicate. It does not claim a Master Records organization record either.
 
 SPPA review follow-up: the six storage-boundary regressions now run with stdlib unittest, with a scoped loader override that restores the fixture-declared Git topology after the suite-wide POSIX default and is removed at cleanup. The existing generated test-set manifest includes the suite. All 45 SPPA tests pass without pytest; this is local source validation, not exact-head CI, custody evidence or promotion authority.
+
+## Version 3 review package · 2026-12-22
+
+KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001 under STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001 · COSV 10500000110000. Registry status unchanged.
+
+- Package at `docs/kv-assistant-v3/` with [run instructions](kv-assistant-v3/REVIEW.md) and [manifest](kv-assistant-v3/manifest.json).
+- Manifest SHA-256 `809f370a0a9fbe8080bd0670b9b5b4213a9471f632087f314cca5f4efec89d2b`
+- From the package directory run `node review.cjs --serve` and open the printed loopback URL. No ChatGPT access needed.
+- Sites V3 source commit `9cb59c31c490ac12666f5bb069ebda8a4dfe192f`. All 12 tracked paths included. Two files have privacy substitutions documented with original hashes and byte offsets. Exact private strings and hosted archive equivalence cannot be verified from the public package.
+- Original and supplemental Node suites passed. Browser checks C1–C5 passed with isolated test storage for name persistence, independent local activation, failed replay, project isolation and the 390 × 844 opening layout. Physical iOS and independent lane replay remain unverified.
+- The reported anonymous response at https://stegverse-coordination-kv.fabulousbluff6.chatgpt.site is HTTP 401 “Sign in required”. This platform staging surface requires OpenAI credentials and is not a StegVerse face.
+- Native AI inference, installation-package integration and authoritative StegOS capability activation remain outstanding. No release or authority change.

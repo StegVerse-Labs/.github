@@ -2459,3 +2459,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ### Arbitrum and BNB rail domain bindings
 
 [Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
+
+## KV Assistant Version 3
+
+[Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
