@@ -41,6 +41,14 @@ the scope bytes, not schema-version compatibility.
   downstream failure behind the stale generation - is refused, and the file is
   left byte-identical.
 
+Seal location (report only): the repair domain is a seal at the request root.
+A request whose seal sits only at `record.sealed_scope` is reported as
+NESTED_SEAL, and one with a seal at both places as AMBIGUOUS_SEAL_LOCATION,
+with the nested digest recomputed for information. Neither is ever repaired or
+written, selected or not: moving a seal is an authorial decision, and the
+mechanical repairs above do not make such a request plan-clean on their own.
+A request with no seal anywhere stays out of domain, as before.
+
 Authority NONE: a repaired request is still only a request. Registration
 remains the registrar's act.
 """
@@ -88,6 +96,33 @@ def seal_status(request: dict) -> str:
     if schema is None:
         return "NO_SEAL"
     return "UNKNOWN"
+
+
+def seal_location(request: dict) -> str:
+    """ROOT, NESTED (record.sealed_scope only), BOTH, or NONE."""
+    root = request.get("sealed_scope") is not None
+    record = request.get("record")
+    nested = isinstance(record, dict) and record.get("sealed_scope") is not None
+    return {(True, True): "BOTH", (True, False): "ROOT", (False, True): "NESTED", (False, False): "NONE"}[(root, nested)]
+
+
+LOCATION_STATUS = {"NESTED": "NESTED_SEAL", "BOTH": "AMBIGUOUS_SEAL_LOCATION"}
+
+
+def location_row(name: str, request: dict, location: str, selected: bool) -> dict:
+    """Report-only row for a seal outside the root; never repaired, never written."""
+    nested = request["record"]["sealed_scope"]
+    status = LOCATION_STATUS[location]
+    row = {"request": name, "task_id": request.get("task_id"),
+           "seal_schema_filed": (request.get("sealed_scope") or {}).get("schema"),
+           "nested_seal_schema_filed": nested.get("schema") if isinstance(nested, dict) else None,
+           "seal_status": status, "repairs": [], "plan_after_repair": None,
+           "nested_scope_digest_recomputes": digest_holds({"sealed_scope": nested}) if isinstance(nested, dict) else False,
+           "disposition": f"{status}_REPORTED_UNCHANGED"}
+    if selected:
+        row["disposition"] = "WRITE_REFUSED_UNCHANGED"
+        row["refusal"] = f"SEAL_LOCATION_NOT_IN_REPAIR_DOMAIN:{location}"
+    return row
 
 
 def needs_seal_repair(request: dict) -> bool:
@@ -170,6 +205,12 @@ def survey(write_selection: frozenset[str] = frozenset(), requests_dir: Path = R
     for path in sorted(requests_dir.glob("*.json")):
         raw = path.read_bytes()
         request = json.loads(raw)
+        location = seal_location(request)
+        if location in LOCATION_STATUS and request.get("task_id") not in registered:
+            rows.append(location_row(path.name, request, location, path.name in write_selection))
+            if path.read_bytes() != raw:
+                raise RuntimeError(f"{path.name}: report-only row changed the file")
+            continue
         status = seal_status(request)
         if status in ("CANONICAL", "NO_SEAL") or request.get("task_id") in registered:
             continue
