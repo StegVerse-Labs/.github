@@ -1,0 +1,136 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "evm-anchor-specimen-001",
+ "task_id": "EVM-ANCHOR-SPECIMEN-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; the specimen was directed by Rigel Randolph 2026-12-23 (00:58 CST, 'build the rest' after the SOL specimen's carriage) as the EVM member of the chain-native anchor leg, on the repo + Actions route (no owner-operated workspace; the repo is the workspace, Actions the hands, the owner's phone the reading surface); issue #626 filed the same hour, Copilot assigned, pickup verified by readback (WIP PR #627)."
+  },
+  "evidence_refs": [
+   "StegVerse-org/StegVerse-SDK#626",
+   "StegVerse-org/StegVerse-SDK#627",
+   "https://ac.stegverse.org/anchor/chain"
+  ]
+ },
+ "collision_analysis": [
+  "New task_id; no prior registration carries EVM-ANCHOR-SPECIMEN-001 and no scope is superseded (supersedes_scope_digest null).",
+  "Extends RAIL-HARNESS-001 (2026-11-26: the chain-agnostic crossing core) at a different layer: the harness mounts the crossing grammar off-chain; this specimen is the chain-native anchor leg, a contract on the EVM chains themselves holding a head. The mounted EVM-family genesis rails (welded AC 293-296, 298-300) are off-chain rail services and are not reopened by this item. Sibling of SOL-ANCHOR-SPECIMEN-001 (registered 2026-12-23): same leg, second codebase (Solidity/EVM), five chains served by one source where Solana takes one program for one chain.",
+  "Testnet deployment is expressly outside this registration's scope (stage 2, gated on faucet-funded deployers per chain); nothing in this item authorizes a mainnet act or any key custody. This registration proposes only; authority NONE_REGISTRATION_ONLY."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "EVM-ANCHOR-SPECIMEN-001",
+  "correlation_id": "EVM-ANCHOR-SPECIMEN-001",
+  "root_correlation_id": "EVM-ANCHOR-SPECIMEN-001",
+  "parent_task_id": null,
+  "goal": "Build the EVM specimen of the chain-native anchor leg in StegVerse-org/StegVerse-SDK (Demo Library): one Solidity contract (EvmHeadSpecimen) holding one StegVerse chain head (seq + 32-byte head + authority) whose advance accepts only the exact successor (seq == stored_seq + 1 AND prev == stored_head) and reverts on every other update, serving Ethereum, Base, Polygon, Arbitrum, and BNB Chain from one unchanged source; tests proving deployment-stores-genesis, exact-successor advance, sequence-skip revert, prev-mismatch revert, and head-unchanged-after-revert, run as a matrix against five local chain instances, one per chain ID (1, 8453, 137, 42161, 56), with the deployed bytecode hash printed per configuration and required identical across all five; carried as a catalog group in the repository's existing validation dispatcher (ST-002: no new workflow file), the Actions job installing the pinned Foundry toolchain and running a reproducible-build check (two bytecode hashes matching, printed in the log). Research grade; local-chain executed grade; testnet deployment is a separate later stage gated on faucet-funded deployers per chain; no key material in the repo or the job. Carried as StegVerse-org/StegVerse-SDK issue #626, Copilot assigned, pickup verified by readback (WIP PR #627).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "StegVerse-org/StegVerse-SDK#626",
+   "StegVerse-org/StegVerse-SDK#627",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "targets": {
+   "components": [
+    "evm-anchor-specimen",
+    "evm-head-contract",
+    "validation-dispatcher-catalog"
+   ],
+   "organizations": [
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-org/StegVerse-SDK"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "RAIL-HARNESS-001",
+   "SOL-ANCHOR-SPECIMEN-001",
+   "StegVerse-org/StegVerse-SDK#617",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "https://github.com/StegVerse-org/StegVerse-SDK/issues/626",
+   "https://github.com/StegVerse-org/StegVerse-SDK/pull/627",
+   "https://ac.stegverse.org/anchor/chain"
+  ],
+  "expected_evidence_predicates": [
+   "The specimen stands in StegVerse-org/StegVerse-SDK under demo-library/evm-anchor-specimen/ (README naming its research grade and the outstanding testnet stage, the Foundry project, the catalog step scripts), added as a group in tools/tasks/task_catalog.json with no new workflow file and no change to any existing group's steps, paths, or verdicts.",
+   "The dispatcher run for the evm-anchor-specimen group passes: the pinned Foundry toolchain installs, the contract builds, the reproducible-build check prints two matching bytecode hashes, and all five named tests pass on every one of the five chain-ID configurations (Ethereum 1, Base 8453, Polygon 137, Arbitrum One 42161, BNB Chain 56), with the deployed bytecode hash printed per configuration and identical across all five.",
+   "No key material, secret, or wallet file exists anywhere in the PR's diff; deployers at this grade are local-instance only, and no mainnet or testnet act is taken."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.dual-scope-seal/v1",
+   "scope": {
+    "goal": "Build the EVM specimen of the chain-native anchor leg in StegVerse-org/StegVerse-SDK (Demo Library): one Solidity contract (EvmHeadSpecimen) holding one StegVerse chain head (seq + 32-byte head + authority) whose advance accepts only the exact successor (seq == stored_seq + 1 AND prev == stored_head) and reverts on every other update, serving Ethereum, Base, Polygon, Arbitrum, and BNB Chain from one unchanged source; tests proving deployment-stores-genesis, exact-successor advance, sequence-skip revert, prev-mismatch revert, and head-unchanged-after-revert, run as a matrix against five local chain instances, one per chain ID (1, 8453, 137, 42161, 56), with the deployed bytecode hash printed per configuration and required identical across all five; carried as a catalog group in the repository's existing validation dispatcher (ST-002: no new workflow file), the Actions job installing the pinned Foundry toolchain and running a reproducible-build check (two bytecode hashes matching, printed in the log). Research grade; local-chain executed grade; testnet deployment is a separate later stage gated on faucet-funded deployers per chain; no key material in the repo or the job. Carried as StegVerse-org/StegVerse-SDK issue #626, Copilot assigned, pickup verified by readback (WIP PR #627).",
+    "targets": {
+     "components": [
+      "evm-anchor-specimen",
+      "evm-head-contract",
+      "validation-dispatcher-catalog"
+     ],
+     "organizations": [
+      "StegVerse-org"
+     ],
+     "repositories": [
+      "StegVerse-org/StegVerse-SDK"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "The specimen stands in StegVerse-org/StegVerse-SDK under demo-library/evm-anchor-specimen/ (README naming its research grade and the outstanding testnet stage, the Foundry project, the catalog step scripts), added as a group in tools/tasks/task_catalog.json with no new workflow file and no change to any existing group's steps, paths, or verdicts.",
+     "The dispatcher run for the evm-anchor-specimen group passes: the pinned Foundry toolchain installs, the contract builds, the reproducible-build check prints two matching bytecode hashes, and all five named tests pass on every one of the five chain-ID configurations (Ethereum 1, Base 8453, Polygon 137, Arbitrum One 42161, BNB Chain 56), with the deployed bytecode hash printed per configuration and identical across all five.",
+     "No key material, secret, or wallet file exists anywhere in the PR's diff; deployers at this grade are local-instance only, and no mainnet or testnet act is taken."
+    ]
+   },
+   "digest": "sha256:418c0f2a4db076e717e79ab28ff3b942e4ba500eed7c5d397c9d81f0d876454a"
+  }
+ }
+}
