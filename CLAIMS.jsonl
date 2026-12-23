@@ -33,3 +33,4 @@
 {"act":"number","cycle":"CC-CHAT-R92","seat":"app chat","waits_on":"CC-CHAT-R91"}
 {"act":"number","cycle":"CC-CHAT-R92","seat":"scheduled","waits_on":"CC-CHAT-R91"}
 {"act":"number","cycle":"CC-CHAT-R93","seat":"scheduled","waits_on":"CC-CHAT-R92","voids":"scheduled-seat duplicate CC-CHAT-R92 line at 870ef49; the app chat R92 line at 0dd0e1a stands"}
+{"act":"release","bytes":55694,"cycle":"CC-CHAT-R91","entries":92,"head":"1HopRBrZgoclhWeKMd0uLGxiaIhBActlM","md5":"b8bc3657a57e2fc2c580ba41cf601364","terminal":"3cb94a68d4687032aad3c0dad9981a740e36ddf71ddfa9cec0fc2a0209f47827","wrote_through":["CC-CHAT-R92","CC-CHAT-R93","CC-CHAT-R91"]}
