@@ -237,6 +237,40 @@ class SandboxReadMirrorTest(unittest.TestCase):
                     "Thu, 17 Dec 99999 22:40:00 GMT", "", "not a date", 0, None):
             self.assertIsNone(m._http_date(bad), bad)
 
+    # The whole string is matched: a valid date with anything added, changed or repeated is refused.
+    MALFORMED = ("Thu, 17 Dec 2026 22:40:01 GMT +0100", "Thu, 17 Dec 2026 22:40:01 GMT junk",
+                 "Thu, 17 Dec 2026 22:40:01 +00000", "Thu, 17 Dec 2026 22:40:01 +0000 (UTC)",
+                 "Thu, 17 Dec 2026 22:40:01 GMT\n", " Thu, 17 Dec 2026 22:40:01 GMT",
+                 "Thu, 17 Dec 2026 22:40:01  GMT", "Thu, 7 Dec 2026 22:40:01 GMT",
+                 "Fri, 17 Dec 2026 22:40:01 GMT", "17 Dec 2026 22:40:01 GMT",
+                 "Thu, 17 Dec 2026 24:40:01 GMT", "Tue, 31 Feb 2026 22:40:01 GMT",
+                 "Thu, 17 Dec 2026 22:40:01 gmt", "Thu, 1\u0667 Dec 2026 22:40:01 GMT")
+
+    def test_http_date_matches_the_whole_string(self):
+        for zone in ("GMT", "UT", "UTC", "Z", "+0000"):
+            self.assertIsNotNone(m._http_date("Thu, 17 Dec 2026 22:40:01 " + zone), zone)
+        for bad in self.MALFORMED:
+            self.assertIsNone(m._http_date(bad), bad)
+
+    def test_malformed_dates_refuse_fetch_before_write_and_verify(self):
+        for bad in self.MALFORMED:
+            for opening, closing, code in ((DATE, bad, "SNAPSHOT_CLOSED_AT_INVALID"), (bad, DATE, "OBSERVED_AT_ABSENT")):
+                self.assertEqual(self.code(m.fetch, BASE, self.out, get=self.dated_get(opening, closing)), code, bad)
+                self.assertFalse((self.out / "MIRROR_MANIFEST.json").exists())
+                self.assertFalse((self.out / "docket.json").exists())
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        mp = self.out / "MIRROR_MANIFEST.json"
+        good = mp.read_text()
+        for bad in self.MALFORMED:
+            man = json.loads(good)
+            man["snapshot_closed_at"] = bad
+            mp.write_text(json.dumps(man))
+            self.assertEqual(self.code(m.verify, self.out), "MIRROR_OBSERVATION_MALFORMED", bad)
+            man = json.loads(good)
+            man["observed_at"] = man["files"]["docket.json"]["response_date"] = bad
+            mp.write_text(json.dumps(man))
+            self.assertEqual(self.code(m.verify, self.out), "MIRROR_OBSERVATION_MALFORMED", bad)
+
     def test_mixed_aware_and_naive_closing_date_refuses_fetch_before_write(self):
         naive = "Thu, 17 Dec 2026 22:40:01 -0000"
         for opening, closing, code in ((DATE, naive, "SNAPSHOT_CLOSED_AT_INVALID"),

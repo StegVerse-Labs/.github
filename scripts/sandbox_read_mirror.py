@@ -36,9 +36,9 @@ from __future__ import annotations
 
 import argparse
 import datetime
-import email.utils
 import hashlib
 import json
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -156,22 +156,34 @@ def unknown_states(index: dict) -> list[str]:
     return sorted({state for state, _ in index.values()} - KNOWN_STATES)
 
 
+_DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_HTTP_DATE = re.compile(
+    r"(?P<wd>" + "|".join(_DAYS) + r"), (?P<d>[0-9]{2}) (?P<mon>" + "|".join(_MONTHS) + r") (?P<y>[0-9]{4}) "
+    r"(?P<h>[0-9]{2}):(?P<m>[0-9]{2}):(?P<s>[0-9]{2}) (?:GMT|UTC|UT|Z|\+0000)")
+
+
 def _http_date(value: object):
     """An HTTP date with an explicit UTC zone, as an aware UTC datetime; otherwise None.
 
-    HTTP dates are GMT (RFC 9110 section 5.6.7). ``GMT``, ``UT``, ``UTC``, ``Z`` and ``+0000``
-    are accepted. ``-0000`` (zone unknown), a missing zone and any other offset or zone name are
-    refused, so two accepted dates are always comparable and no comparison can raise.
+    The whole string must be the fixed-length HTTP form (RFC 9110 section 5.6.7), for example
+    ``Thu, 17 Dec 2026 22:40:00 GMT``. ``UT``, ``UTC``, ``Z`` and ``+0000`` are also accepted as the
+    zone. Everything else is refused: other zones, ``-0000`` (zone unknown), a missing zone, text
+    before or after the date, and a weekday that does not match the date. Two accepted dates are
+    always comparable, so no comparison can raise.
     """
     if not isinstance(value, str):
         return None
+    match = _HTTP_DATE.fullmatch(value)
+    if match is None:
+        return None
     try:
-        parsed = email.utils.parsedate_to_datetime(value)
-    except (TypeError, ValueError, IndexError, OverflowError):
+        parsed = datetime.datetime(int(match["y"]), _MONTHS.index(match["mon"]) + 1, int(match["d"]),
+                                   int(match["h"]), int(match["m"]), int(match["s"]),
+                                   tzinfo=datetime.timezone.utc)
+    except ValueError:
         return None
-    if parsed is None or parsed.tzinfo is None or parsed.utcoffset() != datetime.timedelta(0):
-        return None
-    return parsed.astimezone(datetime.timezone.utc)
+    return parsed if _DAYS[parsed.weekday()] == match["wd"] else None
 
 
 def check_matter_body(mid: str, body: bytes, listed: tuple) -> None:
