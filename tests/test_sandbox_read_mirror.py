@@ -132,6 +132,88 @@ class SandboxReadMirrorTest(unittest.TestCase):
         mp.write_text(json.dumps(man))
         self.assertEqual(self.code(m.verify, self.out), "MIRROR_MANIFEST_COVERAGE")
 
+    # SANDBOX_MIRROR_DOCKET_SHAPE_UNBOUND (CHATGPT-R514, #3574): shape is checked, not assumed.
+
+    def raw_get(self, docket_rows, body=None, date=DATE):
+        docket = json.dumps({"matters": docket_rows}).encode()
+
+        def get(url, timeout=30.0):
+            if url == f"{BASE}/docket":
+                return docket, date
+            return (body if body is not None else matter(url.rsplit("/", 1)[1])), date
+        return get
+
+    def test_id_only_docket_row_and_body_do_not_agree_by_absence(self):
+        get = self.raw_get([{"matter_id": "A-001"}], body=b'{"matter_id":"A-001"}')
+        with self.assertRaises(m.MirrorFailure) as cm:
+            m.fetch(BASE, self.out, get=get)
+        f = cm.exception.fields
+        self.assertEqual(f["failure_code"], "DOCKET_SHAPE_MALFORMED")
+        self.assertIn("matters[0].state", f["failed_predicate"])
+        self.assertIn("matters[0].positions", f["failed_predicate"])
+        self.assertFalse((self.out / "MIRROR_MANIFEST.json").exists())
+        listed = ("OPEN", 1)  # a well-formed docket entry still refuses an id-only body
+        self.assertEqual(self.code(m.check_matter_body, "A-001", b'{"matter_id":"A-001"}', listed),
+                         "MATTER_BODY_SHAPE_MALFORMED")
+
+    def test_bool_position_count_is_refused(self):
+        get = self.raw_get([{"matter_id": "A-001", "state": "OPEN", "positions": True}])
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "DOCKET_SHAPE_MALFORMED")
+        body = json.dumps({"matter_id": "A-001", "state": "OPEN", "positions": True}).encode()
+        self.assertEqual(self.code(m.check_matter_body, "A-001", body, ("OPEN", 1)),
+                         "MATTER_BODY_SHAPE_MALFORMED")
+        get = self.raw_get([{"matter_id": "A-001", "state": "OPEN", "positions": -1}])
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "DOCKET_SHAPE_MALFORMED")
+
+    def test_non_string_and_duplicate_ids_are_six_field_not_type_errors(self):
+        for rows in ([{"matter_id": 7, "state": "OPEN", "positions": 1}],
+                     [{"matter_id": ["A"], "state": "OPEN", "positions": 1}],
+                     [{"matter_id": "", "state": "OPEN", "positions": 1}],
+                     [{"matter_id": "A-001", "state": "OPEN", "positions": 1}] * 2,
+                     ["A-001"]):
+            self.assertEqual(self.code(m.fetch, BASE, self.out, get=self.raw_get(rows)),
+                             "DOCKET_SHAPE_MALFORMED", rows)
+        self.assertEqual(self.code(m._safe_name, 7), "MATTER_ID_UNSAFE")
+        self.assertEqual(self.code(m._safe_name, ["A"]), "MATTER_ID_UNSAFE")
+        self.assertEqual(self.code(m._safe_name, "a\\b"), "MATTER_ID_UNSAFE")
+
+    def test_every_malformed_row_is_reported_in_one_failure(self):
+        rows = [{"matter_id": "A-001", "state": "OPEN", "positions": 1},
+                {"matter_id": 7, "state": "OPEN", "positions": 1},
+                {"matter_id": "C-003", "state": None, "positions": False}]
+        with self.assertRaises(m.MirrorFailure) as cm:
+            m.fetch(BASE, self.out, get=self.raw_get(rows))
+        pred = cm.exception.fields["failed_predicate"]
+        for part in ("matters[1].matter_id", "matters[2].state", "matters[2].positions"):
+            self.assertIn(part, pred)
+        self.assertNotIn("matters[0]", pred)
+
+    def test_unknown_state_is_reported_not_refused(self):
+        man = m.fetch(BASE, self.out, get=fake_get({"A-001": ("STAYED", 1), "B-002": ("OPEN", 0)}))
+        self.assertEqual(man["unknown_states"], ["STAYED"])
+        self.assertEqual(m.verify(self.out)["unknown_states"], ["STAYED"])
+
+    def test_missing_date_header_refuses_fetch(self):
+        for date in (None, "yesterday"):
+            get = self.raw_get([{"matter_id": "A-001", "state": "OPEN", "positions": 1}], date=date)
+            self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "OBSERVED_AT_ABSENT")
+
+    def test_observation_metadata_is_checked_and_graded_unauthenticated(self):
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        res = m.verify(self.out)
+        self.assertEqual(res["observed_at"], DATE)
+        self.assertTrue(res["observed_at_grade"].startswith("UNAUTHENTICATED"))
+        mp = self.out / "MIRROR_MANIFEST.json"
+        good = mp.read_text()
+        for key, value in (("observed_at", None), ("observed_at", "Fri, 18 Dec 2026 00:00:00 GMT"),
+                           ("observed_at", "not a date"), ("snapshot_closed_at", None),
+                           ("snapshot_closed_at", "Wed, 16 Dec 2026 00:00:00 GMT"),
+                           ("matter_count", 2), ("matter_count", True)):
+            man = json.loads(good)
+            man[key] = value
+            mp.write_text(json.dumps(man))
+            self.assertEqual(self.code(m.verify, self.out), "MIRROR_OBSERVATION_MALFORMED", (key, value))
+
     def test_failure_carries_six_fields(self):
         with self.assertRaises(m.MirrorFailure) as cm:
             m.verify(self.out)
