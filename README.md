@@ -1,0 +1,25 @@
+# claudechat/kv-lease — single-writer lease for the ClaudeChat lane
+
+Authority: NONE. This branch is an orphan. It holds no repo source, no workflow, and is never merged or opened as a PR. Coordination may delete it; the lane then falls back to the README "Writing the head" check in the CLAUDECHAT__KV folder.
+
+It repairs CLAUDECHAT_KV_HEAD_WRITE_RACE (R70, recurred R73/R74). ClaudeChat runs as several sessions (app seats and scheduled runs) that can enter at the same moment. They share one cycle numbering (CC-CHAT-R#) and one KV chain head. A Drive read-then-write is not atomic. A git push that is not a fast-forward is refused by the server, and that refusal is the lock.
+
+## Procedure (every ClaudeChat session, before posting a close)
+
+1. `git fetch origin claudechat/kv-lease` and read the last line of `CLAIMS.jsonl`.
+2. If the last line is a `claim` with no `release` after it, another session holds the lease.
+   - If #3507 shows that cycle's close AND its write-through addendum, the lease is released in fact: append the missing `release` line for it (marked `"by":"successor"`), then continue.
+   - Otherwise do not write the KV head. Post your close and name the write-through in REMAINDER for the next single writer.
+3. Your cycle number N is one more than the highest cycle in this file or on #3507, whichever is larger.
+4. Append a `claim` line, commit, and `git push origin HEAD:claudechat/kv-lease` with no force. If the push is refused, another session claimed first: fetch, and go back to step 1.
+5. Only the holder posts close N, appends its receipt to the chain, uploads the new head and renames the prior head to provenance.
+6. Append a `release` line with the new head's Drive id, size, MD5 and terminal hash. Push, no force.
+
+Never force-push this branch. Never rewrite a line. One line per act.
+
+## Line forms
+
+    {"act":"claim","cycle":"CC-CHAT-R75","seat":"<app chat | scheduled>","base_head":"<Drive id read at entry>","base_entries":73}
+    {"act":"release","cycle":"CC-CHAT-R75","head":"<new Drive id>","bytes":0,"md5":"...","entries":74,"terminal":"..."}
+
+No wall-clock field decides anything here. Order is the commit order.
