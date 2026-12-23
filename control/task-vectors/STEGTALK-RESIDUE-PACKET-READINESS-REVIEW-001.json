@@ -4,10 +4,10 @@
   "level": "task",
   "vector": "10100000110000",
   "evidence_refs": [
-    "Ecosystem KV Drive 1MzLpfag2wY8V9e29AtTa1VzWVISpidUw",
+    "Ecosystem KV Drive 1Qus5ZwQvaky6Nyp7ODrQkCiZfyBY--JX",
     "StegVerse-Labs/.github#3507"
   ],
-  "observed_at": "2026-12-20T21:00:00Z",
+  "observed_at": "2026-12-20T21:12:00Z",
   "exact_metrics": {
     "symbol_order": "LRUIVGOCMTBEAP",
     "lifecycle": "UNCLAIMED",
