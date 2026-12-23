@@ -28,11 +28,11 @@
     "finish_point": {
       "acceptance_test": "The visitor arrival stands built and merged in StegVerse-Labs/kv-workspace-app with its discharge evidence filed on issue #16: the prepared state, the one-time minted replay, the Messages Page, and the Messaging Center door each demonstrated from the record. Serving on StegVerse.me and the F01 absence test are NOT this task's finish; they stand separately (grading delta M4, offload F01).",
       "predicate": "A merged PR in StegVerse-Labs/kv-workspace-app carrying the build as directory referents under the two-workflow rule (no new workflow files), with the prepared-contact state machine's exactly two exits demonstrated from the record. AND A filed specimen of the minted replay: a prepared contact's proof replayed once and bound to the arriving NodeID, and a second replay of the same proof refused, with the refusal receipted. AND A filed failed-replay specimen: a bad proof fails closed for that contact only, the failure retained as a state, and other contacts' states and activations preserved. AND A live replay of the full arrival sequence on a scratch KV (prepared, arrival, replay consumed, Messages Page served with the header form, second replay refused), with the replay output filed in the PR. AND The Messages Page served in the build's own surface grade, showing the Healthy Node Status frame opposite 'Generate your Messaging Center', the download description and link, and the adapter JSON display.",
-      "verifier_entrypoint": "Readback of the surfaces the record names: StegVerse-Labs/kv-workspace-app#16; Ecosystem KV CARRIAGE__MESSAGING__VISITOR__ARRIVAL__BUILD__01 (filed with this registration)",
+      "verifier_entrypoint": "StegVerse-Labs/kv-workspace-app issue #16 (named in the record's source_refs), where the discharge evidence stands filed, and readback of the merged PR in that repository",
       "lowest_supported_mode": "E0"
     }
   },
-  "scope_digest": "sha256:fdbcabd42600759a16963af65871fa9dd4fc6fbcb8b8e2e76058d7ac5ed64e41",
+  "scope_digest": "sha256:acdd1d8dd45a782c0690a85b3742dd6d889f6612e08d3683b756677494cd04e1",
   "supersedes_scope_digest": null,
   "authority_effect": "NONE_SCOPE_SEAL_ONLY"
 }

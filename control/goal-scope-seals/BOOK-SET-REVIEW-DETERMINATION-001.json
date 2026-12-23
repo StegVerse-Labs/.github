@@ -24,11 +24,11 @@
     "finish_point": {
       "acceptance_test": "The determination stands in chamber matter THE-BOOK-SET-REVIEW-001 with basis_refs naming positions, the chamber replays MATCH after it with terminal anchor reported, and the settlement-form close stands on the queue surface; the amendment generation then proceeds under the author lane's standing direction.",
       "predicate": "BOOK_SET_REVIEW_DETERMINATION_ENTERED AND BOOK_SET_REVIEW_LEDGER_ANSWERED_BY_NAME AND BOOK_SET_REVIEW_DETERMINATION_CLOSE_SETTLEMENT_FORM",
-      "verifier_entrypoint": "Readback of the surfaces the record names: Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01.md (Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu, MD5 0d437d069b579f4f57be7340013dc279); Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (OPEN, 13 positions standing after the 2026-12-19 carriage of ClaudeChat R20 and Gemini S1213; chamber replay MATCH at 1,307 entries, terminal 912b46fb); Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7)",
+      "verifier_entrypoint": "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (read at https://stegverse.me/node/sandbox/matter/THE-BOOK-SET-REVIEW-001): the determination standing in the matter with basis_refs naming positions, and the chamber replaying MATCH with terminal anchor reported; the settlement-form close read on the queue surface",
       "lowest_supported_mode": "E0"
     }
   },
-  "scope_digest": "sha256:0b055ddba296ba7de70b351ab69916fcad8f62f6f79d0ab7ec321acad8329e43",
+  "scope_digest": "sha256:37eec079bdf829d052535f7358ec8dbe8e4db2961a101a5da8d5b1e3005d237a",
   "supersedes_scope_digest": null,
   "authority_effect": "NONE_SCOPE_SEAL_ONLY"
 }

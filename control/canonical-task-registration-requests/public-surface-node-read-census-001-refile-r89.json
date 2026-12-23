@@ -107,11 +107,11 @@
       "finish_point": {
         "acceptance_test": "The census filing stands in the Ecosystem KV coordination folder with every enumerated public surface graded on replayable check evidence, and one registered cure task stands filed for every surface graded NON-COMPLIANT.",
         "predicate": "PUBLIC_SURFACE_CENSUS_FILED AND NODE_READ_RULE_VERIFIED_PER_SURFACE AND COMPLIANCE_MARKER_VERIFIED_PER_SURFACE AND CURE_TASK_FILED_PER_NONCOMPLIANT_SURFACE",
-        "verifier_entrypoint": "Readback of the surfaces the record names: Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.md; docs/TASK_REGISTRATION_GUIDE.md; data/canonical-task-registry.json G429",
+        "verifier_entrypoint": "Readback of the census filing on the Ecosystem KV coordination folder (the queue item named in the record's source_refs) and of the registry state for the cure tasks registered per NON-COMPLIANT surface",
         "lowest_supported_mode": "E0"
       }
     },
-    "scope_digest": "sha256:b398701ed0d78861a4794bbd08875143335c954ca263ffd2e77edf5a4b056b62",
+    "scope_digest": "sha256:083cc2f76a90b6726daa660779a1976514bf51f66c1db47f0405fa29735420ab",
     "supersedes_scope_digest": null
   },
   "vector": {

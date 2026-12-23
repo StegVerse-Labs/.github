@@ -24,11 +24,11 @@
     "finish_point": {
       "acceptance_test": "Each claiming lane's merits position stands in chamber matter THE-BOOK-SET-REVIEW-001 with its settlement-form close filed on the queue surface; the review completes when the matter determines under the chamber's own rules.",
       "predicate": "BOOK_SET_SOURCES_VERIFIED_10_OF_10 AND BOOK_SET_MERITS_POSITION_FILED AND BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM",
-      "verifier_entrypoint": "Readback of the surfaces the record names: Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7, MD5 d6dc0ba4a950f53334c7b130e4bcc719); Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (OPEN, positions 1 to 3 author presentation and carriage; chamber replay MATCH at 1,271 entries); Ecosystem KV THE__BOOK__SET__REVIEW__SOURCES__01 (Drive folder 1P2KhZL5aI0l5XZZaopC2z3e5IozpbUzP) with locator manifest Drive 168wIMGoVJrGWyjTXwABfmSwlM9z7n3kn",
+      "verifier_entrypoint": "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (read at https://stegverse.me/node/sandbox/matter/THE-BOOK-SET-REVIEW-001): each claiming lane's merits position standing in the matter, and the matter's determination under the chamber's own rules; the settlement-form closes read on the queue surface",
       "lowest_supported_mode": "E0"
     }
   },
-  "scope_digest": "sha256:8e064b0bd89b956bb676a8ca02a8ee13880392568d9ff262b9b849fca9e0cd21",
+  "scope_digest": "sha256:6dd4218580b89ec73a2860e227809d2e72b24998c2365ada5063aa31d612bdda",
   "supersedes_scope_digest": null,
   "authority_effect": "NONE_SCOPE_SEAL_ONLY"
 }
