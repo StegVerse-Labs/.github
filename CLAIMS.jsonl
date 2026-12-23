@@ -20,3 +20,4 @@
 {"act":"claim","base_entries":84,"base_head":"18HbTiezYKdx4jzIQwKU3qmBKIbBl18ad","cycle":"CC-CHAT-R86","seat":"app chat"}
 {"act":"claim","base_entries":84,"base_head":"18HbTiezYKdx4jzIQwKU3qmBKIbBl18ad","cycle":"CC-CHAT-R86","seat":"app chat"}
 {"act":"release","bytes":50056,"cycle":"CC-CHAT-R86","entries":85,"head":"1OCHa1KhmDXZLhMg1xfJTJ0vFmjiQti1V","md5":"dc773540ef0e3fa2b68a5d53700dbb98","terminal":"9747d1c7328ce087d3c716da6091aa67077b3e631e7375355aa71c8577f4cd8a"}
+{"act":"claim","base_entries":85,"base_head":"1OCHa1KhmDXZLhMg1xfJTJ0vFmjiQti1V","cycle":"CC-CHAT-R87","note":"the second R86 claim at 7a0b0db is void; that session continues as R87","seat":"app chat"}
