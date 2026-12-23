@@ -9,8 +9,8 @@ existing verifier. It imports the verifier's own engine and does not edit it.
 
   * One manifest: delegates unchanged to the existing verify.
   * Several manifests that all observe the base tip (batch form):
-      - copy the base and run the engine's own apply for each request, in file-name order,
-        on the copy, holding the copy at the base tip between requests, so each request is
+      - copy the base and run the engine's own apply for each request on the copy, a parent
+        before its children and otherwise in file-name order, holding the copy at the base tip between requests, so each request is
         checked against the base plus the rows before it;
       - the registry then moves one generation, to base tip + 1, with one appended row per
         request. This is the form scripts/check_registry_generation_fence.py admits;
@@ -85,6 +85,31 @@ def _load(manifests: list[Path]) -> tuple[list[tuple[int, Path, bytes]], dict[st
     return loaded, None
 
 
+def _parents_first(loaded: list[tuple[int, Path, bytes]]) -> list[tuple[int, Path, bytes]]:
+    """File-name order, with each request moved after any parent or root that is in the same batch.
+
+    A cycle has no valid order. Its requests keep file-name order, and the engine then refuses the
+    first of them with REGISTRATION_PARENT_NOT_REGISTERED.
+    """
+    def ids(raw: bytes) -> tuple[Any, set[Any]]:
+        request = json.loads(raw)
+        record = request.get("record") if isinstance(request.get("record"), dict) else {}
+        task_id = request.get("task_id")
+        refs = (record.get("parent_task_id"), record.get("root_correlation_id"))
+        return task_id, {ref for ref in refs if isinstance(ref, str) and ref != task_id}
+
+    waiting = [(item, *ids(item[2])) for item in loaded]
+    ordered: list[tuple[int, Path, bytes]] = []
+    while waiting:
+        pending = {task_id for _, task_id, _ in waiting if isinstance(task_id, str)}
+        ready = next((entry for entry in waiting if not entry[2] & pending), None)
+        if ready is None:
+            return ordered + [item for item, _, _ in waiting]
+        waiting.remove(ready)
+        ordered.append(ready[0])
+    return ordered
+
+
 def verify_chain(base: Path, head: Path, manifests: list[Path]) -> dict[str, Any]:
     if len(manifests) == 1:
         body = engine.run("verify", manifests[0], base, head)
@@ -132,6 +157,8 @@ def _replay(base: Path, loaded: list[tuple[int, Path, bytes]], hold_at: int | No
     registry gets its one generation step at the end.
     """
     steps: list[dict[str, Any]] = []
+    if hold_at is not None:
+        loaded = _parents_first(loaded)
     with tempfile.TemporaryDirectory() as tmp:
         scratch = Path(tmp) / "tree"
         shutil.copytree(base, scratch, ignore=shutil.ignore_patterns(".git"), symlinks=True)

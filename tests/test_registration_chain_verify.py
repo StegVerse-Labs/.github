@@ -174,6 +174,23 @@ class Chain(unittest.TestCase):
         self.assertEqual((head / crt.REGISTRY).read_bytes(), (self.base / crt.REGISTRY).read_bytes())
         self.assertFalse((head / crt.RECORDS / "CHAIN-VERIFY-FIXTURE-A-001.json").exists())
 
+    def child_of(self, child: dict, parent_id: str) -> dict:
+        child = json.loads(json.dumps(child))
+        child["record"]["parent_task_id"] = child["record"]["root_correlation_id"] = parent_id
+        return child
+
+    def test_batch_places_a_parent_before_a_child_whose_file_name_sorts_first(self):
+        # batch() names the files 0.json, 1.json, ...: the child sorts before its parent
+        head, paths, body = self.batch(self.child_of(self.b, self.a["task_id"]), self.a)
+        self.assertEqual((body["disposition"], body.get("final_generation")), ("ALLOW", 42), body)
+        tasks = json.loads((head / crt.REGISTRY).read_bytes())["tasks"]
+        self.assertEqual([t["task_id"] for t in tasks[-2:]], [self.a["task_id"], self.b["task_id"]])
+
+    def test_batch_refuses_a_parent_cycle(self):
+        _, _, body = self.batch(self.child_of(self.a, self.b["task_id"]), self.child_of(self.b, self.a["task_id"]))
+        self.assertEqual(body["failure_code"], "REGISTRATION_CHAIN_STEP_REFUSED", body)
+        self.assertEqual(body["detail"]["failure_code"], "REGISTRATION_PARENT_NOT_REGISTERED")
+
     def test_write_refuses_requests_that_do_not_observe_the_tip(self):
         paths = [self.manifest(self.a, "a.json"), self.manifest(self.b, "b.json")]
         body = rcv.write_batch(self.base, self.base, paths)
