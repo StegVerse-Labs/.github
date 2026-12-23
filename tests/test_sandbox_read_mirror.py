@@ -214,6 +214,66 @@ class SandboxReadMirrorTest(unittest.TestCase):
             mp.write_text(json.dumps(man))
             self.assertEqual(self.code(m.verify, self.out), "MIRROR_OBSERVATION_MALFORMED", (key, value))
 
+    # MIRROR_OBSERVATION_TIMEZONE_UNBOUND (ChatGPT, #3574/7993325096): zones are bound, never compared naive.
+
+    def dated_get(self, opening, closing):
+        docket = json.dumps({"matters": [{"matter_id": "A-001", "state": "OPEN", "positions": 1}]}).encode()
+        reads = {"docket": 0}
+
+        def get(url, timeout=30.0):
+            if url == f"{BASE}/docket":
+                reads["docket"] += 1
+                return docket, (opening if reads["docket"] == 1 else closing)
+            return matter("A-001"), opening
+        return get
+
+    def test_http_date_accepts_only_explicit_utc(self):
+        for ok in (DATE, "Thu, 17 Dec 2026 22:40:00 +0000", "Thu, 17 Dec 2026 22:40:00 UT"):
+            d = m._http_date(ok)
+            self.assertIsNotNone(d, ok)
+            self.assertEqual(d.utcoffset().total_seconds(), 0)
+        for bad in ("Thu, 17 Dec 2026 22:40:00 -0000", "Thu, 17 Dec 2026 22:40:00",
+                    "Thu, 17 Dec 2026 17:40:00 EST", "Thu, 17 Dec 2026 23:40:00 +0100",
+                    "Thu, 17 Dec 99999 22:40:00 GMT", "", "not a date", 0, None):
+            self.assertIsNone(m._http_date(bad), bad)
+
+    def test_mixed_aware_and_naive_closing_date_refuses_fetch_before_write(self):
+        naive = "Thu, 17 Dec 2026 22:40:01 -0000"
+        for opening, closing, code in ((DATE, naive, "SNAPSHOT_CLOSED_AT_INVALID"),
+                                       (naive, DATE, "OBSERVED_AT_ABSENT"),
+                                       (DATE, "Thu, 17 Dec 2026 22:40:01", "SNAPSHOT_CLOSED_AT_INVALID"),
+                                       (DATE, "garbage", "SNAPSHOT_CLOSED_AT_INVALID"),
+                                       (DATE, None, "SNAPSHOT_CLOSED_AT_INVALID"),
+                                       (DATE, "Thu, 17 Dec 2026 22:39:59 GMT", "SNAPSHOT_CLOSED_AT_INVALID")):
+            self.assertEqual(self.code(m.fetch, BASE, self.out, get=self.dated_get(opening, closing)), code,
+                             (opening, closing))
+            self.assertFalse((self.out / "MIRROR_MANIFEST.json").exists())
+            self.assertFalse((self.out / "docket.json").exists())
+
+    def test_valid_gmt_pair_fetches_and_verifies(self):
+        man = m.fetch(BASE, self.out, get=self.dated_get(DATE, "Thu, 17 Dec 2026 22:40:05 GMT"))
+        self.assertEqual(man["snapshot_closed_at"], "Thu, 17 Dec 2026 22:40:05 GMT")
+        res = m.verify(self.out)
+        self.assertEqual(res["disposition"], "MATCH")
+        self.assertTrue(res["observed_at_grade"].startswith("UNAUTHENTICATED"))
+
+    def test_mixed_zone_manifest_is_six_field_not_type_error(self):
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        mp = self.out / "MIRROR_MANIFEST.json"
+        good = mp.read_text()
+        for closed in ("Thu, 17 Dec 2026 22:40:01 -0000", "Thu, 17 Dec 2026 22:40:01",
+                       "Thu, 17 Dec 2026 17:40:01 EST"):
+            man = json.loads(good)
+            man["snapshot_closed_at"] = closed
+            mp.write_text(json.dumps(man))
+            self.assertEqual(self.code(m.verify, self.out), "MIRROR_OBSERVATION_MALFORMED", closed)
+        for observed in ("Thu, 17 Dec 2026 22:40:00 -0000",):  # both orders of the naive/aware pair
+            man = json.loads(good)
+            man["observed_at"] = observed
+            man["files"]["docket.json"]["response_date"] = observed
+            mp.write_text(json.dumps(man))
+            self.assertEqual(self.code(m.verify, self.out), "MIRROR_OBSERVATION_MALFORMED", observed)
+
     def test_failure_carries_six_fields(self):
         with self.assertRaises(m.MirrorFailure) as cm:
             m.verify(self.out)

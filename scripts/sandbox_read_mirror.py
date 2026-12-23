@@ -35,6 +35,7 @@ UNAUTHENTICATED, because no body digest covers it.
 from __future__ import annotations
 
 import argparse
+import datetime
 import email.utils
 import hashlib
 import json
@@ -156,12 +157,21 @@ def unknown_states(index: dict) -> list[str]:
 
 
 def _http_date(value: object):
+    """An HTTP date with an explicit UTC zone, as an aware UTC datetime; otherwise None.
+
+    HTTP dates are GMT (RFC 9110 section 5.6.7). ``GMT``, ``UT``, ``UTC``, ``Z`` and ``+0000``
+    are accepted. ``-0000`` (zone unknown), a missing zone and any other offset or zone name are
+    refused, so two accepted dates are always comparable and no comparison can raise.
+    """
     if not isinstance(value, str):
         return None
     try:
-        return email.utils.parsedate_to_datetime(value)
-    except (TypeError, ValueError):
+        parsed = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError, IndexError, OverflowError):
         return None
+    if parsed is None or parsed.tzinfo is None or parsed.utcoffset() != datetime.timedelta(0):
+        return None
+    return parsed.astimezone(datetime.timezone.utc)
 
 
 def check_matter_body(mid: str, body: bytes, listed: tuple) -> None:
@@ -191,7 +201,7 @@ def check_matter_body(mid: str, body: bytes, listed: tuple) -> None:
 def fetch(base: str, out: Path, get=_get) -> dict:
     docket_bytes, observed_at = get(f"{base}/docket")
     if _http_date(observed_at) is None:
-        raise MirrorFailure("OBSERVED_AT_ABSENT", "the docket response carries a parseable HTTP Date header",
+        raise MirrorFailure("OBSERVED_AT_ABSENT", "the docket response carries a parseable UTC HTTP Date header",
                             f"got {observed_at!r}; the mirror reads no clock of its own, so it records none")
     ids = matter_ids(docket_bytes)
     for mid in ids:  # refuse an unsafe id before any matter is fetched
@@ -208,6 +218,13 @@ def fetch(base: str, out: Path, get=_get) -> dict:
     if closing != docket_bytes:
         raise MirrorFailure("MIXED_SNAPSHOT", "the docket is byte-identical before and after the matter reads",
                             "the chamber moved during the fetch; re-run fetch")
+    t0, t1 = _http_date(observed_at), _http_date(closed_at)
+    if t1 is None or t1 < t0:  # checked before any mirror file is changed
+        raise MirrorFailure("SNAPSHOT_CLOSED_AT_INVALID",
+                            "the closing docket response carries a UTC HTTP Date header not earlier than "
+                            "the opening one",
+                            f"opening {observed_at!r}, closing {closed_at!r}; re-run fetch, and report a "
+                            "non-UTC or zone-less Date header to the chamber operator")
     (out / "matters").mkdir(parents=True, exist_ok=True)
     for old in (out / "matters").glob("*.json"):  # the mirror equals the docket, nothing stale
         if f"matters/{old.name}" not in bodies:
