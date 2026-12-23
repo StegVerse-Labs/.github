@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "eos-device-s0-4-device-class-general-form-packet-001",
   "task_id": "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
-  "observed_registry_generation": 438,
+  "observed_registry_generation": 430,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,

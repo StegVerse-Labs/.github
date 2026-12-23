@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "stripe-payment-links-eos-door-001",
   "task_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
-  "observed_registry_generation": 451,
+  "observed_registry_generation": 430,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,

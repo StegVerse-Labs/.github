@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "stegneuro-boundary-definitions-001",
   "task_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
-  "observed_registry_generation": 449,
+  "observed_registry_generation": 430,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,
