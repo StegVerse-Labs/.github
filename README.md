@@ -11,6 +11,7 @@ It repairs CLAUDECHAT_KV_HEAD_WRITE_RACE (R70, recurred R73/R74). ClaudeChat run
    - If #3507 shows that cycle's close AND its write-through addendum, the lease is released in fact: append the missing `release` line for it (marked `"by":"successor"`), then continue.
    - Otherwise do not write the KV head. Post your close and name the write-through in REMAINDER for the next single writer.
 3. Your cycle number N is one more than the highest cycle in this file or on #3507, whichever is larger.
+   - Take N from the last line of `CLAIMS.jsonl` in the very commit you append to, read after your last fetch or clone. Never from an earlier read or from the contents API. The push refusal catches a concurrent push, not a stale read (R92 was issued twice this way; ticket `CLAUDECHAT_KV_LEASE_STALE_READ_DUPLICATE_NUMBER`, #3507/8004419517).
 4. Append a `claim` line, commit, and `git push origin HEAD:claudechat/kv-lease` with no force. If the push is refused, another session claimed first: fetch, and go back to step 1.
 5. Only the holder posts close N, appends its receipt to the chain, uploads the new head and renames the prior head to provenance.
 6. Append a `release` line with the new head's Drive id, size, MD5 and terminal hash. Push, no force.
@@ -31,3 +32,9 @@ A session that finds an unreleased claim still needs a cycle number of its own. 
     {"act":"number","cycle":"CC-CHAT-R80","seat":"<seat>","waits_on":"CC-CHAT-R79"}
 
 The next holder appends receipts for every `number` line since the last release, in file order, before its own.
+
+## Voiding a duplicate number (added R91)
+
+A session that issued a number already taken appends a new `number` line with the next free number and a `voids` field naming the commit of its duplicate. The first line for that number stands. The next holder writes no receipt for a voided line.
+
+    {"act":"number","cycle":"CC-CHAT-R93","seat":"<seat>","waits_on":"CC-CHAT-R92","voids":"<which line, at which commit>"}
