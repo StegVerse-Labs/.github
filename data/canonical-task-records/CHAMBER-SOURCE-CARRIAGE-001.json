@@ -1,0 +1,66 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "CHAMBER-SOURCE-CARRIAGE-001",
+  "correlation_id": "CHAMBER-SOURCE-CARRIAGE-001",
+  "root_correlation_id": "CHAMBER-SOURCE-CARRIAGE-001",
+  "parent_task_id": null,
+  "goal": "Carry the Knowledge Chamber package (stegverse.kv_assistant, GEN 02 form: 20 modules plus CHAMBER__EXERCISE.py and MANIFEST.sha256) out of the coordinator workspace into its designated repository home, SV-011/knowledge-chamber, at the direction of Rigel Randolph (2026-12-21: home designated SV-011/knowledge-chamber; 2026-12-21 23:24 CST: finish the carriage). Carriage is source only: no chamber state (the chamber-root chain) enters the repository. This registration records the completed carriage on the canonical surface; it does not discharge F01 (Knowledge Chamber offload), whose discharge remains the absence test.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "SV-011/knowledge-chamber",
+    "Ecosystem KV CARRIAGE__CHAMBER__SOURCE__COMPLETE__01.md (Drive 1MGVgt5ljAwkK-4C_ae9Bw1WfR4Em-YuV)"
+  ],
+  "targets": {
+    "organizations": [
+      "SV-011",
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "SV-011/knowledge-chamber"
+    ],
+    "components": [
+      "knowledge-chamber-package",
+      "stegverse.kv_assistant"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "StegVerse-Labs/.github#3595"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "SV-011/knowledge-chamber main at 2868896270be (22 of 22 manifest files, SHA-256 readback MATCH)"
+  ],
+  "expected_evidence_predicates": [
+    "Every file named in the carriage pack MANIFEST.sha256 reads back from SV-011/knowledge-chamber main with SHA-256 equal to the manifest entry (22 of 22).",
+    "The carriage completion record stands in the Ecosystem KV coordination folder with stored size and MD5 verified (CARRIAGE__CHAMBER__SOURCE__COMPLETE__01.md, Drive 1MGVgt5ljAwkK-4C_ae9Bw1WfR4Em-YuV, 1502 B, MD5 a368c0f9f0417b1ac7b8a1dca4ea2fb6).",
+    "A pairing naming this registration stands on StegVerse-Labs/.github issue #3507."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "70000000110100",
+  "source_state_vector_ref": "control/task-vectors/CHAMBER-SOURCE-CARRIAGE-001.json"
+}

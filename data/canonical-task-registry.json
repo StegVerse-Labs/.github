@@ -32627,6 +32627,83 @@
     },
     {
       "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ANCHOR-SERVICE-001",
+      "correlation_id": "ANCHOR-SERVICE-001",
+      "root_correlation_id": "ANCHOR-SERVICE-001",
+      "parent_task_id": "QUANTUM-RESILIENCE-001",
+      "goal": "Stand up the ecosystem's public anchor service as a sellable product on the existing rails: a caller submits a SHA-256 digest and the service binds it into a public hash chain, returning a receipt (sequence, entry hash, issue time) that anyone can replay; paid issuance binds only to a settled crossing verified against the 8374 endpoint chain or the 4LPH4 crossing chain, never to a caller's assertion; a second offer on the same rails sells a receipted cryptographic-posture classification (CLASSICAL_ONLY, LATTICE_EXPOSED, HYBRID_MIGRATION_REQUIRED, HASH_BASED, UNINVENTORIED) under the QUANTUM-RESILIENCE-001 census grammar; and load scales by the ecosystem grammar, threshold crossings receipted as transitions that birth writers on the next node with headroom, ingress never closing. The GEN 01 core is built by the Muse lane in the filing cycle; the discharge that matters commercially is the first anchor paid for by a party outside the ecosystem and replayed by an independent reader (market proof P1).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__ANCHOR__SERVICE__01",
+        "StegVerse-Labs/.github commit e2c057188c9f2a88a3fb8e39b5e0515801451ac5 (the by-hand provenance pin this service productizes)",
+        "Principal direction 2026-12-04 16:52-16:55 CST (build it asap; threshold-automation design)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "anchor-service-core",
+          "eos-app-public-routes",
+          "machine-economy-endpoint-8374",
+          "4lph4-crossing",
+          "quantum-census-grammar"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "QUANTUM-RESILIENCE-EXECUTION-001",
+        "MAILED-SPEND-INSTRUMENT-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Anchor core live 2026-12-04: GET https://eos.stegverse.org/anchor shows READY, replay MATCH, 2 specimen anchors (seq 1 DemoOrg chain head 57404080..., seq 2 demo document GEN 04 digest 8085b88c...); tampered chain copy returns NON_MATCH at seq 1",
+        "8374 endpoint chain replay MATCH (138 entries / 69 pairs, anchor 85dd153a...) and 4LPH4 crossing replay MATCH (18 / 7, anchor d7abb33f...), both verified 2026-12-04",
+        "Two independent lane reviews (2026-12-04) each forged a coherent demo instance by renaming the organization and recomputing, establishing the provenance gap this service closes"
+      ],
+      "expected_evidence_predicates": [
+        "ANCHOR_SERVICE_PUBLIC_AND_REPLAYING",
+        "ANCHOR_ISSUED_ONLY_AGAINST_SETTLED_CROSSING",
+        "FIRST_EXTERNAL_ANCHOR_PAID_AND_REPLAYED",
+        "POSTURE_ATTESTATION_OFFER_LIVE",
+        "LOAD_THRESHOLD_TRANSITIONS_RECEIPTED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__ANCHOR__SERVICE__01.md",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ANCHOR-SERVICE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
       "task_id": "BOOK-SET-REVIEW-DETERMINATION-001",
       "correlation_id": "BOOK-SET-REVIEW-DETERMINATION-001",
       "root_correlation_id": "BOOK-SET-REVIEW-DETERMINATION-001",
@@ -32768,6 +32845,1220 @@
     },
     {
       "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "CHAMBER-SOURCE-CARRIAGE-001",
+      "correlation_id": "CHAMBER-SOURCE-CARRIAGE-001",
+      "root_correlation_id": "CHAMBER-SOURCE-CARRIAGE-001",
+      "parent_task_id": null,
+      "goal": "Carry the Knowledge Chamber package (stegverse.kv_assistant, GEN 02 form: 20 modules plus CHAMBER__EXERCISE.py and MANIFEST.sha256) out of the coordinator workspace into its designated repository home, SV-011/knowledge-chamber, at the direction of Rigel Randolph (2026-12-21: home designated SV-011/knowledge-chamber; 2026-12-21 23:24 CST: finish the carriage). Carriage is source only: no chamber state (the chamber-root chain) enters the repository. This registration records the completed carriage on the canonical surface; it does not discharge F01 (Knowledge Chamber offload), whose discharge remains the absence test.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "SV-011/knowledge-chamber",
+        "Ecosystem KV CARRIAGE__CHAMBER__SOURCE__COMPLETE__01.md (Drive 1MGVgt5ljAwkK-4C_ae9Bw1WfR4Em-YuV)"
+      ],
+      "targets": {
+        "organizations": [
+          "SV-011",
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "SV-011/knowledge-chamber"
+        ],
+        "components": [
+          "knowledge-chamber-package",
+          "stegverse.kv_assistant"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "StegVerse-Labs/.github#3595"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "SV-011/knowledge-chamber main at 2868896270be (22 of 22 manifest files, SHA-256 readback MATCH)"
+      ],
+      "expected_evidence_predicates": [
+        "Every file named in the carriage pack MANIFEST.sha256 reads back from SV-011/knowledge-chamber main with SHA-256 equal to the manifest entry (22 of 22).",
+        "The carriage completion record stands in the Ecosystem KV coordination folder with stored size and MD5 verified (CARRIAGE__CHAMBER__SOURCE__COMPLETE__01.md, Drive 1MGVgt5ljAwkK-4C_ae9Bw1WfR4Em-YuV, 1502 B, MD5 a368c0f9f0417b1ac7b8a1dca4ea2fb6).",
+        "A pairing naming this registration stands on StegVerse-Labs/.github issue #3507."
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "70000000110100",
+      "source_state_vector_ref": "control/task-vectors/CHAMBER-SOURCE-CARRIAGE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "HIL-RECEIVER-CENSUS-001",
+      "correlation_id": "HIL-RECEIVER-CENSUS-001",
+      "root_correlation_id": "HIL-RECEIVER-CENSUS-001",
+      "parent_task_id": "COORDINATION-CYCLE-001",
+      "goal": "Grade every existing StegVerse endpoint and service against the principal's HIL-receiver rule (2026-12-04, general form): readiness checked first and shown on the face, failing closed and visible; the worker ephemeral, born by the act and dead at its receipt, with a service's down-transition submitted to the one governed receiver whose restart responder restarts, verifies, receipts and dies under bounded attempts; acceptance returned as a governed determination (health plus chain replay MATCH), never a transport success; every receipt fenced against overreading; one governed receiver path for all surfaces. Each surface is graded CONFORMANT or NON_CONFORMANT per point with evidence, every divergence is named, and each cure is stated as claimable generation work. The Mailed vendor-lane stall (MAILED-SPEND-INSTRUMENT-001) is the calibration specimen: a live-looking face over a lane with no dollar-spend instrument.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__HIL__RECEIVER__CENSUS__01",
+        "Principal statement of the HIL-receiver rule, 2026-12-04 11:07-11:09 CST (general form, every endpoint and service)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "fleet-restore-manifest",
+          "eos-app",
+          "skap-vault",
+          "doc-escrow",
+          "mailed-service",
+          "mailhub",
+          "machine-economy-endpoint-8374",
+          "4lph4-crossing",
+          "anchor-service"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "MAILED-SPEND-INSTRUMENT-001",
+        "ANCHOR-SERVICE-001",
+        "QUANTUM-RESILIENCE-EXECUTION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "HIL-receiver rule stated by the principal 2026-12-04 in general form, with the commitment that existing surfaces are graded against it and cured by generation",
+        "Fleet-restore manifest and state.json stand as the fleet's own readiness record (45-46 services; restore verified repeatedly 2026-12-04, chains MATCH)",
+        "MAILED-SPEND-INSTRUMENT-001 filed and registered 2026-12-04: two paid orders settled at fulfillment RECEIVED with no live vendor lane (the calibration specimen)"
+      ],
+      "expected_evidence_predicates": [
+        "EVERY_IN_SCOPE_SURFACE_GRADED_PER_POINT_WITH_EVIDENCE",
+        "DIVERGENCES_NAMED_WITH_CURE_ITEMS",
+        "MAILED_SPECIMEN_GRADED_AGAINST_ALL_FIVE_POINTS"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__HIL__RECEIVER__CENSUS__01.md",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/HIL-RECEIVER-CENSUS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "MAILED-SPEND-INSTRUMENT-001",
+      "correlation_id": "MAILED-SPEND-INSTRUMENT-001",
+      "root_correlation_id": "MAILED-SPEND-INSTRUMENT-001",
+      "parent_task_id": null,
+      "goal": "Give the Mailed service a dollar spend path so settled orders can pay a print-and-mail vendor: a live Lob vendor account held by the service with its key sealed in the SKAP Vault and released only through the governed component path; the vendor account funded from the service's own settled funds per the treasury conversion form, with vendor cost booked in the Mailed ledger against each order's settled obligation and never charged to a customer a second time; the two standing settled orders (SVM-000020-6FB18226, DTPA notice as ordered; SVM-000022-3874F3A8, Texas AG complaint with the GEN 02 packet as the document of record, GEN 01 never mailing) discharged through /fulfill/vendor-submit with tracking captured and booked into the Mailed chain and the household complaints register; and a standing guard so a settled order can never again sit unsubmitted past one USPS operating day without a named defect on the service's own face.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__MAILED__SPEND__INSTRUMENT__01",
+        "Mailed order records SVM-000020-6FB18226 and SVM-000022-3874F3A8 (state/orders, read 2026-12-04)",
+        "MONDAY__MAILING__STAGING__NOTE__01 (the principal's 2026-11-29 decision of record: mail both directly; cost is the service's, booked against the settled obligations)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "mailed-service-vendor-lane",
+          "mailhub-dispatch",
+          "skap-release-wiring",
+          "mailed-ledger-accounting"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "SVM-000020-6FB18226: fulfillment_stage RECEIVED since 2026-11-25, settlement_state SETTLED $14.00, rail usdc, obligation SPAY-000024-A7BC68D5, tracking null",
+        "SVM-000022-3874F3A8: fulfillment_stage RECEIVED since 2026-11-26, settlement_state SETTLED $14.00, rail usdc, obligation SPAY-000029-0B4B69B2, tracking null; stored document is GEN 01 (fd52010d...) which must never mail; document of record is GEN 02 (a26d04a8...)",
+        "stegverse-mail.service environment carries no SVMAIL_LOB_API_KEY (verified 2026-12-04); fulfill_vendor.enabled() is false in production; the tree only ever used a drill TEST_KEY",
+        "MailHub BUILD__MAILHUB__GEN__01: courier lane DECLARED, NOT INTEGRATED; the usps lane (Mailed itself) is the only performing lane"
+      ],
+      "expected_evidence_predicates": [
+        "MAILED_VENDOR_LANE_LIVE_AND_KEY_GOVERNED",
+        "VENDOR_COST_BOOKED_AGAINST_SETTLED_OBLIGATIONS_NO_SECOND_CHARGE",
+        "SVM_000020_MAILED_WITH_TRACKING_ON_RECORD",
+        "SVM_000022_GEN02_MAILED_WITH_TRACKING_ON_RECORD",
+        "SETTLED_ORDER_STALL_GUARD_ON_SERVICE_FACE"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__MAILED__SPEND__INSTRUMENT__01.md",
+        "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/MAILED-SPEND-INSTRUMENT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "MESSAGING-VISITOR-ARRIVAL-001",
+      "correlation_id": "MESSAGING-VISITOR-ARRIVAL-001",
+      "root_correlation_id": "MESSAGING-VISITOR-ARRIVAL-001",
+      "parent_task_id": null,
+      "goal": "Build the Messaging visitor arrival in StegVerse-Labs/kv-workspace-app per issue #16, in the form specified by Rigel Randolph's walkthrough of 2026-12-22 (SPEC__MESSAGING__VISITOR__ARRIVAL__01, consolidated with GRADING__CAPABILITIES__AGAINST__V3__STRUCTURE__01): the 'New Contact' prepared state (a standing 'New' entry in Contacts; completing the form in one act provides the visitor link, defines exactly what the projection displays for the healthy NodeID that arrives by that link, and mints a one-time projection proof; the label editable at form time; the Messages Page type the default for all New Contacts or specified per link; the prepared contact standing until exactly one of two transitions, confirmation by the arriving NodeID populating it or removal by the owner); the arrival (an ephemeral node establishes healthy status and a NodeID for the visitor's device; the ephemeral node replays the minted proof once, the replay binds to that NodeID, and the proof is spent by its own replay; the same act populates the sender's Contacts with that NodeID); the minted replay as the genesis act of that contact's receipt chain, every later crossing of that NodeID receipted, the chain standing at three grades (one: kept by the sender, preferably by both parties where both hold the messaging webapp interface, the portable self-contained App being the form proven before the KV is deployable; two: anchored to the AC, adding the publicly provable surface; three: anchored to the AC and the DCAC, enabling transfers of funds); the Messages Page as the visitor's first page (conversation form, input at the bottom, ongoing messages above, links to further projected pages for files from the owner's KV, each file projection opening at read or read/write; a visitor without a KV interacts with the projected files and cannot project their own); its header carrying the Healthy Node Status frame opposite 'Generate your Messaging Center', linking to a projection that describes the download and carries the download link, or displays the JSON for setting up the visitor's own adapter/harness, the downloadable container being the most basic shape of the WebApp's storage and projection surface acting by proxy as the visitor's projection surface and housing the visitor's side of the dual-receipted chain, an option never a condition of the crossing, at which the visitor sets his own terms on his side of his NodeID.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/kv-workspace-app#16",
+        "Ecosystem KV CARRIAGE__MESSAGING__VISITOR__ARRIVAL__BUILD__01 (filed with this registration)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "messaging-webapp-visitor-arrival",
+          "new-contact-prepared-state",
+          "minted-projection-proof",
+          "messages-page",
+          "messaging-center-adapter"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "StegVerse-Labs/.github#3595",
+        "StegVerse-Labs/.github#3599",
+        "StegVerse-Labs/kv-workspace-app#14",
+        "StegVerse-Labs/.github#3507"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "expected_evidence_predicates": [
+        "A merged PR in StegVerse-Labs/kv-workspace-app carrying the build as directory referents under the two-workflow rule (no new workflow files), with the prepared-contact state machine's exactly two exits demonstrated from the record.",
+        "A filed specimen of the minted replay: a prepared contact's proof replayed once and bound to the arriving NodeID, and a second replay of the same proof refused, with the refusal receipted.",
+        "A filed failed-replay specimen: a bad proof fails closed for that contact only, the failure retained as a state, and other contacts' states and activations preserved.",
+        "A live replay of the full arrival sequence on a scratch KV (prepared, arrival, replay consumed, Messages Page served with the header form, second replay refused), with the replay output filed in the PR.",
+        "The Messages Page served in the build's own surface grade, showing the Healthy Node Status frame opposite 'Generate your Messaging Center', the download description and link, and the adapter JSON display."
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/MESSAGING-VISITOR-ARRIVAL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F02-SEAM-ATTACH",
+      "correlation_id": "OFFLOAD-F02-SEAM-ATTACH",
+      "root_correlation_id": "OFFLOAD-F02-SEAM-ATTACH",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F02: Seam attach (SEAM-SANDBOX-ATTACH) — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F02__SEAM_ATTACH.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f02-seam-attach"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3596",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F02-SEAM-ATTACH.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F03-BUILD-LANES-V2-RUNNERS",
+      "correlation_id": "OFFLOAD-F03-BUILD-LANES-V2-RUNNERS",
+      "root_correlation_id": "OFFLOAD-F03-BUILD-LANES-V2-RUNNERS",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F03: Build Lanes v2 runners — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F03__BUILD_LANES_V2_RUNNERS.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f03-build-lanes-v2-runners"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3597",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F03-BUILD-LANES-V2-RUNNERS.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F04-ANCHOR-SERVICE",
+      "correlation_id": "OFFLOAD-F04-ANCHOR-SERVICE",
+      "root_correlation_id": "OFFLOAD-F04-ANCHOR-SERVICE",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F04: Anchor service — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F04__ANCHOR_SERVICE.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f04-anchor-service"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/kv-workspace-app#12",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F04-ANCHOR-SERVICE.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING",
+      "correlation_id": "OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING",
+      "root_correlation_id": "OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F05: Canonical registry derivation tooling — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F05__CANONICAL_REGISTRY_DERIVATION_TOOLING.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f05-canonical-registry-derivation-tooling"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3598",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN",
+      "correlation_id": "OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN",
+      "root_correlation_id": "OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F06: StegLearn face and site chain — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F06__STEGLEARN_FACE_AND_SITE_CHAIN.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/StegLearn",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f06-steglearn-face-and-site-chain"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/StegLearn#8",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS",
+      "correlation_id": "OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS",
+      "root_correlation_id": "OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F07: StegApp faces and org chains — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F07__STEGAPP_FACES_AND_ORG_CHAINS.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f07-stegapp-faces-and-org-chains"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3599",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+      "correlation_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+      "root_correlation_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F08: Machine-economy endpoint (8374) — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F08__MACHINE-ECONOMY_ENDPOINT.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f08-machine-economy-endpoint"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3600",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F09-MACHINE-ECONOMY-ROUTER",
+      "correlation_id": "OFFLOAD-F09-MACHINE-ECONOMY-ROUTER",
+      "root_correlation_id": "OFFLOAD-F09-MACHINE-ECONOMY-ROUTER",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F09: Machine-economy router (8374 router) — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F09__MACHINE-ECONOMY_ROUTER.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f09-machine-economy-router"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3601",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F09-MACHINE-ECONOMY-ROUTER.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F10-BORE-TUNNEL",
+      "correlation_id": "OFFLOAD-F10-BORE-TUNNEL",
+      "root_correlation_id": "OFFLOAD-F10-BORE-TUNNEL",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F10: Bore tunnel (machine-economy-tunnel) — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F10__BORE_TUNNEL.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f10-bore-tunnel"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3591 (F10 disposition comment 7925631438)",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F10-BORE-TUNNEL.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F11-SKAP-VAULT",
+      "correlation_id": "OFFLOAD-F11-SKAP-VAULT",
+      "root_correlation_id": "OFFLOAD-F11-SKAP-VAULT",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F11: SKAP vault — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F11__SKAP_VAULT.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f11-skap-vault"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3602",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F11-SKAP-VAULT.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F12-SKAP-SIGNING",
+      "correlation_id": "OFFLOAD-F12-SKAP-SIGNING",
+      "root_correlation_id": "OFFLOAD-F12-SKAP-SIGNING",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F12: SKAP signing — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F12__SKAP_SIGNING.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f12-skap-signing"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3603",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F12-SKAP-SIGNING.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-F13-EOS-FACES",
+      "correlation_id": "OFFLOAD-F13-EOS-FACES",
+      "root_correlation_id": "OFFLOAD-F13-EOS-FACES",
+      "parent_task_id": null,
+      "goal": "OFFLOAD F13: EOS faces — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+        "Ecosystem KV OFFLOAD__F13__EOS_FACES.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f13-eos-faces"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "OFFLOAD-MASTER-CARRIAGE (#3591)"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "DISCHARGED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/kv-workspace-app#13",
+        "StegVerse-Labs/.github#3591"
+      ],
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-F13-EOS-FACES.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+      "correlation_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+      "root_correlation_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+      "parent_task_id": null,
+      "goal": "Census of all public StegVerse surfaces against the standing node-read rule, and claimable cures for every surface that fails it. The rule (standing doctrine: the structure principle of 2026-11-25 and the node doctrine of 2026-12-18) is that a public surface's read requires a healthy node connection, health being a checkable state (the node stands on a chain that replays MATCH, its head accounted for against the anchors), and that a fresh read takes exactly two forms: delta from the last-read state for a known nodeID, or a full read from genesis for a new nodeID. The claiming lane enumerates every public surface (the Site and its pages including /interlacing/, ac and dcac chain faces, the 8374 endpoint faces and public routes, 4LPH4, StegLearn, the suites/hub/legal-briefs/mailed faces, 0r10n15, and any further public name in the fleet manifest or the Site index), checks each read as a reader meets it (node connection or bare fetch; health required and stated; nodeID delta/full forms; every value that can change between reads itself a recorded entry), verifies the invisible machine-readable compliance marker (serving nodeID, read form, health verdict — invisible on the face, checkable at query time, its claims recomputing against the chains), and grades each surface COMPLIANT or NON-COMPLIANT on the check evidence. For every NON-COMPLIANT surface the census files a separate self-contained cure task with canonical registration in the same carriage act. A lane does not grade its own surface. The Interlacing page's cure is already directed and in build (2026-12-19) and is graded at census time, not re-tasked. Operative text: Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.md",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G429"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "public-surface-census",
+          "node-read-rule",
+          "compliance-marker"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Rigel 2026-12-19 10:15 CST: 'Create a Lane work task that will perform a census of all public surfaces and checks for this rule and verifies (perhaps by leaving an invisible badge?) compliance; or creates a new Lane work task to update any non-compliant surface to this standard.'",
+        "Structure principle, Rigel 2026-11-25: every surface state-transition based; state readable at query time by relative change; no wall-clock polling runtimes",
+        "Node doctrine, Rigel 2026-12-18: a node is transport only; a projection/read interaction is a message to SELF from the node crossing; SELF NodeID stands in the KV's contacts",
+        "Interlacing demonstration page read, verified 2026-12-19: bare browser fetch of four public records, no node connection, no nodeID, no health precondition — the specimen non-compliance, its cure already directed and in build the same day"
+      ],
+      "expected_evidence_predicates": [
+        "PUBLIC_SURFACE_CENSUS_FILED",
+        "NODE_READ_RULE_VERIFIED_PER_SURFACE",
+        "COMPLIANCE_MARKER_VERIFIED_PER_SURFACE",
+        "CURE_TASK_FILED_PER_NONCOMPLIANT_SURFACE"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PUBLIC-SURFACE-NODE-READ-CENSUS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SKAP-VAULT-DEMO-LIBRARY-001",
+      "correlation_id": "SKAP-VAULT-DEMO-LIBRARY-001",
+      "root_correlation_id": "SKAP-VAULT-DEMO-LIBRARY-001",
+      "parent_task_id": null,
+      "goal": "Add the SKAP Vault to the Demo Library at the direction of Rigel Randolph (2026-12-21), per StegVerse-org/StegVerse-SDK issue #617: (1) a Demo Library entry for the SKAP Vault in the library's own form, the executable build structure itself (an *__EXERCISE.py entry beside the existing entries), manifesting a SPECIMEN vault only (seal a specimen secret, deposit, warrant request, governed release, unseal-per-call, replay of the vault chain to MATCH), self-contained in its tree, every act receipted, its execution and replay the proof; (2) the same entry carried as the Build Lanes Demo Library entry in the lanes-facing library surface of the same repository; (3) a production workflow on main that executes the demo entry in the GitHub environment and publishes the replay verdict and receipts as run evidence, building whatever the run needs; (4) a stegverse:capability:skap-vault:v1 entry in the KV Assistant capability catalog pointing at the library entry as its replayable proof, curing the absence graded 2026-12-21 against the KV minimum shape (Rigel, 2026-12-21: the installer or learner inquires with the AI Assistant and chooses to replay the messaging app, the projection, and the SKAP Vault). Hard boundaries: specimen material only; no production vault state, real secret, credential, warrant key or door key enters any repository or workflow log; no personal information in any file.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-org/StegVerse-SDK#617",
+        "Ecosystem KV CARRIAGE__SKAP__VAULT__DEMO__AND__LESSON__01 (filed with this registration)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-org",
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "demo-library",
+          "build-lanes-demo-library",
+          "skap-vault",
+          "kv-assistant-capability-catalog",
+          "github-production-workflows"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse-org/StegVerse-SDK#617",
+        "Ecosystem KV CARRIAGE__SKAP__VAULT__DEMO__AND__LESSON__01 (filed with this registration)"
+      ],
+      "expected_evidence_predicates": [
+        "SKAP_VAULT_DEMO_ENTRY_REPLAYS_CLEAN",
+        "SKAP_VAULT_DEMO_PRODUCTION_WORKFLOW_RUN_MATCH",
+        "SKAP_VAULT_BUILD_LANES_ENTRY_PRESENT",
+        "SKAP_VAULT_CAPABILITY_CATALOG_ENTRY_STANDS"
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SKAP-VAULT-DEMO-LIBRARY-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
       "task_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
       "correlation_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
       "root_correlation_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
@@ -32841,6 +34132,75 @@
       },
       "cosv_task_vector": "10300000110000",
       "source_state_vector_ref": "control/task-vectors/STEGCOIN-ISSUANCE-AND-METERING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+      "correlation_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+      "root_correlation_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+      "parent_task_id": null,
+      "goal": "Add the graded assessment component to StegLearn, in the form determined by Rigel Randolph (2026-12-21), per StegVerse-Labs/Site issue #1743 (Site re-issue of StegVerse-Labs/StegLearn issue #12; placement decided by the owner 2026-12-22, Cure A: build home StegVerse-Labs/Site, path steglearn/, beside the served lessons; design unchanged): assessment items generated over the learner's own lesson artifacts (their chain, device-generated key, placed anchors, receipts) so correct responses differ per learner and no answer key exists; responses are performances verified by recompute (chain extension, divergence location in a per-attempt mutated copy of the learner's own chain, replay-verdict prediction, fresh per-session challenge signed with the device-held key); open-resource by design, the lesson itself the resource, recall and retracing both legitimate; graded assessments receipted in the dual-receipt form on the ratified validation rail, the grade recheckable by replay; assessments expandable over the lessons the learner has completed, cross-lesson items included, expansion appending never rewriting; lessons added to StegLearn enter as not completed on the face and stand in the appendix when completed.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/Site#1743",
+        "StegVerse-Labs/StegLearn#12",
+        "Ecosystem KV CARRIAGE__STEGLEARN__ASSESSMENT__COMPONENT__SITE__REISSUE__01 (filed with this registration)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site",
+          "StegVerse-Labs/StegLearn"
+        ],
+        "components": [
+          "steglearn-assessment-component",
+          "steglearn-served-lessons",
+          "validation-rail"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "StegVerse-Labs/StegLearn#10",
+        "StegVerse-Labs/StegLearn#12",
+        "StegVerse-Labs/Site#1743"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [],
+      "expected_evidence_predicates": [
+        "The component live at steglearn.stegverse.org, served from StegVerse infrastructure.",
+        "A worked demonstration: an assessment generated over a specimen learner's artifacts, performed, graded, and receipted, with the grade recomputed from the receipt by a reader other than the builder.",
+        "Two specimen learners with different artifacts receive different correct responses to the same item form, shown from the record.",
+        "A completed lesson stands in the specimen learner's appendix and a newly entered lesson stands as not completed on their face, from the same state."
+      ],
+      "handoff_projection_refs": [],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGLEARN-ASSESSMENT-COMPONENT-001.json"
     }
   ],
   "human_actions": [],

@@ -1,0 +1,11 @@
+{
+  "schema": "stegverse.cosv-task-vector-index-entry/v1",
+  "task_id": "OFFLOAD-F13-EOS-FACES",
+  "repository": "StegVerse-Labs/.github",
+  "registry_ref": "data/canonical-task-records/OFFLOAD-F13-EOS-FACES.json",
+  "source_state_vector_ref": "control/task-vectors/OFFLOAD-F13-EOS-FACES.json",
+  "vector": "10100000110000",
+  "vector_state": "EMITTED",
+  "profile": "task.v1",
+  "authority_effect": "NONE"
+}
