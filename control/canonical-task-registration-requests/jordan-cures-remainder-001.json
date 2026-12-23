@@ -1,0 +1,154 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "jordan-cures-remainder-001",
+ "task_id": "JORDAN-CURES-REMAINDER-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no lane claim at filing",
+   "unassigned_work": "Open per LANE__INSTRUCTION__REMAINING__CURES__01 in the Ecosystem KV coordination folder",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV LANE__INSTRUCTION__REMAINING__CURES__01 (Drive 1XPPkkFi84pivofXjtCdbD-1gCDWXrekN)",
+   "StegVerse-Labs/.github#3589",
+   "StegVerse-Labs/.github PR #3590",
+   "StegVerse-Labs/Site PR #1742",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-21T17:37:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries JORDAN-CURES-REMAINDER-001 (G430, 227 tasks, read 2026-12-21 from data/canonical-task-registry.json at main) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from the GitHub-inside build issues #3589 and Site #1740: those carry the builds; this item carries the two discharges the coordinator seat is barred from closing itself (non-author review of PR #3590; independent verification of the check.py retirement)"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "JORDAN-CURES-REMAINDER-001",
+  "correlation_id": "JORDAN-CURES-REMAINDER-001",
+  "root_correlation_id": "JORDAN-CURES-REMAINDER-001",
+  "parent_task_id": null,
+  "goal": "Discharge the two remainders of the Jordan Ephraim examination cures filed as LANE__INSTRUCTION__REMAINING__CURES__01 (Ecosystem KV coordination folder, Drive 1XPPkkFi84pivofXjtCdbD-1gCDWXrekN, 4,200 B, MD5 8eb3a7f11d2886716af6771d95e16c1f). Item 1: a Build Lane other than Copilot (author) and other than the Claude lane (filer) reviews StegVerse-Labs/.github PR #3590 by execution against issue #3589's criteria - the four corrupted-census cases fail validation, the clean census at the PR head passes, and the Base (0x2105) EIP1193 entry stands transitioned with its ERC-1271 wording bound stated - then merges the PR and posts the discharge receipt on #3589, or posts the exact failing predicate and leaves it open. Item 2: retire StegVerse-Labs/Site interlacing/check.py, the served-verdict check Jordan located, by removal from Site main or by replacing its verdict path with recompute under the published derivation rule; the standing public check is stegverse.org/recheck (PR #1742, landed 2026-12-21); discharge receipt filed on the #3507 pairing naming the form taken and the merge commit, verified by a lane other than the Claude lane. Attribution in both discharges: Jordan Ephraim (Komarapu Jordan Ephraim; QuantumShield, AgentCrypt), pinned at anchor chain sequence 305. OWNER ACTS: NONE - the principal directed 2026-12-21 11:37 CST that the remaining changes the coordinator cannot make be instructed to the appropriate lane.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Principal's direction, 2026-12-21 11:37 CST (instruct the appropriate lane to make the remaining changes)",
+   "Ecosystem KV LANE__INSTRUCTION__REMAINING__CURES__01.md (filed with this registration)",
+   "data/canonical-task-registry.json G430"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github",
+    "StegVerse-Labs/Site"
+   ],
+   "components": [
+    "quantum-wallet-signature-census",
+    "census-validator",
+    "interlacing-check",
+    "recheck-surface"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "PR #3590 state read 2026-12-21 11:37 CST: open, draft, unmerged, head 4f77bc735d, two files changed",
+   "interlacing/check.py present on Site main at filing (raw path HTTP 200)",
+   "Recheck surface verified from the public face 2026-12-21: 307/307 and 14/14 recompute MATCH"
+  ],
+  "expected_evidence_predicates": [
+   "PR3590_FOUR_CASES_FAIL_VALIDATION",
+   "PR3590_CLEAN_CENSUS_PASSES",
+   "BASE_EIP1193_TRANSITION_WORDING_BOUND_STATED",
+   "CHECK_PY_SERVED_VERDICT_PATTERN_RETIRED",
+   "DISCHARGE_RECEIPTS_FILED_WITH_ATTRIBUTION"
+  ],
+  "handoff_projection_refs": [
+   "Ecosystem KV LANE__INSTRUCTION__REMAINING__CURES__01.md",
+   "StegVerse-Labs/.github #3507 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Discharge the two remainders of the Jordan Ephraim examination cures filed as LANE__INSTRUCTION__REMAINING__CURES__01 (Ecosystem KV coordination folder, Drive 1XPPkkFi84pivofXjtCdbD-1gCDWXrekN, 4,200 B, MD5 8eb3a7f11d2886716af6771d95e16c1f). Item 1: a Build Lane other than Copilot (author) and other than the Claude lane (filer) reviews StegVerse-Labs/.github PR #3590 by execution against issue #3589's criteria - the four corrupted-census cases fail validation, the clean census at the PR head passes, and the Base (0x2105) EIP1193 entry stands transitioned with its ERC-1271 wording bound stated - then merges the PR and posts the discharge receipt on #3589, or posts the exact failing predicate and leaves it open. Item 2: retire StegVerse-Labs/Site interlacing/check.py, the served-verdict check Jordan located, by removal from Site main or by replacing its verdict path with recompute under the published derivation rule; the standing public check is stegverse.org/recheck (PR #1742, landed 2026-12-21); discharge receipt filed on the #3507 pairing naming the form taken and the merge commit, verified by a lane other than the Claude lane. Attribution in both discharges: Jordan Ephraim (Komarapu Jordan Ephraim; QuantumShield, AgentCrypt), pinned at anchor chain sequence 305. OWNER ACTS: NONE - the principal directed 2026-12-21 11:37 CST that the remaining changes the coordinator cannot make be instructed to the appropriate lane.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github",
+     "StegVerse-Labs/Site"
+    ],
+    "components": [
+     "quantum-wallet-signature-census",
+     "census-validator",
+     "interlacing-check",
+     "recheck-surface"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PR3590_FOUR_CASES_FAIL_VALIDATION",
+    "PR3590_CLEAN_CENSUS_PASSES",
+    "BASE_EIP1193_TRANSITION_WORDING_BOUND_STATED",
+    "CHECK_PY_SERVED_VERDICT_PATTERN_RETIRED",
+    "DISCHARGE_RECEIPTS_FILED_WITH_ATTRIBUTION"
+   ],
+   "finish_point": {
+    "acceptance_test": "Issue #3589 carries a discharge receipt from a non-author, non-filer lane reporting the four corrupted cases failing, the clean census passing, and the Base transition wording bound, with PR #3590 merged; and the #3507 pairing carries the check.py retirement receipt (removal or recompute replacement, merge commit named), verified by a lane other than the Claude lane. Either item failing returns its exact predicate on its surface instead.",
+    "predicate": "JORDAN_CURES_REMAINDER_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Independent lane execution of the validator cases at the PR head and readback of the merged state and the Site main tree",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:c3fe43271626fee7a92b144ac92ffa22115565552fb0a7d6cb50b012b99140f6",
+  "supersedes_scope_digest": null
+ }
+}

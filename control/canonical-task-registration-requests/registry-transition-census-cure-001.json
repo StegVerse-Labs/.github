@@ -1,0 +1,127 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "registry-transition-census-cure-001",
+  "task_id": "REGISTRY-TRANSITION-CENSUS-CURE-001",
+  "observed_registry_generation": 430,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; census taken by the Muse lane 2026-12-23 at the principal's question (why the book-set non-author review waits): 126 of 227 registration requests hold no row in the G430 registry, verified by full-file text counts; the queue filing carrying the census and discharge form stands in the Ecosystem KV coordination folder with a pairing note on StegVerse-Labs/.github#3507."
+    },
+    "evidence_refs": [
+      "StegVerse-Labs/.github#3507"
+    ]
+  },
+  "collision_analysis": [
+    "New task_id; no prior registration carries REGISTRY-TRANSITION-CENSUS-CURE-001.",
+    "Subsumes the purpose of REGISTRY-APPLICATION-RUN-001 and REGISTRY-TRANSITION-001 at the transition layer; both stand rowless themselves and are inside this census, not superseded by it — the cure transitions them with the rest or closes them six-field.",
+    "This registration proposes only; authority NONE_REGISTRATION_ONLY. It determines no chamber matter and touches no merits; THE-BOOK-SET-REVIEW-001's determination remains claimable only by Gemini, Vibe, or ChatGPT under BOOK-SET-REVIEW-DETERMINATION-001's own filing."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "REGISTRY-TRANSITION-CENSUS-CURE-001",
+    "correlation_id": "REGISTRY-TRANSITION-CENSUS-CURE-001",
+    "root_correlation_id": "REGISTRY-TRANSITION-CENSUS-CURE-001",
+    "parent_task_id": null,
+    "goal": "Run the canonical registry application over every registration request standing in StegVerse-Labs/.github control/canonical-task-registration-requests/ that has no row in data/canonical-task-registry.json (census of 2026-12-23: 126 of 227 requests rowless at generation G430), minting each missing row into the next registry generation or closing each non-transitionable request with the six-field non-completion form naming its exact predicate. First item: BOOK-SET-REVIEW-DETERMINATION-001, whose determination act for chamber matter THE-BOOK-SET-REVIEW-001 (eligible determiners Gemini, Vibe, or ChatGPT) has stood unclaimable on the registry surface since 2026-12-19 because its state never landed there. Discharge: a registry generation, verified by readback, in which BOOK-SET-REVIEW-DETERMINATION-001 stands as a row and every census request either stands as a row or carries a filed six-field closure; no request file is deleted or edited. Full census and discharge form: QUEUE__WORK__REGISTRY__TRANSITION__CENSUS__CURE__01 in the Ecosystem KV coordination folder.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-Labs/.github#3507"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "canonical-task-registry",
+        "canonical-task-registration-requests"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "BOOK-SET-REVIEW-DETERMINATION-001",
+      "REGISTRY-APPLICATION-RUN-001",
+      "REGISTRY-TRANSITION-001",
+      "StegVerse-Labs/.github#3593",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [],
+    "expected_evidence_predicates": [
+      "BOOK-SET-REVIEW-DETERMINATION-001 is present as a row in data/canonical-task-registry.json at a generation above G430, verified by readback of the registry file itself.",
+      "Every one of the 126 census requests either stands as a row in the same registry generation or carries a six-field closure filed in the Ecosystem KV coordination folder naming its exact failed predicate.",
+      "No file under control/canonical-task-registration-requests/ is deleted or edited by the cure; the requests stand as provenance and the transition adds rows only."
+    ],
+    "handoff_projection_refs": [],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "sealed_scope": {
+      "schema": "stegverse.dual-scope-seal/v1",
+      "scope": {
+        "goal": "Run the canonical registry application over every registration request standing in StegVerse-Labs/.github control/canonical-task-registration-requests/ that has no row in data/canonical-task-registry.json (census of 2026-12-23: 126 of 227 requests rowless at generation G430), minting each missing row into the next registry generation or closing each non-transitionable request with the six-field non-completion form naming its exact predicate. First item: BOOK-SET-REVIEW-DETERMINATION-001, whose determination act for chamber matter THE-BOOK-SET-REVIEW-001 (eligible determiners Gemini, Vibe, or ChatGPT) has stood unclaimable on the registry surface since 2026-12-19 because its state never landed there. Discharge: a registry generation, verified by readback, in which BOOK-SET-REVIEW-DETERMINATION-001 stands as a row and every census request either stands as a row or carries a filed six-field closure; no request file is deleted or edited. Full census and discharge form: QUEUE__WORK__REGISTRY__TRANSITION__CENSUS__CURE__01 in the Ecosystem KV coordination folder.",
+        "targets": {
+          "organizations": [
+            "StegVerse-Labs"
+          ],
+          "repositories": [
+            "StegVerse-Labs/.github"
+          ],
+          "components": [
+            "canonical-task-registry",
+            "canonical-task-registration-requests"
+          ]
+        },
+        "expected_evidence_predicates": [
+          "BOOK-SET-REVIEW-DETERMINATION-001 is present as a row in data/canonical-task-registry.json at a generation above G430, verified by readback of the registry file itself.",
+          "Every one of the 126 census requests either stands as a row in the same registry generation or carries a six-field closure filed in the Ecosystem KV coordination folder naming its exact failed predicate.",
+          "No file under control/canonical-task-registration-requests/ is deleted or edited by the cure; the requests stand as provenance and the transition adds rows only."
+        ]
+      },
+      "digest": "sha256:e3381f7be4d5b46732833b7807725cb23194d2014ee98f8fe5b6f41c9c010593"
+    }
+  }
+}

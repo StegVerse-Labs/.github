@@ -7,14 +7,32 @@
       "Read",
       "Glob",
       "Grep",
-      "WebFetch",
-      "mcp__github",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:stegverse.org)",
+      "WebFetch(domain:8374.stegverse.org)",
       "mcp__claude-code-remote__send_message",
       "mcp__claude-code-remote__archive_session",
       "mcp__claude-code-remote__subscribe_pr_activity",
-      "mcp__claude-code-remote__unsubscribe_pr_activity",
-      "mcp__claude-code-remote__add_repo",
-      "mcp__claude-code-remote__register_repo_root"
+      "mcp__claude-code-remote__unsubscribe_pr_activity"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Write(./.claude/settings.json)",
+      "Write(./.claude/settings.local.json)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(nc:*)",
+      "Bash(scp:*)",
+      "Bash(ssh:*)"
     ]
   }
 }
