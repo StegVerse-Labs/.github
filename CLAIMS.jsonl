@@ -2,3 +2,4 @@
 {"act":"release","bytes":41278,"cycle":"CC-CHAT-R75","entries":74,"head":"1McGl6_kT512Z559wLjOJtIFZn3FDQIjb","md5":"7a96097baf4f329313709cbc4ad698bf","terminal":"ce926a1effaf00b430e802a2c9e438105d7e7f2bf3b08d8244878a6831b68f5d"}
 {"act":"claim","base_entries":74,"base_head":"1McGl6_kT512Z559wLjOJtIFZn3FDQIjb","cycle":"CC-CHAT-R76","seat":"app chat"}
 {"act":"release","bytes":42063,"cycle":"CC-CHAT-R76","entries":75,"head":"1REK-X1R82D-M1dnFkznTHrjL2b6sKaXm","md5":"aa5c02c09816bfdc9e8807f586b96bad","terminal":"503d6d73bf3423bc3ef631c53c7d35ffa96675565f2be10300f71b70d42a8ecb"}
+{"act":"claim","base_entries":75,"base_head":"1REK-X1R82D-M1dnFkznTHrjL2b6sKaXm","cycle":"CC-CHAT-R77","seat":"scheduled"}
