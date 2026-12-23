@@ -1,0 +1,167 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "cloudflare-kv-distribution-001",
+  "task_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+  "observed_registry_generation": 430,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "G430/227 exact aggregate 54f23f802335d337fe47f738a54f4a820948f8a4; exact ID absent; no same-ID request or canonical shard.",
+    "KV-PROJECTION-RENDERER-001 renderer and HUB-PROJECTION-AT-LOCATION-001 hub remain separate; existing .org binding tasks cover different hosts.",
+    "REALESTATEKV-SUBDOMAIN-AND-RECORD-001 is a separate noncanonical registration request, blob 5f0a568e1d6424f3c45a39a850582332e81f1587; shared hostname work is serialized with its inseverable node founding act, no duplicate install. Zone conflict recorded #7663770726; no execution before reconciliation.",
+    "Native plan/apply/verify executes prospective collision and scope checks on exact base."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+    "correlation_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+    "root_correlation_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+    "parent_task_id": null,
+    "goal": "Publish the seven exact class hostnames mykv.stegverse.me, devkv.stegverse.me, orgkv.stegverse.me, companykv.stegverse.me, govkv.stegverse.me, edukv.stegverse.me, realestatekv.stegverse.me under CLOUDFLARE__KV_DISTRIBUTION__WORK__02.json (Gen 02 amendment to Gen 01): address-preserving proxied distribution to existing fixed 8374.stegverse.org HTTPS StegNode origin. Preserve query, GET/POST method/body, upstream status and JSON refusal. For MyKV, DevKV, OrgKV and EDUKV use the Gen 01 allowed single-ID and suffix route shapes plus /node/ pass-through; for GovKV and CompanyKV pass jurisdictional multi-segment paths and every prefix whole, and for RealEstateKV pass sector/title-reference paths whole, never flatten. Node-side record derivation, property specimen founding and renderer adoption remain with their separate owners. Serialize the shared RealEstateKV hostname with REALESTATEKV-SUBDOMAIN-AND-RECORD-001; one installation, no conflicting owner or duplicate mutation. Preserve apex, www, other classes, .org DNS/rules/routes/tunnel and provider plan. TLS Full (strict)/Always Use HTTPS scope conflict requires an explicit coordinator determination or approved seven-exact-host scoped equivalent before provider changes; if path preservation, safe TLS scope, or shared-host serialization is unavailable, stop and file the exact predicate. Refresh the dated Dec 12 baseline and perform per-class readbacks and unchanged .org comparison. No provider act or admission in this registration request.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7655522743",
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7659293420",
+      "https://github.com/StegVerse-Labs/.github/pull/3567#issuecomment-7878092961",
+      "Ecosystem KV Drive 1Jmolhy8FvxBOQFWCv2RCvYyKtqlcCY7X (6692 B MD5 3aacb15f5b1685cb226b53741eb88cd5)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "mykv.stegverse.me-cloudflare-distribution",
+        "devkv.stegverse.me-cloudflare-distribution",
+        "orgkv.stegverse.me-cloudflare-distribution",
+        "companykv.stegverse.me-cloudflare-distribution",
+        "govkv.stegverse.me-cloudflare-distribution",
+        "edukv.stegverse.me-cloudflare-distribution",
+        "realestatekv.stegverse.me-cloudflare-distribution"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "KV-PROJECTION-RENDERER-001",
+      "HUB-PROJECTION-AT-LOCATION-001",
+      "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+    ],
+    "existing_evidence_refs": [
+      "docs/CLOUDFLARE_KV_DISTRIBUTION_001_MIRROR_HANDOFF.md",
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7655522743",
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7659296550",
+      "https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7663770726"
+    ],
+    "expected_evidence_predicates": [
+      "SEVEN_EXACT_HOSTS_PROXY_DNS_HTTPS_READBACK",
+      "GEN02_WHOLE_PATH_AND_QUERY_METHOD_BODY_PRESERVED",
+      "NODE_ORIGIN_REFUSAL_STATUS_JSON_AND_NO_EXTERNAL_LOCATION",
+      "CLASS_PATH_AND_PREFIX_ACCEPTANCE",
+      "TLS_SCOPE_AND_SHARED_HOST_SERIALIZATION_DETERMINED",
+      "EXCLUDED_ZONE_AND_SHARED_TUNNEL_UNCHANGED",
+      "PAIRED_DISTRIBUTION_DISCHARGE"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [
+      "docs/CLOUDFLARE_KV_DISTRIBUTION_001_MIRROR_HANDOFF.md"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Publish the seven exact class hostnames mykv.stegverse.me, devkv.stegverse.me, orgkv.stegverse.me, companykv.stegverse.me, govkv.stegverse.me, edukv.stegverse.me, realestatekv.stegverse.me under CLOUDFLARE__KV_DISTRIBUTION__WORK__02.json (Gen 02 amendment to Gen 01): address-preserving proxied distribution to existing fixed 8374.stegverse.org HTTPS StegNode origin. Preserve query, GET/POST method/body, upstream status and JSON refusal. For MyKV, DevKV, OrgKV and EDUKV use the Gen 01 allowed single-ID and suffix route shapes plus /node/ pass-through; for GovKV and CompanyKV pass jurisdictional multi-segment paths and every prefix whole, and for RealEstateKV pass sector/title-reference paths whole, never flatten. Node-side record derivation, property specimen founding and renderer adoption remain with their separate owners. Serialize the shared RealEstateKV hostname with REALESTATEKV-SUBDOMAIN-AND-RECORD-001; one installation, no conflicting owner or duplicate mutation. Preserve apex, www, other classes, .org DNS/rules/routes/tunnel and provider plan. TLS Full (strict)/Always Use HTTPS scope conflict requires an explicit coordinator determination or approved seven-exact-host scoped equivalent before provider changes; if path preservation, safe TLS scope, or shared-host serialization is unavailable, stop and file the exact predicate. Refresh the dated Dec 12 baseline and perform per-class readbacks and unchanged .org comparison. No provider act or admission in this registration request.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "mykv.stegverse.me-cloudflare-distribution",
+          "devkv.stegverse.me-cloudflare-distribution",
+          "orgkv.stegverse.me-cloudflare-distribution",
+          "companykv.stegverse.me-cloudflare-distribution",
+          "govkv.stegverse.me-cloudflare-distribution",
+          "edukv.stegverse.me-cloudflare-distribution",
+          "realestatekv.stegverse.me-cloudflare-distribution"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SEVEN_EXACT_HOSTS_PROXY_DNS_HTTPS_READBACK",
+        "GEN02_WHOLE_PATH_AND_QUERY_METHOD_BODY_PRESERVED",
+        "NODE_ORIGIN_REFUSAL_STATUS_JSON_AND_NO_EXTERNAL_LOCATION",
+        "CLASS_PATH_AND_PREFIX_ACCEPTANCE",
+        "TLS_SCOPE_AND_SHARED_HOST_SERIALIZATION_DETERMINED",
+        "EXCLUDED_ZONE_AND_SHARED_TUNNEL_UNCHANGED",
+        "PAIRED_DISTRIBUTION_DISCHARGE"
+      ],
+      "finish_point": {
+        "acceptance_test": "After separately admitted execution, raw per-host DNS/HTTPS/route readback for exactly seven class hosts and fresh origin comparison establish address-preserving status/JSON, GET/POST/query/body and whole paths. MyKV unknown-ID unsigned GET and POST and /node/hub pass-through; DevKV, OrgKV, EDUKV allowed Gen01 ID/suffix paths; GovKV/CompanyKV jurisdictional paths and prefixes routed whole; RealEstateKV sector/specimen-nonexistent routes whole and returns node-generated unknown-KV response. Confirm scoped TLS and shared-host serialization; independently compare excluded apex/www/.org settings and shared tunnel with fresh baseline. File the receipt on #3507. Any unmet predicate is a typed non-ALLOW, not a successful discharge.",
+        "predicate": "SEVEN_EXACT_HOSTS_PROXY_DNS_HTTPS_READBACK AND GEN02_WHOLE_PATH_AND_QUERY_METHOD_BODY_PRESERVED AND NODE_ORIGIN_REFUSAL_STATUS_JSON_AND_NO_EXTERNAL_LOCATION AND CLASS_PATH_AND_PREFIX_ACCEPTANCE AND TLS_SCOPE_AND_SHARED_HOST_SERIALIZATION_DETERMINED AND EXCLUDED_ZONE_AND_SHARED_TUNNEL_UNCHANGED AND PAIRED_DISTRIBUTION_DISCHARGE",
+        "verifier_entrypoint": "docs/CLOUDFLARE_KV_DISTRIBUTION_001_MIRROR_HANDOFF.md — Resume and discharge plus Gen 02 current-scope supplement; signed-out raw HTTP and provider readbacks, exact queue receipt, independent reviewer. No automatic verifier assumed.",
+        "lowest_supported_mode": "Independent manual verification with raw DNS/HTTPS and authorized Cloudflare readback plus source-bound node response comparison"
+      }
+    },
+    "scope_digest": "sha256:b866db586d554cfeed18552b14c61f219a232d6cdde024548fc2ed461c8186fb",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; registrar candidate only; null claim/fence",
+      "unassigned_work": "one exact-scope provider distribution work order, no execution receipt",
+      "blocker_count": "no canonical blocker row; named preconditions remain in goal"
+    },
+    "evidence_refs": [
+      "Ecosystem KV Drive 1Jmolhy8FvxBOQFWCv2RCvYyKtqlcCY7X",
+      "StegVerse-Labs/.github#3507/7659293420",
+      "StegVerse-Labs/.github#3567/7878092961"
+    ],
+    "observed_at": "2026-12-20T03:55:26Z"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY"
+}

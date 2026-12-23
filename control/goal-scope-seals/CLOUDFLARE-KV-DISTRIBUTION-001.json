@@ -1,0 +1,42 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "CLOUDFLARE-KV-DISTRIBUTION-001",
+  "scope": {
+    "goal": "Publish the seven exact class hostnames mykv.stegverse.me, devkv.stegverse.me, orgkv.stegverse.me, companykv.stegverse.me, govkv.stegverse.me, edukv.stegverse.me, realestatekv.stegverse.me under CLOUDFLARE__KV_DISTRIBUTION__WORK__02.json (Gen 02 amendment to Gen 01): address-preserving proxied distribution to existing fixed 8374.stegverse.org HTTPS StegNode origin. Preserve query, GET/POST method/body, upstream status and JSON refusal. For MyKV, DevKV, OrgKV and EDUKV use the Gen 01 allowed single-ID and suffix route shapes plus /node/ pass-through; for GovKV and CompanyKV pass jurisdictional multi-segment paths and every prefix whole, and for RealEstateKV pass sector/title-reference paths whole, never flatten. Node-side record derivation, property specimen founding and renderer adoption remain with their separate owners. Serialize the shared RealEstateKV hostname with REALESTATEKV-SUBDOMAIN-AND-RECORD-001; one installation, no conflicting owner or duplicate mutation. Preserve apex, www, other classes, .org DNS/rules/routes/tunnel and provider plan. TLS Full (strict)/Always Use HTTPS scope conflict requires an explicit coordinator determination or approved seven-exact-host scoped equivalent before provider changes; if path preservation, safe TLS scope, or shared-host serialization is unavailable, stop and file the exact predicate. Refresh the dated Dec 12 baseline and perform per-class readbacks and unchanged .org comparison. No provider act or admission in this registration request.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "mykv.stegverse.me-cloudflare-distribution",
+        "devkv.stegverse.me-cloudflare-distribution",
+        "orgkv.stegverse.me-cloudflare-distribution",
+        "companykv.stegverse.me-cloudflare-distribution",
+        "govkv.stegverse.me-cloudflare-distribution",
+        "edukv.stegverse.me-cloudflare-distribution",
+        "realestatekv.stegverse.me-cloudflare-distribution"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SEVEN_EXACT_HOSTS_PROXY_DNS_HTTPS_READBACK",
+      "GEN02_WHOLE_PATH_AND_QUERY_METHOD_BODY_PRESERVED",
+      "NODE_ORIGIN_REFUSAL_STATUS_JSON_AND_NO_EXTERNAL_LOCATION",
+      "CLASS_PATH_AND_PREFIX_ACCEPTANCE",
+      "TLS_SCOPE_AND_SHARED_HOST_SERIALIZATION_DETERMINED",
+      "EXCLUDED_ZONE_AND_SHARED_TUNNEL_UNCHANGED",
+      "PAIRED_DISTRIBUTION_DISCHARGE"
+    ],
+    "finish_point": {
+      "acceptance_test": "After separately admitted execution, raw per-host DNS/HTTPS/route readback for exactly seven class hosts and fresh origin comparison establish address-preserving status/JSON, GET/POST/query/body and whole paths. MyKV unknown-ID unsigned GET and POST and /node/hub pass-through; DevKV, OrgKV, EDUKV allowed Gen01 ID/suffix paths; GovKV/CompanyKV jurisdictional paths and prefixes routed whole; RealEstateKV sector/specimen-nonexistent routes whole and returns node-generated unknown-KV response. Confirm scoped TLS and shared-host serialization; independently compare excluded apex/www/.org settings and shared tunnel with fresh baseline. File the receipt on #3507. Any unmet predicate is a typed non-ALLOW, not a successful discharge.",
+      "predicate": "SEVEN_EXACT_HOSTS_PROXY_DNS_HTTPS_READBACK AND GEN02_WHOLE_PATH_AND_QUERY_METHOD_BODY_PRESERVED AND NODE_ORIGIN_REFUSAL_STATUS_JSON_AND_NO_EXTERNAL_LOCATION AND CLASS_PATH_AND_PREFIX_ACCEPTANCE AND TLS_SCOPE_AND_SHARED_HOST_SERIALIZATION_DETERMINED AND EXCLUDED_ZONE_AND_SHARED_TUNNEL_UNCHANGED AND PAIRED_DISTRIBUTION_DISCHARGE",
+      "verifier_entrypoint": "docs/CLOUDFLARE_KV_DISTRIBUTION_001_MIRROR_HANDOFF.md — Resume and discharge plus Gen 02 current-scope supplement; signed-out raw HTTP and provider readbacks, exact queue receipt, independent reviewer. No automatic verifier assumed.",
+      "lowest_supported_mode": "Independent manual verification with raw DNS/HTTPS and authorized Cloudflare readback plus source-bound node response comparison"
+    }
+  },
+  "scope_digest": "sha256:b866db586d554cfeed18552b14c61f219a232d6cdde024548fc2ed461c8186fb",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
