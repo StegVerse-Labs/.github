@@ -277,5 +277,64 @@ class SealLocationTest(unittest.TestCase):
         self.assertEqual(len(self.plans), 1)
 
 
+MALFORMED_ROOTS = (False, [], "bad", 0, {"schema": []}, {"schema": {}}, {"schema": 1})
+
+
+class MalformedSealTest(SealLocationTest):
+    """A present but malformed root seal is reported, never planned, repaired or written."""
+
+    @staticmethod
+    def malformed(root, both=False):
+        req = request()
+        seal = req.pop("sealed_scope")
+        req["sealed_scope"] = root
+        if both:
+            req["record"]["sealed_scope"] = seal
+        return req
+
+    def test_classifier_types_before_membership(self):
+        for root in MALFORMED_ROOTS:
+            with self.subTest(root=root):
+                self.assertEqual(conf.seal_status({"sealed_scope": root}), "MALFORMED")
+                self.assertFalse(conf.needs_seal_repair({"sealed_scope": root}))
+        self.assertEqual(conf.seal_status({"sealed_scope": None}), "NO_SEAL")
+        self.assertEqual(conf.seal_status({}), "NO_SEAL")
+        self.assertEqual(conf.seal_status({"sealed_scope": {}}), "NO_SEAL")
+
+    def test_root_only_malformed_is_reported_and_refused(self):
+        for i, root in enumerate(MALFORMED_ROOTS):
+            with self.subTest(root=root):
+                name = f"m{i}.json"
+                path, before = self.put(name, self.malformed(root))
+                row = [r for r in self.survey({name}) if r["request"] == name][0]
+                self.assertEqual(row["seal_status"], "MALFORMED")
+                self.assertEqual(row["refusal"], "SEAL_MALFORMED_NOT_IN_REPAIR_DOMAIN")
+                self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(self.plans, [])
+
+    def test_both_with_malformed_root_is_ambiguous_not_a_crash(self):
+        for i, root in enumerate(MALFORMED_ROOTS):
+            with self.subTest(root=root):
+                name = f"b{i}.json"
+                path, before = self.put(name, self.malformed(root, both=True))
+                row = [r for r in self.survey({name}) if r["request"] == name][0]
+                self.assertEqual(row["seal_status"], "AMBIGUOUS_SEAL_LOCATION")
+                self.assertTrue(row["root_seal_malformed"])
+                self.assertEqual(row["refusal"], "SEAL_LOCATION_NOT_IN_REPAIR_DOMAIN:BOTH")
+                self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(self.plans, [])
+
+    def test_registered_malformed_is_skipped_and_census_continues(self):
+        self.registry.write_text(json.dumps({"generation": 430, "tasks": [{"task_id": "REG-001"}]}))
+        reg = self.malformed({"schema": []})
+        reg["task_id"] = "REG-001"
+        self.put("a-registered.json", reg)
+        self.put("b-valid.json", request())
+        rows = self.survey()
+        self.assertEqual([r["request"] for r in rows], ["b-valid.json"])
+        self.assertEqual(rows[0]["seal_status"], "LEGACY")
+        self.assertEqual(len(self.plans), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
