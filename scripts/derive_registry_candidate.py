@@ -110,6 +110,15 @@ def inspect_request(request, tip, row):
         row["outcome"] = "ALLOW"
 
 
+def location_row(row, request, location):
+    """Never planned, repaired or staged; the nested digest is recomputed for information."""
+    nested = request["record"]["sealed_scope"]
+    row.update(seal_location=location, repairs=[], legacy=False,
+               nested_scope_digest_recomputes=isinstance(nested, dict) and seals.digest_holds({"sealed_scope": nested}),
+               outcome=f"SEAL_LOCATION_NOT_IN_REPAIR_DOMAIN:{location}")
+    return row
+
+
 def survey(legacy_only=False):
     original = (ROOT / engine.REGISTRY).read_bytes()
     registry = json.loads(original)
@@ -120,6 +129,11 @@ def survey(legacy_only=False):
         try:
             request = json.loads(path.read_bytes(), object_pairs_hook=unique)
             if request.get("task_id") in registered:
+                continue
+            location = seals.seal_location(request)
+            if legacy_only and location in seals.LOCATION_STATUS:
+                # Report only: a seal outside the root is out of the repair domain.
+                rows.append(location_row(row, request, location))
                 continue
             if legacy_only and not seals.needs_seal_repair(request):
                 continue
@@ -141,7 +155,7 @@ def main():
     parser.add_argument("--repair-legacy", action="store_true",
                         help="apply bounded scope-seal conformance to the staged copy only")
     parser.add_argument("--dry-run", action="store_true", help="survey pending requests independently")
-    parser.add_argument("--legacy-only", action="store_true", help="restrict survey to #3577 cohort")
+    parser.add_argument("--legacy-only", action="store_true", help="restrict survey to #3577 cohort; seals at record.sealed_scope are listed report-only")
     args = parser.parse_args()
     if args.legacy_only and not args.dry_run:
         parser.error("--legacy-only requires --dry-run")
