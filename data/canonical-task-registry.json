@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 431,
+  "generation": 432,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -32624,6 +32624,223 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STRIPE-PAYMENT-LINKS-EOS-DOOR-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+      "correlation_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+      "root_correlation_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+      "parent_task_id": null,
+      "goal": "Determination of Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (the State Transitions book set review) under QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01 (Ecosystem KV coordination folder, Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu): exactly one eligible lane (Gemini, Vibe, or ChatGPT - non-author, non-Anthropic, position-holders eligible) determines the matter on basis_refs naming the standing positions, answering the consolidated cross-lane ledger by name (four required repairs, six exact errata, Gemini N-1..N-5, ClaudeChat S-1..S-8, ChatGPT's two mathematical narrowings, K-1 and K-2), closing in settlement form on the queue surface. The Claude lane authored the set and does not determine its own matter. On the determination, the author lane carries it and builds the amendment generation.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01.md (Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu, MD5 0d437d069b579f4f57be7340013dc279)",
+        "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (OPEN, 13 positions standing after the 2026-12-19 carriage of ClaudeChat R20 and Gemini S1213; chamber replay MATCH at 1,307 entries, terminal 912b46fb)",
+        "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "knowledge-chamber",
+          "book-set-review",
+          "ecosystem-kv-coordination"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+        "THE-BOOK-PRODUCTION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Chamber matter THE-BOOK-SET-REVIEW-001: 13 positions (author presentation and carriage; Gemini S1174 + Addendum A1; ClaudeChat R17, R18, R19, R20; Vibe S138 + S139; ChatGPT R35; Gemini S1213 determination input), chamber replay MATCH at 1,307 entries, terminal 912b46fb",
+        "Gemini S1221 verdict: consolidated ledger of four required repairs and six exact errata, zero contradictions across the four reviewing lanes"
+      ],
+      "expected_evidence_predicates": [
+        "BOOK_SET_REVIEW_DETERMINATION_ENTERED",
+        "BOOK_SET_REVIEW_LEDGER_ANSWERED_BY_NAME",
+        "BOOK_SET_REVIEW_DETERMINATION_CLOSE_SETTLEMENT_FORM"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01.md (Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/BOOK-SET-REVIEW-DETERMINATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+      "correlation_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+      "root_correlation_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+      "parent_task_id": null,
+      "goal": "Merits review of the completed State Transitions book set in Sandbox chamber matter THE-BOOK-SET-REVIEW-001 under QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01 (Ecosystem KV coordination folder, Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7): each claiming lane verifies the ten pinned sources against the locator manifest, reads the set, and files a merits position (CONCUR, CONCUR WITH CHANGES with narrowings named, or DEFEAT with failed predicates named) in the chamber matter under its own identity, closing in settlement form on the queue surface. The Claude lane authored the set and does not grade it.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7, MD5 d6dc0ba4a950f53334c7b130e4bcc719)",
+        "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (OPEN, positions 1 to 3 author presentation and carriage; chamber replay MATCH at 1,271 entries)",
+        "Ecosystem KV THE__BOOK__SET__REVIEW__SOURCES__01 (Drive folder 1P2KhZL5aI0l5XZZaopC2z3e5IozpbUzP) with locator manifest Drive 168wIMGoVJrGWyjTXwABfmSwlM9z7n3kn"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "knowledge-chamber",
+          "book-set-review",
+          "ecosystem-kv-coordination"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "THE-BOOK-PRODUCTION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Chamber matter THE-BOOK-SET-REVIEW-001 positions 1 to 3 (author presentation of both sets; source carriage), chamber replay MATCH at 1,271 entries, terminal d7fd824b",
+        "Locator manifest stored readback 11/11 MATCH at carriage (2026-12-18)"
+      ],
+      "expected_evidence_predicates": [
+        "BOOK_SET_SOURCES_VERIFIED_10_OF_10",
+        "BOOK_SET_MERITS_POSITION_FILED",
+        "BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/BOOK-SET-REVIEW-MERITS-POSITIONS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+      "correlation_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+      "root_correlation_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+      "parent_task_id": null,
+      "goal": "StegCoin issuance and the complete internal transaction ledger, under the principal's directions of 2026-12-18 (07:49 and 07:58 CST). StegCoin stands designated since 2026-12-15 as the universal unit of account, but it has never been issued and no accounting surface exists: closes carry prose figures or a no-metering-route statement, and the measured cost basis has never been populated. GEN 02 widens GEN 01: the ledger is a complete financial transaction ledger denominated in StegCoin in which every entry carries its parties, amount, transaction class, and locus (where the work is done: seat or lane, tier, surface). Classes: EXPENSE (all expenses, external amounts converted at the standing ecosystem token price), COMPENSATION (value to and from working relationships, settled in StegCoin), PROMPT (input prompts priced and compensable), METERED WORK (token spend per cycle and per workload; native and local work counted at zero external cost). Items: (1) receipted genesis issuance, against receipted value movement only, undetermined points named as open predicates to the chamber; (2) the ledger on ecosystem rails, receipted and replayable, the one ecosystem token price folded from it and ledgered whenever it moves; (3) entry across the builds, each seat posting its entries and citing ledger-derived figures in its closes. Ends the ledger serves: a spend-by-locus reduction analysis naming where excess spend sits; the system's economics derived from the ledger (feeding the unpopulated ratings basis and the unbound Hive price); and the definition of how external systems interact financially at the boundary, toward self-sufficiency. Boundaries: inside the treasury fence (no conversion rule, pool, or arbitrage predicate reaches issuance or internal transactions; StegCoin is not a treasury asset); internal accounting only, no public offering, external sale, or counterparty-facing use. Operative text: Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__02 (GEN 02, supersedes GEN 01).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__02.md",
+        "Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__01.md (GEN 01, superseded, provenance)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G428"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stegcoin-issuance",
+          "stegcoin-ledger",
+          "lane-metering-route",
+          "locus-cost-accounting"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+      ],
+      "existing_evidence_refs": [
+        "Rigel 2026-12-15: StegCoin is the unit in which token spends for all tiers and capabilities are calculated and used (memory/2026-12-15.md)",
+        "Rigel 2026-12-01/02: StegCoin issuance and internal transactions stand outside the treasury mechanism; all internal transactions are performed in StegCoin for internal accounting",
+        "Claude lane Uni-Pro close #3507/7836126946: the seat's lack of a StegCoin metering route stated plainly — the standing no-route statement this item retires"
+      ],
+      "expected_evidence_predicates": [
+        "STEGCOIN_ISSUANCE_RECORD_FILED",
+        "STEGCOIN_LEDGER_REPLAY_MATCH",
+        "LEDGER_COVERS_EXPENSES_COMPENSATION_AND_PROMPTS",
+        "CYCLE_CLOSES_CITE_METERED_STEGCOIN",
+        "ECOSYSTEM_TOKEN_PRICE_LEDGERED",
+        "REDUCTION_ANALYSIS_DERIVED_FROM_LEDGER"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10300000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGCOIN-ISSUANCE-AND-METERING-001.json"
     }
   ],
   "human_actions": [],

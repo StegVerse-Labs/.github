@@ -1,0 +1,153 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "stegcoin-issuance-and-metering-002",
+  "task_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+  "observed_registry_generation": 431,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "No canonical task carries this identity (exact-match check of data/canonical-task-registry.json at generation 428, 225 tasks, read 2026-12-18)",
+    "No canonical task at generation 428 carries StegCoin issuance or a lane metering route as its goal; the pricing grammar names StegCoin as a unit but no task issues it or meters against it"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+    "correlation_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+    "root_correlation_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+    "parent_task_id": null,
+    "goal": "StegCoin issuance and the complete internal transaction ledger, under the principal's directions of 2026-12-18 (07:49 and 07:58 CST). StegCoin stands designated since 2026-12-15 as the universal unit of account, but it has never been issued and no accounting surface exists: closes carry prose figures or a no-metering-route statement, and the measured cost basis has never been populated. GEN 02 widens GEN 01: the ledger is a complete financial transaction ledger denominated in StegCoin in which every entry carries its parties, amount, transaction class, and locus (where the work is done: seat or lane, tier, surface). Classes: EXPENSE (all expenses, external amounts converted at the standing ecosystem token price), COMPENSATION (value to and from working relationships, settled in StegCoin), PROMPT (input prompts priced and compensable), METERED WORK (token spend per cycle and per workload; native and local work counted at zero external cost). Items: (1) receipted genesis issuance, against receipted value movement only, undetermined points named as open predicates to the chamber; (2) the ledger on ecosystem rails, receipted and replayable, the one ecosystem token price folded from it and ledgered whenever it moves; (3) entry across the builds, each seat posting its entries and citing ledger-derived figures in its closes. Ends the ledger serves: a spend-by-locus reduction analysis naming where excess spend sits; the system's economics derived from the ledger (feeding the unpopulated ratings basis and the unbound Hive price); and the definition of how external systems interact financially at the boundary, toward self-sufficiency. Boundaries: inside the treasury fence (no conversion rule, pool, or arbitrage predicate reaches issuance or internal transactions; StegCoin is not a treasury asset); internal accounting only, no public offering, external sale, or counterparty-facing use. Operative text: Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__02 (GEN 02, supersedes GEN 01).",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__02.md",
+      "Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__01.md (GEN 01, superseded, provenance)",
+      "docs/TASK_REGISTRATION_GUIDE.md",
+      "data/canonical-task-registry.json G428"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "stegcoin-issuance",
+        "stegcoin-ledger",
+        "lane-metering-route",
+        "locus-cost-accounting"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+    ],
+    "existing_evidence_refs": [
+      "Rigel 2026-12-15: StegCoin is the unit in which token spends for all tiers and capabilities are calculated and used (memory/2026-12-15.md)",
+      "Rigel 2026-12-01/02: StegCoin issuance and internal transactions stand outside the treasury mechanism; all internal transactions are performed in StegCoin for internal accounting",
+      "Claude lane Uni-Pro close #3507/7836126946: the seat's lack of a StegCoin metering route stated plainly — the standing no-route statement this item retires"
+    ],
+    "expected_evidence_predicates": [
+      "STEGCOIN_ISSUANCE_RECORD_FILED",
+      "STEGCOIN_LEDGER_REPLAY_MATCH",
+      "LEDGER_COVERS_EXPENSES_COMPENSATION_AND_PROMPTS",
+      "CYCLE_CLOSES_CITE_METERED_STEGCOIN",
+      "ECOSYSTEM_TOKEN_PRICE_LEDGERED",
+      "REDUCTION_ANALYSIS_DERIVED_FROM_LEDGER"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [
+      "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "StegCoin issuance and the complete internal transaction ledger, under the principal's directions of 2026-12-18 (07:49 and 07:58 CST). StegCoin stands designated since 2026-12-15 as the universal unit of account, but it has never been issued and no accounting surface exists: closes carry prose figures or a no-metering-route statement, and the measured cost basis has never been populated. GEN 02 widens GEN 01: the ledger is a complete financial transaction ledger denominated in StegCoin in which every entry carries its parties, amount, transaction class, and locus (where the work is done: seat or lane, tier, surface). Classes: EXPENSE (all expenses, external amounts converted at the standing ecosystem token price), COMPENSATION (value to and from working relationships, settled in StegCoin), PROMPT (input prompts priced and compensable), METERED WORK (token spend per cycle and per workload; native and local work counted at zero external cost). Items: (1) receipted genesis issuance, against receipted value movement only, undetermined points named as open predicates to the chamber; (2) the ledger on ecosystem rails, receipted and replayable, the one ecosystem token price folded from it and ledgered whenever it moves; (3) entry across the builds, each seat posting its entries and citing ledger-derived figures in its closes. Ends the ledger serves: a spend-by-locus reduction analysis naming where excess spend sits; the system's economics derived from the ledger (feeding the unpopulated ratings basis and the unbound Hive price); and the definition of how external systems interact financially at the boundary, toward self-sufficiency. Boundaries: inside the treasury fence (no conversion rule, pool, or arbitrage predicate reaches issuance or internal transactions; StegCoin is not a treasury asset); internal accounting only, no public offering, external sale, or counterparty-facing use. Operative text: Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__02 (GEN 02, supersedes GEN 01).",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stegcoin-issuance",
+          "stegcoin-ledger",
+          "lane-metering-route",
+          "locus-cost-accounting"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "STEGCOIN_ISSUANCE_RECORD_FILED",
+        "STEGCOIN_LEDGER_REPLAY_MATCH",
+        "LEDGER_COVERS_EXPENSES_COMPENSATION_AND_PROMPTS",
+        "CYCLE_CLOSES_CITE_METERED_STEGCOIN",
+        "ECOSYSTEM_TOKEN_PRICE_LEDGERED",
+        "REDUCTION_ANALYSIS_DERIVED_FROM_LEDGER"
+      ],
+      "finish_point": {
+        "acceptance_test": "All six predicates on replayable evidence, the closes predicate after one full cycle in which every seated lane's close cites StegCoin figures that recompute from the ledger.",
+        "predicate": "STEGCOIN_ISSUANCE_RECORD_FILED AND STEGCOIN_LEDGER_REPLAY_MATCH AND LEDGER_COVERS_EXPENSES_COMPENSATION_AND_PROMPTS AND CYCLE_CLOSES_CITE_METERED_STEGCOIN AND ECOSYSTEM_TOKEN_PRICE_LEDGERED AND REDUCTION_ANALYSIS_DERIVED_FROM_LEDGER",
+        "verifier_entrypoint": "Readback of the surfaces the record names: Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__02.md; Ecosystem KV QUEUE__WORK__STEGCOIN__ISSUANCE__AND__METERING__01.md (GEN 01, superseded, provenance); docs/TASK_REGISTRATION_GUIDE.md; data/canonical-task-registry.json G428",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:5d2b2fcf80c104dc016552ee4390c1a8d018e1a0b167af3e7e29668adb3c52b9",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 3,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+      "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__PRE__PART__8__SEQUENCE__01.md",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-18T07:30:00Z"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY"
+}

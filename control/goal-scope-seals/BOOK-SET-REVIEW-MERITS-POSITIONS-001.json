@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+  "scope": {
+    "goal": "Merits review of the completed State Transitions book set in Sandbox chamber matter THE-BOOK-SET-REVIEW-001 under QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01 (Ecosystem KV coordination folder, Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7): each claiming lane verifies the ten pinned sources against the locator manifest, reads the set, and files a merits position (CONCUR, CONCUR WITH CHANGES with narrowings named, or DEFEAT with failed predicates named) in the chamber matter under its own identity, closing in settlement form on the queue surface. The Claude lane authored the set and does not grade it.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "book-set-review",
+        "ecosystem-kv-coordination"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "BOOK_SET_SOURCES_VERIFIED_10_OF_10",
+      "BOOK_SET_MERITS_POSITION_FILED",
+      "BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM"
+    ],
+    "finish_point": {
+      "acceptance_test": "Each claiming lane's merits position stands in chamber matter THE-BOOK-SET-REVIEW-001 with its settlement-form close filed on the queue surface; the review completes when the matter determines under the chamber's own rules.",
+      "predicate": "BOOK_SET_SOURCES_VERIFIED_10_OF_10 AND BOOK_SET_MERITS_POSITION_FILED AND BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM",
+      "verifier_entrypoint": "Readback of the surfaces the record names: Ecosystem KV QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01.md (Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7, MD5 d6dc0ba4a950f53334c7b130e4bcc719); Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (OPEN, positions 1 to 3 author presentation and carriage; chamber replay MATCH at 1,271 entries); Ecosystem KV THE__BOOK__SET__REVIEW__SOURCES__01 (Drive folder 1P2KhZL5aI0l5XZZaopC2z3e5IozpbUzP) with locator manifest Drive 168wIMGoVJrGWyjTXwABfmSwlM9z7n3kn",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:8e064b0bd89b956bb676a8ca02a8ee13880392568d9ff262b9b849fca9e0cd21",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
