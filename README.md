@@ -2459,3 +2459,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ### Arbitrum and BNB rail domain bindings
 
 [Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
+
+### Quantum wallet census — bounded Base finding (2026-12-21)
+
+[PR #3590](https://github.com/StegVerse-Labs/.github/pull/3590) merged the validator cure and recorded the enumerated Base `0x2105` signer-path vulnerability without generalizing to all ERC-1271 contracts or changing USER_ONLY authority. [Executed receipt](https://github.com/StegVerse-Labs/.github/issues/3589#issuecomment-7921734538); [merge receipt](https://github.com/StegVerse-Labs/.github/issues/3589#issuecomment-7921747334). See [quantum resilience handoff](docs/QUANTUM_RESILIENCE_MIRROR_HANDOFF.md) and [wallet census handoff](docs/QUANTUM_WALLET_SIGNATURE_CENSUS_MIRROR_HANDOFF.md) for scope and open inventory. No PQC deployment or whole-goal completion is claimed.
