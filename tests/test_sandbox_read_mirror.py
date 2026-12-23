@@ -315,6 +315,19 @@ class SandboxReadMirrorTest(unittest.TestCase):
                                                     "required_evidence_or_repair", "retry_entrypoint",
                                                     "owning_existing_goal", "next_attempt"})
 
+    def test_default_base_builds_the_live_public_reads(self):
+        """The registry's 8374 door answers 404; the default must build the URLs that answer 200."""
+        seen = []
+        inner = fake_get({"A-001": ("OPEN", 1)})
+
+        def get(url, *args):
+            seen.append(url)
+            return inner(url.replace(m.DEFAULT_BASE, BASE))
+
+        m.fetch(m.DEFAULT_BASE, self.out, get=get)
+        self.assertEqual(sorted(set(seen)), ["https://stegverse.me/node/sandbox/docket",
+                                             "https://stegverse.me/node/sandbox/matter/A-001"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,6 +16,10 @@ byte, so any lane that can read GitHub can read the chamber.
              docket's matter list equals the mirrored matter set. It needs no
              network access.
 
+No workflow runs this. A lane whose network reaches the chamber runs ``fetch`` then
+``verify`` at an entry that needs a current read, and commits ``data/sandbox-mirror/``.
+Standard ST-002 keeps repositories to two workflows, so none is added for it.
+
 The mirror is a read copy, never the chamber. It confers no write, no position
 and no determination, and the chamber chain stays authoritative. A mirrored
 state is exactly as current as its manifest's ``observed_at``. Six-field form on
@@ -45,7 +49,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_BASE = "https://8374.stegverse.org/sandbox"
+# The chamber's public reads, observed 200 on 2026-12-23. The lane registry still names
+# https://8374.stegverse.org/sandbox, which answers 404. Pass --base if the door moves again.
+DEFAULT_BASE = "https://stegverse.me/node/sandbox"
 DEFAULT_OUT = ROOT / "data" / "sandbox-mirror"
 MANIFEST = "MIRROR_MANIFEST.json"
 SCHEMA = "stegverse.sandbox-read-mirror/v1"
