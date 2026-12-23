@@ -28,3 +28,4 @@
 {"act":"claim","base_entries":87,"base_head":"1bMatnbzJZvq8tfh4n2AoFYvLeSc5_Q5k","cycle":"CC-CHAT-R89","seat":"app chat"}
 {"act":"release","bytes":52521,"cycle":"CC-CHAT-R89","entries":88,"head":"18-afg9waAXw_gXDMAadlurKil6IVrbDj","md5":"1a6783e25bdb272e972f4ad98719edb2","terminal":"b5cc663a3a280325e824db37278366a94a524bcab181ff85728142ed48e0abb3","wrote_through":["CC-CHAT-R89"]}
 {"act":"claim","base_entries":88,"base_head":"18-afg9waAXw_gXDMAadlurKil6IVrbDj","cycle":"CC-CHAT-R90","seat":"app chat"}
+{"act":"release","bytes":53321,"cycle":"CC-CHAT-R90","entries":89,"head":"1Pf3UtlNJeFsoIlgqW-dwfHtyM-zKgVk-","md5":"cadcbcadca116e3f5a793eab4872c1d8","terminal":"516d3f497169bb524e9e7c5a6711fe11f6f0668650c94c1194d9859aaec3313b","wrote_through":["CC-CHAT-R90"]}
