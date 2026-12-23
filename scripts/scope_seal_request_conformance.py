@@ -47,7 +47,10 @@ NESTED_SEAL, and one with a seal at both places as AMBIGUOUS_SEAL_LOCATION,
 with the nested digest recomputed for information. Neither is ever repaired or
 written, selected or not: moving a seal is an authorial decision, and the
 mechanical repairs above do not make such a request plan-clean on their own.
-A request with no seal anywhere stays out of domain, as before.
+A request with no seal anywhere stays out of domain, as before. A root seal
+that is present but not an object, or whose schema is not a string, is
+reported as MALFORMED and never planned, repaired or written. Registered
+requests are skipped before any seal is inspected.
 
 Authority NONE: a repaired request is still only a request. Registration
 remains the registrar's act.
@@ -87,8 +90,19 @@ STALE_GENERATION = "REGISTRY_GENERATION_NOT_OBSERVED_TIP"
 
 
 def seal_status(request: dict) -> str:
-    """CANONICAL, LEGACY (repairable), NO_SEAL (out of domain), or UNKNOWN (reported, never changed)."""
-    schema = (request.get("sealed_scope") or {}).get("schema")
+    """CANONICAL, LEGACY (repairable), NO_SEAL (out of domain), UNKNOWN or MALFORMED (reported, never changed).
+
+    Types are checked before membership: a root seal present but not an object,
+    or a schema that is not a string, is MALFORMED, never read as absent.
+    """
+    root = request.get("sealed_scope")
+    if root is None:
+        return "NO_SEAL"
+    if not isinstance(root, dict):
+        return "MALFORMED"
+    schema = root.get("schema")
+    if schema is not None and not isinstance(schema, str):
+        return "MALFORMED"
     if schema == SEAL_SCHEMA:
         return "CANONICAL"
     if schema in LEGACY_SEAL_SCHEMAS:
@@ -113,8 +127,10 @@ def location_row(name: str, request: dict, location: str, selected: bool) -> dic
     """Report-only row for a seal outside the root; never repaired, never written."""
     nested = request["record"]["sealed_scope"]
     status = LOCATION_STATUS[location]
+    root = request.get("sealed_scope")
     row = {"request": name, "task_id": request.get("task_id"),
-           "seal_schema_filed": (request.get("sealed_scope") or {}).get("schema"),
+           "seal_schema_filed": root.get("schema") if isinstance(root, dict) else None,
+           "root_seal_malformed": seal_status(request) == "MALFORMED",
            "nested_seal_schema_filed": nested.get("schema") if isinstance(nested, dict) else None,
            "seal_status": status, "repairs": [], "plan_after_repair": None,
            "nested_scope_digest_recomputes": digest_holds({"sealed_scope": nested}) if isinstance(nested, dict) else False,
@@ -205,14 +221,27 @@ def survey(write_selection: frozenset[str] = frozenset(), requests_dir: Path = R
     for path in sorted(requests_dir.glob("*.json")):
         raw = path.read_bytes()
         request = json.loads(raw)
+        if request.get("task_id") in registered:
+            continue
         location = seal_location(request)
-        if location in LOCATION_STATUS and request.get("task_id") not in registered:
+        if location in LOCATION_STATUS:
             rows.append(location_row(path.name, request, location, path.name in write_selection))
             if path.read_bytes() != raw:
                 raise RuntimeError(f"{path.name}: report-only row changed the file")
             continue
         status = seal_status(request)
-        if status in ("CANONICAL", "NO_SEAL") or request.get("task_id") in registered:
+        if status in ("CANONICAL", "NO_SEAL"):
+            continue
+        if status == "MALFORMED":
+            root = request.get("sealed_scope")
+            row = {"request": path.name, "task_id": request.get("task_id"),
+                   "seal_schema_filed": root.get("schema") if isinstance(root, dict) else None,
+                   "seal_status": status, "repairs": [], "plan_after_repair": None,
+                   "disposition": "MALFORMED_SEAL_REPORTED_UNCHANGED"}
+            if path.name in write_selection:
+                row["disposition"] = "WRITE_REFUSED_UNCHANGED"
+                row["refusal"] = "SEAL_MALFORMED_NOT_IN_REPAIR_DOMAIN"
+            rows.append(row)
             continue
         row = {"request": path.name, "task_id": request.get("task_id"),
                "seal_schema_filed": (request.get("sealed_scope") or {}).get("schema"), "seal_status": status}
