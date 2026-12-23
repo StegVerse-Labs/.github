@@ -16215,6 +16215,7 @@
    "tests/fixtures/canonical_task_registration/fixture.request.json"
   ],
   "tests/test_registration_request_template.py": [
+   "control/canonical-task-registration-requests/README.md",
    "data/canonical-task-registry.json",
    "tests/fixtures/canonical_task_registration/new-identity-template/request.template.json"
   ],

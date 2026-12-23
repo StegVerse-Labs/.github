@@ -4,6 +4,9 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import re
+import shlex
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -42,6 +45,14 @@ def placeholders(value, path: str = "$") -> list[str]:
     if isinstance(value, list):
         return [p for i, item in enumerate(value) for p in placeholders(item, f"{path}[{i}]")]
     return [path] if isinstance(value, str) and PLACEHOLDER in value.lower() else []
+
+
+def readme_preflight(text: str) -> list[str]:
+    """Run the README's own preflight command on a request's bytes; the paths it prints."""
+    readme = (ROOT / "control/canonical-task-registration-requests/README.md").read_text(encoding="utf-8")
+    command = re.search(r"`(jq -r 'paths\(.*?) <request>\.json`", readme).group(1)
+    done = subprocess.run(shlex.split(command), input=text, capture_output=True, text=True, check=True)
+    return [f"$.{line}" for line in done.stdout.splitlines()]
 
 
 def authored() -> dict:
@@ -125,11 +136,18 @@ class RegistrationRequestTemplateTests(unittest.TestCase):
         receipt = plan(request)
         self.assertEqual(receipt["disposition"], "ALLOW", receipt.get("detail"))
 
-    def test_preflight_finds_every_placeholder_in_the_template(self) -> None:
-        found = placeholders(json.loads(TEMPLATE.read_text(encoding="utf-8")))
-        for path in ("$.task_id", "$.record.goal", "$.sealed_scope.scope.finish_point.predicate",
-                     "$.vector.observed_at", "$.vector.metric_evidence.lifecycle"):
-            self.assertIn(path, found)
+    def test_readme_preflight_finds_every_placeholder_in_the_template(self) -> None:
+        text = TEMPLATE.read_text(encoding="utf-8")
+        inventory = [re.sub(r"\[(\d+)\]", r".\1", path) for path in placeholders(json.loads(text))]
+        self.assertEqual(sorted(readme_preflight(text)), sorted(inventory))
+        self.assertEqual(len(inventory), 34)
+
+    def test_readme_preflight_finds_an_escaped_placeholder_and_passes_a_clean_request(self) -> None:
+        clean = json.dumps(authored())
+        self.assertEqual(readme_preflight(clean), [])
+        escaped = clean.replace('"lowest_supported_mode": "E0"', '"lowest_supported_mode": "\\u0052EPLACE"')
+        self.assertNotIn("REPLACE", escaped)
+        self.assertEqual(readme_preflight(escaped), ["$.sealed_scope.scope.finish_point.lowest_supported_mode"])
 
     def test_plan_does_not_refuse_a_residual_placeholder(self) -> None:
         """Boundary, not endorsement: placeholder refusal is the authoring preflight's job, not plan's.

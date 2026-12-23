@@ -18,7 +18,9 @@ not an earlier request: several staged requests carry the defects listed below.
 2. Set `observed_registry_generation` to the live `generation` in `data/canonical-task-registry.json`.
 3. Fill `sealed_scope.scope_digest` last, after the scope is final:
    `jq .sealed_scope.scope <request>.json > scope.json && python scripts/goal_scope_seal.py digest scope.json`
-4. Check that no placeholder is left: `grep -in replace <request>.json` must print nothing.
+4. Check that no placeholder is left. This lists the path of each one and must print nothing:
+   `jq -r 'paths(strings | test("replace"; "i")) | map(tostring) | join(".")' <request>.json`
+   It reads parsed values, so an escaped marker is found too. Reword real text that contains "replace".
    `plan` does not check for placeholders; it plans `ALLOW` over a valid seal on placeholder text.
 5. Run `python scripts/canonical_task_registration_transition.py plan --request <request>.json`
    and file only on `ALLOW`. `plan` stops at the first failing layer, so re-run it after each repair.
