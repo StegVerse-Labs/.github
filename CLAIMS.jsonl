@@ -19,3 +19,4 @@
 {"act":"release","bytes":49261,"cycle":"CC-CHAT-R84","entries":84,"head":"18HbTiezYKdx4jzIQwKU3qmBKIbBl18ad","md5":"f5f9be5f9229b620f2c390ceda40db19","terminal":"a4b8613d0912184f04896b054b9eb2399ef6e60fd283b51410dfea6e7a0c0e08","wrote_through":["CC-CHAT-R84","CC-CHAT-R85"]}
 {"act":"claim","base_entries":84,"base_head":"18HbTiezYKdx4jzIQwKU3qmBKIbBl18ad","cycle":"CC-CHAT-R86","seat":"app chat"}
 {"act":"claim","base_entries":84,"base_head":"18HbTiezYKdx4jzIQwKU3qmBKIbBl18ad","cycle":"CC-CHAT-R86","seat":"app chat"}
+{"act":"release","bytes":50056,"cycle":"CC-CHAT-R86","entries":85,"head":"1OCHa1KhmDXZLhMg1xfJTJ0vFmjiQti1V","md5":"dc773540ef0e3fa2b68a5d53700dbb98","terminal":"9747d1c7328ce087d3c716da6091aa67077b3e631e7375355aa71c8577f4cd8a"}
