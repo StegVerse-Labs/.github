@@ -38,3 +38,4 @@
 {"act":"release","bytes":56496,"cycle":"CC-CHAT-R94","entries":93,"head":"1Pgesr6fEN6UD4TSLZcketoiZbSeMVYEo","md5":"c5c579e40260b9956a5dc7a3af4f055c","terminal":"834cd13131e5c5afc65b1971070df1ebd4fda4f5519ba5483bec60dad61ffde1","wrote_through":["CC-CHAT-R94"]}
 {"act":"claim","base_entries":93,"base_head":"1Pgesr6fEN6UD4TSLZcketoiZbSeMVYEo","cycle":"CC-CHAT-R95","seat":"app chat"}
 {"act":"number","cycle":"CC-CHAT-R96","seat":"app chat","waits_on":"CC-CHAT-R95"}
+{"act":"release","bytes":57273,"cycle":"CC-CHAT-R95","entries":94,"head":"1BOVJlR5zyuq10OOKIXcTaaidvWwSBTjM","md5":"bf11f0178c785217b8c9d5cca3a70375","terminal":"7a6dc091623798090a1425bd1e2c5ed46bdd898161cb21006ceb7231fb3111b1","owed":["CC-CHAT-R96"]}
