@@ -23,3 +23,11 @@ Never force-push this branch. Never rewrite a line. One line per act.
     {"act":"release","cycle":"CC-CHAT-R75","head":"<new Drive id>","bytes":0,"md5":"...","entries":74,"terminal":"..."}
 
 No wall-clock field decides anything here. Order is the commit order.
+
+## Number-only line (added R80)
+
+A session that finds an unreleased claim still needs a cycle number of its own. It appends a `number` line and pushes without force. This reserves the number and does **not** hold the head: the session posts its close and leaves its receipt for the next holder, who writes it through in order.
+
+    {"act":"number","cycle":"CC-CHAT-R80","seat":"<seat>","waits_on":"CC-CHAT-R79"}
+
+The next holder appends receipts for every `number` line since the last release, in file order, before its own.
