@@ -30,3 +30,4 @@
 {"act":"claim","base_entries":88,"base_head":"18-afg9waAXw_gXDMAadlurKil6IVrbDj","cycle":"CC-CHAT-R90","seat":"app chat"}
 {"act":"release","bytes":53321,"cycle":"CC-CHAT-R90","entries":89,"head":"1Pf3UtlNJeFsoIlgqW-dwfHtyM-zKgVk-","md5":"cadcbcadca116e3f5a793eab4872c1d8","terminal":"516d3f497169bb524e9e7c5a6711fe11f6f0668650c94c1194d9859aaec3313b","wrote_through":["CC-CHAT-R90"]}
 {"act":"claim","base_entries":89,"base_head":"1Pf3UtlNJeFsoIlgqW-dwfHtyM-zKgVk-","cycle":"CC-CHAT-R91","seat":"app chat"}
+{"act":"number","cycle":"CC-CHAT-R92","seat":"app chat","waits_on":"CC-CHAT-R91"}
