@@ -1,0 +1,109 @@
+{
+  "work_item": "EVM-RAILS-2-DOMAIN-BINDING-001",
+  "owning_goal": "RAIL-HARNESS-001",
+  "canonical_registry": {
+    "generation": 353,
+    "source_commit": "853b319271fa90df45f736daa9446bd33dfab8ac",
+    "coordination_state": "PROPOSED",
+    "cosv": "10100000110000",
+    "completion_claimed": false,
+    "completion_validated": false
+  },
+  "provider_evidence": "docs/evidence/evm-rails-2-cloudflare-provider-20261128.json",
+  "public_reads": [
+    {
+      "url": "https://arbitrum.stegverse.org/health",
+      "observed_at": "2026-11-29T05:48:29.004045+00:00",
+      "http_status": 200,
+      "body": "{\n \"status\": \"ok\",\n \"service\": \"0R10N15 Arbitrum rail (USDC)\",\n \"rail\": \"arbitrum:mainnet\"\n}",
+      "body_sha256": "4d3246c5eb1a4b9b8e292f29e6e817690bdaefa6bfffda441631b063d1e0d3c4",
+      "passed": true,
+      "expectation": "0R10N15 Arbitrum rail (USDC)"
+    },
+    {
+      "url": "https://arbitrum.stegverse.org/offer",
+      "observed_at": "2026-11-29T05:48:29.005085+00:00",
+      "http_status": 200,
+      "body": "{\n \"service\": \"0R10N15 Arbitrum rail (USDC)\",\n \"protocol\": \"0R10N15\",\n \"rail\": {\n  \"network\": \"arbitrum:mainnet\",\n  \"asset\": \"USDC (Arbitrum)\",\n  \"token_contract\": \"0xaf88d065e77c8cC2239327C5EDb3A432268e5831\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\"\n },\n \"asset\": \"USDC (Arbitrum)\",\n \"receptor_address\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n \"terms\": [\n  \"EVERY crossing -- including every refusal -- returns a matched receipt pair: two hash-chained records, one per side, verifiable by either side against the chain's public anchors without trusting the operator's log. There is no no-receipt mode; a settlement cannot be recorded through this harness without its pair.\",\n  \"A payment reference crosses exactly once; the receipt chain is the registry.\",\n  \"The landed amount must cover the tier price; any excess is recorded in the pair and is not refunded.\",\n  \"Refusals carry the six-field disposition grammar: the exact failed predicate and the retry entrypoint, never a bare error.\"\n ],\n \"tiers\": [\n  {\n   \"id\": \"receipt\",\n   \"label\": \"Receipt-only crossing\",\n   \"price_base_units\": 500,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"verdict\",\n   \"label\": \"Verdict / explanation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"full-eval\",\n   \"label\": \"Full-evaluation crossing\",\n   \"price_base_units\": 15000,\n   \"receipt_pair\": \"issued on every presentation\"\n  }\n ],\n \"verify\": \"GET /pair/<pair_id> returns the pair and the chain replay verdict; either side can verify without the operator.\"\n}",
+      "body_sha256": "7b63bd44e1807352b37b83d816f0e40c46bc72fd1779042b4de7dc0315ac4e8f",
+      "passed": true,
+      "expectation": "full-eval"
+    },
+    {
+      "url": "https://arbitrum.stegverse.org/status.json",
+      "observed_at": "2026-11-29T05:48:29.006230+00:00",
+      "http_status": 200,
+      "body": "{\n \"product\": \"StegStatus\",\n \"kind\": \"component-self-report\",\n \"component\": \"0R10N15 Arbitrum rail (USDC)\",\n \"generated_at\": \"2026-11-29T05:48:32Z\",\n \"chain\": {\n  \"verdict\": \"MATCH\",\n  \"entries\": 1,\n  \"pairs\": 0,\n  \"terminal_anchor\": \"e458260cdebd568aae17ef05de98c2ad045bd1717e34001730c1b81ca42f236f\"\n },\n \"rail\": {\n  \"network\": \"arbitrum:mainnet\",\n  \"asset\": \"USDC (Arbitrum)\",\n  \"asset_decimals\": 6,\n  \"token_contract\": \"0xaf88d065e77c8cC2239327C5EDb3A432268e5831\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n  \"receptor_state\": \"one EVM keypair for all EVM rails; secret sealed in SKAP (@rail-evm); unfunded \\u2014 the receptor receives, the service only reads\"\n }\n}",
+      "body_sha256": "e7cf1f9322ffc2af4a8da8916a120267dcb1aa205056d1e23a246d935b77bd20",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_terminal_anchor": "e458260cdebd568aae17ef05de98c2ad045bd1717e34001730c1b81ca42f236f",
+      "observed_verdict": "MATCH"
+    },
+    {
+      "url": "https://arbitrum.stegverse.org/replay",
+      "observed_at": "2026-11-29T05:48:29.007055+00:00",
+      "http_status": 200,
+      "body": "{\n \"verdict\": \"MATCH\",\n \"entries\": 1,\n \"pairs\": 0,\n \"problems\": [],\n \"terminal_anchor\": \"e458260cdebd568aae17ef05de98c2ad045bd1717e34001730c1b81ca42f236f\"\n}",
+      "body_sha256": "cc727db3e6f0d06c61f4805a682fd91e1e8c89086ad322fc27861d104a2a681d",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_verdict": "MATCH"
+    },
+    {
+      "url": "https://bnb.stegverse.org/health",
+      "observed_at": "2026-11-29T05:48:29.007778+00:00",
+      "http_status": 200,
+      "body": "{\n \"status\": \"ok\",\n \"service\": \"0R10N15 BNB Chain rail (USDT)\",\n \"rail\": \"bnb:mainnet\"\n}",
+      "body_sha256": "ab56a8c76fe2d75927eeca609f17d68f093437e2862ba798d55a49db0685cda3",
+      "passed": true,
+      "expectation": "0R10N15 BNB Chain rail (USDT)"
+    },
+    {
+      "url": "https://bnb.stegverse.org/offer",
+      "observed_at": "2026-11-29T05:48:29.008368+00:00",
+      "http_status": 200,
+      "body": "{\n \"service\": \"0R10N15 BNB Chain rail (USDT)\",\n \"protocol\": \"0R10N15\",\n \"rail\": {\n  \"network\": \"bnb:mainnet\",\n  \"asset\": \"USDT (BNB Chain)\",\n  \"token_contract\": \"0x55d398326f99059fF775485246999027B3197955\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\"\n },\n \"asset\": \"USDT (BNB Chain)\",\n \"receptor_address\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n \"terms\": [\n  \"EVERY crossing -- including every refusal -- returns a matched receipt pair: two hash-chained records, one per side, verifiable by either side against the chain's public anchors without trusting the operator's log. There is no no-receipt mode; a settlement cannot be recorded through this harness without its pair.\",\n  \"A payment reference crosses exactly once; the receipt chain is the registry.\",\n  \"The landed amount must cover the tier price; any excess is recorded in the pair and is not refunded.\",\n  \"Refusals carry the six-field disposition grammar: the exact failed predicate and the retry entrypoint, never a bare error.\"\n ],\n \"tiers\": [\n  {\n   \"id\": \"receipt\",\n   \"label\": \"Receipt-only crossing\",\n   \"price_base_units\": 500000000000000,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"verdict\",\n   \"label\": \"Verdict / explanation crossing\",\n   \"price_base_units\": 15000000000000000,\n   \"receipt_pair\": \"issued on every presentation\"\n  },\n  {\n   \"id\": \"full-eval\",\n   \"label\": \"Full-evaluation crossing\",\n   \"price_base_units\": 15000000000000000,\n   \"receipt_pair\": \"issued on every presentation\"\n  }\n ],\n \"verify\": \"GET /pair/<pair_id> returns the pair and the chain replay verdict; either side can verify without the operator.\"\n}",
+      "body_sha256": "8452910a4e23bb6d1f565f2f71d0e882551da915cf782f3fe66ef4f8afc76068",
+      "passed": true,
+      "expectation": "full-eval"
+    },
+    {
+      "url": "https://bnb.stegverse.org/status.json",
+      "observed_at": "2026-11-29T05:48:29.009328+00:00",
+      "http_status": 200,
+      "body": "{\n \"product\": \"StegStatus\",\n \"kind\": \"component-self-report\",\n \"component\": \"0R10N15 BNB Chain rail (USDT)\",\n \"generated_at\": \"2026-11-29T05:48:31Z\",\n \"chain\": {\n  \"verdict\": \"MATCH\",\n  \"entries\": 1,\n  \"pairs\": 0,\n  \"terminal_anchor\": \"bbe7cfdaa01ec9b989164e9f79dd50620388c2d38256fedc59d3b0f979fde54f\"\n },\n \"rail\": {\n  \"network\": \"bnb:mainnet\",\n  \"asset\": \"USDT (BNB Chain)\",\n  \"asset_decimals\": 18,\n  \"token_contract\": \"0x55d398326f99059fF775485246999027B3197955\",\n  \"receptor\": \"0xc5e4baa60b0e466da07bd9288b899965fec7bda9\",\n  \"receptor_state\": \"one EVM keypair for all EVM rails; secret sealed in SKAP (@rail-evm); unfunded \\u2014 the receptor receives, the service only reads\"\n }\n}",
+      "body_sha256": "1dfdb1a03ce76bb06196b1b385d25ffb48e4134fff8f723c40325255878f0e66",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_terminal_anchor": "bbe7cfdaa01ec9b989164e9f79dd50620388c2d38256fedc59d3b0f979fde54f",
+      "observed_verdict": "MATCH"
+    },
+    {
+      "url": "https://bnb.stegverse.org/replay",
+      "observed_at": "2026-11-29T05:48:29.010264+00:00",
+      "http_status": 200,
+      "body": "{\n \"verdict\": \"MATCH\",\n \"entries\": 1,\n \"pairs\": 0,\n \"problems\": [],\n \"terminal_anchor\": \"bbe7cfdaa01ec9b989164e9f79dd50620388c2d38256fedc59d3b0f979fde54f\"\n}",
+      "body_sha256": "d70bc3ebb7237213170cd2acd7a23db533690b75fa32dbb7eb699421e4ea2b6c",
+      "passed": true,
+      "expectation": "MATCH",
+      "observed_verdict": "MATCH"
+    }
+  ],
+  "technical_discharge": "ALL_EIGHT_PASS",
+  "observed_terminal_anchors": {
+    "arbitrum.stegverse.org": "e458260cdebd568aae17ef05de98c2ad045bd1717e34001730c1b81ca42f236f",
+    "bnb.stegverse.org": "bbe7cfdaa01ec9b989164e9f79dd50620388c2d38256fedc59d3b0f979fde54f"
+  },
+  "non_allow": [],
+  "constraints": {
+    "all_22_existing_dns_records_preserved": true,
+    "all_existing_ingress_preserved": true,
+    "host_and_services_not_modified": true,
+    "no_key_access": true,
+    "new_tunnel_created": false,
+    "watches_unchanged": true
+  },
+  "session_prompt_count": 4,
+  "goal_prompt_count": "UNVERIFIED historical total; two qualifying RAIL-HARNESS-001 prompts in this session; do not reset the cumulative count"
+}

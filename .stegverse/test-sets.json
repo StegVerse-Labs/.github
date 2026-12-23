@@ -1589,6 +1589,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_derive_registry_candidate.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_derive_registry_candidate.py"
+   ],
+   "tests": [
+    "tests/test_derive_registry_candidate.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_device_kv_intr_event_materialization.py",
    "inputs": [],
    "surfaces": [
@@ -11759,6 +11771,11 @@
   "scripts/cosv_state_packet.py": [
    "scripts/cosv.py"
   ],
+  "scripts/derive_registry_candidate.py": [
+   "scripts/canonical_task_registration_transition.py",
+   "scripts/goal_scope_seal.py",
+   "scripts/scope_seal_request_conformance.py"
+  ],
   "scripts/derive_stage_thresholds.py": [
    "data/admission-scenarios/**",
    "data/admission-scenarios/classes.jsonl",
@@ -13913,6 +13930,15 @@
    "control/worker-registry.d/deepseek-intr-runtime-001.json",
    "scripts/dispatch_resident_execution_requests.py",
    "workers/deepseek_intr_runtime_worker.py"
+  ],
+  "tests/test_derive_registry_candidate.py": [
+   "control/canonical-task-registration-requests/lane-reseat-v1-1-review-001.json",
+   "data/canonical-task-registry.json",
+   "data/task-registry-general-checkin-caller-policy.json",
+   "data/task-registry-global-invariants.json",
+   "schemas/canonical-task-record.schema.json",
+   "schemas/canonical-task-registration-request.schema.json",
+   "scripts/derive_registry_candidate.py"
   ],
   "tests/test_device_kv_intr_event_materialization.py": [
    "control/worker-registry.d/device-kv-intr-observation-001.json",

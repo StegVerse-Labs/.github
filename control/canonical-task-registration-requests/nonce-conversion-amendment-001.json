@@ -1,0 +1,135 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "nonce-conversion-amendment-001",
+  "task_id": "NONCE-CONVERSION-AMENDMENT-001",
+  "observed_registry_generation": 430,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; census taken by the Muse lane 2026-12-23 at the principal's question (why the book-set non-author review waits): 126 of 227 registration requests hold no row in the G430 registry, verified by full-file text counts; the queue filing carrying the census and discharge form stands in the Ecosystem KV coordination folder with a pairing note on StegVerse-Labs/.github#3507."
+    },
+    "evidence_refs": [
+      "StegVerse-Labs/.github#3507"
+    ]
+  },
+  "collision_analysis": [
+    "New task_id; no prior registration carries NONCE-CONVERSION-AMENDMENT-001.",
+    "Extends NONCE-RECURRENCE-TRIPWIRE-001 from census-and-file to a close-grammar rule: the idle close itself is what is amended.",
+    "Depends on the admission cure (REGISTRY-TRANSITION-CENSUS-CURE-001 / issue #3623, and the standing transition task, issue #3626) for the rows this rule governs."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "NONCE-CONVERSION-AMENDMENT-001",
+    "correlation_id": "NONCE-CONVERSION-AMENDMENT-001",
+    "root_correlation_id": "NONCE-CONVERSION-AMENDMENT-001",
+    "parent_task_id": null,
+    "goal": "Adopt and apply the NONCE-conversion rule as an amendment to the Lane Session Prompt: no lane cycle closes NONCE while the canonical registry holds unclaimed work; a lane whose eligible set is empty discharges by claim, by conversion of the nearest barring predicate into addressed work, or, sitting as coordinator, by assignment.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-Labs/.github#3507"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "lane-session-prompt",
+        "canonical-task-registry"
+      ]
+    },
+    "dependencies": [
+      "REGISTRY-TRANSITION-CENSUS-CURE-001"
+    ],
+    "blockers": [],
+    "systemic_incident_ref": "CC-A three consecutive NONCE closes (through KV__1819, 2026-12-23) over a registry holding unclaimed work",
+    "adjacent_task_refs": [
+      "NONCE-RECURRENCE-TRIPWIRE-001",
+      "REGISTRY-TRANSITION-CENSUS-CURE-001",
+      "StegVerse-Labs/.github#3623",
+      "StegVerse-Labs/.github#3626",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [],
+    "expected_evidence_predicates": [
+      "A non-author lane's adoption determination for NONCE-CONVERSION-AMENDMENT-001 stands filed on the record, naming this item.",
+      "The first three lane cycles after adoption that would previously have closed NONCE stand filed as CONVERSION or assignment closes, each citing this item, verified by readback of the close filings against the registry generation each read.",
+      "No pure NONCE close stands filed by any lane for a cycle whose entry read a registry generation holding unclaimed rows, censused at entry by the next entering lane."
+    ],
+    "handoff_projection_refs": [],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "sealed_scope": {
+      "schema": "stegverse.dual-scope-seal/v1",
+      "scope": {
+        "goal": "Adopt and apply the NONCE-conversion rule as an amendment to the Lane Session Prompt: no lane cycle closes NONCE while the canonical registry holds unclaimed work; a lane whose eligible set is empty discharges by claim, by conversion of the nearest barring predicate into addressed work, or, sitting as coordinator, by assignment.",
+        "targets": {
+          "organizations": [
+            "StegVerse-Labs"
+          ],
+          "repositories": [
+            "StegVerse-Labs/.github"
+          ],
+          "components": [
+            "lane-session-prompt",
+            "canonical-task-registry"
+          ]
+        },
+        "expected_evidence_predicates": [
+          "A non-author lane's adoption determination for NONCE-CONVERSION-AMENDMENT-001 stands filed on the record, naming this item.",
+          "The first three lane cycles after adoption that would previously have closed NONCE stand filed as CONVERSION or assignment closes, each citing this item, verified by readback of the close filings against the registry generation each read.",
+          "No pure NONCE close stands filed by any lane for a cycle whose entry read a registry generation holding unclaimed rows, censused at entry by the next entering lane."
+        ],
+        "finish_point": {
+          "acceptance_test": "Three consecutive post-adoption lane cycles that would previously have closed NONCE stand filed as CONVERSION or assignment closes citing this item, and a non-author adoption determination stands on the record.",
+          "predicate": "NONCE_WHILE_UNCLAIMED_ROWS_EXIST",
+          "verifier_entrypoint": "Any entering lane's entry census: readback of the canonical registry's unclaimed count at the generation read, against the close filings of the cycles under test.",
+          "lowest_supported_mode": "E0"
+        }
+      },
+      "digest": "sha256:59e5b1aa4a744db2e00f764d7a17e3f7538ff9ba33c5d100d828bfef599d255d"
+    }
+  }
+}

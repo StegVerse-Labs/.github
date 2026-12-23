@@ -30,6 +30,10 @@ The [StegLearn subdomain handoff](docs/STEGLEARN_SUBDOMAIN_BINDING_001_MIRROR_HA
 
 The [direct-serving handoff](docs/STEGLEARN_SUBDOMAIN_SERVING_001_MIRROR_HANDOFF.md) records the exact-host tunnel cutover to the coordinator's existing fleet origin, the retirement of the [staging redirect](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7676471181), and the nine public response hash checks.
 
+## StegApp first-party hostname binding
+
+[StegApp](https://stegapp.stegverse.org/) serves from the fleet tunnel. The [StegApp hostname handoff](docs/STEGAPP_SUBDOMAIN_BINDING_001_MIRROR_HANDOFF.md) records the DNS and ingress placement, public acceptance checks, and pending independent verification. [Activation filing](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7697304773).
+
 ## Real governance assessment sample (#3393)
 
 Registered as `REAL-GOVERNANCE-ASSESSMENT-SAMPLE-001` (COSV 10500000110000, PROPOSED, registration only) by StegVerse-Labs/.github#3412. Canonical handoff: [docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md](docs/REAL_GOVERNANCE_ASSESSMENT_SAMPLE_MIRROR_HANDOFF.md). The report is consolidated revision 2 at https://github.com/StegVerse-Labs/.github/issues/3396#issuecomment-6502814562; source-use, independent acceptance and public publication remain pending with their owning lanes.
@@ -2443,3 +2447,15 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ## Lane reseat v1.1
 
 [Review handoff](docs/LANE_RESEAT_V1_1_REVIEW_001_MIRROR_HANDOFF.md) for the frozen Draft 06 circulation, evidence and outstanding chamber checks.
+
+## Registry derivation
+
+[Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
+
+### EVM rail domain bindings
+
+[Ethereum and Polygon rail binding evidence](docs/evidence/evm-rails-domain-binding-20261128.json): ethereum.stegverse.org -> 127.0.0.1:8818 and polygon.stegverse.org -> 127.0.0.1:8819 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; prior DNS and ingress, including Solana, preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
+
+### Arbitrum and BNB rail domain bindings
+
+[Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).

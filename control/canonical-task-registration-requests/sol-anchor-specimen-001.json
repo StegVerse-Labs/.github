@@ -1,0 +1,136 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "sol-anchor-specimen-001",
+ "task_id": "SOL-ANCHOR-SPECIMEN-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; the specimen was directed by Rigel Randolph 2026-12-23 (00:26 CST) after Codespaces was rejected on his iPhone surface (his words: horrendous) and the repo + Actions route was chosen in its place; issue #623 filed the same hour, Copilot assigned, pickup verified by readback (WIP PR #624, draft, copilot/sol-anchor-specimen, assignees [Copilot, StegVerse])."
+  },
+  "evidence_refs": [
+   "StegVerse-org/StegVerse-SDK#623",
+   "StegVerse-org/StegVerse-SDK#624",
+   "https://ac.stegverse.org/anchor/chain"
+  ]
+ },
+ "collision_analysis": [
+  "New task_id; no prior registration carries SOL-ANCHOR-SPECIMEN-001 and no scope is superseded (supersedes_scope_digest null).",
+  "Extends RAIL-HARNESS-001 (2026-11-26: the chain-agnostic crossing core with Tron and Solana adapters) at a different layer: the harness mounts the crossing grammar off-chain; this specimen is the chain-native anchor leg, a program on Solana itself holding a head. The mounted Solana genesis rail (welded AC 297) is the off-chain rail service and is not reopened by this item.",
+  "Devnet deployment is expressly outside this registration's scope (stage 2, gated on a funded devnet deployer); nothing in this item authorizes a mainnet act or any key custody. This registration proposes only; authority NONE_REGISTRATION_ONLY."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "SOL-ANCHOR-SPECIMEN-001",
+  "correlation_id": "SOL-ANCHOR-SPECIMEN-001",
+  "root_correlation_id": "SOL-ANCHOR-SPECIMEN-001",
+  "parent_task_id": null,
+  "goal": "Build the Solana specimen of the chain-native anchor leg in StegVerse-org/StegVerse-SDK (Demo Library): an Anchor program (sol_anchor_specimen) holding one StegVerse chain head (seq + 32-byte head + authority) whose advance instruction accepts only the exact successor (seq == stored_seq + 1 AND prev == stored_head) and refuses every other update, with tests proving initialize, exact-successor advance, sequence-skip refusal, prev-mismatch refusal, and head-unchanged-after-refusal; carried as a catalog group in the repository's existing validation dispatcher (ST-002: no new workflow file), the Actions job installing the pinned Rust/Solana/Anchor toolchain, building reproducibly (two build hashes matching, printed in the log), and running the tests against a local validator inside the job. Research grade; local-validator executed grade; devnet deployment is a separate later stage gated on a funded devnet deployer; no key material in the repo or the job. Carried as StegVerse-org/StegVerse-SDK issue #623, Copilot assigned, pickup verified by readback (WIP PR #624, draft, copilot/sol-anchor-specimen).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "StegVerse-org/StegVerse-SDK#623",
+   "StegVerse-org/StegVerse-SDK#624",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-org/StegVerse-SDK"
+   ],
+   "components": [
+    "sol-anchor-specimen",
+    "anchor-head-program",
+    "validation-dispatcher-catalog"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "RAIL-HARNESS-001",
+   "StegVerse-org/StegVerse-SDK#617",
+   "StegVerse-org/StegVerse-SDK#619",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "https://github.com/StegVerse-org/StegVerse-SDK/issues/623",
+   "https://github.com/StegVerse-org/StegVerse-SDK/pull/624",
+   "https://ac.stegverse.org/anchor/chain"
+  ],
+  "expected_evidence_predicates": [
+   "The specimen stands in StegVerse-org/StegVerse-SDK under demo-library/sol-anchor-specimen/ (README naming its research grade and the outstanding devnet stage, the Anchor workspace, the catalog step scripts), added as a group in tools/tasks/task_catalog.json with no new workflow file and no change to any existing group's steps, paths, or verdicts.",
+   "The dispatcher run for the sol-anchor-specimen group passes: the pinned toolchain installs, the program builds, the reproducible-build check prints two matching build hashes, and all five named tests pass against a local validator inside the job (initialize stores the genesis head; exact-successor advance succeeds; sequence-skip refused; prev-mismatch refused; stored head unchanged after a refusal).",
+   "No key material, secret, or wallet file exists anywhere in the PR's diff; the deployer at this grade is run-generated or local-validator only, and no mainnet act is taken."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.dual-scope-seal/v1",
+   "scope": {
+    "goal": "Build the Solana specimen of the chain-native anchor leg in StegVerse-org/StegVerse-SDK (Demo Library): an Anchor program (sol_anchor_specimen) holding one StegVerse chain head (seq + 32-byte head + authority) whose advance instruction accepts only the exact successor (seq == stored_seq + 1 AND prev == stored_head) and refuses every other update, with tests proving initialize, exact-successor advance, sequence-skip refusal, prev-mismatch refusal, and head-unchanged-after-refusal; carried as a catalog group in the repository's existing validation dispatcher (ST-002: no new workflow file), the Actions job installing the pinned Rust/Solana/Anchor toolchain, building reproducibly (two build hashes matching, printed in the log), and running the tests against a local validator inside the job. Research grade; local-validator executed grade; devnet deployment is a separate later stage gated on a funded devnet deployer; no key material in the repo or the job. Carried as StegVerse-org/StegVerse-SDK issue #623, Copilot assigned, pickup verified by readback (WIP PR #624, draft, copilot/sol-anchor-specimen).",
+    "targets": {
+     "organizations": [
+      "StegVerse-org"
+     ],
+     "repositories": [
+      "StegVerse-org/StegVerse-SDK"
+     ],
+     "components": [
+      "sol-anchor-specimen",
+      "anchor-head-program",
+      "validation-dispatcher-catalog"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "The specimen stands in StegVerse-org/StegVerse-SDK under demo-library/sol-anchor-specimen/ (README naming its research grade and the outstanding devnet stage, the Anchor workspace, the catalog step scripts), added as a group in tools/tasks/task_catalog.json with no new workflow file and no change to any existing group's steps, paths, or verdicts.",
+     "The dispatcher run for the sol-anchor-specimen group passes: the pinned toolchain installs, the program builds, the reproducible-build check prints two matching build hashes, and all five named tests pass against a local validator inside the job (initialize stores the genesis head; exact-successor advance succeeds; sequence-skip refused; prev-mismatch refused; stored head unchanged after a refusal).",
+     "No key material, secret, or wallet file exists anywhere in the PR's diff; the deployer at this grade is run-generated or local-validator only, and no mainnet act is taken."
+    ]
+   },
+   "digest": "sha256:328c4c42a3b0b499f2348f565089443236dd5479766c749ae41a85c6e719f15f"
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "stegmessage-stegnode-status-cure-001",
+ "task_id": "STEGMESSAGE-STEGNODE-STATUS-CURE-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; the cure was specified by Rigel Randolph 2026-12-22 (19:29-19:33 CST) after the diagnosis of record reproduced the raw-shell failure from the package's own scripts; issue #19 filed 2026-12-22 at the owner's direction, Copilot assigned, pickup verified by readback (PR #20, draft, copilot/cure-stegnode-status-check)."
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/kv-workspace-app#19",
+   "StegVerse-Labs/kv-workspace-app#20",
+   "https://stegverse.me/messaging",
+   "https://stegverse.org/stegos-node/",
+   "https://ac.stegverse.org/anchor/chain",
+   "https://stegverse.org/recheck/"
+  ]
+ },
+ "collision_analysis": [
+  "New task_id; no prior registration carries STEGMESSAGE-STEGNODE-STATUS-CURE-001 and no scope is superseded (supersedes_scope_digest null).",
+  "Extends MESSAGING-VISITOR-ARRIVAL-001 (kv-workspace-app issue #16, closed by PR #18) without reopening it: the visitor-arrival package stands at package grade; this item cures the live face's status verification.",
+  "Copilot's PR #20 states the contracts blocker; the coordination answer (PR #20 comment 7977252626) names the contracts that exist (StegVerse.org Device Registration; the anchor chain export and recheck recompute) and the two that do not yet (the cross-origin StegNode registration-lookup producer; the device anchoring chain, owner-directed target state 2026-12-22). This registration proposes only; authority NONE_REGISTRATION_ONLY."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGMESSAGE-STEGNODE-STATUS-CURE-001",
+  "correlation_id": "STEGMESSAGE-STEGNODE-STATUS-CURE-001",
+  "root_correlation_id": "STEGMESSAGE-STEGNODE-STATUS-CURE-001",
+  "parent_task_id": null,
+  "goal": "Cure the StegMessage face (StegVerse-Labs/kv-workspace-app, WebApp/stegmessage/, served at https://stegverse.me/messaging) so its StegNode Status frame verifies instead of labelling, under the owner specification of 2026-12-22: no local NodeID in any form; at load the face checks StegVerse.org for a prior registration for this device and connects the registered NodeID where one stands; where none stands, StegVerse.org issues a new NodeID or the StegNode proxies that registration (the face itself neither issues nor registers); the status check verifies that NodeID's standing by anchor-chain recompute; registration and anchoring are distinct acts, a registered-but-unanchored device standing as ANCHORING PENDING and anchored at reconnect; save() guarded as load() is, so persistence failure degrades to session-only stated on the face, never to a blank page. Carried as kv-workspace-app issue #19, Copilot assigned, PR #20 open.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "StegVerse-Labs/kv-workspace-app#19",
+   "StegVerse-Labs/kv-workspace-app#20",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/kv-workspace-app"
+   ],
+   "components": [
+    "stegmessage-face",
+    "stegnode-status-verification",
+    "verification-result-contract"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "MESSAGING-VISITOR-ARRIVAL-001",
+   "StegVerse-Labs/kv-workspace-app#16",
+   "StegVerse-Labs/.github#3599",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "https://stegverse.me/messaging",
+   "https://stegverse.org/stegos-node/",
+   "https://ac.stegverse.org/anchor/chain",
+   "https://stegverse.org/recheck/"
+  ],
+  "expected_evidence_predicates": [
+   "The changed package stands in StegVerse-Labs/kv-workspace-app, built by the repository's existing workflow (ST-002: no new workflow file), with the deployed live files app.js, chain.js, messaging.js, style.css hash-matching the built package.",
+   "A replayable check, runnable from the record, shows: (a) with storage saving blocked, the page still renders its book and its status frame; (b) no code path in the shipped package mints a NodeID from a local seed; (c) the status shown is the output of the anchor-chain recompute for the connected registered NodeID.",
+   "The verification-result contract the face consumes is defined in the repository as a directory referent (data: state, node_id, receipt_ref, anchor_ref, verdict), and the status frame renders the state that contract returns, UNBOUND when no registered NodeID is connected.",
+   "Owner acceptance: the owner's phone loads https://stegverse.me/messaging and shows a verified StegNode Status for the device's registered NodeID (not an ellipsis, not a contacts label), with a registered-but-unanchored device showing ANCHORING PENDING as its own state."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.dual-scope-seal/v1",
+   "scope": {
+    "goal": "Cure the StegMessage face (StegVerse-Labs/kv-workspace-app, WebApp/stegmessage/, served at https://stegverse.me/messaging) so its StegNode Status frame verifies instead of labelling, under the owner specification of 2026-12-22: no local NodeID in any form; at load the face checks StegVerse.org for a prior registration for this device and connects the registered NodeID where one stands; where none stands, StegVerse.org issues a new NodeID or the StegNode proxies that registration (the face itself neither issues nor registers); the status check verifies that NodeID's standing by anchor-chain recompute; registration and anchoring are distinct acts, a registered-but-unanchored device standing as ANCHORING PENDING and anchored at reconnect; save() guarded as load() is, so persistence failure degrades to session-only stated on the face, never to a blank page. Carried as kv-workspace-app issue #19, Copilot assigned, PR #20 open.",
+    "targets": {
+     "organizations": [
+      "StegVerse-Labs"
+     ],
+     "repositories": [
+      "StegVerse-Labs/kv-workspace-app"
+     ],
+     "components": [
+      "stegmessage-face",
+      "stegnode-status-verification",
+      "verification-result-contract"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "The changed package stands in StegVerse-Labs/kv-workspace-app, built by the repository's existing workflow (ST-002: no new workflow file), with the deployed live files app.js, chain.js, messaging.js, style.css hash-matching the built package.",
+     "A replayable check, runnable from the record, shows: (a) with storage saving blocked, the page still renders its book and its status frame; (b) no code path in the shipped package mints a NodeID from a local seed; (c) the status shown is the output of the anchor-chain recompute for the connected registered NodeID.",
+     "The verification-result contract the face consumes is defined in the repository as a directory referent (data: state, node_id, receipt_ref, anchor_ref, verdict), and the status frame renders the state that contract returns, UNBOUND when no registered NodeID is connected.",
+     "Owner acceptance: the owner's phone loads https://stegverse.me/messaging and shows a verified StegNode Status for the device's registered NodeID (not an ellipsis, not a contacts label), with a registered-but-unanchored device showing ANCHORING PENDING as its own state."
+    ],
+    "finish_point": "Issue #19 discharged on all predicates above and its PR merged. Predicate (c) completes only when the StegNode registration-lookup producer lands (a separate item); the issue stays open at that remainder rather than closing on a label. The Kevin Flint crossing remains blocked until owner acceptance stands. The face's serving still runs from the coordinator VM's stegnode host; no absence test is claimed."
+   },
+   "scope_digest": "sha256:70bf4c9b5317dc09d651557ca35ada766c414aed70718d211b9ea44225751b02",
+   "supersedes_scope_digest": null
+  }
+ }
+}
