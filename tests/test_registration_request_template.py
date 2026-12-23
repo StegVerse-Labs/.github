@@ -32,6 +32,51 @@ def filled() -> dict:
     return request
 
 
+PLACEHOLDER = "replace"  # every value the author must change contains this, in either case
+
+
+def placeholders(value, path: str = "$") -> list[str]:
+    """Paths of string values that still carry the template's placeholder marker."""
+    if isinstance(value, dict):
+        return [p for key, item in value.items() for p in placeholders(item, f"{path}.{key}")]
+    if isinstance(value, list):
+        return [p for i, item in enumerate(value) for p in placeholders(item, f"{path}[{i}]")]
+    return [path] if isinstance(value, str) and PLACEHOLDER in value.lower() else []
+
+
+def authored() -> dict:
+    """The template after every README step, by hand and by machine: no placeholder left, digest last."""
+    request = filled()
+    task_id = "EXAMPLE-AUTHORING-GUIDE-001"
+    request["request_id"] = task_id.lower()
+    request["task_id"] = task_id
+    for field in ("task_id", "correlation_id", "root_correlation_id"):
+        request["record"][field] = task_id
+    scope = {
+        "goal": "Keep a NEW_IDENTITY authoring guide in the request folder that plans ALLOW when followed.",
+        "targets": {
+            "organizations": ["StegVerse-Labs"],
+            "repositories": ["StegVerse-Labs/.github"],
+            "components": ["canonical-task-registration-requests"],
+        },
+        "expected_evidence_predicates": ["AUTHORING_GUIDE_TEST_PASSES_AT_MAIN"],
+    }
+    for field, value in scope.items():
+        request["record"][field] = copy.deepcopy(value)
+        request["sealed_scope"]["scope"][field] = copy.deepcopy(value)
+    request["sealed_scope"]["scope"]["finish_point"] = {
+        "acceptance_test": "tests/test_registration_request_template.py passes at main",
+        "predicate": "AUTHORING_GUIDE_TEST_PASSES_AT_MAIN",
+        "verifier_entrypoint": "tests/test_registration_request_template.py",
+        "lowest_supported_mode": "E0",
+    }
+    for metric in request["vector"]["metric_evidence"]:
+        request["vector"]["metric_evidence"][metric] = "Read from the request folder at the observed generation."
+    request["vector"]["observed_at"] = "2026-12-23T09:00:00Z"
+    request["sealed_scope"]["scope_digest"] = SEAL.digest(request["sealed_scope"]["scope"])
+    return request
+
+
 def plan(request: dict) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "request.json"
@@ -74,8 +119,34 @@ class RegistrationRequestTemplateTests(unittest.TestCase):
         for field in SEAL.RECORD_SCOPE_FIELDS:
             self.assertEqual(request["record"][field], request["sealed_scope"]["scope"][field], field)
 
+    def test_fully_authored_request_plans_allow(self) -> None:
+        request = authored()
+        self.assertEqual(placeholders(request), [])
+        receipt = plan(request)
+        self.assertEqual(receipt["disposition"], "ALLOW", receipt.get("detail"))
+
+    def test_preflight_finds_every_placeholder_in_the_template(self) -> None:
+        found = placeholders(json.loads(TEMPLATE.read_text(encoding="utf-8")))
+        for path in ("$.task_id", "$.record.goal", "$.sealed_scope.scope.finish_point.predicate",
+                     "$.vector.observed_at", "$.vector.metric_evidence.lifecycle"):
+            self.assertIn(path, found)
+
+    def test_plan_does_not_refuse_a_residual_placeholder(self) -> None:
+        """Boundary, not endorsement: placeholder refusal is the authoring preflight's job, not plan's.
+
+        Whether the governed validator should refuse placeholders is the schema owner's decision.
+        Until it is made, this test records that a valid seal over placeholder text still plans ALLOW,
+        so the README's preflight step is the only check that catches it.
+        """
+        request = authored()
+        request["sealed_scope"]["scope"]["finish_point"]["predicate"] = "REPLACE_FINISH_PREDICATE"
+        request["vector"]["observed_at"] = "REPLACE: ISO 8601 UTC time the metrics were observed"
+        request["sealed_scope"]["scope_digest"] = SEAL.digest(request["sealed_scope"]["scope"])
+        self.assertEqual(len(placeholders(request)), 2)
+        self.assertEqual(plan(request)["disposition"], "ALLOW")
+
     def test_each_recurring_defect_is_refused_for_its_own_reason(self) -> None:
-        good = filled()
+        good = authored()
         for mutate, code, reason in DEFECTS:
             with self.subTest(mutate.__name__):
                 request = copy.deepcopy(good)
