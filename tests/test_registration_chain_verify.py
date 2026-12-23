@@ -128,6 +128,74 @@ class Chain(unittest.TestCase):
         self.assertEqual((body["disposition"], body["mode"]), ("ALLOW", "single-delegated"))
         self.assertEqual(body["steps"][0], crt.run("verify", paths[0], self.base, head))
 
+    def batch(self, *requests: dict) -> tuple[Path, list[Path], dict]:
+        head = self.tmp / "head"
+        shutil.copytree(self.base, head)
+        paths = [self.manifest(dict(r, observed_registry_generation=41), f"{i}.json") for i, r in enumerate(requests)]
+        return head, paths, rcv.write_batch(self.base, head, paths)
+
+    def test_batch_lands_every_row_in_one_generation(self):
+        head, paths, body = self.batch(self.a, self.b)
+        self.assertEqual((body["disposition"], body["mode"], body["final_generation"]), ("ALLOW", "batch", 42), body)
+        base, new = (json.loads((r / crt.REGISTRY).read_bytes()) for r in (self.base, head))
+        self.assertEqual(new["generation"], base["generation"] + 1)
+        self.assertEqual(new["tasks"][:len(base["tasks"])], base["tasks"])
+        self.assertEqual([t["task_id"] for t in new["tasks"][len(base["tasks"]):]],
+                         ["CHAIN-VERIFY-FIXTURE-A-001", "CHAIN-VERIFY-FIXTURE-B-001"])
+        self.assertEqual(rcv.verify_chain(self.base, head, list(reversed(paths)))["disposition"], "ALLOW")
+
+    def test_batch_files_equal_the_engine_output_for_each_request_alone(self):
+        head, paths, _ = self.batch(self.a, self.b)
+        for path, request in zip(paths, (self.a, self.b)):
+            alone = self.tmp / ("alone-" + path.stem)
+            shutil.copytree(self.base, alone)
+            self.assertEqual(crt.run("apply", path, alone, alone)["disposition"], "ALLOW")
+            name = request["task_id"] + ".json"
+            for folder in (crt.RECORDS, crt.VECTORS, crt.INDEX_SHARDS, crt.SEALS):
+                self.assertEqual((head / folder / name).read_bytes(), (alone / folder / name).read_bytes())
+
+    def test_batch_refuses_a_changed_existing_row_or_a_second_generation_step(self):
+        for change in ("row", "generation"):
+            shutil.rmtree(self.tmp / "head", ignore_errors=True)
+            head, paths, _ = self.batch(self.a, self.b)
+            registry = json.loads((head / crt.REGISTRY).read_bytes())
+            if change == "row":
+                registry["tasks"][0]["edited"] = True
+            else:
+                registry["generation"] += 1
+            (head / crt.REGISTRY).write_bytes(crt.dump(registry))
+            body = rcv.verify_chain(self.base, head, paths)
+            self.assertEqual(body["failure_code"], "REGISTRATION_BYTES_DIVERGE", change)
+
+    def test_batch_with_one_task_twice_is_refused_and_writes_nothing(self):
+        head, _, body = self.batch(self.a, self.a)
+        self.assertEqual(body["failure_code"], "REGISTRATION_CHAIN_STEP_REFUSED", body)
+        self.assertEqual(body["detail"]["failure_code"], "TASK_IDENTITY_NOT_UNIQUE")
+        self.assertEqual((head / crt.REGISTRY).read_bytes(), (self.base / crt.REGISTRY).read_bytes())
+        self.assertFalse((head / crt.RECORDS / "CHAIN-VERIFY-FIXTURE-A-001.json").exists())
+
+    def child_of(self, child: dict, parent_id: str) -> dict:
+        child = json.loads(json.dumps(child))
+        child["record"]["parent_task_id"] = child["record"]["root_correlation_id"] = parent_id
+        return child
+
+    def test_batch_places_a_parent_before_a_child_whose_file_name_sorts_first(self):
+        # batch() names the files 0.json, 1.json, ...: the child sorts before its parent
+        head, paths, body = self.batch(self.child_of(self.b, self.a["task_id"]), self.a)
+        self.assertEqual((body["disposition"], body.get("final_generation")), ("ALLOW", 42), body)
+        tasks = json.loads((head / crt.REGISTRY).read_bytes())["tasks"]
+        self.assertEqual([t["task_id"] for t in tasks[-2:]], [self.a["task_id"], self.b["task_id"]])
+
+    def test_batch_refuses_a_parent_cycle(self):
+        _, _, body = self.batch(self.child_of(self.a, self.b["task_id"]), self.child_of(self.b, self.a["task_id"]))
+        self.assertEqual(body["failure_code"], "REGISTRATION_CHAIN_STEP_REFUSED", body)
+        self.assertEqual(body["detail"]["failure_code"], "REGISTRATION_PARENT_NOT_REGISTERED")
+
+    def test_write_refuses_requests_that_do_not_observe_the_tip(self):
+        paths = [self.manifest(self.a, "a.json"), self.manifest(self.b, "b.json")]
+        body = rcv.write_batch(self.base, self.base, paths)
+        self.assertEqual(body["failure_code"], "REGISTRATION_BATCH_NOT_AT_BASE_TIP")
+
     def test_base_tree_is_not_written(self):
         before = {p.relative_to(self.base): p.read_bytes() for p in self.base.rglob("*") if p.is_file()}
         head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])

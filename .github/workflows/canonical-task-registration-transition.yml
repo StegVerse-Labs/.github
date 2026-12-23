@@ -110,8 +110,8 @@ jobs:
           fi
           status=0
           if [ "$(printf '%s\n' $changed | wc -l)" -gt 1 ]; then
-            # Several requests: verify them as one contiguous chain from the live base
-            # (scripts/registration_chain_verify.py applies them in generation order on a copy of the base).
+            # Several requests: verify them together against the live base, as one batch (one generation step)
+            # or as a contiguous chain (scripts/registration_chain_verify.py applies them on a copy of the base).
             python scripts/registration_chain_verify.py --base "$RUNNER_TEMP/base" --head . \
               --receipt-out "$RUNNER_TEMP/receipts/chain.json" $changed || status=1
             { echo "### registration chain"; echo '```json'; cat "$RUNNER_TEMP/receipts/chain.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
