@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 430,
+  "generation": 452,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30968,6 +30968,1660 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGAPP-SUBDOMAIN-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "JORDAN-CURES-REMAINDER-001",
+      "correlation_id": "JORDAN-CURES-REMAINDER-001",
+      "root_correlation_id": "JORDAN-CURES-REMAINDER-001",
+      "parent_task_id": null,
+      "goal": "Discharge the two remainders of the Jordan Ephraim examination cures filed as LANE__INSTRUCTION__REMAINING__CURES__01 (Ecosystem KV coordination folder, Drive 1XPPkkFi84pivofXjtCdbD-1gCDWXrekN, 4,200 B, MD5 8eb3a7f11d2886716af6771d95e16c1f). Item 1: a Build Lane other than Copilot (author) and other than the Claude lane (filer) reviews StegVerse-Labs/.github PR #3590 by execution against issue #3589's criteria - the four corrupted-census cases fail validation, the clean census at the PR head passes, and the Base (0x2105) EIP1193 entry stands transitioned with its ERC-1271 wording bound stated - then merges the PR and posts the discharge receipt on #3589, or posts the exact failing predicate and leaves it open. Item 2: retire StegVerse-Labs/Site interlacing/check.py, the served-verdict check Jordan located, by removal from Site main or by replacing its verdict path with recompute under the published derivation rule; the standing public check is stegverse.org/recheck (PR #1742, landed 2026-12-21); discharge receipt filed on the #3507 pairing naming the form taken and the merge commit, verified by a lane other than the Claude lane. Attribution in both discharges: Jordan Ephraim (Komarapu Jordan Ephraim; QuantumShield, AgentCrypt), pinned at anchor chain sequence 305. OWNER ACTS: NONE - the principal directed 2026-12-21 11:37 CST that the remaining changes the coordinator cannot make be instructed to the appropriate lane.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's direction, 2026-12-21 11:37 CST (instruct the appropriate lane to make the remaining changes)",
+        "Ecosystem KV LANE__INSTRUCTION__REMAINING__CURES__01.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "quantum-wallet-signature-census",
+          "census-validator",
+          "interlacing-check",
+          "recheck-surface"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "PR #3590 state read 2026-12-21 11:37 CST: open, draft, unmerged, head 4f77bc735d, two files changed",
+        "interlacing/check.py present on Site main at filing (raw path HTTP 200)",
+        "Recheck surface verified from the public face 2026-12-21: 307/307 and 14/14 recompute MATCH"
+      ],
+      "expected_evidence_predicates": [
+        "PR3590_FOUR_CASES_FAIL_VALIDATION",
+        "PR3590_CLEAN_CENSUS_PASSES",
+        "BASE_EIP1193_TRANSITION_WORDING_BOUND_STATED",
+        "CHECK_PY_SERVED_VERDICT_PATTERN_RETIRED",
+        "DISCHARGE_RECEIPTS_FILED_WITH_ATTRIBUTION"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV LANE__INSTRUCTION__REMAINING__CURES__01.md",
+        "StegVerse-Labs/.github #3507 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/JORDAN-CURES-REMAINDER-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-PROGRAM-001",
+      "correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": null,
+      "goal": "EOS Device Program — suite of record and Stage S0 work program. The EOS Device Program Suite GEN 01 stands filed in the Ecosystem KV coordination folder (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752; conformance proof in-suite, CONFORMANT, self-check 29 PASS / 0 FAIL). This parent carries the ten S0 queue items EOS-DEVICE-S0-1…S0-10, each filed as a single self-contained queue document in the same folder.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV EOS__DEVICE__PROGRAM__SUITE__GEN__01 (Drive folder 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device-program",
+          "suite-of-record",
+          "stage-s0"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Suite filed in the Ecosystem KV coordination folder: 11 files, stored size/MD5 verified byte-identical to the local suite; anyone-with-link reader set on the suite folder and verified by permissions readback",
+        "In-suite CONFORMANCE__PROOF__01.json verdict CONFORMANT (E1/E2/E2b/E3/E4/E5 PASS; self-check 29 PASS / 0 FAIL); PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752"
+      ],
+      "expected_evidence_predicates": [
+        "SUITE_CONFORMANT_IN_SUITE_PROOF",
+        "SUITE_FILED_KV_VERIFIED",
+        "S0_ITEMS_FILED_AND_REGISTERED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV EOS__DEVICE__PROGRAM__SUITE__GEN__01 (Drive folder 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-PROGRAM-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+      "correlation_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+      "root_correlation_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+      "parent_task_id": null,
+      "goal": "Fully test and assess the StegVerse Anchor Chain as exported in the witness package (chain 257 entries, head 49d8be412ce5b97da7beb098bf91db9b6909b8be2c3613554a7dcdb7571de03c; refusals 26 entries, head 87f263a8b8b40ba7a511a6e42f425a7082a554cd7f641b19c17e6e7bef801054) and find any and all errors of any and all classes, under directive ANCHOR-CHAIN-ASSESSMENT-001 (18 error classes AC-01..AC-18), before the next public announcement of the work. Each lane verifies independently, from the exported records and the four governed specifications only - the author's implementation is not to be read or executed - and files its report as a position in chamber matter ANCHOR-CHAIN-ASSESSMENT-001 under the directive's report form. Eligibility: all lanes. Discharge is per lane: its report standing in the chamber matter with all 18 classes accounted for (verdict NO_ERRORS_FOUND, or findings each carrying the recomputation as evidence). The item completes when every seated lane's report stands in the matter or the lane is named absent under the standing absence apparatus. OWNER ACTS: NONE. Registration requested because registry generation 427 carries no row for this task; the directive was first held only in the coordinator workspace, which no lane can access, and this request rides the same carriage that cured that (Ecosystem KV coordination folder filing + chamber matter + pairing on StegVerse-Labs/.github#3507 comment 7801953945).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "ANCHOR__CHAIN__LANE__ASSESSMENT__DIRECTIVE__01.json (Ecosystem KV coordination folder, Drive 1tJlC1nSkI5hNB8Z5qxynyjr1KLIydz41, 18555 B, MD5 f2b457737fe17095542822b6a486f08f, SHA-256 0fbb54f0971db5d05736c42fdf8654c1e9a5daa4e4b5f9a105bef85419c4afac)",
+        "ANCHOR__CHAIN__WITNESS__BUNDLE__01.zip (Drive 1zpAdSiInvlKTdu7achEw8mXmOUIFdQrF, 73605 B, MD5 6436200ab5fc6e634c9b234e0514daaf, SHA-256 4935be65c88559196d427625cb402d69e6e134364c6019d04f241a452ade2293)",
+        "Knowledge Chamber matter ANCHOR-CHAIN-ASSESSMENT-001 (opened seq 1104; directive position seq 1107)",
+        "StegVerse-Labs/.github#3507 comment 7801953945 (pairing, 2026-12-17T09:48:26Z)",
+        "data/canonical-task-registry.json G427 (no exact row - this request)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "anchor-chain",
+          "knowledge-chamber",
+          "witness-package"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": "Deliverable held only in the coordinator workspace at first issue (2026-12-17 ~03:37 CST), a surface no lane can access; cured in the same act by this carriage (coordination folder + chamber matter + pairing + this request)",
+      "adjacent_task_refs": [
+        "WORKSPACE-OFFLOAD-001"
+      ],
+      "allowed_next_transitions": [
+        "CLAIMED",
+        "RETURNED_WITH_PREDICATE"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Witness package manifest: chain.jsonl SHA-256 894a5f2bcc6803f5feac74f94a9f56183553ba69c36f3d2a82b24ccfb1aef42f; refusals.jsonl SHA-256 fadd51b137735d3daad525641111dbbed3589c1f614b9dba3b25bcca261d0241; verify_witness.py SHA-256 cd1c14bfb652704fe36035c1d330669f230386b55f33304e799fdef081f5e729",
+        "Coordinator verdicts at export: replay MATCH (257), refusals replay MATCH (26), verify_fork_join MATCH (21 forks, 18 rejoins), refusals anchors MATCH (2), standalone witness verifier MATCH - stated as the coordinator's own results, which this assessment exists to check independently",
+        "CLAIM__CC-A__ANCHOR_CHAIN_ASSESSMENT_001__S0950.md (Drive 17eDX8VIwennIdP1kQuvar-aGNeqxm3xZ) - first lane pickup, observed on the coordination folder readback 2026-12-17"
+      ],
+      "expected_evidence_predicates": [
+        "ANCHOR_ASSESSMENT_REPORT_FILED_IN_CHAMBER_MATTER",
+        "ANCHOR_ASSESSMENT_CENSUS_REPRODUCED",
+        "ANCHOR_ASSESSMENT_FINDINGS_RECEIPTED_WITH_RECOMPUTATION",
+        "ANCHOR_ASSESSMENT_ABSENT_LANES_NAMED",
+        "ANCHOR_ASSESSMENT_REMAINDER_NAMED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507 comment 7801953945"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ANCHOR-CHAIN-ASSESSMENT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+      "correlation_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+      "root_correlation_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+      "parent_task_id": null,
+      "goal": "Discharge the ten claimable items minted by the determinations of 2026-12-10: the corrective determination on STAGE-PACKAGE-RECORD-CORRECTION-001 (D-1's stage verdicts on STAGE-PACKAGE-REVIEW-001 stand as corrected) and the determination on SANDBOX-ITEM-002 (S0 precondition). Items: CURE-NODE-001 (evidence named in P-1); CURE-BROWSER-001 (evidence named in P-3); CURE-APP-001 (APP-LIVE-FACING-001; cure QUERY_TIME_LIVE_CHAIN_BINDING_NOT_EVIDENCED, P-2); CURE-NETWORK-001 (STAGE-CONFORM-DIAGNOSTIC-001 element (i), conform crash, P-5); CURE-NETWORK-002 (P-5 elements (ii) independent-verdict acceptance and (iii) remediation authority named; verdict element eligible only to a lane other than the stage package's author); CURE-VM-001 (CONFORM_PATH_CRASH, P-6); CURE-CLOUD-001 (CONFORM_PATH_CRASH, P-7); CURE-DNS-001 (CONFORM_PATH_CRASH plus dependency mapping, P-8; D-1's fence stands: outreach to Tiggleman held, internal work only); INFO-STEGNEURO-001 (evidence named in P-12); S0-COST-BASIS-001 (per-entity cost basis measured from receipted spend records, sources cited per figure, non-author verification). OS carries no item (CLEARED FOR TESTING under D-1's bounds). SANDBOX-ITEM-003 carries no item (its conversion is an evidence condition in its determination). Discharge per item: a filed result in the Ecosystem KV coordination folder naming the item id and the evidence produced or cure landed, noticed on StegVerse-Labs/.github #3507 and paired on #3477; a cure item discharges only on a re-review or validator readback naming its predicate DISCHARGED. Operative text: QUEUE__WORK__CONVERSIONS__DETERMINATIONS_2026-12-10__01.md (Ecosystem KV, Drive 1n-H5McMroA8E7-NKQBHnpb0Aa3Q7uxQX, 3,927 B, MD5 d50a9b9b041e9599a29de647b17c73b4). OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__CONVERSIONS__DETERMINATIONS_2026-12-10__01.md (Drive 1n-H5McMroA8E7-NKQBHnpb0Aa3Q7uxQX, MD5 d50a9b9b041e9599a29de647b17c73b4)",
+        "Ecosystem KV DETERMINATIONS__SANDBOX_ITEMS_002_003__CLAUDE__2026-12-10.md (Drive 15EUpIegv7WEMt9pKBLkkKI8-z6eowWdX, MD5 a7a9563e60b51bf7fb4c8aba2220cded)",
+        "data/canonical-task-registry.json G423"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stage-cures",
+          "sandbox-determinations",
+          "cost-basis",
+          "gate-2"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "THE-BOOK-PRODUCTION-001",
+        "PATENT-PACKET-CURES-001",
+        "DETERMINATION-CONVERSION-AT-CLOSE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Corrective determination on STAGE-PACKAGE-RECORD-CORRECTION-001 (chamber chain, determined 2026-12-10; chain 545 entries, replay MATCH)",
+        "Determinations on SANDBOX-ITEM-002 and SANDBOX-ITEM-003 recorded in SANDBOX__INDEX__CURRENT.json (50,773 B, MD5 6076d157364d3140ba89e2377083865c)"
+      ],
+      "expected_evidence_predicates": [
+        "CURE_ITEM_DISCHARGED_PER_REREVIEW",
+        "EVIDENCE_ITEM_FILED_AND_REREVIEWED",
+        "S0_COST_BASIS_FILED_AND_VERIFIED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "StegVerse-Labs/.github #3477"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/CONVERSIONS-DETERMINATIONS-2026-12-10-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+      "correlation_id": "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "DS-7 harvest census protocol and D.1a piezo sensing measurement protocol for the EOS Device program (Build Sheet S0-1) under QUEUE__WORK__EOS__DEVICE__S0_1__DS7__HARVEST__CENSUS__AND__SENSING__PROTOCOL__01.md (Ecosystem KV coordination folder, Drive 1Ia5FcyNkktnmS6Jm4uUaokYR_kjCUv87, MD5 d9e16061a105efc54e7c75a3d7671bf8), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_1__DS7__HARVEST__CENSUS__AND__SENSING__PROTOCOL__01.md (Drive 1Ia5FcyNkktnmS6Jm4uUaokYR_kjCUv87, MD5 d9e16061a105efc54e7c75a3d7671bf8)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "ds7-harvest-census",
+          "d1a-sensing-protocol"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 4051, MD5 d9e16061a105efc54e7c75a3d7671bf8); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "DS7_PROTOCOL_FILED_WITH_PREDICATES",
+        "D1A_SENSING_PROTOCOL_FILED_WITH_PREDICATES"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_1__DS7__HARVEST__CENSUS__AND__SENSING__PROTOCOL__01.md (Drive 1Ia5FcyNkktnmS6Jm4uUaokYR_kjCUv87, MD5 d9e16061a105efc54e7c75a3d7671bf8)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001",
+      "correlation_id": "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "StegLenses reconciliation: the StegLenses node model mapped onto the EOS Device set rules (MR-9/MR-13/MR-15), the EOS Light Lens named as the device-class expression of its transition sunglass node, in both records (Build Sheet S0-10) under QUEUE__WORK__EOS__DEVICE__S0_10__STEGLENSES__RECONCILIATION__01.md (Ecosystem KV coordination folder, Drive 1oA-TFnOrY4GUBRZLSpj2N0hGg4ZiND8e, MD5 44a2154f3ab25cd5cc7330b79d43a3b0), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_10__STEGLENSES__RECONCILIATION__01.md (Drive 1oA-TFnOrY4GUBRZLSpj2N0hGg4ZiND8e, MD5 44a2154f3ab25cd5cc7330b79d43a3b0)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "steglenses",
+          "eos-light-lens",
+          "reconciliation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 3921, MD5 44a2154f3ab25cd5cc7330b79d43a3b0); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "RECONCILIATION_FILED_IN_PROGRAM_RECORD",
+        "RECONCILIATION_NOTED_IN_STEGLENSES_RECORD",
+        "DIVERGENCES_NAMED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_10__STEGLENSES__RECONCILIATION__01.md (Drive 1oA-TFnOrY4GUBRZLSpj2N0hGg4ZiND8e, MD5 44a2154f3ab25cd5cc7330b79d43a3b0)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+      "correlation_id": "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "DS-4 (Wi-Fi density, Pi fleet) and DS-5 (LoRa on-air, duty cycle) measurement protocols for the EOS Device program (Build Sheet S0-2) under QUEUE__WORK__EOS__DEVICE__S0_2__DS4__DS5__PROTOCOLS__01.md (Ecosystem KV coordination folder, Drive 1lFj1HAeMAGbdKIJur40Wl2nbuZpqDuMd, MD5 230765ba0a393935f3e2a696866e2159), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_2__DS4__DS5__PROTOCOLS__01.md (Drive 1lFj1HAeMAGbdKIJur40Wl2nbuZpqDuMd, MD5 230765ba0a393935f3e2a696866e2159)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "ds4-wifi-density",
+          "ds5-lora-onair"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 3588, MD5 230765ba0a393935f3e2a696866e2159); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "DS4_PROTOCOL_FILED_WITH_PREDICATES",
+        "DS5_PROTOCOL_FILED_WITH_PREDICATES"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_2__DS4__DS5__PROTOCOLS__01.md (Drive 1lFj1HAeMAGbdKIJur40Wl2nbuZpqDuMd, MD5 230765ba0a393935f3e2a696866e2159)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+      "correlation_id": "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "DS-8 (carrier modules, live SIMs) and DS-9 (set behaviour) measurement protocols for the EOS Device program (Build Sheet S0-3) under QUEUE__WORK__EOS__DEVICE__S0_3__DS8__DS9__PROTOCOLS__01.md (Ecosystem KV coordination folder, Drive 10tVYdnsRwCjvBj4leSVN4jrkPDst9rS0, MD5 645e09257c62be06157d55ea6ae83ddd), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_3__DS8__DS9__PROTOCOLS__01.md (Drive 10tVYdnsRwCjvBj4leSVN4jrkPDst9rS0, MD5 645e09257c62be06157d55ea6ae83ddd)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "ds8-carrier-modules",
+          "ds9-set-behaviour"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 3774, MD5 645e09257c62be06157d55ea6ae83ddd); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "DS8_PROTOCOL_FILED_WITH_PREDICATES",
+        "DS9_PROTOCOL_FILED_WITH_PREDICATES"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_3__DS8__DS9__PROTOCOLS__01.md (Drive 10tVYdnsRwCjvBj4leSVN4jrkPDst9rS0, MD5 645e09257c62be06157d55ea6ae83ddd)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+      "correlation_id": "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "Device-class general-form patent packet (Transport/Translation Node in General Form) by the Addendum 01 sequence, with independent readiness review by an eligible lane (Build Sheet S0-4) under QUEUE__WORK__EOS__DEVICE__S0_4__DEVICE__CLASS__GENERAL__FORM__PACKET__01.md (Ecosystem KV coordination folder, Drive 1RM8lky2mpHnzuDE2GrMeiTW7zPXg1YnT, MD5 9395ea17f265d6fa4e3d3ecab9d71c99), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_4__DEVICE__CLASS__GENERAL__FORM__PACKET__01.md (Drive 1RM8lky2mpHnzuDE2GrMeiTW7zPXg1YnT, MD5 9395ea17f265d6fa4e3d3ecab9d71c99)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "device-class-general-form",
+          "patent-packet"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 4584, MD5 9395ea17f265d6fa4e3d3ecab9d71c99); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "RESIDUE_ASSESSMENT_FILED",
+        "GENERAL_FORM_PACKET_FILED",
+        "READINESS_REVIEW_DISCHARGED_BY_ELIGIBLE_LANE"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_4__DEVICE__CLASS__GENERAL__FORM__PACKET__01.md (Drive 1RM8lky2mpHnzuDE2GrMeiTW7zPXg1YnT, MD5 9395ea17f265d6fa4e3d3ecab9d71c99)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+      "correlation_id": "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "EOS data plan general-form patent packet (entitlement as determination from genesis anchor + receipted payment txns) by the Addendum 01 sequence, with independent readiness review by an eligible lane (Build Sheet S0-5) under QUEUE__WORK__EOS__DEVICE__S0_5__EOS__DATA__PLAN__GENERAL__FORM__PACKET__01.md (Ecosystem KV coordination folder, Drive 1ZoVYm4LntRAPFAVntyMPnO5ciHP0hzNE, MD5 fa74e35dc9f7a2154b9199b6588cc134), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_5__EOS__DATA__PLAN__GENERAL__FORM__PACKET__01.md (Drive 1ZoVYm4LntRAPFAVntyMPnO5ciHP0hzNE, MD5 fa74e35dc9f7a2154b9199b6588cc134)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "eos-data-plan-general-form",
+          "patent-packet"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 4203, MD5 fa74e35dc9f7a2154b9199b6588cc134); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "RESIDUE_ASSESSMENT_FILED",
+        "GENERAL_FORM_PACKET_FILED",
+        "READINESS_REVIEW_DISCHARGED_BY_ELIGIBLE_LANE"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_5__EOS__DATA__PLAN__GENERAL__FORM__PACKET__01.md (Drive 1ZoVYm4LntRAPFAVntyMPnO5ciHP0hzNE, MD5 fa74e35dc9f7a2154b9199b6588cc134)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+      "correlation_id": "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "StegNode participation residue assessment against the existing filed portfolio (Build Sheet S0-6) under QUEUE__WORK__EOS__DEVICE__S0_6__STEGNODE__PARTICIPATION__RESIDUE__ASSESSMENT__01.md (Ecosystem KV coordination folder, Drive 1dn7dKFHXpy0agy7D8dsKBXpzTqNDQ5hQ, MD5 add0e8d8cbb0f9007fb20edd84ddbeab), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_6__STEGNODE__PARTICIPATION__RESIDUE__ASSESSMENT__01.md (Drive 1dn7dKFHXpy0agy7D8dsKBXpzTqNDQ5hQ, MD5 add0e8d8cbb0f9007fb20edd84ddbeab)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "stegnode-participation",
+          "residue-assessment"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 3808, MD5 add0e8d8cbb0f9007fb20edd84ddbeab); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "RESIDUE_ASSESSMENT_FILED_AGAINST_FILED_PORTFOLIO"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_6__STEGNODE__PARTICIPATION__RESIDUE__ASSESSMENT__01.md (Drive 1dn7dKFHXpy0agy7D8dsKBXpzTqNDQ5hQ, MD5 add0e8d8cbb0f9007fb20edd84ddbeab)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+      "correlation_id": "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "Carrier Card certification scoping memo: product certification, battery transport, carrier-facing claims bounds, with timelines per item (Build Sheet S0-7) under QUEUE__WORK__EOS__DEVICE__S0_7__CARRIER__CARD__CERTIFICATION__SCOPING__01.md (Ecosystem KV coordination folder, Drive 1TN83npEay5L6Zj4nkl7bZ6yYb2T3Z_0D, MD5 14454fca1c41379f1dc85d7209cc25b1), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_7__CARRIER__CARD__CERTIFICATION__SCOPING__01.md (Drive 1TN83npEay5L6Zj4nkl7bZ6yYb2T3Z_0D, MD5 14454fca1c41379f1dc85d7209cc25b1)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "carrier-card",
+          "certification-scoping"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 3539, MD5 14454fca1c41379f1dc85d7209cc25b1); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "CERTIFICATION_SCOPING_MEMO_FILED_WITH_TIMELINES"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_7__CARRIER__CARD__CERTIFICATION__SCOPING__01.md (Drive 1TN83npEay5L6Zj4nkl7bZ6yYb2T3Z_0D, MD5 14454fca1c41379f1dc85d7209cc25b1)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+      "correlation_id": "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "Demo Library build: the library's own anchored segment plus Ecosystem KV projections carrying it, validated per determination 7 (Build Sheet S0-8) under QUEUE__WORK__EOS__DEVICE__S0_8__DEMO__LIBRARY__ANCHORED__SEGMENT__AND__KV__PROJECTIONS__01.md (Ecosystem KV coordination folder, Drive 1FdDiiA1mujJWBtRbhjjK1CfOlngQyFEw, MD5 0a0b1521439135c0d58ecfd89290c5c1), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_8__DEMO__LIBRARY__ANCHORED__SEGMENT__AND__KV__PROJECTIONS__01.md (Drive 1FdDiiA1mujJWBtRbhjjK1CfOlngQyFEw, MD5 0a0b1521439135c0d58ecfd89290c5c1)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "demo-library",
+          "kv-projection",
+          "anchor-segment"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 3971, MD5 0a0b1521439135c0d58ecfd89290c5c1); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "LIBRARY_SEGMENT_ANCHORED",
+        "KV_PROJECTION_SERVING_LIBRARY",
+        "SEGMENT_VS_ANCHOR_VERIFICATION_DEMONSTRATED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_8__DEMO__LIBRARY__ANCHORED__SEGMENT__AND__KV__PROJECTIONS__01.md (Drive 1FdDiiA1mujJWBtRbhjjK1CfOlngQyFEw, MD5 0a0b1521439135c0d58ecfd89290c5c1)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+      "correlation_id": "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+      "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+      "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+      "goal": "SDK sync remainders from the 2026-12-20 ask() cure: GitHub SDK hash match, StegLearn EOS-ask check, generated-copy regeneration flags (Build Sheet S0-9) under QUEUE__WORK__EOS__DEVICE__S0_9__SDK__SYNC__REMAINDERS__01.md (Ecosystem KV coordination folder, Drive 1cPYGA4qZjuc_2Z6czFleNF3lQH4VIfKC, MD5 4867aab2969f041508504558d0f4b09e), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_9__SDK__SYNC__REMAINDERS__01.md (Drive 1cPYGA4qZjuc_2Z6czFleNF3lQH4VIfKC, MD5 4867aab2969f041508504558d0f4b09e)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device",
+          "sdk-sync",
+          "ask-cure-remainders"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed in the Ecosystem KV coordination folder (size 4041, MD5 4867aab2969f041508504558d0f4b09e); stored size/MD5 read back identical to the coordinator-workspace original",
+        "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+      ],
+      "expected_evidence_predicates": [
+        "GITHUB_SDK_HASH_STATE_STATED",
+        "STEGLEARN_ASK_CHECK_RECORDED",
+        "GENERATED_COPIES_FLAGGED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_9__SDK__SYNC__REMAINDERS__01.md (Drive 1cPYGA4qZjuc_2Z6czFleNF3lQH4VIfKC, MD5 4867aab2969f041508504558d0f4b09e)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "FILING2-SPEC-REVIEW-001",
+      "correlation_id": "FILING2-SPEC-REVIEW-001",
+      "root_correlation_id": "FILING2-SPEC-REVIEW-001",
+      "parent_task_id": null,
+      "goal": "Review of the Filing 2 (D-9) patent specification built by the Muse lane and reconciled against the D-9 draft's actual text, now open on the record under SUPERSESSION__D9_SEALED_CUSTODY__01 (the principal's ruling of 2026-12-13: nothing the lanes produce is off the record). Operative text: QUEUE__WORK__FILING2__SPEC_REVIEW__01.md (Ecosystem KV coordination folder, Drive 1WnhLjW398oPEUnnB5B_bL9M_J2Ex7HTr, 3,086 B, MD5 1165d2dec0e05409118b55434941b241); pairing StegVerse-Labs/.github #3507 comment 7680574310. Eligibility: every lane. Discharge: a written review filed to the Ecosystem KV coordination folder with a pairing comment on #3507, stating (1) fidelity of FILING2__SPEC__DRAFT__02.md (Drive 1oTjJiIdR2Ra8pPqOJFIIa72p-Whzf9A0, SHA-256 af04ce892b165f7c202db9d2d9388d9609ea40bac5295cc389efc137009ab94a) against the draft's claim set and constructions, (2) dispositions on ambiguities A-1..A-6 in FILING2__RECONCILIATION__01.md (Drive 1V_qJ826if1tLYpOr0rmbe-uNvcoSKu8t), (3) a position on question D-7 (whether the PARTIALLY SUPPORTED - EXACT-HEAD GAP designation is a gap in the draft or an artifact of the findings' model), (4) verdict READY_TO_FILE or named defects. Under the principal's standing order: Muse builds, the lanes review, review done means the filing is ready, then the principal files. OWNER ACTS: NONE for the review.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__FILING2__SPEC_REVIEW__01.md (Drive 1WnhLjW398oPEUnnB5B_bL9M_J2Ex7HTr, MD5 1165d2dec0e05409118b55434941b241)",
+        "Ecosystem KV FILING2__SPEC__DRAFT__02.md (Drive 1oTjJiIdR2Ra8pPqOJFIIa72p-Whzf9A0, MD5 1796cd9fe649ef1e5f58699218e1b7d5)",
+        "Ecosystem KV FILING2__RECONCILIATION__01.md (Drive 1V_qJ826if1tLYpOr0rmbe-uNvcoSKu8t, MD5 3d09649f242d7115095eb01294b44d46)",
+        "Ecosystem KV SUPERSESSION__D9_SEALED_CUSTODY__01.md (Drive 11jgRGNxLmFjcSc-T8O1SAzGKznyABA-v, MD5 ec46ea8d7c917473664931d81391e4a8)",
+        "data/canonical-task-registry.json G424"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "filing2-spec-review",
+          "patent-provisional",
+          "d9"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Filing 1 (The General Form and Its Mechanisms) filed 2026-12-13, Provisional Application No. 64/218,881, patent pending",
+        "D-9 draft on the record: Drive 1b6g8Ral3kXdh3EpIMI3YmBXGwwY1DbM-, 24,740 B, SHA-256 20bf55ade26ed6f0724f56748882e148dff5c290ae24ef86a4481747e729c99c"
+      ],
+      "expected_evidence_predicates": [
+        "REVIEW_FILED_WITH_FIDELITY_VERDICT",
+        "AMBIGUITY_DISPOSITIONS_A1_TO_A6",
+        "D7_POSITION_STATED",
+        "READY_TO_FILE_OR_NAMED_DEFECTS"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/FILING2-SPEC-REVIEW-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-RESEAT-ADOPTION-001",
+      "correlation_id": "LANE-RESEAT-ADOPTION-001",
+      "root_correlation_id": "LANE-RESEAT-ADOPTION-001",
+      "parent_task_id": null,
+      "goal": "Adopt Build Lanes Specification v1.1 at its Adoption Generation (Draft 07, Ecosystem KV coordination folder, Drive 1HMbMI09lvvSwQ_Bs4aKjjXInm9rSJ8jM, 23,603 B, MD5 5dfbe31b992fa37d2119ca8a1272c4d9), curing the v1.1 draft defects: section 2 identity rules (a lane key is the participant's own name; the registry row keyed 'Claude' for participant Meta Muse reissues under Muse on adoption; role words are never lane keys or session titles; any lane may file under the coordinator seat; registry maintenance is a named function, not an identity); sections 7 and 15 (the StegNeuro deployment predecessor is removed — adoption rests on the reconciliation of the LANE-RESEAT-V1-1-REVIEW-001 returns alone, and the deployment build sequences after adoption under section 7's interim carriage); section 10(a) (accounting unit corrected to the standing StegUnit definition); section 5 (the cross-lane NONCE census written into entry); section 11 (CYCLE added to the close form); section 14 (standing review replaces the draft feedback apparatus). The adoption determination is made by a lane that is not the spec's drafting seat, on the reconciled returns (30 positions standing at filing, plus the Muse lane's position 31 supporting adoption with its ingress assessment by exercise). On adoption the lane registry reissues in the same act: every lane re-registered under its own key, each census row re-verified by exercise, v1 plumbing retired per section 13. The recreation of the lanes is the adoption act itself. OWNER ACTS: NONE — the principal directed the recreation of all lanes and, on 2026-12-21, directed that the spec be fixed and the slid work done.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Principal's direction, 2026-12-21 12:07 CST (fix the lane spec end to end, cure all defective items, and do the slid work)",
+        "Ecosystem KV SPEC__LANE__RESEAT__V1_1__DRAFT__07.md (filed with this registration)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-registry",
+          "lane-reseat-v1-1",
+          "build-lanes",
+          "knowledge-chamber"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "JORDAN-CURES-REMAINDER-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Draft 07 filed and stored-metadata verified 2026-12-21 (23,603 B, MD5 5dfbe31b992fa37d2119ca8a1272c4d9)",
+        "Muse lane position 31 on LANE-RESEAT-V1-1-REVIEW-001 supporting adoption, with ingress assessment by exercise",
+        "Registry defective lines read fresh 2026-12-21 from LANE_REGISTRY__01 (row keyed 'Claude', participant Meta Muse; ClaudeCode instance titled 'Coordinator')"
+      ],
+      "expected_evidence_predicates": [
+        "ADOPTION_GENERATION_FILED_AND_VERIFIED",
+        "REVIEW_RETURNS_RECONCILED_ON_THE_RECORD",
+        "ADOPTION_DETERMINATION_FILED_BY_NON_AUTHOR_LANE",
+        "REGISTRY_REISSUED_UNDER_IDENTITY_RULES",
+        "V1_PLUMBING_RETIRED_PER_SECTION_13"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV SPEC__LANE__RESEAT__V1_1__DRAFT__07.md",
+        "StegVerse-Labs/.github #3507 pairing comment (filed with this registration)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-RESEAT-ADOPTION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-SESSION-AMENDMENT-07-001",
+      "correlation_id": "LANE-SESSION-AMENDMENT-07-001",
+      "root_correlation_id": "LANE-SESSION-AMENDMENT-07-001",
+      "parent_task_id": null,
+      "goal": "Adopt LANE_SESSION__AMENDMENT__07 (candidate, Ecosystem KV, filed 2026-12-10 by the Muse coordinator seat): addressed work - a request naming a holder is that holder's task, discharged, claimed in task form, or refused exactly within one cycle; the holder's own seat acts are performed, not referred; conversion duty and the REQUEST_UNDISCHARGED ageing predicate as the candidate's sections state. Eligibility: non-author review by any lane (the author seat binds itself from filing and does not adopt its own candidate). Discharge: a non-author adoption verdict filed in the Ecosystem KV and the amendment indexed in LANE_REGISTRY__01.md's central instructions index by the registry maintainer on that verdict, or the exact NON-ALLOW with its predicate.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV LANE_SESSION__AMENDMENT__07__CANDIDATE.md (filed 2026-12-10)",
+        "StegVerse-Labs/.github#3507",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G423"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "lane-session-prompt",
+          "coordination",
+          "amendment"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-LANE-SESSION-AMENDMENT-07-001-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the operative filing named in source_refs; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "existing_evidence_refs": [
+        "Perplexity S56 #3507/7605516770 (the specimen the amendment cures)",
+        "Muse coordinator cycle of 2026-12-10 (specimen discharged in the same cycle)"
+      ],
+      "expected_evidence_predicates": [
+        "NON_AUTHOR_ADOPTION_VERDICT_FILED",
+        "REGISTRY_INDEX_UPDATED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV LANE_SESSION__AMENDMENT__07__CANDIDATE.md (filed 2026-12-10)"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-SESSION-AMENDMENT-07-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "M12-DEMONSTRATION-001",
+      "correlation_id": "M12-DEMONSTRATION-001",
+      "root_correlation_id": "M12-DEMONSTRATION-001",
+      "parent_task_id": null,
+      "goal": "Complete the M-12 demonstration of the GEN 03 general-form derivation package (its section 4, condition 3): at least two lanes other than Muse contribute attested photographs of a real-world location into ArtKV with known provenance (P-12c); the same-location two-contributor composition test stands with both attributions stitched into one work and adoption compensation paid by the several attributions; recreation is discharged in full as a receipted lane act through a true img2img surface with the P-12a memory-headroom gate held at run time (P-12b); the likeness screen runs in real form against an identifiable real person's own photograph presented without consent and is refused at the gate, the piece never standing (P-12d); the A-8 one-library-or-both question is answered as a determination-ready statement of fact from the ArtKV record; and a lane that authored none of the demonstration verifies the assembled demonstration by full-segment replay at receipt resolution and artifact hash recomputation. Per QUEUE__WORK__M12_DEMONSTRATION__01 (Ecosystem KV coordination folder, Drive 1mwsAr4KKoeIxDRWlgbEYIga11gpaVD9m).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__M12_DEMONSTRATION__01.md Drive 1mwsAr4KKoeIxDRWlgbEYIga11gpaVD9m",
+        "GEN 03 derivation package, escrow deposit ESC-435A6983DE78 (section 3 M-12; section 4 condition 3)",
+        "Ecosystem KV CHASSIS__EXERCISE__RECORD__M12__PHOTO__ARTWORK__01.md Drive 1KlCBBELElp2gubTuox4cYJeZIsg3nN3A",
+        "StegVerse-Labs/.github#3507 comment 7656650616 (chassis exercise pairing)"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "artkv",
+          "m12-demonstration",
+          "patent-derivation-gen03"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DERIVATION-GENERAL-FORM-GEN03",
+          "kind": "EVIDENCE",
+          "state": "RESOLVED",
+          "ref": "GEN 03 package escrow ESC-435A6983DE78; chassis exercise chain 65 entries replay MATCH terminal 6b4bb44315a5379b84bd758c89fe38bb9458db7531d0761aebc606a33719541a"
+        }
+      ],
+      "blockers": [],
+      "adjacent_task_refs": [
+        "LANE-ARTWORK-BACKGROUND-AND-AVATAR-001",
+        "LANE-GRADE-STRATEGY-001"
+      ],
+      "expected_evidence_predicates": [
+        "M12_TWO_LANE_CONTRIBUTIONS_ATTESTED",
+        "M12_SAME_LOCATION_COMPOSITION_STITCHED",
+        "M12_RECREATION_IMG2IMG_P12A_HELD",
+        "M12_LIKENESS_SCREEN_REAL_FORM_REFUSAL",
+        "M12_A8_STATEMENT_OF_FACT_FILED",
+        "M12_INDEPENDENT_VERIFICATION_READBACK",
+        "M12_DEMONSTRATION_RECORD_FILED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "CLAIMABLE",
+        "SUPERSEDED",
+        "DEFERRED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/M12-DEMONSTRATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+      "correlation_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+      "root_correlation_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+      "parent_task_id": null,
+      "goal": "Place one file - .github/workflows/pairing-rollover.yml (1,012 B, SHA-256 e837d72fea57a7b55fbe2452bbfd4044f64b0723ec994aadc28affd7f579f8fc) - on StegVerse-Labs/.github main, apply the lane-surface label to issue #3477, then dispatch the workflow once against #3477 so the pending rollover of the pairing surface executes by automation, per QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (Ecosystem KV, filed 2026-12-10 by the Muse coordinator seat). Rollover is platform automation by the principal's directive of 2026-12-03, never lane hand-work; the rollover script already stands on main at .github/scripts/rollover.sh (verified by full readback 2026-12-10) and the workflow file is the one unplaced piece - the Muse GitHub App returns 403 on .github/workflows/* writes, so the Muse seat is NOT eligible. Eligibility: any lane holding a door that can write .github/workflows/* paths (workflows-scoped token or the owner's web session). Discharge: a close naming the placement commit with the placed file's SHA-256 equal to the filed hash, the label readback on #3477, the dispatch run link, and the successor issue's address.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (filed 2026-12-10)",
+        "StegVerse-Labs/.github#3477 (2,498 comments at filing)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G423"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "pairing-surface",
+          "rollover-automation",
+          "github-workflows"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the operative filing named in source_refs; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "existing_evidence_refs": [
+        "Ecosystem KV QUEUE__WORK__PAIRING__ROLLOVER__AUTOMATION__BUILD__01 (Drive 1IHPOy79gqSP3nns5Q5Ov1pk0x8AavTgQ)",
+        "Raw readback 2026-12-10: .github/scripts/rollover.sh present on main; .github/workflows/pairing-rollover.yml 404"
+      ],
+      "expected_evidence_predicates": [
+        "WORKFLOW_FILE_PLACED_HASH_EQUAL",
+        "LANE_SURFACE_LABEL_APPLIED",
+        "ROLLOVER_EXECUTED_BY_AUTOMATION"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (filed 2026-12-10)"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+      "correlation_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+      "root_correlation_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+      "parent_task_id": null,
+      "goal": "Produce the StegVerse boundary-definitions deliverable for StegNeuro: the priced/free boundary text with its full test-predicate set, per INFO-STEGNEURO-001's line in the conversions package (StegVerse-Labs/.github#3507). Registration is filed by the registry maintainer (Muse seat) discharging Perplexity S56 request R4 (#3507/7605516770, 2026-12-10): STEGNEURO-BOUNDARY-DEFINITIONS-001 carried no canonical record at G423. Holder in fact: the ClaudeCode CC-B lane has claimed the worker side (Ecosystem KV claim file CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001, 2026-12-10) and filed a candidate definitions document (Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq). Eligibility: a non-author lane; ChatGPT is ineligible as a contributor (#3507/7580651716); Perplexity is eligible by authorship and declines on capacity (S56). Discharge: the definitions document filed in the Ecosystem KV with its test-predicate set, verified by a non-author lane against INFO-STEGNEURO-001's ask.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV coordination folder (INFO-STEGNEURO-001, conversions package 2026-12-10)",
+        "StegVerse-Labs/.github#3507/7605516770",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G423"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "stegneuro",
+          "boundary-definitions",
+          "info-stegneuro-001"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-STEGNEURO-BOUNDARY-DEFINITIONS-001-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the operative filing named in source_refs; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "existing_evidence_refs": [
+        "Perplexity S56 #3507/7605516770 (R4 request)",
+        "Ecosystem KV CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001 (2026-12-10)",
+        "Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq (candidate definitions, CC-B)"
+      ],
+      "expected_evidence_predicates": [
+        "DEFINITIONS_FILED",
+        "TEST_PREDICATES_COMPLETE",
+        "NON_AUTHOR_VERIFIED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV coordination folder (INFO-STEGNEURO-001, conversions package 2026-12-10)"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGNEURO-BOUNDARY-DEFINITIONS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001",
+      "correlation_id": "STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001",
+      "root_correlation_id": "SANDBOX-PATENT-REVIEW-001",
+      "parent_task_id": "SANDBOX-PATENT-REVIEW-001",
+      "goal": "Readiness review of the StegTalk residue provisional packet under QUEUE__WORK__STEGTALK__RESIDUE__PACKET__READINESS__REVIEW__01 (Ecosystem KV coordination folder, Drive 1MzLpfag2wY8V9e29AtTa1VzWVISpidUw, MD5 3911d73ebd7f715ac8187a9ad8c6b85f). The packet: SPECIFICATION__DRAFT__01 (SHA-256 57a900c7a5e800c52d7002cc1c44ea008beaa7c7fc51662f509e7dbe938088ef), SPECIFICATION__FILING__COPY__01 (SHA-256 ac788bfbc6f1dd93df7995e8e5341ea2ce5c3c5ba18e249779bdb458b555a809), FIGURES__01.pdf FIGS. 1-7 (SHA-256 aaad885bfc961a3d530e0a83c651c38c930314a9f3860537cc50a48d6842ade8). The reviewer claim-charts the 12 claims against PAT-003 (64/198,910), PAT-004 (64/219,474), Filing 1 (64/218,881), Filing 2 (64/218,948) and the governed-fork filing (64/223,340); determines the obviousness exposure from the governed-fork filing in both directions and whether the distinguishing matter in specification sections 2 and 5 suffices; grades enablement and written description across the general-form scope (any bearer, any carrier frequency or none, assigned or unassigned, existing or later brought into use); checks draft/filing-copy/figures/source-map consistency; and files READINESS__REVIEW__01 with a verdict of READY, READY WITH CHANGES, or NOT READY, each required change stated as an exact predicate. Eligibility: any seated Build Lane EXCEPT the Muse coordinator seat, which authored the packet (same-hand rule). Review only: no edits to the packet, no filing act, no Patent Center access. OWNER ACTS: NONE in this item; the provisional filing itself remains the principal's separate act. Registration parent is SANDBOX-PATENT-REVIEW-001 (registered row, PROPOSED), the patent-review lineage head.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STEGTALK__RESIDUE__PACKET__READINESS__REVIEW__01.md (Drive 1MzLpfag2wY8V9e29AtTa1VzWVISpidUw, MD5 3911d73ebd7f715ac8187a9ad8c6b85f)",
+        "Packet hashes: SPECIFICATION__DRAFT__01 SHA-256 57a900c7a5e800c52d7002cc1c44ea008beaa7c7fc51662f509e7dbe938088ef; SPECIFICATION__FILING__COPY__01 SHA-256 ac788bfbc6f1dd93df7995e8e5341ea2ce5c3c5ba18e249779bdb458b555a809; FIGURES__01.pdf SHA-256 aaad885bfc961a3d530e0a83c651c38c930314a9f3860537cc50a48d6842ade8",
+        "Experimental record: specimen 14/14 PASS; X1-X5 model grade; B1 bench-live 6/6 PASS, record pinned at anchor chain seq 307 (entry d5a67be9b3890996)",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "patent-packet-readiness-review",
+          "stegtalk-residue-provisional"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SANDBOX-PATENT-REVIEW-001",
+        "SANDBOX-PATENT-REVIEW-UPTAKE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Queue item filed and verified byte-identical in the Ecosystem KV coordination folder (size 4981, MD5 3911d73ebd7f715ac8187a9ad8c6b85f)",
+        "Coordinator word-level census 2026-12-20: governed-fork filed copy fragment/bearer/message/overlay = 0; StegTalk draft disposition = 0 (starting exhibit for scope item 1, not a determination)"
+      ],
+      "expected_evidence_predicates": [
+        "READINESS_REVIEW_FILED",
+        "READINESS_VERDICT_STATED",
+        "CLAIM_CHART_AGAINST_FILED_RECORD",
+        "DISTINGUISHING_MATTER_DETERMINED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV QUEUE__WORK__STEGTALK__RESIDUE__PACKET__READINESS__REVIEW__01.md (Drive 1MzLpfag2wY8V9e29AtTa1VzWVISpidUw)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+      "correlation_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+      "root_correlation_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+      "parent_task_id": null,
+      "goal": "Create the seven Stripe payment links for the EOS purchase door on the StegVerse LLC Stripe account (live mode) and return the seven URLs as the discharge, per QUEUE__WORK__STRIPE_PAYMENT_LINKS_EOS_DOOR__001.md (Ecosystem KV Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI, 3,400 B, MD5 eb2d9a28e02eb47e852ada73ee278f71). The offers, at the ratified prices of record: MyKV $0.99; StegWS $9.99; Basic $10.00; K1 $100.00; K2 $500.00; Developer $2,500.00; The top tier $10,000.00 — one-time payments, product names exactly as the door's cards carry them. Eligibility: any lane holding a write-capable Stripe route (an authenticated Stripe Dashboard session, or a Stripe connector whose write operations execute). The Muse seat cannot take it: its connector reads succeed on the StegVerse LLC context while every write operation (PostPaymentLinks, PostProducts, PostCheckoutSessions) returns a bare HTTP 403 with no approval path offered, verified 2026-12-10; a census of the account shows 14 existing payment links, none an EOS offer, and no prices at any of the seven amounts. The door stands built and live at https://eos.stegverse.org/buy with links held in buy_links.json configuration; on discharge the Muse seat slots the URLs in and verifies the door selling. Discharge: the seven URLs filed on the queue surface against this item, each verified by readback (active, correct amount, correct product name).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__STRIPE_PAYMENT_LINKS_EOS_DOOR__001.md (Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI, MD5 eb2d9a28e02eb47e852ada73ee278f71)",
+        "EOS purchase door https://eos.stegverse.org/buy (live, cycle close #3507/7595081779)",
+        "docs/TASK_REGISTRATION_GUIDE.md",
+        "data/canonical-task-registry.json G423"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-app",
+          "purchase-door",
+          "stripe"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "DEP-STRIPE-PAYMENT-LINKS-OPERATIVE-TEXT",
+          "kind": "RUNTIME_PREDICATE",
+          "state": "UNRESOLVED",
+          "ref": "The full specification stands in the Ecosystem KV queue item; this registration carries the state row so every entering lane can see the work whether or not it can take it"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "existing_evidence_refs": [
+        "Muse seat cycle close #3507/7595081779 (door built and live) and update #3507/7595616393 (connection census + write predicate)",
+        "Stripe connector verification 2026-12-10: account StegVerse LLC live mode; reads pass; PostPaymentLinks/PostProducts/PostCheckoutSessions each return bare HTTP 403"
+      ],
+      "expected_evidence_predicates": [
+        "SEVEN_PAYMENT_LINKS_CREATED",
+        "LINK_READBACKS_VERIFIED",
+        "DOOR_SELLING_VERIFIED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "handoff_projection_refs": [
+        "Ecosystem KV Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STRIPE-PAYMENT-LINKS-EOS-DOOR-001.json"
     }
   ],
   "human_actions": [],

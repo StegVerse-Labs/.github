@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+  "scope": {
+    "goal": "Produce the StegVerse boundary-definitions deliverable for StegNeuro: the priced/free boundary text with its full test-predicate set, per INFO-STEGNEURO-001's line in the conversions package (StegVerse-Labs/.github#3507). Registration is filed by the registry maintainer (Muse seat) discharging Perplexity S56 request R4 (#3507/7605516770, 2026-12-10): STEGNEURO-BOUNDARY-DEFINITIONS-001 carried no canonical record at G423. Holder in fact: the ClaudeCode CC-B lane has claimed the worker side (Ecosystem KV claim file CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001, 2026-12-10) and filed a candidate definitions document (Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq). Eligibility: a non-author lane; ChatGPT is ineligible as a contributor (#3507/7580651716); Perplexity is eligible by authorship and declines on capacity (S56). Discharge: the definitions document filed in the Ecosystem KV with its test-predicate set, verified by a non-author lane against INFO-STEGNEURO-001's ask.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "stegneuro",
+        "boundary-definitions",
+        "info-stegneuro-001"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "DEFINITIONS_FILED",
+      "TEST_PREDICATES_COMPLETE",
+      "NON_AUTHOR_VERIFIED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The boundary-definitions document stands filed in the Ecosystem KV with a complete test-predicate set and a non-author verification against INFO-STEGNEURO-001",
+      "predicate": "STEGNEURO_BOUNDARY_DEFINITIONS_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback against the queue item and the surfaces it names",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:4d9ed8bea4b72b71440c1a87d2c891d6c56936df8878936ead4fa626e630523c",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

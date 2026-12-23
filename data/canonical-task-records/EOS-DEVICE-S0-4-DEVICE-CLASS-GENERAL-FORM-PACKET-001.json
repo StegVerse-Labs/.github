@@ -1,0 +1,76 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+  "correlation_id": "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+  "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+  "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+  "goal": "Device-class general-form patent packet (Transport/Translation Node in General Form) by the Addendum 01 sequence, with independent readiness review by an eligible lane (Build Sheet S0-4) under QUEUE__WORK__EOS__DEVICE__S0_4__DEVICE__CLASS__GENERAL__FORM__PACKET__01.md (Ecosystem KV coordination folder, Drive 1RM8lky2mpHnzuDE2GrMeiTW7zPXg1YnT, MD5 9395ea17f265d6fa4e3d3ecab9d71c99), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_4__DEVICE__CLASS__GENERAL__FORM__PACKET__01.md (Drive 1RM8lky2mpHnzuDE2GrMeiTW7zPXg1YnT, MD5 9395ea17f265d6fa4e3d3ecab9d71c99)"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "eos-device",
+      "device-class-general-form",
+      "patent-packet"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+    "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+    "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+    "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+    "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+    "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+    "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+    "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+    "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Queue item filed in the Ecosystem KV coordination folder (size 4584, MD5 9395ea17f265d6fa4e3d3ecab9d71c99); stored size/MD5 read back identical to the coordinator-workspace original",
+    "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+  ],
+  "expected_evidence_predicates": [
+    "RESIDUE_ASSESSMENT_FILED",
+    "GENERAL_FORM_PACKET_FILED",
+    "READINESS_REVIEW_DISCHARGED_BY_ELIGIBLE_LANE"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_4__DEVICE__CLASS__GENERAL__FORM__PACKET__01.md (Drive 1RM8lky2mpHnzuDE2GrMeiTW7zPXg1YnT, MD5 9395ea17f265d6fa4e3d3ecab9d71c99)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001.json"
+}

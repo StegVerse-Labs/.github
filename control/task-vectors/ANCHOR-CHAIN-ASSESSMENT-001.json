@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:ANCHOR-CHAIN-ASSESSMENT-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV Drive 1tJlC1nSkI5hNB8Z5qxynyjr1KLIydz41",
+    "Ecosystem KV Drive 1zpAdSiInvlKTdu7achEw8mXmOUIFdQrF",
+    "StegVerse-Labs/.github#3507 comment 7801953945"
+  ],
+  "observed_at": "2026-12-17T09:49:14Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; filed 2026-12-17 by the coordinator seat at the principal's direction. A claim by CC-A for its own run already stands in the Ecosystem KV coordination folder (CLAIM__CC-A__ANCHOR_CHAIN_ASSESSMENT_001__S0950.md, Drive 17eDX8VIwennIdP1kQuvar-aGNeqxm3xZ); the item is per-lane work and remains open to every lane",
+    "unassigned_work": "Open per directive ANCHOR-CHAIN-ASSESSMENT-001 (Drive 1tJlC1nSkI5hNB8Z5qxynyjr1KLIydz41) and chamber matter ANCHOR-CHAIN-ASSESSMENT-001 (opened seq 1104)",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

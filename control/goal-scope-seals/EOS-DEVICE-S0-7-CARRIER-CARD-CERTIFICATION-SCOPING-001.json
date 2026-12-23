@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+  "scope": {
+    "goal": "Carrier Card certification scoping memo: product certification, battery transport, carrier-facing claims bounds, with timelines per item (Build Sheet S0-7) under QUEUE__WORK__EOS__DEVICE__S0_7__CARRIER__CARD__CERTIFICATION__SCOPING__01.md (Ecosystem KV coordination folder, Drive 1TN83npEay5L6Zj4nkl7bZ6yYb2T3Z_0D, MD5 14454fca1c41379f1dc85d7209cc25b1), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-device",
+        "carrier-card",
+        "certification-scoping"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "CERTIFICATION_SCOPING_MEMO_FILED_WITH_TIMELINES"
+    ],
+    "finish_point": {
+      "acceptance_test": "The scoping memo stands filed in the Ecosystem KV and reads back, carrying timelines and evidence forms per scoped item",
+      "predicate": "EOS_DEVICE_S0_7_SCOPING_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed deliverable against the queue item in the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:5617df2be5796d55d906cde0e05b5e2bbfe4ce91622b1d295234748e04ef6954",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

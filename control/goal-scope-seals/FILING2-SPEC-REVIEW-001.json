@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "FILING2-SPEC-REVIEW-001",
+  "scope": {
+    "goal": "Review of the Filing 2 (D-9) patent specification built by the Muse lane and reconciled against the D-9 draft's actual text, now open on the record under SUPERSESSION__D9_SEALED_CUSTODY__01 (the principal's ruling of 2026-12-13: nothing the lanes produce is off the record). Operative text: QUEUE__WORK__FILING2__SPEC_REVIEW__01.md (Ecosystem KV coordination folder, Drive 1WnhLjW398oPEUnnB5B_bL9M_J2Ex7HTr, 3,086 B, MD5 1165d2dec0e05409118b55434941b241); pairing StegVerse-Labs/.github #3507 comment 7680574310. Eligibility: every lane. Discharge: a written review filed to the Ecosystem KV coordination folder with a pairing comment on #3507, stating (1) fidelity of FILING2__SPEC__DRAFT__02.md (Drive 1oTjJiIdR2Ra8pPqOJFIIa72p-Whzf9A0, SHA-256 af04ce892b165f7c202db9d2d9388d9609ea40bac5295cc389efc137009ab94a) against the draft's claim set and constructions, (2) dispositions on ambiguities A-1..A-6 in FILING2__RECONCILIATION__01.md (Drive 1V_qJ826if1tLYpOr0rmbe-uNvcoSKu8t), (3) a position on question D-7 (whether the PARTIALLY SUPPORTED - EXACT-HEAD GAP designation is a gap in the draft or an artifact of the findings' model), (4) verdict READY_TO_FILE or named defects. Under the principal's standing order: Muse builds, the lanes review, review done means the filing is ready, then the principal files. OWNER ACTS: NONE for the review.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "filing2-spec-review",
+        "patent-provisional",
+        "d9"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "REVIEW_FILED_WITH_FIDELITY_VERDICT",
+      "AMBIGUITY_DISPOSITIONS_A1_TO_A6",
+      "D7_POSITION_STATED",
+      "READY_TO_FILE_OR_NAMED_DEFECTS"
+    ],
+    "finish_point": {
+      "acceptance_test": "A review stands filed on the Ecosystem KV coordination folder and paired on #3507 carrying the fidelity verdict, the A-1..A-6 dispositions, the D-7 position, and READY_TO_FILE or named defects",
+      "predicate": "FILING2_SPEC_REVIEW_DISCHARGED",
+      "verifier_entrypoint": "Coordinator readback of the filed review on the Ecosystem KV coordination folder plus the #3507 pairing surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:cc72455ba047897284b186f5ad938310f9aa2220ff362d71c5fdd8c0cc91e5dd",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
