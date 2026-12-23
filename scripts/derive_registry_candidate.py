@@ -135,6 +135,12 @@ def survey(legacy_only=False):
                 # Report only: a seal outside the root is out of the repair domain.
                 rows.append(location_row(row, request, location))
                 continue
+            if legacy_only and seals.seal_status(request) == "MALFORMED":
+                # Report only: a root seal present in a wrong shape is never read as absent.
+                row.update(seal_status="MALFORMED", repairs=[], legacy=False,
+                           outcome="SEAL_MALFORMED_NOT_IN_REPAIR_DOMAIN")
+                rows.append(row)
+                continue
             if legacy_only and not seals.needs_seal_repair(request):
                 continue
             inspect_request(request, registry["generation"], row)
@@ -155,7 +161,7 @@ def main():
     parser.add_argument("--repair-legacy", action="store_true",
                         help="apply bounded scope-seal conformance to the staged copy only")
     parser.add_argument("--dry-run", action="store_true", help="survey pending requests independently")
-    parser.add_argument("--legacy-only", action="store_true", help="restrict survey to #3577 cohort; seals at record.sealed_scope are listed report-only")
+    parser.add_argument("--legacy-only", action="store_true", help="restrict survey to #3577 cohort; nested and malformed seals are listed report-only")
     args = parser.parse_args()
     if args.legacy_only and not args.dry_run:
         parser.error("--legacy-only requires --dry-run")

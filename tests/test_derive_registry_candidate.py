@@ -166,6 +166,41 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(before, {p: p.read_bytes() for p in folder.glob("*.json")})
         self.assertEqual(original, REGISTRY.read_bytes())
 
+    def test_legacy_only_reports_malformed_root_seal(self):
+        folder = self.fixture(428)
+        base = json.loads(REQUEST.with_name("anchor-service-001.json").read_bytes())
+        seal = base["sealed_scope"]
+        shapes = {"false": False, "list": [], "string": "seal", "zero": 0,
+                  "schema-list": dict(seal, schema=[]), "schema-dict": dict(seal, schema={}),
+                  "schema-int": dict(seal, schema=1)}
+        for label, value in shapes.items():
+            obj = copy.deepcopy(base)
+            obj.update(task_id=f"MALFORMED-{label.upper()}-001", sealed_scope=value)
+            (folder / f"m-{label}.json").write_bytes(dump(obj))
+        both = copy.deepcopy(base)
+        both.update(task_id="BOTH-MALFORMED-ROOT-001", sealed_scope=0)
+        both["record"]["sealed_scope"] = copy.deepcopy(seal)
+        (folder / "n-both.json").write_bytes(dump(both))
+        registered = copy.deepcopy(base)
+        fixture_registry = json.loads((folder.parents[1] / "data/canonical-task-registry.json").read_bytes())
+        registered.update(task_id=fixture_registry["tasks"][0]["task_id"], sealed_scope=0)
+        registered["record"]["sealed_scope"] = copy.deepcopy(seal)
+        (folder / "o-registered.json").write_bytes(dump(registered))
+        before = {p: p.read_bytes() for p in folder.glob("*.json")}
+        original = REGISTRY.read_bytes()
+        rows = {r["request"]: r for r in json.loads(subprocess.check_output(
+            [sys.executable, "-B", str(self.cli), "--dry-run", "--legacy-only"]))["rows"]}
+        self.assertEqual(set(rows), {f"m-{label}.json" for label in shapes} | {"n-both.json"})
+        for label in shapes:
+            row = rows[f"m-{label}.json"]
+            self.assertEqual(row["outcome"], "SEAL_MALFORMED_NOT_IN_REPAIR_DOMAIN", label)
+            self.assertEqual(row["repairs"], [])
+            self.assertNotIn("derived_row", row)
+        self.assertEqual(rows["n-both.json"]["outcome"], "SEAL_LOCATION_NOT_IN_REPAIR_DOMAIN:BOTH")
+        self.assertTrue(rows["n-both.json"]["nested_scope_digest_recomputes"])
+        self.assertEqual(before, {p: p.read_bytes() for p in folder.glob("*.json")})
+        self.assertEqual(original, REGISTRY.read_bytes())
+
     def test_duplicate(self):
         self.run_cli(b'{"a":1,"a":2}')
         self.assertFalse(self.out.exists())
