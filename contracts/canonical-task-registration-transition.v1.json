@@ -8,7 +8,8 @@
   "manifest": {
     "location": "control/canonical-task-registration-requests/<request_id>.json",
     "schema": "stegverse.canonical-task-registration-request/v1",
-    "schema_ref": "schemas/canonical-task-registration-request.schema.json"
+    "schema_ref": "schemas/canonical-task-registration-request.schema.json",
+    "observed_registry_generation": "informational; never gates a transition, which appends from the predecessor registry's actual generation"
   },
   "transition": {
     "entrypoint": "scripts/canonical_task_registration_transition.py",
@@ -52,11 +53,17 @@
       "required_on": "NEW_IDENTITY (optional and checked on EXISTING_IDENTITY)",
       "scope": "{goal, targets, expected_evidence_predicates, finish_point}; the first three equal the record",
       "scope_digest": "sha256: + sha256(canonical JSON of scope: sorted keys, separators (',', ':'), UTF-8)",
-      "finish_point": "acceptance_test, predicate, verifier_entrypoint, lowest_supported_mode: a test decides done",
+      "finish_point": "acceptance_test, predicate, verifier_entrypoint, lowest_supported_mode: a test decides done; a prose-string dialect preserves its text and derives the other fields only from record.finish_point, otherwise it is a six-field non-completion",
       "derived_seal": "control/goal-scope-seals/<task_id>.json",
       "scope_freeze_check": "python scripts/goal_scope_seal.py check --base <live base> --head <PR head> (read-only, pull_request, in .github/workflows/canonical-task-registration-transition.yml)",
       "supersede": "a sealed scope changes only with a new scope_digest whose seal names supersedes_scope_digest and a committed stegverse.goal-scope-supersede-request/v1 under control/goal-scope-supersede-requests/",
       "failure_codes": ["GOAL_SCOPE_NOT_SEALED", "GOAL_FINISH_POINT_NOT_TESTABLE", "GOAL_SCOPE_DIGEST_MISMATCH", "GOAL_SCOPE_DIVERGES_FROM_RECORD", "GOAL_SCOPE_SUPERSEDE_ON_NEW_IDENTITY", "GOAL_SCOPE_SEAL_REMOVED", "GOAL_SCOPE_SEAL_SCHEMA_INVALID", "GOAL_SCOPE_CHANGED_WITHOUT_SUPERSEDE", "GOAL_SCOPE_EXPANDED_WITHOUT_SUPERSEDE"]
+    },
+    "standing_task": {
+      "catalog": "tools/tasks/task_catalog.json#registry-transition.apply",
+      "entrypoint": "tools/tasks/registry_transition/registry_transition.py",
+      "trigger": "push touching control/canonical-task-registration-requests/**",
+      "batch": "one invocation processes every rowless request, appends only successfully derived rows, and emits a six-field non-completion report for every excluded request"
     },
     "decision_issue": "StegVerse-org/.github#167",
     "lowest_supported_mode": "E0"
@@ -81,7 +88,6 @@
   "predicates": [
     "REGISTRATION_REQUEST_SCHEMA_INVALID",
     "REGISTRATION_PARENT_REGISTRY_UNREADABLE",
-    "REGISTRY_GENERATION_NOT_OBSERVED_TIP",
     "TASK_IDENTITY_NOT_UNIQUE",
     "REGISTRATION_PARENT_NOT_REGISTERED",
     "CANONICAL_RECORD_SCHEMA_INVALID",

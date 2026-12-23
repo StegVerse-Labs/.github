@@ -7,3 +7,7 @@ from it by `scripts/canonical_task_registration_transition.py` and verified by
 `.github/workflows/canonical-task-registration-transition.yml`.
 Contract: `contracts/canonical-task-registration-transition.v1.json`.
 A manifest proposes; it is not admission and grants no claim, fence or execution authority.
+
+The standing `registry-transition.apply` task in `tools/tasks/task_catalog.json` processes
+all rowless requests in a selected push batch. It appends only derived rows and carries
+six-field non-completions for requests that cannot be safely derived.

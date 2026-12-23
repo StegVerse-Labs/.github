@@ -1,0 +1,45 @@
+{
+  "schema": "stegverse.task-catalog/v1",
+  "repository": "StegVerse-Labs/.github",
+  "goal_id": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+  "authority": "StegVerse-Labs/.github#3626",
+  "dispatcher": ".github/workflows/canonical-task-registration-transition.yml",
+  "runner": "tools/tasks/registry_transition/registry_transition.py",
+  "rule": "A request-file push selects the standing registry-transition group; one run processes every rowless request in the resulting batch and appends no existing registry row.",
+  "groups": [
+    {
+      "id": "registry-transition.apply",
+      "catalog_addition": "Standing canonical registration transition",
+      "events": [
+        "push"
+      ],
+      "env": {},
+      "steps": [
+        {
+          "name": "Append every rowless registration request",
+          "run_file": "tools/tasks/steps/registry-transition.apply/01-append-rowless-requests.sh",
+          "run_sha256": "22493bff88fdeacef6b725c8e22456255c0beff5f9ef59aa2b65ca81236145b3",
+          "shell": "bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "registry-transition-batch",
+          "path": "${{ runner.temp }}/registry-transition-batch.json",
+          "if_no_files_found": "error"
+        }
+      ],
+      "runner": {
+        "timeout_minutes": 10,
+        "runs_on": "ubuntu-latest"
+      },
+      "path_filters": {
+        "push": {
+          "paths": [
+            "control/canonical-task-registration-requests/**"
+          ]
+        }
+      }
+    }
+  ]
+}
