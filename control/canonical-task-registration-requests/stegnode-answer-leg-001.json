@@ -1,0 +1,135 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "stegnode-answer-leg-001",
+ "task_id": "STEGNODE-ANSWER-LEG-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; the item was named on the record 2026-12-22 (the StegNode registration-answer producer, the unbuilt leg of the StegMessage cure) with its filing gated on the principal's word; Rigel Randolph directed the filing 2026-12-23 01:41 CST ('File the StegNode answer-leg producer item now') after PR #20's Copilot session stood blocked asking for a StegVerse.org registration API that does not exist by design; issue #1 filed the same hour, Copilot assigned, pickup verified by readback (WIP PR #2)."
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/StegNode#1",
+   "StegVerse-Labs/StegNode#2",
+   "https://ac.stegverse.org/anchor/chain"
+  ]
+ },
+ "collision_analysis": [
+  "New task_id; no prior registration carries STEGNODE-ANSWER-LEG-001 and no scope is superseded (supersedes_scope_digest null).",
+  "This is the producer half of the StegMessage status cure (kv-workspace-app #19 / PR #20): the face's consuming half (the save() guard and rendering the verification-result contract, UNBOUND/UNHEALTHY honestly when no result is present) is PR #20's scope in kv-workspace-app; this item builds only the device-resident producer in the node's own repository, so the two halves meet at the named contract and neither waits on the other's code.",
+  "The item implements the owner's determinations of 2026-12-22: NodeID standing is chain-derived (an anchored act recomputed from the anchor chain, not reliant on stegverse.org), and the device, not the URL, is the differentiator (21:18 CST correction carried to PR #20 as comment 7977673412). It authorizes no registration, anchoring, or signing act; the leg answers standing only. This registration proposes only; authority NONE_REGISTRATION_ONLY."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "STEGNODE-ANSWER-LEG-001",
+  "correlation_id": "STEGNODE-ANSWER-LEG-001",
+  "root_correlation_id": "STEGNODE-ANSWER-LEG-001",
+  "parent_task_id": null,
+  "goal": "Build the StegNode answer leg in StegVerse-Labs/StegNode: the device-resident producer that answers a same-device face's standing question in the verification-result contract form {state, node_id, receipt_ref, anchor_ref, verdict}, the state exactly one of HEALTHY / REGISTERED-ANCHORING PENDING / UNBOUND / UNHEALTHY, derived only from the device's genesis chain (Receipt #1 present or absent, and its replay verdict) and the anchor chain (whether the registration's anchoring stands; derivation SHA-256 over canonical JSON of {seq, prev, payload}), host-indifferent by construction (no origin or host check anywhere in the answer path; the same device answers identically to a face from any host), answering standing only (it registers, anchors, signs, and mutates nothing; no key material); tests proving each state from fixture chains (no Receipt #1 -> UNBOUND with nulls; Receipt #1 unanchored -> REGISTERED-ANCHORING PENDING; Receipt #1 anchored -> HEALTHY with verdict MATCH and all refs populated; torn genesis chain -> UNHEALTHY; host-indifference: two nominal face hosts receive byte-identical answers); a README naming the contract, its derivation, and its consumer (StegMessage's Healthy Node Status frame, StegVerse-Labs/kv-workspace-app #19, whose consuming half is PR #20's scope); tests run by the repository's existing check route, no new workflow file. Research grade. Carried as StegVerse-Labs/StegNode issue #1, Copilot assigned, pickup verified by readback (WIP PR #2).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "StegVerse-Labs/StegNode#1",
+   "StegVerse-Labs/StegNode#2",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "targets": {
+   "components": [
+    "stegnode-answer-leg",
+    "verification-result-contract",
+    "device-genesis-chain"
+   ],
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/StegNode"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "StegVerse-Labs/kv-workspace-app#19",
+   "StegVerse-Labs/kv-workspace-app#20",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "https://github.com/StegVerse-Labs/StegNode/issues/1",
+   "https://github.com/StegVerse-Labs/StegNode/pull/2",
+   "https://ac.stegverse.org/anchor/chain"
+  ],
+  "expected_evidence_predicates": [
+   "The producer stands in StegVerse-Labs/StegNode alongside the existing node machinery (generate_node.py, verify_instance.py, instance/), reusing it where it fits, with a README naming the verification-result contract {state, node_id, receipt_ref, anchor_ref, verdict}, its four states, its derivation from the genesis and anchor chains, and its consumer (StegMessage, kv-workspace-app #19/#20); no new workflow file is added.",
+   "The repository's check route passes the answer-leg tests: UNBOUND (no Receipt #1, nulls), REGISTERED-ANCHORING PENDING (Receipt #1, no anchoring), HEALTHY (Receipt #1 anchored, verdict MATCH, node_id/receipt_ref/anchor_ref populated), UNHEALTHY (torn genesis chain), and host-indifference (byte-identical answers across two nominal face hosts).",
+   "The answer path contains no origin or host check and no network dependency on stegverse.org at answer time, and the PR's diff contains no key material, secret, or signing capability: the leg reads chains and answers standing only."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.dual-scope-seal/v1",
+   "scope": {
+    "goal": "Build the StegNode answer leg in StegVerse-Labs/StegNode: the device-resident producer that answers a same-device face's standing question in the verification-result contract form {state, node_id, receipt_ref, anchor_ref, verdict}, the state exactly one of HEALTHY / REGISTERED-ANCHORING PENDING / UNBOUND / UNHEALTHY, derived only from the device's genesis chain (Receipt #1 present or absent, and its replay verdict) and the anchor chain (whether the registration's anchoring stands; derivation SHA-256 over canonical JSON of {seq, prev, payload}), host-indifferent by construction (no origin or host check anywhere in the answer path; the same device answers identically to a face from any host), answering standing only (it registers, anchors, signs, and mutates nothing; no key material); tests proving each state from fixture chains (no Receipt #1 -> UNBOUND with nulls; Receipt #1 unanchored -> REGISTERED-ANCHORING PENDING; Receipt #1 anchored -> HEALTHY with verdict MATCH and all refs populated; torn genesis chain -> UNHEALTHY; host-indifference: two nominal face hosts receive byte-identical answers); a README naming the contract, its derivation, and its consumer (StegMessage's Healthy Node Status frame, StegVerse-Labs/kv-workspace-app #19, whose consuming half is PR #20's scope); tests run by the repository's existing check route, no new workflow file. Research grade. Carried as StegVerse-Labs/StegNode issue #1, Copilot assigned, pickup verified by readback (WIP PR #2).",
+    "targets": {
+     "components": [
+      "stegnode-answer-leg",
+      "verification-result-contract",
+      "device-genesis-chain"
+     ],
+     "organizations": [
+      "StegVerse-Labs"
+     ],
+     "repositories": [
+      "StegVerse-Labs/StegNode"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "The producer stands in StegVerse-Labs/StegNode alongside the existing node machinery (generate_node.py, verify_instance.py, instance/), reusing it where it fits, with a README naming the verification-result contract {state, node_id, receipt_ref, anchor_ref, verdict}, its four states, its derivation from the genesis and anchor chains, and its consumer (StegMessage, kv-workspace-app #19/#20); no new workflow file is added.",
+     "The repository's check route passes the answer-leg tests: UNBOUND (no Receipt #1, nulls), REGISTERED-ANCHORING PENDING (Receipt #1, no anchoring), HEALTHY (Receipt #1 anchored, verdict MATCH, node_id/receipt_ref/anchor_ref populated), UNHEALTHY (torn genesis chain), and host-indifference (byte-identical answers across two nominal face hosts).",
+     "The answer path contains no origin or host check and no network dependency on stegverse.org at answer time, and the PR's diff contains no key material, secret, or signing capability: the leg reads chains and answers standing only."
+    ]
+   },
+   "digest": "sha256:6971ffbf640eeeb481959d8c2a4e820ca3e1bf8f15d5d2a4380fca237c14e173"
+  }
+ }
+}
