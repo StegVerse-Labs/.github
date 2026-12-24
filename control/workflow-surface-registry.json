@@ -33,6 +33,12 @@
       "reason": "temporary non-authorizing validation-evidence carrier for the complete deterministic repository suite while PR #1179 closes the recurring failure-observability gap; permissions remain empty, GitHub credential authority remains NONE, and this surface grants no runtime, execution, transition, claim/fence, custody, receiving, or completion authority"
     },
     {
+      "path": ".github/workflows/dfir-fixture-pilot.yml",
+      "classification": "REVIEW_REQUIRED",
+      "owner": "DFIR-EVIDENCE-REPLAY-PILOT-001 / StegVerse-Labs/.github#3550",
+      "reason": "Source validation of the offline three-fixture DFIR replay pilot (scripts/dfir_fixture_pilot.py, tests/test_dfir_fixture_pilot.py). contents: read. Merged at ad217687 on 2026-12-09 without registration. Proposed as REVIEW_REQUIRED: the owner decides whether it stays or consolidates into a stable dispatcher. Registration grants no authority."
+    },
+    {
       "path": ".github/workflows/ephemeral-execution-surface-discovery.yml",
       "classification": "KEEP_STANDALONE_EXCEPTION",
       "owner": "SHWP-SV002-ACTION-TRANSITION-EVIDENCE-001 / .github#2060",
@@ -205,6 +211,12 @@
       "classification": "KEEP_STANDALONE_EXCEPTION",
       "owner": "SV-KV-AI-PERSISTENCE-001",
       "reason": "validation-only check for the bounded KV AI memory resident source, handoff, dispatcher, and provider-request materialization contracts; authentic Personal-KV memory admission, provider execution, TV/TVC authorization, KV writeback, and runtime activation remain prohibited on GitHub Actions and this registration grants no runtime, credential, or mutation authority"
+    },
+    {
+      "path": ".github/workflows/validate-record-searchability-cures-source.yml",
+      "classification": "REVIEW_REQUIRED",
+      "owner": "RECORD-SEARCHABILITY-CURES-001",
+      "reason": "Checks the pinned GEN03 source members and their preserved fixture output (tools/record_searchability_cures/). contents: read. Merged at a7f65558 on 2026-12-09 without registration. Proposed as REVIEW_REQUIRED: the owner decides whether it stays or consolidates into a stable dispatcher. Registration grants no authority."
     },
     {
       "path": ".github/workflows/worker-claim-grant-projection-transition.yml",
