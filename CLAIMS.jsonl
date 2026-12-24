@@ -42,3 +42,4 @@
 {"act":"claim","base_entries":94,"base_head":"1BOVJlR5zyuq10OOKIXcTaaidvWwSBTjM","cycle":"CC-CHAT-R97","seat":"scheduled"}
 {"act":"number","cycle":"CC-CHAT-R98","seat":"app chat","waits_on":"CC-CHAT-R97"}
 {"act":"number","cycle":"CC-CHAT-R98","seat":"app chat","waits_on":"CC-CHAT-R97"}
+{"act":"number","cycle":"CC-CHAT-R99","seat":"app chat","voids":"the second CC-CHAT-R98 number line, at commit 4da8943c","waits_on":"CC-CHAT-R97"}
