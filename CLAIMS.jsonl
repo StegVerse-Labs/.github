@@ -48,3 +48,4 @@
 {"act":"number","cycle":"CC-CHAT-R101","seat":"app chat","waits_on":"CC-CHAT-R100"}
 {"act":"release","bytes":62079,"cycle":"CC-CHAT-R100","entries":100,"head":"1A8tt65O-9U92V-IjUWTVfe0tH9ZWy7N9","md5":"5744dff679302ce6771cdb33c3f33cc8","terminal":"924a4462d69b5756fa929a483f03ceb96eeaee6f4afb59f7adf2bb4e760770c1","wrote_through":["CC-CHAT-R98","CC-CHAT-R99","CC-CHAT-R101","CC-CHAT-R100"]}
 {"act":"claim","base_entries":100,"base_head":"1A8tt65O-9U92V-IjUWTVfe0tH9ZWy7N9","cycle":"CC-CHAT-R102","seat":"scheduled"}
+{"act":"release","bytes":62852,"cycle":"CC-CHAT-R102","entries":101,"head":"1h52DFm7H3LI06u3rYPvIVQrB5zJvlM6U","md5":"fe927a66eee5bc0bf40d732efcc29dec","terminal":"a8981ad468dc44e9bfa0ab356e059ce6536480a28ca0108064e9f0c69af65607","wrote_through":["CC-CHAT-R102"]}
