@@ -9,7 +9,9 @@ that can read GitHub can see which matters exist, their state and their position
 **It never requests or stores a matter record.** This repository is public and git keeps
 history. CODEX-R047 (#3507/8014829966) reports that the chamber's door returns full records
 the public projection withholds, so a copy here could publish one permanently. For the same
-reason a docket row with any field outside ``ROW_FIELDS`` refuses the whole fetch.
+reason every stored value is bounded: a field outside ``ROW_FIELDS``, a repeated key, an
+over-long or multi-line value, or totals that disagree with the rows refuse the whole fetch.
+No refusal quotes a value.
 
 * ``fetch``  GETs the docket twice, refuses if it changed between the two reads, and writes it
              with a manifest naming its size, SHA-256, source URL and the host's own Date
@@ -47,6 +49,10 @@ SCHEMA = "stegverse.sandbox-docket-mirror/v2"
 ENTRYPOINT = "scripts/sandbox_read_mirror.py"
 ROW_FIELDS = frozenset({"matter_id", "state", "positions", "opened_by"})
 TOP_FIELDS = frozenset({"matters", "open", "determined"})
+OPENER_CHARS, OPENER_ITEMS = 200, 8
+_MATTER_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
+_STATE = re.compile(r"[A-Z][A-Z_]{0,31}")
+_FIELD_NAME = re.compile(r"[a-z][a-z_]{0,31}")
 KNOWN_STATES = frozenset({"OPEN", "DETERMINED"})  # reported, not enforced, until the operator confirms
 OBSERVED_AT_GRADE = ("UNAUTHENTICATED: the host's Date header, carried as manifest metadata; "
                      "no body digest covers it")
@@ -79,49 +85,80 @@ def _get(url: str, timeout: float = 30.0) -> tuple[bytes, str | None]:
                             f"reach the host from a surface that can ({type(exc).__name__}: {exc})") from exc
 
 
+def _names(keys: set) -> str:
+    """Unexpected key names, but only those that look like field names; a key can carry content too."""
+    shown = sorted(k for k in keys if _FIELD_NAME.fullmatch(k))
+    return f"{shown}" + (f" and {len(keys) - len(shown)} not shown" if len(shown) < len(keys) else "")
+
+
+def _is_count(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _is_opener(value: object) -> bool:
+    """One short line of text, or a non-empty list of them (the live docket uses both)."""
+    items = value if isinstance(value, list) else [value]
+    return 0 < len(items) <= OPENER_ITEMS and all(
+        isinstance(v, str) and 0 < len(v) <= OPENER_CHARS and v.isprintable() for v in items)
+
+
 def _row_shape(row: object, where: str) -> tuple[list[str], tuple | None]:
-    """Shape defects of one docket row, and (matter_id, state, count) if it has none."""
+    """Defects of one docket row, never quoting a value, and (matter_id, state, count) if it has none."""
     if not isinstance(row, dict):
         return [f"{where} is an object (got {type(row).__name__})"], None
     errs = []
     mid, state, count = row.get("matter_id"), row.get("state"), row.get("positions")
-    if not isinstance(mid, str) or not mid:
-        errs.append(f"{where}.matter_id is a non-empty string (got {type(mid).__name__})")
-    if not isinstance(state, str) or not state:
-        errs.append(f"{where}.state is a non-empty string (got {type(state).__name__})")
-    if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+    if not isinstance(mid, str) or not _MATTER_ID.fullmatch(mid):
+        errs.append(f"{where}.matter_id is an identifier of 1 to 128 letters, digits, '.', '_' or '-' "
+                    f"(got {type(mid).__name__})")
+    if not isinstance(state, str) or not _STATE.fullmatch(state):
+        errs.append(f"{where}.state is one upper-case word of up to 32 characters (got {type(state).__name__})")
+    if not _is_count(count):
         errs.append(f"{where}.positions is a non-negative integer, not a bool or a list "
                     f"(got {type(count).__name__})")
-    if "opened_by" in row and not isinstance(row["opened_by"], str):
-        errs.append(f"{where}.opened_by is a string (got {type(row['opened_by']).__name__})")
-    extra = sorted(set(row) - ROW_FIELDS)
+    if not _is_opener(row.get("opened_by")):
+        errs.append(f"{where}.opened_by is one line of up to {OPENER_CHARS} characters, or a list of up to "
+                    f"{OPENER_ITEMS} (got {type(row.get('opened_by')).__name__})")
+    extra = set(row) - ROW_FIELDS
     if extra:
-        errs.append(f"{where} carries only {sorted(ROW_FIELDS)} (also has {extra})")
+        errs.append(f"{where} carries only {sorted(ROW_FIELDS)} (also has {_names(extra)})")
     return errs, (None if errs else (mid, state, count))
 
 
+def _unique_keys(pairs: list) -> dict:
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError("an object repeats a key")
+    return out
+
+
 def parse_docket(docket_bytes: bytes) -> dict:
-    """matter_id -> (state, position count), after the whole docket's shape is checked."""
+    """matter_id -> (state, position count), after every value that would be stored is checked."""
     try:
-        docket = json.loads(docket_bytes)
+        docket = json.loads(docket_bytes, object_pairs_hook=_unique_keys)
     except Exception as exc:
-        raise MirrorFailure("DOCKET_NOT_PARSEABLE", "docket body is JSON",
-                            f"read the docket at the source ({type(exc).__name__}: {exc})") from exc
+        raise MirrorFailure("DOCKET_NOT_PARSEABLE", "docket body is JSON and no object repeats a key",
+                            f"read the docket at the source ({type(exc).__name__})") from exc
     rows = docket.get("matters") if isinstance(docket, dict) else None
     if not isinstance(rows, list):
         raise MirrorFailure("DOCKET_NOT_PARSEABLE", "docket body is an object with a matters list",
                             "read the docket shape at the source")
     errs, index = [], {}
     if set(docket) - TOP_FIELDS:
-        errs.append(f"docket carries only {sorted(TOP_FIELDS)} (also has {sorted(set(docket) - TOP_FIELDS)})")
+        errs.append(f"docket carries only {sorted(TOP_FIELDS)} (also has {_names(set(docket) - TOP_FIELDS)})")
     for i, row in enumerate(rows):
         row_errs, ok = _row_shape(row, f"matters[{i}]")
         errs += row_errs
         if ok:
             mid, state, count = ok
             if mid in index:
-                errs.append(f"matters[{i}].matter_id {mid!r} is unique in the docket")
+                errs.append(f"matters[{i}].matter_id is unique in the docket")
             index[mid] = (state, count)
+    for field, state in (("open", "OPEN"), ("determined", "DETERMINED")):
+        if not _is_count(docket.get(field)):
+            errs.append(f"docket.{field} is a non-negative integer (got {type(docket.get(field)).__name__})")
+        elif not errs and docket[field] != sum(s == state for s, _ in index.values()):
+            errs.append(f"docket.{field} equals the number of rows in state {state}")
     if errs:
         raise MirrorFailure("DOCKET_SHAPE_MALFORMED", "; ".join(errs),
                             "name the field to the chamber operator without quoting its value; mirror "

@@ -16,11 +16,20 @@ BASE = "https://chamber.test/sandbox"
 DATE = "Thu, 17 Dec 2026 22:40:00 GMT"
 
 
+def totals(states):
+    return {"open": states.count("OPEN"), "determined": states.count("DETERMINED")}
+
+
+def row(**over):
+    return {"matter_id": "A-001", "state": "OPEN", "positions": 1, "opened_by": "a lane", **over}
+
+
 def fake_get(listed, docket_after=None):
     """listed: {id: (state, n)}; docket_after is the closing docket. Any other URL is an error."""
     def docket_of(entries):
         return json.dumps({"matters": [{"matter_id": k, "state": s, "positions": n, "opened_by": "a lane"}
-                                       for k, (s, n) in entries.items()], "open": 0, "determined": 0}).encode()
+                                       for k, (s, n) in entries.items()],
+                           **totals([s for s, _ in entries.values()])}).encode()
     reads = []
 
     def get(url, timeout=30.0):
@@ -65,14 +74,51 @@ class SandboxReadMirrorTest(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in self.out.rglob("*")), ["MIRROR_MANIFEST.json", "docket.json"])
 
     def test_record_content_in_the_docket_is_refused_without_quoting_it(self):
-        row = {"matter_id": "A-001", "state": "OPEN", "positions": 1}
-        for rows, top in (([{**row, "text": "SECRET"}], {}), ([{**row, "positions": [{"body": "SECRET"}]}], {}),
-                          ([{**row, "opened_by": {"body": "SECRET"}}], {}), ([row], {"bodies": ["SECRET"]})):
+        for rows, top in (([row(text="SECRET")], {}), ([row(positions=[{"body": "SECRET"}])], {}),
+                          ([row(opened_by={"body": "SECRET"})], {}), ([row()], {"bodies": ["SECRET"]})):
             with self.assertRaises(m.MirrorFailure) as cm:
                 m.fetch(BASE, self.out, get=self.raw_get(rows, **top))
             self.assertEqual(cm.exception.fields["failure_code"], "DOCKET_SHAPE_MALFORMED")
             self.assertNotIn("SECRET", json.dumps(cm.exception.fields))
             self.assertEqual(list(self.out.iterdir()), [])
+
+    # DOCKET_SUMMARY_VALUE_SCHEMA_INCOMPLETE (CHATGPT-R575, #3507/8015608298): allowed names are not enough.
+
+    def refusal(self, body):
+        with self.assertRaises(m.MirrorFailure) as cm:
+            m.fetch(BASE, self.out, get=lambda url, timeout=30.0: (body, DATE))
+        self.assertNotIn("SECRET", json.dumps(cm.exception.fields))
+        self.assertEqual(list(self.out.iterdir()), [])
+        return cm.exception.fields
+
+    def test_content_in_an_allowed_field_is_refused_without_quoting_it(self):
+        good = {"matters": [row()], "open": 1, "determined": 0}
+        for over in ({"open": "SECRET"}, {"open": {"body": "SECRET"}}, {"determined": ["SECRET"]},
+                     {"open": True}, {"open": None}, {"open": 1.0}, {"open": 2}, {"determined": 1},
+                     {"SECRET text as a key": 1}):
+            self.assertEqual(self.refusal(json.dumps({**good, **over}).encode())["failure_code"],
+                             "DOCKET_SHAPE_MALFORMED", over)
+        for bad in (row(matter_id="SECRET text"), row(matter_id="A" * 129), row(state="SECRET text"),
+                    row(opened_by="SECRET\nsecond line"), row(opened_by="SECRET" * 40), row(opened_by=[]),
+                    row(opened_by=[["SECRET"]]), row(opened_by=["SECRET"] * 9), row(opened_by=None)):
+            self.assertEqual(self.refusal(json.dumps({**good, "matters": [bad]}).encode())["failure_code"],
+                             "DOCKET_SHAPE_MALFORMED", bad)
+        for key in ("open", "determined"):
+            self.refusal(json.dumps({k: v for k, v in good.items() if k != key}).encode())
+
+    def test_a_repeated_key_is_refused_at_any_depth(self):
+        """json.loads keeps the last value, so the first would be stored without being checked."""
+        text = json.dumps({"matters": [row()], "open": 1, "determined": 0})
+        for body in (text.replace('"open": 1', '"open": "SECRET", "open": 1'),
+                     text.replace('"state": "OPEN"', '"state": "SECRET", "state": "OPEN"'),
+                     text.replace('"determined": 0', '"determined": 0, "matters": ' + json.dumps([row()]))):
+            self.assertNotEqual(body, text)
+            self.assertEqual(self.refusal(body.encode())["failure_code"], "DOCKET_NOT_PARSEABLE")
+
+    def test_the_live_opener_forms_are_accepted(self):
+        rows = [row(), row(matter_id="B-002", opened_by=["a lane"]), row(matter_id="C-003", opened_by="a lane\u2019s seat")]
+        m.fetch(BASE, self.out, get=self.raw_get(rows))
+        self.assertEqual(m.verify(self.out)["matter_count"], 3)
 
     def test_a_record_left_in_the_directory_is_refused(self):
         m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
@@ -95,8 +141,8 @@ class SandboxReadMirrorTest(unittest.TestCase):
         self.assertEqual(self.code(m.verify, self.out), "MIRROR_MANIFEST_COVERAGE")
 
     def test_incomplete_row_and_bad_counts_are_refused(self):
-        for row in ({"matter_id": "A-001"}, {"matter_id": "A-001", "state": "OPEN", "positions": True},
-                    {"matter_id": "A-001", "state": "OPEN", "positions": -1}):
+        for row in ({"matter_id": "A-001"}, {"matter_id": "A-001", "state": "OPEN", "positions": True, "opened_by": "a lane"},
+                    {"matter_id": "A-001", "state": "OPEN", "positions": -1, "opened_by": "a lane"}):
             self.assertEqual(self.code(m.fetch, BASE, self.out, get=self.raw_get([row])), "DOCKET_SHAPE_MALFORMED")
 
     def test_docket_change_during_fetch_is_a_mixed_snapshot(self):
@@ -122,22 +168,23 @@ class SandboxReadMirrorTest(unittest.TestCase):
     # SANDBOX_MIRROR_DOCKET_SHAPE_UNBOUND (CHATGPT-R514, #3574): shape is checked, not assumed.
 
     def raw_get(self, docket_rows, date=DATE, **top):
-        docket = json.dumps({"matters": docket_rows, **top}).encode()
+        states = [x.get("state") for x in docket_rows if isinstance(x, dict)]
+        docket = json.dumps({"matters": docket_rows, **totals(states), **top}).encode()
         return lambda url, timeout=30.0: (docket, date)
 
     def test_non_string_and_duplicate_ids_are_six_field_not_type_errors(self):
-        for rows in ([{"matter_id": 7, "state": "OPEN", "positions": 1}],
-                     [{"matter_id": ["A"], "state": "OPEN", "positions": 1}],
-                     [{"matter_id": "", "state": "OPEN", "positions": 1}],
-                     [{"matter_id": "A-001", "state": "OPEN", "positions": 1}] * 2,
+        for rows in ([{"matter_id": 7, "state": "OPEN", "positions": 1, "opened_by": "a lane"}],
+                     [{"matter_id": ["A"], "state": "OPEN", "positions": 1, "opened_by": "a lane"}],
+                     [{"matter_id": "", "state": "OPEN", "positions": 1, "opened_by": "a lane"}],
+                     [{"matter_id": "A-001", "state": "OPEN", "positions": 1, "opened_by": "a lane"}] * 2,
                      ["A-001"]):
             self.assertEqual(self.code(m.fetch, BASE, self.out, get=self.raw_get(rows)),
                              "DOCKET_SHAPE_MALFORMED", rows)
 
     def test_every_malformed_row_is_reported_in_one_failure(self):
-        rows = [{"matter_id": "A-001", "state": "OPEN", "positions": 1},
-                {"matter_id": 7, "state": "OPEN", "positions": 1},
-                {"matter_id": "C-003", "state": None, "positions": False}]
+        rows = [{"matter_id": "A-001", "state": "OPEN", "positions": 1, "opened_by": "a lane"},
+                {"matter_id": 7, "state": "OPEN", "positions": 1, "opened_by": "a lane"},
+                {"matter_id": "C-003", "state": None, "positions": False, "opened_by": "a lane"}]
         with self.assertRaises(m.MirrorFailure) as cm:
             m.fetch(BASE, self.out, get=self.raw_get(rows))
         pred = cm.exception.fields["failed_predicate"]
@@ -152,7 +199,7 @@ class SandboxReadMirrorTest(unittest.TestCase):
 
     def test_missing_date_header_refuses_fetch(self):
         for date in (None, "yesterday"):
-            get = self.raw_get([{"matter_id": "A-001", "state": "OPEN", "positions": 1}], date=date)
+            get = self.raw_get([{"matter_id": "A-001", "state": "OPEN", "positions": 1, "opened_by": "a lane"}], date=date)
             self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "OBSERVED_AT_ABSENT")
 
     def test_observation_metadata_is_checked_and_graded_unauthenticated(self):
@@ -174,7 +221,7 @@ class SandboxReadMirrorTest(unittest.TestCase):
     # MIRROR_OBSERVATION_TIMEZONE_UNBOUND (ChatGPT, #3574/7993325096): zones are bound, never compared naive.
 
     def dated_get(self, opening, closing):
-        docket = json.dumps({"matters": [{"matter_id": "A-001", "state": "OPEN", "positions": 1}]}).encode()
+        docket = json.dumps({"matters": [row()], **totals(["OPEN"])}).encode()
         reads = {"docket": 0}
 
         def get(url, timeout=30.0):
