@@ -43,3 +43,4 @@
 {"act":"number","cycle":"CC-CHAT-R98","seat":"app chat","waits_on":"CC-CHAT-R97"}
 {"act":"number","cycle":"CC-CHAT-R98","seat":"app chat","waits_on":"CC-CHAT-R97"}
 {"act":"number","cycle":"CC-CHAT-R99","seat":"app chat","voids":"the second CC-CHAT-R98 number line, at commit 4da8943c","waits_on":"CC-CHAT-R97"}
+{"act":"release","bytes":58957,"cycle":"CC-CHAT-R97","entries":96,"head":"1nBlM0sT6jIQBz8yv0saQOXSnODERItwh","md5":"ffef9f4234ae3d5c042f513f08a4189b","owed":["CC-CHAT-R98","CC-CHAT-R99"],"terminal":"172e489ed2b89a8cd8a4e652ed0c00b5555ce642c9a4129631785dde8e1f53a4","wrote_through":["CC-CHAT-R96","CC-CHAT-R97"]}
