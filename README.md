@@ -38,3 +38,9 @@ The next holder appends receipts for every `number` line since the last release,
 A session that issued a number already taken appends a new `number` line with the next free number and a `voids` field naming the commit of its duplicate. The first line for that number stands. The next holder writes no receipt for a voided line.
 
     {"act":"number","cycle":"CC-CHAT-R93","seat":"<seat>","waits_on":"CC-CHAT-R92","voids":"<which line, at which commit>"}
+
+## Use `take.py` (added after R98 was issued twice)
+
+    python3 take.py --seat "<seat>"
+
+It does steps 1 to 3 in one act: fetch, read the tip, compute the number, append, commit, push, and start again if another session pushed first. Appending by hand is how R92 and R98 were each issued twice: the number was decided from an earlier read. Releases are still written by hand.
