@@ -1,4 +1,4 @@
-"""Sandbox read mirror: verbatim bodies, manifest hashes, payload agreement, one snapshot. No network."""
+"""Sandbox docket mirror: the summary only, never a full matter record. No network."""
 from __future__ import annotations
 
 import importlib.util
@@ -16,30 +16,18 @@ BASE = "https://chamber.test/sandbox"
 DATE = "Thu, 17 Dec 2026 22:40:00 GMT"
 
 
-def matter(mid, state="OPEN", n=1):
-    return json.dumps({"matter_id": mid, "state": state,
-                       "positions": [{"seq": i} for i in range(n)]}).encode()
-
-
-def fake_get(listed, bodies=None, docket_after=None):
-    """listed: {id: (state, n)}; bodies overrides a matter's body; docket_after is the closing docket."""
+def fake_get(listed, docket_after=None):
+    """listed: {id: (state, n)}; docket_after is the closing docket. Any other URL is an error."""
     def docket_of(entries):
-        return json.dumps({"matters": [{"matter_id": k, "state": s, "positions": n}
-                                       for k, (s, n) in entries.items()]}).encode()
-    first = docket_of(listed)
-    reads = {"docket": 0}
+        return json.dumps({"matters": [{"matter_id": k, "state": s, "positions": n, "opened_by": "a lane"}
+                                       for k, (s, n) in entries.items()], "open": 0, "determined": 0}).encode()
+    reads = []
 
     def get(url, timeout=30.0):
-        if url == f"{BASE}/docket":
-            reads["docket"] += 1
-            if reads["docket"] > 1 and docket_after is not None:
-                return docket_of(docket_after), DATE
-            return first, DATE
-        mid = url.rsplit("/", 1)[1]
-        if bodies and mid in bodies:
-            return bodies[mid], DATE
-        s, n = listed[mid]
-        return matter(mid, s, n), DATE
+        if url != f"{BASE}/docket":
+            raise AssertionError(f"the mirror asked for {url}")
+        reads.append(url)
+        return docket_of(docket_after if len(reads) > 1 and docket_after is not None else listed), DATE
     return get
 
 
@@ -56,66 +44,65 @@ class SandboxReadMirrorTest(unittest.TestCase):
             fn(*a, **k)
         return cm.exception.fields["failure_code"]
 
-    def test_fetch_writes_verbatim_bodies_and_verify_matches(self):
-        man = m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 2), "B-002": ("DETERMINED", 1)}))
-        self.assertEqual(man["matter_count"], 2)
-        self.assertEqual(man["observed_at"], DATE)
-        self.assertEqual(man["files"]["matters/B-002.json"]["response_date"], DATE)
-        self.assertIn("Not chamber currency", man["grade"])
-        self.assertEqual((self.out / "matters/B-002.json").read_bytes(), matter("B-002", "DETERMINED", 1))
+    def test_fetch_writes_the_docket_verbatim_and_verify_matches(self):
+        get = fake_get({"A-001": ("OPEN", 2), "B-002": ("DETERMINED", 1)})
+        man = m.fetch(BASE, self.out, get=get)
+        self.assertEqual((man["matter_count"], man["observed_at"]), (2, DATE))
+        self.assertEqual((self.out / "docket.json").read_bytes(), get(f"{BASE}/docket")[0])
         self.assertEqual(m.verify(self.out)["disposition"], "MATCH")
 
-    def test_wrong_matter_id_is_refused(self):
-        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": matter("B-002")})
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_BODY_WRONG_ID")
+    # PUBLIC_VIEW_POLICY_MISMATCH (CODEX-R047, #3507/8014829966): no full record can reach this public repository.
 
-    def test_non_matter_200_is_refused(self):
-        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": b'{"error":"internal"}'})
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_BODY_NOT_A_MATTER")
-        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": b"<html>502</html>"})
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_BODY_NOT_A_MATTER")
+    def test_only_the_docket_is_requested_at_the_default_address(self):
+        seen = []
+        inner = fake_get({"A-001": ("OPEN", 1)})
 
-    def test_state_or_position_drift_against_docket_is_refused(self):
-        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": matter("A-001", "DETERMINED", 1)})
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_DOCKET_DRIFT")
-        get = fake_get({"A-001": ("OPEN", 1)}, bodies={"A-001": matter("A-001", "OPEN", 2)})
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MATTER_DOCKET_DRIFT")
+        def get(url, *args):
+            seen.append(url)
+            return inner(url.replace(m.DEFAULT_BASE, BASE))
+        m.fetch(m.DEFAULT_BASE, self.out, get=get)
+        self.assertEqual(seen, ["https://stegverse.me/node/sandbox/docket"] * 2)
+        self.assertEqual(sorted(p.name for p in self.out.rglob("*")), ["MIRROR_MANIFEST.json", "docket.json"])
+
+    def test_record_content_in_the_docket_is_refused_without_quoting_it(self):
+        row = {"matter_id": "A-001", "state": "OPEN", "positions": 1}
+        for rows, top in (([{**row, "text": "SECRET"}], {}), ([{**row, "positions": [{"body": "SECRET"}]}], {}),
+                          ([{**row, "opened_by": {"body": "SECRET"}}], {}), ([row], {"bodies": ["SECRET"]})):
+            with self.assertRaises(m.MirrorFailure) as cm:
+                m.fetch(BASE, self.out, get=self.raw_get(rows, **top))
+            self.assertEqual(cm.exception.fields["failure_code"], "DOCKET_SHAPE_MALFORMED")
+            self.assertNotIn("SECRET", json.dumps(cm.exception.fields))
+            self.assertEqual(list(self.out.iterdir()), [])
+
+    def test_a_record_left_in_the_directory_is_refused(self):
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        (self.out / "matters").mkdir()
+        (self.out / "matters/A-001.json").write_text("{}")
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_UNEXPECTED_FILE")
+        self.assertEqual(self.code(m.fetch, BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)})),
+                         "MIRROR_UNEXPECTED_FILE")
+
+    def test_edited_or_uncovered_docket_is_refused(self):
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        good = (self.out / "docket.json").read_text()
+        (self.out / "docket.json").write_text(good + " ")
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_FILE_DIVERGES")
+        (self.out / "docket.json").write_text(good)
+        mp = self.out / "MIRROR_MANIFEST.json"
+        man = json.loads(mp.read_text())
+        del man["files"]["docket.json"]
+        mp.write_text(json.dumps(man))
+        self.assertEqual(self.code(m.verify, self.out), "MIRROR_MANIFEST_COVERAGE")
+
+    def test_incomplete_row_and_bad_counts_are_refused(self):
+        for row in ({"matter_id": "A-001"}, {"matter_id": "A-001", "state": "OPEN", "positions": True},
+                    {"matter_id": "A-001", "state": "OPEN", "positions": -1}):
+            self.assertEqual(self.code(m.fetch, BASE, self.out, get=self.raw_get([row])), "DOCKET_SHAPE_MALFORMED")
 
     def test_docket_change_during_fetch_is_a_mixed_snapshot(self):
         get = fake_get({"A-001": ("OPEN", 1)}, docket_after={"A-001": ("OPEN", 2)})
         self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "MIXED_SNAPSHOT")
         self.assertFalse((self.out / "MIRROR_MANIFEST.json").exists())
-
-    def test_edited_body_is_refused(self):
-        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
-        (self.out / "matters/A-001.json").write_bytes(b'{"edited":true}')
-        self.assertEqual(self.code(m.verify, self.out), "MIRROR_FILE_DIVERGES")
-
-    def test_stale_matter_is_removed_on_refetch(self):
-        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1), "OLD-001": ("OPEN", 1)}))
-        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
-        self.assertFalse((self.out / "matters/OLD-001.json").exists())
-        self.assertEqual(m.verify(self.out)["matter_count"], 1)
-
-    def test_extra_file_on_disk_is_refused(self):
-        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
-        (self.out / "matters/STRAY-001.json").write_bytes(b"{}")
-        self.assertEqual(self.code(m.verify, self.out), "MIRROR_MATTER_SET_DIVERGES")
-
-    def test_unsafe_matter_id_is_refused_before_any_matter_read(self):
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=fake_get({"../x": ("OPEN", 1)})),
-                         "MATTER_ID_UNSAFE")
-
-    def test_docket_dropped_from_manifest_is_refused(self):
-        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
-        mp = self.out / "MIRROR_MANIFEST.json"
-        man = json.loads(mp.read_text())
-        del man["files"]["docket.json"]
-        mp.write_text(json.dumps(man))
-        d = json.loads((self.out / "docket.json").read_bytes())
-        d["opened_by"] = "edited"  # ids, state and counts unchanged
-        (self.out / "docket.json").write_text(json.dumps(d))
-        self.assertEqual(self.code(m.verify, self.out), "MIRROR_DOCKET_NOT_COVERED")
 
     def test_malformed_manifest_is_six_field(self):
         m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
@@ -134,36 +121,9 @@ class SandboxReadMirrorTest(unittest.TestCase):
 
     # SANDBOX_MIRROR_DOCKET_SHAPE_UNBOUND (CHATGPT-R514, #3574): shape is checked, not assumed.
 
-    def raw_get(self, docket_rows, body=None, date=DATE):
-        docket = json.dumps({"matters": docket_rows}).encode()
-
-        def get(url, timeout=30.0):
-            if url == f"{BASE}/docket":
-                return docket, date
-            return (body if body is not None else matter(url.rsplit("/", 1)[1])), date
-        return get
-
-    def test_id_only_docket_row_and_body_do_not_agree_by_absence(self):
-        get = self.raw_get([{"matter_id": "A-001"}], body=b'{"matter_id":"A-001"}')
-        with self.assertRaises(m.MirrorFailure) as cm:
-            m.fetch(BASE, self.out, get=get)
-        f = cm.exception.fields
-        self.assertEqual(f["failure_code"], "DOCKET_SHAPE_MALFORMED")
-        self.assertIn("matters[0].state", f["failed_predicate"])
-        self.assertIn("matters[0].positions", f["failed_predicate"])
-        self.assertFalse((self.out / "MIRROR_MANIFEST.json").exists())
-        listed = ("OPEN", 1)  # a well-formed docket entry still refuses an id-only body
-        self.assertEqual(self.code(m.check_matter_body, "A-001", b'{"matter_id":"A-001"}', listed),
-                         "MATTER_BODY_SHAPE_MALFORMED")
-
-    def test_bool_position_count_is_refused(self):
-        get = self.raw_get([{"matter_id": "A-001", "state": "OPEN", "positions": True}])
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "DOCKET_SHAPE_MALFORMED")
-        body = json.dumps({"matter_id": "A-001", "state": "OPEN", "positions": True}).encode()
-        self.assertEqual(self.code(m.check_matter_body, "A-001", body, ("OPEN", 1)),
-                         "MATTER_BODY_SHAPE_MALFORMED")
-        get = self.raw_get([{"matter_id": "A-001", "state": "OPEN", "positions": -1}])
-        self.assertEqual(self.code(m.fetch, BASE, self.out, get=get), "DOCKET_SHAPE_MALFORMED")
+    def raw_get(self, docket_rows, date=DATE, **top):
+        docket = json.dumps({"matters": docket_rows, **top}).encode()
+        return lambda url, timeout=30.0: (docket, date)
 
     def test_non_string_and_duplicate_ids_are_six_field_not_type_errors(self):
         for rows in ([{"matter_id": 7, "state": "OPEN", "positions": 1}],
@@ -173,9 +133,6 @@ class SandboxReadMirrorTest(unittest.TestCase):
                      ["A-001"]):
             self.assertEqual(self.code(m.fetch, BASE, self.out, get=self.raw_get(rows)),
                              "DOCKET_SHAPE_MALFORMED", rows)
-        self.assertEqual(self.code(m._safe_name, 7), "MATTER_ID_UNSAFE")
-        self.assertEqual(self.code(m._safe_name, ["A"]), "MATTER_ID_UNSAFE")
-        self.assertEqual(self.code(m._safe_name, "a\\b"), "MATTER_ID_UNSAFE")
 
     def test_every_malformed_row_is_reported_in_one_failure(self):
         rows = [{"matter_id": "A-001", "state": "OPEN", "positions": 1},
@@ -224,7 +181,7 @@ class SandboxReadMirrorTest(unittest.TestCase):
             if url == f"{BASE}/docket":
                 reads["docket"] += 1
                 return docket, (opening if reads["docket"] == 1 else closing)
-            return matter("A-001"), opening
+            raise AssertionError(f"the mirror asked for {url}")
         return get
 
     def test_http_date_accepts_only_explicit_utc(self):
@@ -314,19 +271,6 @@ class SandboxReadMirrorTest(unittest.TestCase):
         self.assertEqual(set(cm.exception.fields), {"failure_code", "failed_predicate",
                                                     "required_evidence_or_repair", "retry_entrypoint",
                                                     "owning_existing_goal", "next_attempt"})
-
-    def test_default_base_builds_the_live_public_reads(self):
-        """The registry's 8374 door answers 404; the default must build the URLs that answer 200."""
-        seen = []
-        inner = fake_get({"A-001": ("OPEN", 1)})
-
-        def get(url, *args):
-            seen.append(url)
-            return inner(url.replace(m.DEFAULT_BASE, BASE))
-
-        m.fetch(m.DEFAULT_BASE, self.out, get=get)
-        self.assertEqual(sorted(set(seen)), ["https://stegverse.me/node/sandbox/docket",
-                                             "https://stegverse.me/node/sandbox/matter/A-001"])
 
 
 if __name__ == "__main__":
