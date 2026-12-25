@@ -1,0 +1,22 @@
+{
+  "authority": {
+    "claim_fence_authority": "WORKERCOORDINATOR",
+    "ingress_egress_authority": "INTERLOCK_INTR",
+    "observed_reality_authority": "ORGANIZATION",
+    "task_registry_mints_execution_authority": false
+  },
+  "blockers": [],
+  "coordination_state": "PROPOSED",
+  "correlation_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+  "dependencies": [],
+  "operation": "TASK_INGRESS",
+  "registry_source": "MONOLITHIC_REGISTRY",
+  "schema": "stegverse.canonical-work-transition-payload/v1",
+  "task_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+  "worker_claim_ref": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  }
+}

@@ -2481,4 +2481,4 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 ### Heartbeat response collector
 
-[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability.
+[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. The preventive change awaits Site admission.
