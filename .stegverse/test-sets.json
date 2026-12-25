@@ -5837,6 +5837,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_pairing_rollover_automation.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_pairing_rollover_automation.py"
+   ],
+   "tests": [
+    "tests/test_pairing_rollover_automation.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_pat003_claim_fence_registration.py",
    "inputs": [],
    "surfaces": [
@@ -13158,6 +13170,9 @@
   "tests/fixtures/d6_far_side_registry.py": [
    "tests/fixtures/d6-far-side-non-allow.json"
   ],
+  "tests/fixtures/pairing_rollover/fake_gh.py": [
+   ".github/scripts/rollover.sh"
+  ],
   "tests/intr_path_temp_ledger.py": [
    "tests/fixtures/intr-path-ledger/snapshots/**"
   ],
@@ -16028,6 +16043,17 @@
    "data/goal-task-component-profiles/STEGOS-DEVICE-CONTINUITY-PACKET-TUNNEL-RUNTIME-001.json",
    "docs/STEGOS_DEVICE_CONTINUITY_PACKET_TUNNEL_COMPONENT_MODEL_MIRROR_HANDOFF.md",
    "scripts/evaluate_reusable_task_componentization.py"
+  ],
+  "tests/test_pairing_rollover_automation.py": [
+   ".github/scripts/**",
+   ".github/scripts/rollover.sh",
+   ".github/workflows/**",
+   ".github/workflows/pairing-rollover.yml",
+   "control/pairing-rollover-activation.json",
+   "tests/fixtures/**",
+   "tests/fixtures/pairing_rollover/**",
+   "tests/fixtures/pairing_rollover/fake_gh.py",
+   "tests/pytest.py"
   ],
   "tests/test_pat003_claim_fence_registration.py": [
    "control/claims-active.json",

@@ -1,0 +1,6 @@
+{
+  "schema": "stegverse.pairing-rollover-activation/v1",
+  "enabled": false,
+  "goal": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+  "note": "The hold. While enabled is false, .github/scripts/rollover.sh writes nothing: every run prints what it would do. Enabling is a reviewed change to this file, made after the script and its tests have had a non-author review."
+}
