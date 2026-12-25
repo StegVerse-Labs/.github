@@ -21,3 +21,7 @@ Require the authorized non-author lane and holder-controlled nonpayment operatio
 
 ## Independent archived source comparison
 `evidence/source_history_recovery.json` enumerates 12 endpoint versions at the full SV-LLM/sandbox machine-economy-8374 branch history. None match the filed endpoint prefix 37290ec0. The x402_specimen.py full SHA-256 matches the filed November digest; public_proxy.py lacks an independently filed active-source digest. None establishes live custody. `evidence/verify_nonpayment_evidence.py` independently replays the isolated receipt bytes against the retained observation checkpoint without network calls, mutation or monetary operations.
+
+## Completion-pass evidence
+
+Exact source candidate CI run 51710342199 passed, including required verification. Registration #3637 also passed all six exact-head workflows. The residual 44-row batch was rederived on hypothetical G433 without F08, giving G434 274 rows (177 derived paths byte-verified); this is a prep artifact, not a successor PR or an original-owner admission. Independent source checkpoint readback is now `evidence/legacy_checkpoint_review.json` (1,690 entries, 442 disclosed structural problems exactly accounted, raw strict continuity not clean). The matching reference projection is not v2 migration. The existing source holder must still attest the running source bytes and approve the actual migration, native holder claim and VM-down verification. Do not operate from the synthetic ledger or treat read-only replay as F08 discharge.
