@@ -1,0 +1,129 @@
+{
+  "schema": "stegverse.f08.source-custody-recovery-preflight/v1",
+  "date": "2026-12-25",
+  "subject": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+  "goal": "MACHINE-ECONOMY-CHOICE-001",
+  "cosv": "10100000110000",
+  "disposition": "NON_ALLOW_OPERATIONAL_DISCHARGE_NOT_CERTIFIED",
+  "authority_effect": "NONE_PREPARATION_ONLY",
+  "main": {
+    "commit": "2437536ca03f5e2fabce3db2485249ba9b531d06",
+    "registry_generation": 435,
+    "rows": 232,
+    "f08_present": false,
+    "goal_state": "PROPOSED",
+    "diff_from_previous_main": "README and KV Avatar handoff only; canonical registry unchanged"
+  },
+  "registration": {
+    "pr": 3637,
+    "head": "c09c2d98e546ba998ca5bd31cd4aff5ab422d699",
+    "exact_head_ci_success": [
+      {
+        "id": 51855798169,
+        "name": "Cross-Task Coordination Validation - Non-Authorizing",
+        "conclusion": "success"
+      },
+      {
+        "id": 51855798230,
+        "name": "Validate Organization Resident Runtime and Interlock-InTr Boundary",
+        "conclusion": "success"
+      },
+      {
+        "id": 51855798220,
+        "name": "Task Registry Collision Check-in - Non-Authorizing",
+        "conclusion": "success"
+      },
+      {
+        "id": 51855798172,
+        "name": "Canonical Task Registration Transition - Non-Authorizing",
+        "conclusion": "success"
+      },
+      {
+        "id": 51855798185,
+        "name": "Deterministic Repository Suite - Diagnostic Evidence Only",
+        "conclusion": "success"
+      },
+      {
+        "id": 51855798226,
+        "name": "Test suite ratchet",
+        "conclusion": "success"
+      }
+    ],
+    "mergeable_at_observation": false,
+    "merged": false,
+    "competing_pr": 3639,
+    "competing_head": "b5e86f0ffbb263869b52ebe262e456bf4eb029b1",
+    "exclusive_owner_route_required": true
+  },
+  "source_custody": {
+    "current_source_bytes": null,
+    "authenticated_owner_receipt": null,
+    "source_revision": null,
+    "issue": "https://github.com/StegVerse-Labs/.github/issues/3600",
+    "historical_inventory": "https://drive.google.com/open?id=1yUWFmNMZLk1m8egQaqAJ-bzwqv7I7_Ht",
+    "historical_inventory_date": "2026-11-17",
+    "historical_endpoint_sha256": "89f2c6948a40facfe3dab583d6e7abb77007ba253375a388d82a225e42dea999",
+    "historical_proxy_sha256": "788e7a5dedfd9ac893b06615e7392da3a5ec8cc1deb9f8426bcc03fb9550865e",
+    "historical_v2_build": "https://drive.google.com/open?id=1-7MGXECNssdppk9cT8QmyMhjy1iOij8B",
+    "historical_v2_endpoint_sha256": "a0fe3e5c023580becc72542666b189051faf071c150cfb1126d7822686739ded",
+    "later_f08_endpoint_digest_prefix": "37290ec0",
+    "state_replay_package_not_source": "https://drive.google.com/open?id=1Fo2kLD02mOYKYZQ8lFd3S2Lvl7N9ccZC",
+    "search": {
+      "github_exact_source_names_no_results": true,
+      "github_machine_economy_references_not_source": true,
+      "drive_exact_filenames_no_results": true,
+      "issue_comments_count": 1,
+      "issue_latest_comment": "2026-12-21T22:18:12Z",
+      "gmail_match_only_old_ci_notification": true,
+      "connected_desktop_devices": 0
+    },
+    "export_tool": "source_custody_export.py",
+    "test_tool": "test_source_custody_export.py",
+    "synthetic_source_tests_passed": 10,
+    "review_required": true,
+    "source_export_executed_on_live_holder": false
+  },
+  "repository_designation": {
+    "nomination": "StegVerse-Labs/machine-economy-endpoint",
+    "status": "PROPOSED_NOT_PROVISIONED_OR_AUTHENTICATED",
+    "stable_repository_id": null,
+    "reason": "Dedicated endpoint resource matches issue 3600 and avoids expanding StegPay evidence-only boundary, Site public projection, iOS KV client or organization control repository scope. No dedicated repository found by exact and related names; owner must provision or designate and attest custody.",
+    "new_machine": false,
+    "scope_before": "sha256:d3ca7a18e270098d35191b054dc43a43431b0c53559e099d0937310b880ff013",
+    "conditional_scope_after": "sha256:dbbcfd7e27e92acba6978c7723b7900e2aab71d26a1c16c06cfcf59bd905fb0d",
+    "conditional_registration_plan": "conditional_registration_plan.json",
+    "plan_disposition": "ALLOW",
+    "plan_authority": "NONE_REGISTRATION_ONLY",
+    "actual_scope_changed": false,
+    "canonical_task_record": "data/canonical-task-records/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json",
+    "native_allocator_task_id": null,
+    "owner_must_allocate_id": true,
+    "existing_precedent": "tasks/TASK-2026-0016.json",
+    "no_claim_issued": true
+  },
+  "organization_ledger": {
+    "commit": "f0c29aa313c89a806579abea26dd6b969e010925",
+    "readback": "ALLOW",
+    "chain_length": 535,
+    "every_receipt_verifies": true,
+    "every_source_receipt_retained_and_verifies": true,
+    "head_receipt_sha256": "sha256:e8632cd1029742114ad92e999bd4b5b7265573e31ca5f658c7e4bd2cab93dd57",
+    "json_objects_scanned": 1595,
+    "subject_matches": 0
+  },
+  "operational": {
+    "admission": null,
+    "claim": null,
+    "fence": null,
+    "coordinator_absence": null,
+    "nonpayment_act": null,
+    "independent_receipt_replay": null,
+    "settlement": "NOT_ATTEMPTED",
+    "payments": 0,
+    "purchases": 0,
+    "listings": 0,
+    "messages": 0,
+    "production_mutations": 0,
+    "discharge_certified": false
+  }
+}
