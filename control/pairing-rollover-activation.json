@@ -2,5 +2,15 @@
   "schema": "stegverse.pairing-rollover-activation/v1",
   "enabled": false,
   "goal": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
-  "note": "The hold. While enabled is false, .github/scripts/rollover.sh writes nothing: every run prints what it would do. Enabling is a reviewed change to this file, made after the script and its tests have had a non-author review."
+  "note": "The hold. While enabled is false, .github/scripts/rollover.sh writes nothing: every run prints what it would do. Enabling is a reviewed change to this file, made after the script and its tests have had a non-author review.",
+  "acknowledgement": {
+    "author_logins": ["StegVerse"],
+    "note": "Logins whose ROLLOVER-REGISTRY-ACK line can close a predecessor. Every lane posts as this one account, so the login check keeps out other accounts but cannot tell the registrar from another lane. The line's exact form, its registry digest and its role list are what bind it."
+  },
+  "surfaces": {
+    "3507": {
+      "roles": ["CLAUDE_HOME", "PAIR"],
+      "note": "LANE_REGISTRY__01 (change note of 2026-12-17) names #3507 as both the Claude lane's home queue and the all-lane pairing surface. An acknowledgement must list both."
+    }
+  }
 }

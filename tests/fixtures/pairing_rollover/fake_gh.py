@@ -73,12 +73,27 @@ def main() -> int:
         print(json.dumps(view(match.group(1))))
         save()
         return 0
+    def comment_view(entry) -> dict:
+        # A comment is stored as its text, or as a record when a test needs to
+        # set who posted it and when.
+        record = entry if isinstance(entry, dict) else {"body": entry}
+        return {
+            "body": record["body"],
+            "created_at": record.get("at", "2026-12-01T00:00:00Z"),
+            "user": {"login": record.get("login", "StegVerse")},
+            "author_association": record.get("association", "OWNER"),
+        }
+
     match = re.fullmatch(re.escape(base) + r"/(\d+)/comments\?per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
         number, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        if state.get("fail_comment_reads_on") == int(number):
+            save()
+            print("HTTP 502: Server Error", file=sys.stderr)
+            return 1
         comments = issues[number]["comments"]
         chunk = comments[(page - 1) * per_page: page * per_page]
-        print(json.dumps([{"body": body} for body in chunk]))
+        print(json.dumps([comment_view(entry) for entry in chunk]))
         save()
         return 0
     match = re.fullmatch(re.escape(base) + r"/(\d+)/comments", target or "")
@@ -89,7 +104,7 @@ def main() -> int:
             mode = failure["mode"]
             if mode == "lost":
                 # The comment lands but the caller never hears so.
-                issues[number]["comments"].append(fields["body"])
+                issues[number]["comments"].append({"body": fields["body"], "at": "2026-12-25T00:00:00Z"})
             elif mode == "race":
                 # Someone else takes the last slot first.
                 issues[number]["comments"].append("a comment that landed first")
@@ -100,7 +115,10 @@ def main() -> int:
             save()
             print("HTTP 403: Commenting is disabled on issues with more than 2500 comments", file=sys.stderr)
             return 1
-        issues[number]["comments"].append(fields["body"])
+        state["clock"] = state.get("clock", 0) + 1
+        issues[number]["comments"].append(
+            {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"]}
+        )
         print(json.dumps({"body": fields["body"]}))
         save()
         return 0
