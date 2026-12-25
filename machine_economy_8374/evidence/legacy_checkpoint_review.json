@@ -1,0 +1,105 @@
+{
+  "accounted_problems": 442,
+  "accounting_sha256": "45e7bb0c4c4cd2f14e4247ed45a5da285338cd7ebdd1b9b63322d14eb7f2c1e1",
+  "coordinator_absence": "NOT_OBSERVED",
+  "cure_pair_count": 29,
+  "entry_count": 1690,
+  "export_bytes": 3636953,
+  "independent_verifier_sha256": "6f669e96d661fc68dac58180d095f13706ca9b8de59bc274cd402b7e33653978",
+  "index_offset_region": {
+    "first_position": 447,
+    "last_position": 886,
+    "offset": 2
+  },
+  "link_break_positions": [
+    447
+  ],
+  "manifest_after_sha256": "f0bf82daeda2ed41fa7c5c023972c3b634e1f7ad5b45e32c7fc048284d33b67b",
+  "manifest_before_sha256": "73b15a774cf4f6798b99d843f1aa719459a03e1d4791ddf5b0868e3f6f6ae5f2",
+  "migration_authority": "NONE",
+  "migration_mapping_status": "REFERENCE_PROJECTION_ONLY_NOT_V2_MIGRATION",
+  "negative_checks": [
+    {
+      "disposition": "REFUSED",
+      "reason": "incomplete export",
+      "test": "truncated"
+    },
+    {
+      "disposition": "REFUSED",
+      "reason": "segment mismatch: segment-0001.jsonl",
+      "test": "altered_byte"
+    },
+    {
+      "disposition": "REFUSED",
+      "reason": "bracketing manifest drift: terminal_anchor",
+      "test": "changed_manifest_head"
+    },
+    {
+      "disposition": "REFUSED",
+      "reason": "segment lengths not complete",
+      "test": "changed_manifest_segment"
+    }
+  ],
+  "next_required": "Source holder must provide immutable live service source identity and authorized exact legacy migration mapping; nonpayment operation on actual independent surface requires active holder claim, migrated checkpoint, verified VM-off interval.",
+  "observed_manifest_generated_at": "2026-12-25T02:52:56.205673+00:00",
+  "pair_id_count": 710,
+  "payment_or_listing_executed": false,
+  "published_verifier_executed": false,
+  "published_verifier_sha256": "55a690eb0db262be86d68b278f180b9357de1ad28ac7b496d6915e3c17e651c7",
+  "raw_export_published": false,
+  "raw_strict_match": false,
+  "reference_projection_count": 1690,
+  "reference_projection_sha256": "97cc7e0b473d145b80af1397d26fea5db37694869f1006137a74145c4d68ed01",
+  "repeated_pair_ids": [
+    {
+      "fragments_verified": 2,
+      "pair_id": "PAIR-000123",
+      "positions": [
+        445,
+        446,
+        447,
+        448
+      ]
+    }
+  ],
+  "rules": "receipt-chain-rules/1",
+  "schema": "stegverse.f08.legacy-checkpoint-review/v1",
+  "segments": [
+    {
+      "entries": 500,
+      "name": "segment-0001.jsonl",
+      "sha256": "f349cbe372f7cd7be01b3597702fdf1bc2f82509d1b71a98c55931ee840af514"
+    },
+    {
+      "entries": 500,
+      "name": "segment-0002.jsonl",
+      "sha256": "b599c5dab688055c536f4067f973480c8e5b7fa475f78ca431532002d83e556b"
+    },
+    {
+      "entries": 500,
+      "name": "segment-0003.jsonl",
+      "sha256": "09d27c440a23ab48043a045ed38437cb55de5b82dab4da37523501d6c3894004"
+    },
+    {
+      "entries": 190,
+      "name": "segment-0004.jsonl",
+      "sha256": "ba104635c5c5e44bce9e9ca06eefb69fe11e122f63674af588ea93da8388e66d"
+    }
+  ],
+  "singleton_count": 268,
+  "source_export_sha256": "e7adaa22ee7ad4ce525136a9b73ab12942dfac73c32fd7774a2f396b0451898d",
+  "source_holder_attestation": "UNAVAILABLE",
+  "source_urls": [
+    "https://8374.stegverse.org/chain/manifest.json",
+    "https://8374.stegverse.org/chain/export.ndjson",
+    "https://8374.stegverse.org/chain/verifier.py"
+  ],
+  "strict_diagnostics": {
+    "index_gap": 440,
+    "pair_members": 1,
+    "prev_link": 1
+  },
+  "structural_problems": 442,
+  "terminal_head": "b143576e1da692fba03c6011bb053cceeaa2a85f64eaa08698e30750300445dc",
+  "verdict": "ACCOUNTED_STRUCTURAL_MATCH"
+}
