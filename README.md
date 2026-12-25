@@ -403,8 +403,6 @@ HeartBeat and HB-derived carriers remain timing/reference/freshness/correlation/
 
 ### Canonical Work task ingress
 
-The registered Site recheck/COSV repair uses the same non-authorizing request route; its status, exact task pointer and admission evidence requirements are maintained in [the Site remediation handoff](docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md). Request registration does not authorize Site source changes.
-
 Canonical Work task ingress applies to tasks that already exist in the canonical Task Registry. The existing resident Canonical Work consumer may visit multiple explicit task request specifications without creating a second dispatcher, WorkerCoordinator, scheduler, heartbeat, or oscillator. Each request binds the existing `task_id + task.v1 vector` to its registered source state before execution eligibility is evaluated.
 
 The ingress mechanism does not create task identity, mint a WorkerCoordinator claim or fence, grant credentials, authorize an Interlock/InTr transition, or prove runtime execution. The Task Registry remains work-intent/coordination truth, WorkerCoordinator remains claim/fence authority, TV/TVC remains credential authority, Interlock/InTr remains governed transition authority, and Organization owns runtime/observed reality; Master Records is limited to organization records and reconstruction. Multiple explicit task request specifications therefore reuse the same resident ingress mechanism while preserving each task's exact identity and evidence predicates.
@@ -2461,3 +2459,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ### Arbitrum and BNB rail domain bindings
 
 [Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
+
+### Site claim/COSV standing-red remediation (2026-12-24)
+
+[Canonical handoff](docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md) records G431 registration, the evidenced native release proposal [Site #1760](https://github.com/StegVerse-Labs/Site/pull/1760), exact-head COSV 67/67/0 and the subsequent separately owned [social Bootstrap predicate #1761](https://github.com/StegVerse-Labs/Site/issues/1761). No admission, merge, current-main green, or registry discharge inferred.

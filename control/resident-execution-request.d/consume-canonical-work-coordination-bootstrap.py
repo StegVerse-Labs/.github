@@ -90,17 +90,6 @@ KV_CONNECTION_REVALIDATION_TVC_RUNTIME_SPEC = {
 if not any(spec.get("task_id") == KV_CONNECTION_REVALIDATION_TASK for spec in mod.REQUEST_SPECS):
     mod.REQUEST_SPECS = tuple(mod.REQUEST_SPECS) + (KV_CONNECTION_REVALIDATION_TVC_RUNTIME_SPEC,)
 
-# Stage the registered Site repair only; do not infer ingress, claim/fence, or execution.
-SITE_RECHECK_CLAIM_COSV_TASK = "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001"
-SITE_RECHECK_CLAIM_COSV_SPEC = {
-    "request_rel": Path("control/resident-execution-request.d/canonical-work-site-recheck-claim-cosv-remediation-001.json"),
-    "consumption_rel": Path("receipts/sovereign-host/canonical-work-site-recheck-claim-cosv-remediation-request-consumption.latest.json"),
-    "bootstrap_runtime_rel": Path("runtime/canonical-work-site-recheck-claim-cosv-remediation"),
-    "task_id": SITE_RECHECK_CLAIM_COSV_TASK,
-}
-if not any(spec.get("task_id") == SITE_RECHECK_CLAIM_COSV_TASK for spec in mod.REQUEST_SPECS):
-    mod.REQUEST_SPECS = tuple(mod.REQUEST_SPECS) + (SITE_RECHECK_CLAIM_COSV_SPEC,)
-
 # Preserve the canonical consumer's public implementation/API surface for existing
 # resident-consumer tests and repair modules. This wrapper does not create a second
 # dispatcher or execution plane.

@@ -7545,18 +7545,6 @@
   {
    "always": false,
    "exclude": [],
-   "id": "tests/test_site_recheck_claim_cosv_ingress_request.py",
-   "inputs": [],
-   "surfaces": [
-    "tests/test_site_recheck_claim_cosv_ingress_request.py"
-   ],
-   "tests": [
-    "tests/test_site_recheck_claim_cosv_ingress_request.py"
-   ]
-  },
-  {
-   "always": false,
-   "exclude": [],
    "id": "tests/test_source_receipt_on_ledger.py",
    "inputs": [],
    "surfaces": [
@@ -10477,7 +10465,6 @@
    "control/resident-execution-request.d/canonical-work-kv-connection-revalidation-tvc-runtime-001.json",
    "control/resident-execution-request.d/canonical-work-organization-batch-custody-replay-001.json",
    "control/resident-execution-request.d/canonical-work-real-governance-assessment-sample-001.json",
-   "control/resident-execution-request.d/canonical-work-site-recheck-claim-cosv-remediation-001.json",
    "control/resident-execution-request.d/canonical-work-steghealth-kv-interlock-production-endpoint-001.json",
    "control/resident-execution-request.d/consume-canonical-work-coordination-bootstrap.legacy.py",
    "data/canonical-task-records/STEG-BROWSER-RUNTIME-MATERIALIZATION-REMEDIATION-001.json",
@@ -16854,11 +16841,6 @@
    "data/reusable-sovereign-source-refresh-component-contract.json",
    "data/reusable-task-component-model.json",
    "scripts/refresh_sovereign_worker_runtime_source.py"
-  ],
-  "tests/test_site_recheck_claim_cosv_ingress_request.py": [
-   "control/resident-execution-request.d/canonical-work-site-recheck-claim-cosv-remediation-001.json",
-   "control/resident-execution-request.d/consume-canonical-work-coordination-bootstrap.py",
-   "control/task-vectors/**"
   ],
   "tests/test_source_receipt_on_ledger.py": [
    "org-kernel/kernel.py",
