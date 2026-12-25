@@ -1,0 +1,11 @@
+{
+  "schema": "stegverse.cosv-task-vector-index-entry/v1",
+  "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+  "repository": "StegVerse-Labs/.github",
+  "registry_ref": "data/canonical-task-records/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json",
+  "source_state_vector_ref": "control/task-vectors/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json",
+  "vector": "10100000110000",
+  "vector_state": "EMITTED",
+  "profile": "task.v1",
+  "authority_effect": "NONE"
+}
