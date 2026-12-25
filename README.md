@@ -1,3 +1,7 @@
+## Site allocator review for #3632 and #3638
+
+[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover the social source and prospective controls separately. Both remain outside the execution queue.
+
 ## KV Avatar Projection and ArtKV creator economy — registration intake
 
 [Owner intake #3641](https://github.com/StegVerse-Labs/.github/issues/3641) and [mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) propose a bounded source-only Personal Projection Gallery and interchangeable presets, rights-aware ArtKV/media-escrow licensing fixtures and provider-independent fallback. Registration is coordination only; require authentic admission/claim before implementation, no live payments, listings or deployment.
