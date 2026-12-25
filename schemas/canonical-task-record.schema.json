@@ -189,6 +189,34 @@
         "type": "string"
       }
     },
+    "finish_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acceptance_test",
+        "predicate",
+        "verifier_entrypoint",
+        "lowest_supported_mode"
+      ],
+      "properties": {
+        "acceptance_test": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verifier_entrypoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lowest_supported_mode": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "runtime_requirements": {
       "type": "object",
       "additionalProperties": false,

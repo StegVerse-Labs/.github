@@ -22,8 +22,7 @@ This transition derives them from one committed manifest,
              hand edit that differs is refused.
 
 Predicates (every non-ALLOW carries the six standard fields):
-  REGISTRATION_REQUEST_SCHEMA_INVALID, REGISTRY_GENERATION_NOT_OBSERVED_TIP
-  (data/task-coordination-policy.json#session_mutation_generation_fence),
+  REGISTRATION_REQUEST_SCHEMA_INVALID,
   TASK_IDENTITY_NOT_UNIQUE (adjacent_task_derivation_contract
   duplicate_task_creation_prohibited), CANONICAL_RECORD_SCHEMA_INVALID
   (schemas/canonical-task-record.schema.json), WORKER_CLAIM_NOT_PROJECTION_ONLY
@@ -69,6 +68,9 @@ Every ALLOW receipt carries a WorkerCoordinator claim request
 request_grants_claim_authority false. Lowest supported mode: E0 (ecosystem only,
 no LLM): every predicate is mechanical over committed files.
 
+The request's observed_registry_generation is informational; every append uses
+the predecessor registry's actual generation.
+
 Authority: NONE_REGISTRATION_ONLY. Registration mints no WorkerCoordinator
 claim or fence, no InTr admission and no execution authority
 (TASK_REGISTRY_DOES_NOT_MINT_EXECUTION_AUTHORITY). No clock is read: the vector
@@ -85,6 +87,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -142,6 +145,36 @@ def _scope_seal() -> Any:
 def seal_scope(request: dict[str, Any], task_id: str, record: dict[str, Any], new_identity: bool) -> dict[str, Any]:
     """GOAL_SCOPE_SEALED: check the request's sealed_scope against the record; return the seal file body."""
     gss = _scope_seal()
+    sealed = request.get("sealed_scope")
+    scope = sealed.get("scope") if isinstance(sealed, dict) else None
+    prose = scope.get("finish_point") if isinstance(scope, dict) else None
+    if isinstance(prose, str):
+        record_finish = record.get("finish_point")
+        record_finish = record_finish if isinstance(record_finish, dict) else {}
+        predicate = record_finish.get("predicate")
+        if not isinstance(predicate, str) or not predicate:
+            predicates = record.get("expected_evidence_predicates")
+            predicate = predicates[0] if isinstance(predicates, list) and len(predicates) == 1 else None
+        verifier = record_finish.get("verifier_entrypoint")
+        lowest_mode = record_finish.get("lowest_supported_mode")
+        missing = [name for name, value in (
+            ("predicate", predicate), ("verifier_entrypoint", verifier), ("lowest_supported_mode", lowest_mode)
+        ) if not isinstance(value, str) or not value]
+        if missing:
+            raise Refusal(
+                "GOAL_FINISH_POINT_NOT_TESTABLE",
+                f"legacy prose finish_point lacks record-local {missing}",
+                "derive each missing finish_point field from this record or keep the request out of the transition",
+            )
+        normalized = copy.deepcopy(sealed)
+        normalized["scope"]["finish_point"] = {
+            "acceptance_test": prose,
+            "predicate": predicate,
+            "verifier_entrypoint": verifier,
+            "lowest_supported_mode": lowest_mode,
+        }
+        normalized["scope_digest"] = sha(canon(normalized["scope"]))
+        request = dict(request, sealed_scope=normalized)
     try:
         return gss.validate_sealed_scope(request.get("sealed_scope"), task_id, record, new_identity=new_identity)
     except gss.ScopeRefusal as exc:
@@ -246,6 +279,10 @@ def validate_request(request: Any) -> dict[str, Any]:
     require(request.get("schema") == REQUEST_SCHEMA, "REGISTRATION_REQUEST_SCHEMA_INVALID", f"schema {request.get('schema')!r}", fix)
     for key in ("request_id", "task_id", "observed_registry_generation", "record", "vector", "authority_effect"):
         require(key in request, "REGISTRATION_REQUEST_SCHEMA_INVALID", f"missing {key}", fix)
+    require(isinstance(request["task_id"], str)
+            and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", request["task_id"]) is not None,
+            "REGISTRATION_REQUEST_SCHEMA_INVALID", "task_id is not a safe canonical path component",
+            "use a task_id containing only ASCII letters, digits, dot, underscore, and hyphen")
     require(isinstance(request["observed_registry_generation"], int) and not isinstance(request["observed_registry_generation"], bool),
             "REGISTRATION_REQUEST_SCHEMA_INVALID", "observed_registry_generation must be an integer", fix)
     require(request["authority_effect"] == AUTHORITY_EFFECT, "REGISTRATION_REQUEST_SCHEMA_INVALID",
@@ -384,9 +421,9 @@ def derive(root: Path, request: dict[str, Any]) -> tuple[dict[str, bytes], dict[
     registry_bytes = registry_path.read_bytes()
     registry = json.loads(registry_bytes)
     tip = registry.get("generation")
-    require(isinstance(tip, int) and tip == request["observed_registry_generation"], "REGISTRY_GENERATION_NOT_OBSERVED_TIP",
-            f"manifest observed generation {request['observed_registry_generation']!r}, predecessor tip is {tip!r}",
-            "re-read data/canonical-task-registry.json on the live base and set observed_registry_generation to its generation")
+    require(isinstance(tip, int), "REGISTRATION_PARENT_REGISTRY_UNREADABLE",
+            f"predecessor registry generation is not an integer: {tip!r}",
+            "repair data/canonical-task-registry.json through the registry transition")
     if request.get("registration_mode", NEW_IDENTITY) == EXISTING_IDENTITY:
         return derive_existing(root, request, registry, registry_bytes, tip)
     return derive_new(root, request, registry, registry_bytes, tip)

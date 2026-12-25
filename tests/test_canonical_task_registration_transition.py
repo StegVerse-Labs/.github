@@ -126,9 +126,11 @@ class Allow(Base):
 
 
 class Refusals(Base):
-    def test_stale_generation(self):
-        self.assert_refused(self.run_mode(request=dict(self.request, observed_registry_generation=40)),
-                            "REGISTRY_GENERATION_NOT_OBSERVED_TIP")
+    def test_observed_generation_is_informational(self):
+        body = self.run_mode(request=dict(self.request, observed_registry_generation=40))
+        self.assertEqual(body["disposition"], "ALLOW", body)
+        self.assertEqual(body["evidence"]["predecessor_registry_generation"], 41)
+        self.assertEqual(body["evidence"]["successor_registry_generation"], 42)
 
     def test_duplicate_identity_on_every_surface(self):
         for task_id in ("EXISTING-001", "INDEXED-001"):
@@ -192,10 +194,10 @@ class Refusals(Base):
         self.assertEqual(ok.returncode, 0, ok.stderr)
         self.assertEqual(json.loads(ok.stdout)["disposition"], "ALLOW")
         bad = subprocess.run([sys.executable, str(SCRIPT), "plan", "--request",
-                              str(self.manifest(dict(self.request, observed_registry_generation=1))),
+                              str(self.manifest(dict(self.request, authority_effect="ALLOW"))),
                               "--base", str(self.base)], capture_output=True, text=True)
         self.assertEqual(bad.returncode, 1)
-        self.assertEqual(json.loads(bad.stderr)["failed_predicate"], "REGISTRY_GENERATION_NOT_OBSERVED_TIP")
+        self.assertEqual(json.loads(bad.stderr)["failed_predicate"], "REGISTRATION_REQUEST_SCHEMA_INVALID")
 
 
 EXISTING_FIXTURE = (ROOT / "tests" / "fixtures" / "canonical_task_registration" / "existing-identity"
