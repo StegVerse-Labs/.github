@@ -1,0 +1,210 @@
+{
+  "schema": "stegverse.f08.registration-source-and-operation-gates/v2",
+  "date_local": "2026-12-24",
+  "scope": "NONPAYMENT_REMEDIATION_ONLY_NO_EXECUTION_AUTHORITY",
+  "canonical": {
+    "goal_task_id": "MACHINE-ECONOMY-CHOICE-001",
+    "coordination_state": "PROPOSED",
+    "cosv": "10100000110000",
+    "registry_generation": 432,
+    "task_count": 229,
+    "main_sha": "ccaab8401d581680a61d242faedb0ac0bd67c25a",
+    "f08_identity": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+    "f08_admitted": false,
+    "worker_claim": null,
+    "current_tip_readback": "ccaab8401d581680a61d242faedb0ac0bd67c25a"
+  },
+  "registration": {
+    "original_pr": 3625,
+    "original_head": "4c2159fb69f50f1d90bfdbf5101c43e806d7236e",
+    "grade": "STACKED_BASE_NOT_CURRENT_MAIN",
+    "omitted_live_rows": [
+      "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+      "SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001"
+    ],
+    "fallback_pr": 3637,
+    "fallback_head": "3756518ccb8747a2acc9dbf7582ffe11d09df432",
+    "successor_generation": 433,
+    "successor_rows": 230,
+    "predecessor_rows_preserved": 229,
+    "local_native_transition": {
+      "plan": "ALLOW",
+      "apply": "ALLOW",
+      "verify": "ALLOW",
+      "derived_git_blobs_matched": 6
+    },
+    "exact_head_ci": [
+      {
+        "run_id": 51709749516,
+        "name": "Deterministic Repository Suite - Diagnostic Evidence Only",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 51709749490,
+        "name": "Validate Organization Resident Runtime and Interlock-InTr Boundary",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 51709749413,
+        "name": "Task Registry Collision Check-in - Non-Authorizing",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 51709749500,
+        "name": "Canonical Task Registration Transition - Non-Authorizing",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 51709749371,
+        "name": "Cross-Task Coordination Validation - Non-Authorizing",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 51709749367,
+        "name": "Test suite ratchet",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "authority": "NONE_REGISTRATION_ONLY",
+    "mutually_exclusive_routes": true,
+    "merge": "NOT_MERGED_REQUIRES_COORDINATION_SELECTION_AND_CURRENT_TIP_RECHECK"
+  },
+  "source": {
+    "review_pr": 3636,
+    "original_candidate_pr": 3609,
+    "original_review_head": "583449800cd0918bc8606362343d4638d987319b",
+    "initial_ci": {
+      "run_id": 51709077051,
+      "status": "FAIL_CLOSED",
+      "code": "TEST_SET_MANIFEST_STALE"
+    },
+    "corrected_head": "d488248ea65c1f9b9246c2938ab0ebbf69329819",
+    "correction": {
+      "changed_file": ".stegverse/test-sets.json",
+      "insertions": 26,
+      "deletions": 0,
+      "git_blob": "30a2a987f4d45de757c9e1161206b0d0d5e5334f",
+      "sha256": "cf8ce54a2c19ab5e8e3204a7de1397843c91fdfe45bf0a0ba27c771e4e7f04a1",
+      "method": "native generator from exact PR checkout",
+      "local_tests": 29,
+      "failures": 0,
+      "production_code_changed": false
+    },
+    "review_ci": {
+      "run_id": 51710342199,
+      "status": "IN_PROGRESS",
+      "jobs": [
+        {
+          "id": 159852756090,
+          "name": "ratchet",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 159852756364,
+          "name": "consolidated-source-validators",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "archived_source": {
+      "repository": "SV-LLM/sandbox",
+      "branch_head": "7258af13d882a0b9e1f03912527c64b000140084",
+      "endpoint_versions_checked": 12,
+      "endpoint_matches": 0,
+      "verdict": {
+        "endpoint.py": "NO_VERSION_MATCHES_FILED_LIVE_DIGEST_PREFIX",
+        "public_proxy.py": "NO_FILED_LIVE_DIGEST_TO_COMPARE",
+        "x402_specimen.py": "MATCHES_FILED_PREFIX_AND_NOVEMBER_MANIFEST_FULL_DIGEST_NOT_CURRENT_VM_CUSTODY"
+      },
+      "history_blob": "004f1b500503b0acfbb8e3c2ec146e6ce70ab7e5",
+      "evidence_commit": "24791c8132e9196a19ec0ec52f14dcaecf37e238"
+    },
+    "live_source": "UNAVAILABLE",
+    "integration": "STAGED_CANDIDATE_ONLY_NO_PRODUCTION_DEPLOYMENT"
+  },
+  "operation": {
+    "checkpoint": {
+      "ledger_id": "f08-nonpayment-fixture-20261224",
+      "count": 2,
+      "head": "9d5d8b952393c3004a2cfac1bc337771d213adbd2985bd11a6e96ce344627f66",
+      "blob_sha": "2c9e1b7676909eb8c64b7f1847abedfbf3335c9b",
+      "revision": "1d65094a74d0236f2c867017579ac6b6c39f5b42",
+      "source_ref": "candidate:583449800cd0918bc8606362343d4638d987319b",
+      "migration": null
+    },
+    "genesis": {
+      "ledger_id": "f08-nonpayment-fixture-20261224",
+      "count": 0,
+      "head": "GENESIS",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "revision": "1603c1cfa5d91d4daa2a584a7437ef15c76d9694",
+      "source_ref": "candidate:583449800cd0918bc8606362343d4638d987319b",
+      "migration": null
+    },
+    "first_checkpoint": {
+      "ledger_id": "f08-nonpayment-fixture-20261224",
+      "count": 1,
+      "head": "325226a9f1bbf44bdd19a8db645cd4d00bb698a56d66725d42a5a7c1255abefd",
+      "blob_sha": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f",
+      "revision": "c92e1feaff208f312268e163b9a6eee64a9d8ee1",
+      "source_ref": "candidate:583449800cd0918bc8606362343d4638d987319b",
+      "migration": null
+    },
+    "disposition_counts": {
+      "ALLOW": 0,
+      "NON_ALLOW": 2
+    },
+    "stale_pin_refused": true,
+    "duplicate_refused": true,
+    "scope": "ISOLATED_SYNTHETIC_REPOSITORY_LEDGER",
+    "actual_git_writes": true,
+    "authority": "DIRECT_USER_AUTHORIZATION_FOR_NONPAYMENT_TEST_ONLY",
+    "coordinator_vm_down": "UNAVAILABLE_NOT_OBSERVED",
+    "native_holder_claim": "UNAVAILABLE",
+    "production_crossing": "NOT_EXECUTED",
+    "settlement": "NOT_EXECUTED",
+    "absence_discharge": "NOT_ESTABLISHED",
+    "offline_replay": {
+      "verdict": "MATCH",
+      "negative_cases": [
+        "truncated REFUSED",
+        "mutated REFUSED",
+        "extra-newline REFUSED"
+      ],
+      "script_commit": "3d803aacc1ae72a7d6e74c7333e572346755e9e9",
+      "script_blob": "878235295b3d7fc6796489b393d377e370c39620",
+      "writes_executed": 0
+    }
+  },
+  "next": [
+    {
+      "owner": "Coordination",
+      "predicate": "select one current-tip registration transition; exclude duplicate F08 in batch and rederive residual on live main; check intervening claims"
+    },
+    {
+      "owner": "existing Muse source holder",
+      "predicate": "source-only export with independently pinned digest and current active service identity using existing authorized GitHub/KV surfaces"
+    },
+    {
+      "owner": "authorized holder and non-author verifier",
+      "predicate": "integrate approved source/offer/recipient/price/legacy checkpoint mapping; validate exact-head CI; establish coordinator VM off interval and operate one admitted nonpayment act at real alternate surface with independent immutable readback"
+    }
+  ],
+  "prohibitions": {
+    "payments_executed": 0,
+    "purchases": 0,
+    "listing_submissions": 0,
+    "messages_sent": 0,
+    "production_config_changes": 0,
+    "coordinator_vm_shutdown_performed": false
+  },
+  "recorded_at_utc": "2026-12-25T02:43:22Z"
+}
