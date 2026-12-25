@@ -1,0 +1,140 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "kv-assistant-v3-reviewable-package-001",
+ "task_id": "KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 1,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; queue item filed to the Ecosystem KV coordination folder with this registration, pairing on StegVerse-Labs/.github #3507; addressed to the ChatGPT lane, the only lane holding the Version 3 source",
+   "unassigned_work": "Open per the queue filing QUEUE__WORK__KV__ASSISTANT__V3__REVIEWABLE__PACKAGE__01",
+   "blocker_count": "one blocker recorded: the Version 3 source stands only inside the ChatGPT Sites environment under the ChatGPT lane's platform credentials (public face verified 401 on 2026-12-22); the addressed lane alone can export it, which is the work item itself"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md",
+   "ChatGPT lane Version 3 report, 2026-12-22 (relayed by the owner)"
+  ],
+  "observed_at": "2026-12-22T12:23:11Z"
+ },
+ "collision_analysis": [
+  "No request in control/canonical-task-registration-requests/ carries KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001 (directory read 2026-12-22 with this filing) and no canonical record carries the task_id",
+  "Distinct from KV-ASSISTANT-RECEIPTS-AND-FOLLOWUP-001 (kv-assistant-receipts-and-followup-001.json), a different KV Assistant task standing in the same directory",
+  "Under goal STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001 (COSV 10500000110000), whose mirror handoff this item updates; distinct from the goal task itself, which remains PROPOSED / UNCLAIMED"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001",
+  "correlation_id": "KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001",
+  "root_correlation_id": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001",
+  "parent_task_id": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001",
+  "goal": "Make the ChatGPT lane's StegVerse KV Assistant Version 3 build reviewable from the record alone: the lane exports the complete deployed source and its replayable functional tests as a manifested package (per-file size and SHA-256; the test entry point; a claim map binding each Verified claim in the Version 3 report to the source file and the test that proves it; every non-exportable part of the deployed build named as a remainder with what it does), files the package to StegVerse-Labs/.github and to the Ecosystem KV coordination folder, and updates the goal's mirror handoff (docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md) with a Version 3 section naming the package path, the manifest SHA-256, the test entry point, and the deployment's credential wall (the chatgpt.site deployment answers 401 Sign in required to readers without OpenAI credentials; verified 2026-12-22).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__KV__ASSISTANT__V3__REVIEWABLE__PACKAGE__01 (filed with this registration)",
+   "StegVerse-Labs/.github docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md",
+   "ChatGPT lane Version 3 report, 2026-12-22 (relayed by the owner)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "kv-assistant-v3-package",
+    "kv-assistant-capability-library",
+    "mirror-handoff"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [
+   {
+    "predicate": "v3_source_held_only_inside_chatgpt_sites_environment",
+    "detail": "The deployed build's source and tests stand on no surface another lane can read; the public deployment answers 401 Sign in required without OpenAI credentials (verified by direct fetch, 2026-12-22). The ChatGPT lane alone holds the source; exporting it is the discharge of this item."
+   }
+  ],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [],
+  "expected_evidence_predicates": [
+   "The Version 3 package stands in StegVerse-Labs/.github (or a repository path named in the mirror handoff) with a manifest whose per-file sizes and SHA-256 hashes verify against the filed files.",
+   "A lane holding no ChatGPT credentials runs the tests from the manifest's entry point and reproduces the Version 3 report's Verified verdicts (assistant naming and persistence; independent capability activation; failed-replay handling; project isolation; iPhone-width layout), or names the exact claim it cannot reproduce.",
+   "The mirror handoff carries a Version 3 section naming the package path, the manifest SHA-256, the test entry point, and the chatgpt.site credential wall, stated plainly.",
+   "Every part of the deployed build that cannot be exported from the ChatGPT Sites environment is named in the manifest as a non-exportable remainder, with what it does and what a reviewer cannot check because of it."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.dual-scope-seal/v1",
+   "scope": {
+    "goal": "Make the ChatGPT lane's StegVerse KV Assistant Version 3 build reviewable from the record alone: the lane exports the complete deployed source and its replayable functional tests as a manifested package (per-file size and SHA-256; the test entry point; a claim map binding each Verified claim in the Version 3 report to the source file and the test that proves it; every non-exportable part of the deployed build named as a remainder with what it does), files the package to StegVerse-Labs/.github and to the Ecosystem KV coordination folder, and updates the goal's mirror handoff (docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md) with a Version 3 section naming the package path, the manifest SHA-256, the test entry point, and the deployment's credential wall (the chatgpt.site deployment answers 401 Sign in required to readers without OpenAI credentials; verified 2026-12-22).",
+    "targets": {
+     "organizations": [
+      "StegVerse-Labs"
+     ],
+     "repositories": [
+      "StegVerse-Labs/.github"
+     ],
+     "components": [
+      "kv-assistant-v3-package",
+      "kv-assistant-capability-library",
+      "mirror-handoff"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "The Version 3 package stands in StegVerse-Labs/.github (or a repository path named in the mirror handoff) with a manifest whose per-file sizes and SHA-256 hashes verify against the filed files.",
+     "A lane holding no ChatGPT credentials runs the tests from the manifest's entry point and reproduces the Version 3 report's Verified verdicts (assistant naming and persistence; independent capability activation; failed-replay handling; project isolation; iPhone-width layout), or names the exact claim it cannot reproduce.",
+     "The mirror handoff carries a Version 3 section naming the package path, the manifest SHA-256, the test entry point, and the chatgpt.site credential wall, stated plainly.",
+     "Every part of the deployed build that cannot be exported from the ChatGPT Sites environment is named in the manifest as a non-exportable remainder, with what it does and what a reviewer cannot check because of it."
+    ],
+    "finish_point": "The Version 3 build is reviewable from the record alone: source, tests, and claim map filed and hash-verified, the mirror handoff updated, and a non-author lane's reproduction of the Verified verdicts (or its exact named failure) standing on the record."
+   },
+   "scope_digest": "sha256:dff5b49f8d51644ce4f6b83b85ae9d7857823d7b40fee3c23ef7cc073b91ce1c",
+   "supersedes_scope_digest": null
+  }
+ }
+}
