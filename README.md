@@ -1,3 +1,7 @@
+## KV Avatar Projection and ArtKV creator economy — registration intake
+
+[Owner intake #3641](https://github.com/StegVerse-Labs/.github/issues/3641) and [mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) propose a bounded source-only Personal Projection Gallery and interchangeable presets, rights-aware ArtKV/media-escrow licensing fixtures and provider-independent fallback. Registration is coordination only; require authentic admission/claim before implementation, no live payments, listings or deployment.
+
 ## Site main merge-gate enforcement remediation
 
 [Owner intake #3638](https://github.com/StegVerse-Labs/.github/issues/3638) and [mirror handoff](docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md) preserve exact-head PR #1766 rejection and the publicly observed absence of effective main protection. Registration is proposal only; prospective branch enforcement requires authentic owner admission and authorized administrator action. Existing SPPA retains production-promotion and custody authority; no chain or provider mutation.

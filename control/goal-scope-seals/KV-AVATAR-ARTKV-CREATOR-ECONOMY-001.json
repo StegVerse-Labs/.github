@@ -1,0 +1,41 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
+  "scope": {
+    "goal": "Deliver a source-only, provider-independent KV Avatar Projection and ArtKV creator economy integration candidate for existing Site KV Projection: every verified NodeID has a personal gallery of owned/licensed artwork and versioned interchangeable saved presets with independently selectable avatar, background/environment, accessories, animation, theme and separately permitted voice reference; repeat activation of an already valid entitlement does not charge or alter identity, contacts, messages, KV or capabilities. Add rights-aware ArtKV custody and media escrow listing/license fixtures, simulated generation and settlement/split/refund/idempotency; validate asset hash, ownership, scope, expiry, revocation, stale activation, prior-state preservation, readback reconstruction and static fallback through isolated fixtures and tests. Preserve existing KV/SKAP user verifier, Interlock/InTr transition, TV/TVC credentials, WorkerCoordinator claim/fence, existing admitted writer, ArtKV custody and media escrow distribution. Exact upstream and existing live contracts to be recovered before runtime binding. No actual payment, listing, provider generation, deployment, release, live write, or extra resident/external device: real commerce and production implementation require separate explicitly governed scope/admission.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "kv-avatar-gallery-source-fixture",
+        "kv-avatar-preset-entitlement-source-fixture",
+        "artkv-media-escrow-license-split-simulation-fixture",
+        "kv-avatar-provider-independent-render-fallback-fixture"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PERSONAL_GALLERY_ADMITTED_READBACK_FIXTURE_PER_NODEID",
+      "PRESET_VERSIONED_INDEPENDENT_SLOTS_WITH_IDENTITY_UNCHANGED",
+      "PRESET_REACTIVATION_NO_PAYMENT_OR_DUPLICATE_GRANT",
+      "WRONG_OWNER_EXPIRED_TAMPERED_OR_STALE_ACTIVATION_REFUSED",
+      "PRESET_LAST_VALID_STATE_AND_STATIC_FALLBACK_PRESERVED",
+      "ARTKV_CUSTODY_ESCROW_LICENSE_FIXTURE_PROVENANCE_REPLAY",
+      "SIMULATED_GENERATION_AND_SETTLEMENT_SPLITS_REFUND_IDEMPOTENCY",
+      "NO_EXTERNAL_PROVIDER_PRIVATE_KV_OR_LIVE_PAYMENT",
+      "EXACT_HEAD_SOURCE_TESTS_INDEPENDENT_REPLAY_AND_CURRENT_README_HANDOFF"
+    ],
+    "finish_point": {
+      "acceptance_test": "A source-only package and independent replay pass: two distinct synthetic NodeID inventories, three versioned presets with independently selectable slots, activate/reactivate does not modify identity or payment count, stale/tampered/wrong-owner/expired grants rejected with last valid preset and static poster retained, deterministic cross-session reconstruct from fixture readback, ArtKV/escrow fixture provenance and license grant, simulated fee split and refund/replay idempotency, no live calls or credentials, exact-head CI/source validation and current README/handoff. Preserve live contract gap explicitly; no runtime operation or commercial launch claimed.",
+      "predicate": "KV_AVATAR_ARTKV_SOURCE_FIXTURE_VERIFIED_NO_LIVE_MUTATION",
+      "verifier_entrypoint": "StegVerse-Labs/Site source-only fixture test package with replay instructions in docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md; independent reviewer verifies exact asset hashes, state snapshots, negative tests and evidence class.",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:cdc8645449399c6f9ae5c0ae8639ea1659dd321e68c6c2ab757d0e4050467554",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
