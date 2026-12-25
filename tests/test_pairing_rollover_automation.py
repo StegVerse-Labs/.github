@@ -474,7 +474,7 @@ def test_no_close_without_roles_a_digest_on_file_and_an_allowed_login(tmp_path, 
     )
     assert result.returncode == 0, result.stderr
     assert writes(state) == []
-    assert "not acknowledged" in result.stdout
+    assert "not acknowledged" in result.stdout or "does not list" in result.stdout
 
 
 def test_a_trailing_newline_or_carriage_returns_do_not_spoil_a_valid_acknowledgement(tmp_path):
@@ -501,6 +501,56 @@ def test_a_failed_read_stops_the_run_instead_of_counting_as_no(tmp_path, failing
     )
     assert result.returncode == 70
     assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+
+
+# ---- scope: only a listed surface is ever written to -----------------------------
+
+
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+def test_a_labelled_issue_the_activation_file_does_not_list_gets_no_write(tmp_path, count):
+    # #999999 carries the label, by mistake or from an old set, and is past
+    # every threshold. It is not an approved surface, so nothing happens to it.
+    result, state = run(tmp_path, {"999999": surface(count)}, env={"ISSUE_NUMBER": "999999"})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "does not list it as a surface" in result.stdout
+    assert list(state["issues"]) == ["999999"]
+
+
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+@pytest.mark.parametrize(
+    "surfaces",
+    [{}, {"35070": {"roles": ROLES}}, {SURFACE: {"roles": []}}, {SURFACE: {"registry_sha256": DIGEST}}],
+)
+def test_the_surface_itself_gets_no_write_when_it_is_not_listed_with_roles(tmp_path, count, surfaces):
+    result, state = run(tmp_path, {SURFACE: surface(count)}, activation={"surfaces": surfaces})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_a_successor_of_an_unlisted_predecessor_closes_nothing(tmp_path):
+    # The successor's body names #3507, the acknowledgement is perfect, but the
+    # activation file does not approve #3507: the successor-event path stops.
+    result, state = run(
+        tmp_path,
+        {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+        activation={"surfaces": {"35070": {"roles": ROLES, "registry_sha256": DIGEST}}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+def test_a_prepared_successor_is_not_itself_rolled_until_it_is_listed(tmp_path):
+    # The successor is labelled, and one day it will fill up. Until a reviewed
+    # change lists it, the automation prepares nothing for it.
+    busy = successor(comments=[OPENING] + ["lane traffic"] * 2498)
+    result, state = run(
+        tmp_path, {SURFACE: surface(2500, state="closed"), "3600": busy}, env={"ISSUE_NUMBER": "3600"}
+    )
+    assert result.returncode == 0, result.stderr
     assert writes(state) == []
 
 

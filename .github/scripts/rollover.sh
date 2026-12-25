@@ -34,6 +34,10 @@
 #     posted by a login the activation file allows. Anything else leaves the
 #     predecessor open. A run on the successor finishes the close.
 #
+# Scope: only an issue that carries the label AND is listed, with its roles, in
+# control/pairing-rollover-activation.json is ever acted on. A labelled issue
+# the file does not list gets no successor, no comment and no close.
+#
 # Hold: nothing is written unless control/pairing-rollover-activation.json
 # says "enabled": true. Until then every run is a dry run that prints what it
 # would do. ROLLOVER_DRY_RUN=true forces a dry run even when enabled.
@@ -81,6 +85,13 @@ issue_url() { echo "https://github.com/${REPO}/issues/$1"; }
 die() {
   echo "TOOL_FAILURE: $*"
   exit 70
+}
+
+# Is an issue an approved surface? Only an issue the activation file lists,
+# with its roles, may be rolled. The label alone is not enough: a stale or
+# mislabelled issue must cause no write.
+approved_surface() {
+  [ "$(jq -r --arg p "$1" '(.surfaces[$p].roles // []) | length' <<<"$activation")" -gt 0 ]
 }
 
 # The line a successor's body carries, on a line of its own. Matching the
@@ -272,12 +283,21 @@ fi
 own_line="$(jq -r '.body // ""' <<<"$issue_json" | grep -E "^ROLLOVER-SUCCESSOR-OF: " | head -n 1 || true)"
 if [[ "$own_line" =~ ^ROLLOVER-SUCCESSOR-OF:\ (.+)#([0-9]+)[[:space:]]*$ ]] && [ "${BASH_REMATCH[1]}" = "$REPO" ]; then
   pred="${BASH_REMATCH[2]}"
-  pred_json="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred}"
-  if [ "$(jq -r '.state' <<<"$pred_json")" = "open" ]; then
-    if [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_marker "$pred" "$FINAL_MARKER"; then
-      close_if_acknowledged "$pred" "$ISSUE"
+  if ! approved_surface "$pred"; then
+    echo "#${ISSUE} names #${pred} as its predecessor, but ${ACTIVATION_FILE} does not list #${pred} as a surface; nothing is done for it"
+  else
+    pred_json="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred}"
+    if [ "$(jq -r '.state' <<<"$pred_json")" = "open" ]; then
+      if [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_marker "$pred" "$FINAL_MARKER"; then
+        close_if_acknowledged "$pred" "$ISSUE"
+      fi
     fi
   fi
+fi
+
+if ! approved_surface "$ISSUE"; then
+  echo "#${ISSUE} carries the ${LABEL} label but ${ACTIVATION_FILE} does not list it as a surface with roles; no action"
+  exit 0
 fi
 
 state="$(jq -r '.state' <<<"$issue_json")"
