@@ -1,0 +1,88 @@
+{
+  "schema": "stegverse.f08.source-custody-adoption-request/v1",
+  "request_id": "F08-SOURCE-CUSTODY-ADOPTION-G435",
+  "issued_date": "2026-12-25",
+  "status": "REQUESTED_NOT_ADMITTED",
+  "authority_effect": "NONE_REQUEST_ONLY",
+  "goal_task_id": "MACHINE-ECONOMY-CHOICE-001",
+  "subject": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+  "cosv": "10100000110000",
+  "canonical_source": {
+    "issue": "https://github.com/StegVerse-Labs/.github/issues/3600",
+    "master": "https://github.com/StegVerse-Labs/.github/issues/3591",
+    "offload_filing": "https://drive.google.com/open?id=1k_qac_ZexJ9THxw-SOjYwq3KpkPu-MZP",
+    "registry_head": "2437536ca03f5e2fabce3db2485249ba9b531d06",
+    "registry_generation": 435,
+    "rows": 232,
+    "registry_state": "PROPOSED",
+    "f08_registered": false
+  },
+  "requesting_surface": "ChatGPT; exact lane/mode/model pairing not established by active seat receipt; RECORDER-scope artifact only",
+  "owner_steps": [
+    {
+      "owner": "Existing Muse coordinator workspace source custodian (Claude lane named in LANE_REGISTRY__01; actual actor authenticated by existing custody mechanism)",
+      "action": "Establish exact active runtime revision and immutable source identity; run allowlisted source-only export and byte verification in existing workspace. Review archive before authorized carriage.",
+      "source_path": "~/workspace/machine-economy-endpoint",
+      "source_export_tool": "https://github.com/StegVerse-Labs/.github/tree/b929ab4786a587c07d3d75906b0f8231d25846ca/machine_economy_8374/evidence/source_custody_preparation_G435",
+      "commands": [
+        "python source_custody_export.py export --root \"$HOME/workspace/machine-economy-endpoint\" --allowlist allowlist.example.json --running-revision \"$REVISION\" --observation-utc \"$OBSERVED_UTC\" --output \"$PRIVATE_OUTPUT/f08-source.zip\"",
+        "python source_custody_export.py verify \"$PRIVATE_OUTPUT/f08-source.zip\""
+      ],
+      "instructions": "Use reviewed allowlist including source-only transitive modules; owner supplies real authorized revision, UTC observation, and private approved output directory. No secrets or receipt state; do not run on replica. Return owner-authenticated active source receipt binding byte manifest, archive hash, source paths, deployment revision/time and exact identity.",
+      "return_ref": null
+    },
+    {
+      "owner": "Existing StegVerse-Labs repository owner / Coordination",
+      "action": "Designate or provision and adopt a claimable GitHub repository for F08; no new external machine. Name stable repository ID, owner identity, exact custody receipt and exclusive registration choice, rederive and authenticate the actual current sealed scope.",
+      "proposed_repository": "StegVerse-Labs/machine-economy-endpoint",
+      "repository_lookup": "404_NOT_FOUND_ON_AUTHENTICATED_CONNECTOR",
+      "conditional_scope": "sha256:dbbcfd7e27e92acba6978c7723b7900e2aab71d26a1c16c06cfcf59bd905fb0d",
+      "registration_choices": [
+        "https://github.com/StegVerse-Labs/.github/pull/3637",
+        "https://github.com/StegVerse-Labs/.github/pull/3639"
+      ],
+      "scope_adoption_is_not_claim": true,
+      "return_ref": null
+    },
+    {
+      "owner": "Existing CanonicalWork ingress authority and WorkerCoordinator",
+      "action": "After source custody, adopted repository and landed exact canonical identity/scope, return genuine authenticated admission and native task binding; grant scoped claim/fence with holder, expiry and authority chain. Keep F08 identity, no self-authorization.",
+      "return_ref": null
+    },
+    {
+      "owner": "Authorized source holder / independent operator / independent non-author verifier",
+      "action": "Approve migration from exact legacy checkpoint, observe coordinator VM verifiably down via authoritative infrastructure record, execute exactly admitted NONPAYMENT act on actual alternate surface, return immutable operation receipt and independent replay. No power-state mutation or production act by this request.",
+      "return_ref": null
+    }
+  ],
+  "read_only_checkpoint": {
+    "entry_count": 1738,
+    "pair_count": 734,
+    "terminal": "b788126482c7e7640d7392639f0ad8701a76f241401f4a898d6512230cb18d13",
+    "export_sha256": "eb7e92e6d595c88c46fbd96d8695aa4b3c39a11357078f51fb75445dffd4c188",
+    "verdict": "ACCOUNTED_STRUCTURAL_MATCH",
+    "strict_match": false,
+    "accounted_structural_defects": 442,
+    "authority_effect": "NONE"
+  },
+  "prior_gate": "https://github.com/StegVerse-Labs/.github/blob/ef1019a0e239c90a1a16ec725ee370088194772c/machine_economy_8374/evidence/f08_receipt_return_gate_G435_session10.json",
+  "return_surface": "Original owner-authenticated existing custody/admission/allocator surfaces; file immutable receipt references (not secrets) under existing F08 issue or authorized Ecosystem KV return record. No new goal identity. This artifact is a request, not a receipt, claim, admission, message, or certification.",
+  "failure_disposition": {
+    "code": "F08_OWNER_SOURCE_AND_REPOSITORY_RETURN_REQUIRED",
+    "condition": "Current source custody and repository adoption not observed; no native F08 task, claim or fence.",
+    "remedy": "Execute named owner steps in order. Original owner returns verified references, not generated attestations.",
+    "evidence": "Pinned prior gate; current main G435; issue #3600 unchanged; new queue comment readback found no match; native ledger ref unchanged.",
+    "owner": "Existing Muse source custodian and StegVerse-Labs repository owner",
+    "next": "Authenticate returned source and repository adoption before authorization or operational act."
+  },
+  "prohibitions": [
+    "payments",
+    "purchases",
+    "listing submissions",
+    "messages",
+    "key material carriage",
+    "new machines",
+    "self-issued authority",
+    "unauthorized operational mutation"
+  ]
+}

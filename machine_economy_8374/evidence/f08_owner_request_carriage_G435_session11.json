@@ -1,0 +1,73 @@
+{
+  "schema": "stegverse.f08.owner-request-carriage/v1",
+  "date": "2026-12-25",
+  "goal": "MACHINE-ECONOMY-CHOICE-001",
+  "subject": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+  "cosv": "10100000110000",
+  "session_prompt": 11,
+  "goal_prompt": 11,
+  "authority_effect": "NONE_REQUEST_CARRIAGE_ONLY",
+  "registry": {
+    "main": "2437536ca03f5e2fabce3db2485249ba9b531d06",
+    "generation": 435,
+    "rows": 232,
+    "goal_state": "PROPOSED",
+    "f08_present": false,
+    "claim_ref": null,
+    "fence_ref": null
+  },
+  "source": {
+    "issue": 3600,
+    "comments": 1,
+    "latest_comment": 7928490148,
+    "offload_drive_id": "1k_qac_ZexJ9THxw-SOjYwq3KpkPu-MZP",
+    "authorized_device_count": 0,
+    "source_receipt": null
+  },
+  "repo": {
+    "name": "StegVerse-Labs/machine-economy-endpoint",
+    "lookup": "404_NOT_FOUND",
+    "stable_id": null,
+    "owner_adoption_ref": null
+  },
+  "native_ledger": {
+    "ref": "f0c29aa313c89a806579abea26dd6b969e010925",
+    "unchanged_since_prior_independent_535_receipt_replay": true,
+    "claim_receipt": null,
+    "fence_receipt": null
+  },
+  "latest_pairing_reads": {
+    "since_utc": "2026-12-25T22:20:00Z",
+    "issue_3507": {
+      "returned": 5,
+      "last": 8078689230,
+      "matching_return": 0
+    },
+    "issue_3480": {
+      "returned": 2,
+      "last": 8078481736,
+      "matching_return": 0
+    }
+  },
+  "owner_request": {
+    "id": "F08-SOURCE-CUSTODY-ADOPTION-G435",
+    "ecosystem_kv_file_id": "1qvQmVM3BvY7qj3tFT1qgRk37akdV1R5n",
+    "url": "https://drive.google.com/file/d/1qvQmVM3BvY7qj3tFT1qgRk37akdV1R5n/view?usp=drivesdk",
+    "filename": "REQUEST__F08__SOURCE_CUSTODY_AND_REPOSITORY_ADOPTION__G435.json",
+    "size": 5875,
+    "sha256": "f6463676174f86d1493358c7db4e66c004616b183fc17a8bcb7522f06fb067c1",
+    "md5": "c74abaf5ef043c1538c93cc78c73f883",
+    "parent": "1BACg5Z-uy1PgqPqAGoqwGrycPTtmsotQ",
+    "provider_metadata_hash_matches": true,
+    "readable_text_extraction": "UNAVAILABLE_EMPTY_EXTRACT; provider SHA-256 matches local exact bytes",
+    "owner_pickup": "NOT_OBSERVED",
+    "receipt_return": "NOT_OBSERVED"
+  },
+  "payment": false,
+  "listing": false,
+  "messages": false,
+  "canonical_registration": false,
+  "source_operation": false,
+  "certification": "NON_ALLOW_UNTIL_GENUINE_OWNER_RECEIPTS_AND_ACTUAL_ABSENCE_EVIDENCE",
+  "next": "Resume when authenticated source custody and repository adoption receipts actually arrive, bound to request id. No blind polling, self-issued receipts or authorization."
+}
