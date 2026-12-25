@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "offload-f12-skap-signing",
   "task_id": "OFFLOAD-F12-SKAP-SIGNING",
-  "observed_registry_generation": 433,
+  "observed_registry_generation": 434,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,

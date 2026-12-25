@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "filing2-spec-review-001",
   "task_id": "FILING2-SPEC-REVIEW-001",
-  "observed_registry_generation": 433,
+  "observed_registry_generation": 434,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,

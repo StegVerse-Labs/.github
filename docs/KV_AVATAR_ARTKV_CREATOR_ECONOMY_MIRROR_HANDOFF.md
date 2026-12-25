@@ -1,0 +1,24 @@
+# KV Avatar Projection, Personal Projection Gallery and ArtKV Creator Economy — mirror handoff
+
+- Goal Task ID (proposed until canonical merge): KV-AVATAR-ARTKV-CREATOR-ECONOMY-001
+- Parent: STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001; parent remains PROPOSED / UNCLAIMED on G433.
+- Owner intake: https://github.com/StegVerse-Labs/.github/issues/3641
+- Request: control/canonical-task-registration-requests/kv-avatar-artkv-creator-economy-001.json
+- Derived COSV candidate: 10100000110000; G433 -> proposed G434. Do not treat candidate as registered.
+- Scope digest: sha256:cdc8645449399c6f9ae5c0ae8639ea1659dd321e68c6c2ab757d0e4050467554
+- Authority effect: NONE_REGISTRATION_ONLY; no admission, claim, fence, execution, promotion or payment.
+- Prior assessment rev 1 digest: sha256:f7333a646434bb76150cd0b64c040e9743dc8c4c415757a35dbe4b5a96c5d7f4.
+- Source base: .github main fdd426aeb300ced9689b5891abc5f1a53de76cc5, registry blob cd6bd2894e1673afa61ce25dc70584d3af4c8230.
+
+## Scope and acceptance
+Deliver a source-only, provider-independent KV Avatar Projection and ArtKV creator economy integration candidate for existing Site KV Projection: every verified NodeID has a personal gallery of owned/licensed artwork and versioned interchangeable saved presets with independently selectable avatar, background/environment, accessories, animation, theme and separately permitted voice reference; repeat activation of an already valid entitlement does not charge or alter identity, contacts, messages, KV or capabilities. Add rights-aware ArtKV custody and media escrow listing/license fixtures, simulated generation and settlement/split/refund/idempotency; validate asset hash, ownership, scope, expiry, revocation, stale activation, prior-state preservation, readback reconstruction and static fallback through isolated fixtures and tests. Preserve existing KV/SKAP user verifier, Interlock/InTr transition, TV/TVC credentials, WorkerCoordinator claim/fence, existing admitted writer, ArtKV custody and media escrow distribution. Exact upstream and existing live contracts to be recovered before runtime binding. No actual payment, listing, provider generation, deployment, release, live write, or extra resident/external device: real commerce and production implementation require separate explicitly governed scope/admission.
+
+A source-only package and independent replay pass: two distinct synthetic NodeID inventories, three versioned presets with independently selectable slots, activate/reactivate does not modify identity or payment count, stale/tampered/wrong-owner/expired grants rejected with last valid preset and static poster retained, deterministic cross-session reconstruct from fixture readback, ArtKV/escrow fixture provenance and license grant, simulated fee split and refund/replay idempotency, no live calls or credentials, exact-head CI/source validation and current README/handoff. Preserve live contract gap explicitly; no runtime operation or commercial launch claimed.
+
+Personal Projection Gallery: persistent NodeID-bound asset entitlement inventory, including self-created, acquired and licensed assets; public ArtKV gallery separate; no copied identity or browser-local truth. Presets are revisioned configurations, with per-slot asset hash/license/scope validation, prior active pointer CAS, replay-safe activation and readback across eligible devices. No charge for switching already licensed assets. Static fallback when the visual renderer is unavailable. Full rights-aware model includes attribution, provenance, consent, expiry, revocation, creator splits, no duplicate grant or payout, and simulated payment only. Marketplace commercial rights and real generation/payment authorization require later bounded governed scopes.
+
+## Reconciliation
+Local pinned canonical derive and byte verification returned ALLOW on a **partial connector-materialized predecessor**. This is not full-tree collision check, generation-fence CI, scope freeze, registration merged, admission, checkout, or runtime evidence. Exact candidate path search returned 404 and aggregate G433 (230 rows) lacks candidate. GEN02 lane artwork request and M12 not observed as registered rows; G433 count differs from 311 expected by earlier registration carriage, so do not rewrite or infer their state. Existing ArtKV, media escrow and WorkSpace owners preserved.
+
+## Next
+Obtain exact-head canonical registration workflow, collision, generation and scope freeze results against live base; merge only on verified green and appropriate owner admission route. Re-read canonical row and this handoff. Then obtain authentic ingress and WorkerCoordinator claim/fence for source-only work before modifying Site; recover exact source/contract and validate fixture independently. No actual payments, live listing or deployment. No release. Maintain README and handoff; source-only fixture evidence is not operational discharge.
