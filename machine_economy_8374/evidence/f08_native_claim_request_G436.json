@@ -1,0 +1,15 @@
+{
+  "allocator_remains_claim_authority": true,
+  "authority_effect": "NONE_REQUEST_ONLY",
+  "canonical_allocator": "scripts/allocate_claims.py",
+  "claim_ref": null,
+  "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+  "fence_ref": null,
+  "registry_generation": 436,
+  "registry_row_sha256": "sha256:7f6c57cbb17f5f10eca45076bfb9f308825f08d0fedf40aa5b9ed55873c6203f",
+  "request_grants_claim_authority": false,
+  "requested_of": "WORKERCOORDINATOR",
+  "schema": "stegverse.workercoordinator-claim-request/v1",
+  "state": "REQUESTED",
+  "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT"
+}

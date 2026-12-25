@@ -1,0 +1,298 @@
+{
+  "schema": "stegverse.f08.authenticated-return-reconciliation/v1",
+  "observed_at_utc": "2026-12-25T22:02:46.644Z",
+  "subject": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+  "existing_goal": "MACHINE-ECONOMY-CHOICE-001",
+  "canonical_state": "PROPOSED",
+  "cosv": "10100000110000",
+  "disposition": "NON_ALLOW_OPERATIONAL_DISCHARGE_NOT_CERTIFIED",
+  "authority_effect": "NONE_VERIFICATION_ONLY",
+  "canonical_main": {
+    "sha": "bb55c2d1d63d73721ac14ed0f0c96b6cabdb44d6",
+    "generation": 435,
+    "rows": 232,
+    "f08_registered": false,
+    "worker_registry_generation": 22,
+    "f08_worker_registry_assignment": false
+  },
+  "return_search": {
+    "prior_intake_blob": "539a00e61e5d54affc009618550e5ee260499bbc",
+    "all_seven_receipts": null,
+    "issue_3600_new_comments": 0,
+    "drive_new_f08_source_or_receipts": 0,
+    "gmail_receipt_matches": 0,
+    "desktop_commander_connected_devices": 0
+  },
+  "registration_refresh": {
+    "pr": 3637,
+    "head": "efe953c4b68694e4e0f29e5cdc0b99afa969746d",
+    "base_generation": 435,
+    "successor_generation": 436,
+    "predecessor_rows_preserved": 232,
+    "successor_rows": 233,
+    "f08_occurrences": 1,
+    "native_plan": {
+      "authority_effect": "NONE_REGISTRATION_ONLY",
+      "clock_read": false,
+      "derived_files": {
+        "control/goal-scope-seals/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:161a0a2c1abb18eb8b4b860ccfff70d6171d99dc59f5d4f7dcb0d86633359ec7",
+        "control/task-vector-index.d/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:7148d12528214eb079f19ff7427965e469e6f29e7bc5390b3032e1e8f353e24f",
+        "control/task-vectors/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:31466756b97b9ea7c16e4a959e656ddb681da18a82a707701992340aba1b9bbf",
+        "data/canonical-task-records/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:18161508a7d356dbc91e3a0f8af030cc477c2bd977b158e8cc0ab77afce214da",
+        "data/canonical-task-registry.json": "sha256:aa1791fa19391402f8abda8d97a0e7bd78e634fc3a8c57d9b63047a38af91455"
+      },
+      "disposition": "ALLOW",
+      "evidence": {
+        "allocation": null,
+        "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)",
+        "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+        "cosv_task_vector": "10100000110000",
+        "finish_point": {
+          "acceptance_test": "The function operates with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane close filed from its own seat); the discharge receipt is filed on the #3507 pairing.",
+          "lowest_supported_mode": "E0",
+          "predicate": "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE AND FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN AND PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE",
+          "verifier_entrypoint": "Readback of the surfaces the record names: Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine); Ecosystem KV OFFLOAD__F08__MACHINE-ECONOMY_ENDPOINT.md (filed with this registration); data/canonical-task-registry.json G430"
+        },
+        "lowest_supported_mode": "E0",
+        "predecessor_registry_generation": 435,
+        "predecessor_registry_sha256": "sha256:934f94b0da74f3c8b7d260b34702b81238b1986473dfd1060bb6c5ed0dbbba81",
+        "registration_mode": "NEW_IDENTITY",
+        "row_equals_record": true,
+        "scope_digest": "sha256:d3ca7a18e270098d35191b054dc43a43431b0c53559e099d0937310b880ff013",
+        "successor_registry_generation": 436,
+        "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+        "workercoordinator_claim_request": {
+          "allocator_remains_claim_authority": true,
+          "authority_effect": "NONE_REQUEST_ONLY",
+          "canonical_allocator": "scripts/allocate_claims.py",
+          "claim_ref": null,
+          "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+          "fence_ref": null,
+          "registry_generation": 436,
+          "registry_row_sha256": "sha256:7f6c57cbb17f5f10eca45076bfb9f308825f08d0fedf40aa5b9ed55873c6203f",
+          "request_grants_claim_authority": false,
+          "requested_of": "WORKERCOORDINATOR",
+          "schema": "stegverse.workercoordinator-claim-request/v1",
+          "state": "REQUESTED",
+          "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT"
+        }
+      },
+      "execution_authority_minted": false,
+      "intr_admission_minted": false,
+      "mode": "plan",
+      "organization_ledger_appended": false,
+      "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+      "request_id": "offload-f08-machine-economy-endpoint",
+      "request_sha256": "sha256:8fe0f6fd110e719544b3ceb4aa61087f78102e15a4fa71847a80ab210aba2c44",
+      "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+      "transition": "CANONICAL_TASK_REGISTRATION",
+      "workercoordinator_claim_or_fence_minted": false
+    },
+    "native_apply": {
+      "authority_effect": "NONE_REGISTRATION_ONLY",
+      "clock_read": false,
+      "derived_files": {
+        "control/goal-scope-seals/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:161a0a2c1abb18eb8b4b860ccfff70d6171d99dc59f5d4f7dcb0d86633359ec7",
+        "control/task-vector-index.d/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:7148d12528214eb079f19ff7427965e469e6f29e7bc5390b3032e1e8f353e24f",
+        "control/task-vectors/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:31466756b97b9ea7c16e4a959e656ddb681da18a82a707701992340aba1b9bbf",
+        "data/canonical-task-records/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:18161508a7d356dbc91e3a0f8af030cc477c2bd977b158e8cc0ab77afce214da",
+        "data/canonical-task-registry.json": "sha256:aa1791fa19391402f8abda8d97a0e7bd78e634fc3a8c57d9b63047a38af91455"
+      },
+      "disposition": "ALLOW",
+      "evidence": {
+        "allocation": null,
+        "collision_checkin": "ALLOW (scripts/check_registry_collision_checkin.py over predecessor -> derived successor)",
+        "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+        "cosv_task_vector": "10100000110000",
+        "finish_point": {
+          "acceptance_test": "The function operates with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane close filed from its own seat); the discharge receipt is filed on the #3507 pairing.",
+          "lowest_supported_mode": "E0",
+          "predicate": "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE AND FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN AND PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE",
+          "verifier_entrypoint": "Readback of the surfaces the record names: Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine); Ecosystem KV OFFLOAD__F08__MACHINE-ECONOMY_ENDPOINT.md (filed with this registration); data/canonical-task-registry.json G430"
+        },
+        "lowest_supported_mode": "E0",
+        "predecessor_registry_generation": 435,
+        "predecessor_registry_sha256": "sha256:934f94b0da74f3c8b7d260b34702b81238b1986473dfd1060bb6c5ed0dbbba81",
+        "registration_mode": "NEW_IDENTITY",
+        "row_equals_record": true,
+        "scope_digest": "sha256:d3ca7a18e270098d35191b054dc43a43431b0c53559e099d0937310b880ff013",
+        "successor_registry_generation": 436,
+        "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+        "workercoordinator_claim_request": {
+          "allocator_remains_claim_authority": true,
+          "authority_effect": "NONE_REQUEST_ONLY",
+          "canonical_allocator": "scripts/allocate_claims.py",
+          "claim_ref": null,
+          "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+          "fence_ref": null,
+          "registry_generation": 436,
+          "registry_row_sha256": "sha256:7f6c57cbb17f5f10eca45076bfb9f308825f08d0fedf40aa5b9ed55873c6203f",
+          "request_grants_claim_authority": false,
+          "requested_of": "WORKERCOORDINATOR",
+          "schema": "stegverse.workercoordinator-claim-request/v1",
+          "state": "REQUESTED",
+          "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT"
+        }
+      },
+      "execution_authority_minted": false,
+      "intr_admission_minted": false,
+      "mode": "apply",
+      "organization_ledger_appended": false,
+      "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+      "request_id": "offload-f08-machine-economy-endpoint",
+      "request_sha256": "sha256:8fe0f6fd110e719544b3ceb4aa61087f78102e15a4fa71847a80ab210aba2c44",
+      "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+      "transition": "CANONICAL_TASK_REGISTRATION",
+      "workercoordinator_claim_or_fence_minted": false
+    },
+    "native_verify": {
+      "authority_effect": "NONE_REGISTRATION_ONLY",
+      "clock_read": false,
+      "derived_files": {
+        "control/goal-scope-seals/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:161a0a2c1abb18eb8b4b860ccfff70d6171d99dc59f5d4f7dcb0d86633359ec7",
+        "control/task-vector-index.d/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:7148d12528214eb079f19ff7427965e469e6f29e7bc5390b3032e1e8f353e24f",
+        "control/task-vectors/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:31466756b97b9ea7c16e4a959e656ddb681da18a82a707701992340aba1b9bbf",
+        "data/canonical-task-records/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json": "sha256:18161508a7d356dbc91e3a0f8af030cc477c2bd977b158e8cc0ab77afce214da",
+        "data/canonical-task-registry.json": "sha256:aa1791fa19391402f8abda8d97a0e7bd78e634fc3a8c57d9b63047a38af91455"
+      },
+      "disposition": "ALLOW",
+      "evidence": {
+        "allocation": null,
+        "cosv_derivation": "scripts/cosv.py encode_task(exact_metrics)",
+        "cosv_task_vector": "10100000110000",
+        "finish_point": {
+          "acceptance_test": "The function operates with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane close filed from its own seat); the discharge receipt is filed on the #3507 pairing.",
+          "lowest_supported_mode": "E0",
+          "predicate": "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE AND FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN AND PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE",
+          "verifier_entrypoint": "Readback of the surfaces the record names: Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine); Ecosystem KV OFFLOAD__F08__MACHINE-ECONOMY_ENDPOINT.md (filed with this registration); data/canonical-task-registry.json G430"
+        },
+        "lowest_supported_mode": "E0",
+        "predecessor_registry_generation": 435,
+        "predecessor_registry_sha256": "sha256:934f94b0da74f3c8b7d260b34702b81238b1986473dfd1060bb6c5ed0dbbba81",
+        "registration_mode": "NEW_IDENTITY",
+        "row_equals_record": true,
+        "scope_digest": "sha256:d3ca7a18e270098d35191b054dc43a43431b0c53559e099d0937310b880ff013",
+        "successor_registry_generation": 436,
+        "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+        "workercoordinator_claim_request": {
+          "allocator_remains_claim_authority": true,
+          "authority_effect": "NONE_REQUEST_ONLY",
+          "canonical_allocator": "scripts/allocate_claims.py",
+          "claim_ref": null,
+          "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+          "fence_ref": null,
+          "registry_generation": 436,
+          "registry_row_sha256": "sha256:7f6c57cbb17f5f10eca45076bfb9f308825f08d0fedf40aa5b9ed55873c6203f",
+          "request_grants_claim_authority": false,
+          "requested_of": "WORKERCOORDINATOR",
+          "schema": "stegverse.workercoordinator-claim-request/v1",
+          "state": "REQUESTED",
+          "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT"
+        }
+      },
+      "execution_authority_minted": false,
+      "intr_admission_minted": false,
+      "mode": "verify",
+      "organization_ledger_appended": false,
+      "organization_ledger_entrypoint": ".stegverse/transition-ledger/emit.py via .github/workflows/organization-ledger-transition.yml",
+      "request_id": "offload-f08-machine-economy-endpoint",
+      "request_sha256": "sha256:8fe0f6fd110e719544b3ceb4aa61087f78102e15a4fa71847a80ab210aba2c44",
+      "schema": "stegverse.canonical-task-registration-transition-receipt/v1",
+      "transition": "CANONICAL_TASK_REGISTRATION",
+      "workercoordinator_claim_or_fence_minted": false
+    },
+    "exact_ci_at_observation": [
+      {
+        "id": 51854111818,
+        "name": "Task Registry Collision Check-in - Non-Authorizing",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51854111795,
+        "name": "Test suite ratchet",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 51854111758,
+        "name": "Deterministic Repository Suite - Diagnostic Evidence Only",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51854111819,
+        "name": "Validate Organization Resident Runtime and Interlock-InTr Boundary",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51854111782,
+        "name": "Cross-Task Coordination Validation - Non-Authorizing",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51854111756,
+        "name": "Canonical Task Registration Transition - Non-Authorizing",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "related_batch_pr_3639": "stale G434; mutually exclusive, rederive residual without F08 if single task lands"
+  },
+  "source_refresh": {
+    "pr": 3636,
+    "head": "5ed4d06a963380dc1bd17d3265beac260ba34744",
+    "old_head": "d488248ea65c1f9b9246c2938ab0ebbf69329819",
+    "matches_prior_blob_count": 13,
+    "focused_tests_passed": 28,
+    "exact_ci_at_observation": [
+      {
+        "id": 51854412312,
+        "name": "Test suite ratchet",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "active_source_custody": null,
+    "authority": "NONE_SOURCE_REVIEW_ONLY"
+  },
+  "native_claim_request": {
+    "allocator_remains_claim_authority": true,
+    "authority_effect": "NONE_REQUEST_ONLY",
+    "canonical_allocator": "scripts/allocate_claims.py",
+    "claim_ref": null,
+    "consumer_entrypoint": "scripts/consume_org_claim_allocator_request.py",
+    "fence_ref": null,
+    "registry_generation": 436,
+    "registry_row_sha256": "sha256:7f6c57cbb17f5f10eca45076bfb9f308825f08d0fedf40aa5b9ed55873c6203f",
+    "request_grants_claim_authority": false,
+    "requested_of": "WORKERCOORDINATOR",
+    "schema": "stegverse.workercoordinator-claim-request/v1",
+    "state": "REQUESTED",
+    "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT"
+  },
+  "claim_consumer_static_boundary": {
+    "reference": "scripts/consume_org_claim_allocator_request.py::validate_request",
+    "observation": "Consumer requires stegverse.resident-execution-request/v1, task_id SHWP-ORG-CLAIM-ALLOCATOR-001, allows target_task_id only if TASK- prefixed; registration engine emits stegverse.workercoordinator-claim-request/v1 for OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT. No direct consumption of this object or lawful canonical-to-allocator mapping located in observed checkout.",
+    "consequence": "Do not relabel F08 or locally mint a grant; canonical owner must resolve current native identity mapping and invoke authenticated ingress/allocator route."
+  },
+  "operational_returns": {
+    "native_registration_receipt": null,
+    "authorized_claim_fence": null,
+    "exact_active_source": null,
+    "actual_migration_checkpoint": null,
+    "authenticated_vm_down_interval": null,
+    "actual_nonpayment_act_receipt": null,
+    "canonical_discharge": null
+  },
+  "prohibitions_respected": {
+    "payments": 0,
+    "listings": 0,
+    "messages": 0,
+    "production_mutations": 0,
+    "vm_shutdowns": 0,
+    "canonical_merges": 0
+  }
+}
