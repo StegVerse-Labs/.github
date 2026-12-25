@@ -403,6 +403,8 @@ HeartBeat and HB-derived carriers remain timing/reference/freshness/correlation/
 
 ### Canonical Work task ingress
 
+The registered Site recheck/COSV repair uses the same non-authorizing request route; its status, exact task pointer and admission evidence requirements are maintained in [the Site remediation handoff](docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md). Request registration does not authorize Site source changes.
+
 Canonical Work task ingress applies to tasks that already exist in the canonical Task Registry. The existing resident Canonical Work consumer may visit multiple explicit task request specifications without creating a second dispatcher, WorkerCoordinator, scheduler, heartbeat, or oscillator. Each request binds the existing `task_id + task.v1 vector` to its registered source state before execution eligibility is evaluated.
 
 The ingress mechanism does not create task identity, mint a WorkerCoordinator claim or fence, grant credentials, authorize an Interlock/InTr transition, or prove runtime execution. The Task Registry remains work-intent/coordination truth, WorkerCoordinator remains claim/fence authority, TV/TVC remains credential authority, Interlock/InTr remains governed transition authority, and Organization owns runtime/observed reality; Master Records is limited to organization records and reconstruction. Multiple explicit task request specifications therefore reuse the same resident ingress mechanism while preserving each task's exact identity and evidence predicates.

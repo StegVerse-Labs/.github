@@ -1,6 +1,6 @@
 # Site recheck claim / COSV remediation — Mirror Handoff
 
-Proposed Goal Task: `SITE-RECHECK-CLAIM-COSV-REMEDIATION-001` (new identity; not canonical until registry transition merges). Proposed transition output COSV `10100000110000`. Authority: NONE_REGISTRATION_ONLY; no WorkerCoordinator claim/fence, no InTr admission.
+Canonical Goal Task: `SITE-RECHECK-CLAIM-COSV-REMEDIATION-001`, COSV `10100000110000`, registered G431 at `005b7cd6da47b23ffc6f4255a840c61017fe047f` by PR #3633 after all six exact-head workflows succeeded. Registry aggregate, task shard and source/index vector agree. State PROPOSED; no WorkerCoordinator claim/fence, no InTr admission.
 
 Intake: [StegVerse-Labs/.github#3632](https://github.com/StegVerse-Labs/.github/issues/3632). Predecessor retired: SITE-COSV-REPOSITORY-WIDE-ADOPTION-001. Registry source pinned G430, commit b17966b890596a6729e19edb76198936eb3ac400; proposed successor G431. Do not reopen the predecessor. Branch candidate is derived by the canonical registration script; local byte verification passed; complete collision and generation CI must be run on the real repository. 
 
@@ -17,3 +17,9 @@ Intake: [StegVerse-Labs/.github#3632](https://github.com/StegVerse-Labs/.github/
 4. Discharge only when zero unindexed claims and all required current-head CI predicates are verified and evidence linked. No release/activation/custody/chain changes authorized.
 
 No manual principal/device action required. `#3632` is the continuation surface until successor is admitted. This file is a proposal handoff, not admission.
+
+## Registration and admission request update — 2026-12-24 CST
+
+The full 452-file pinned Site replay reproduced 68 active claims / 68 task IDs / 1 unindexed; the minimal-format two-file candidate passes the actual validator and all 12 COSV tests (68/68/0, 116 vectors). Exact patch and hashes: [owner intake evidence](https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8052017112). Site main `35ea6a165077c9cf00582bbcb78ad10582218dfb` differs from the replay base only in three unrelated publication/status files; recheck again before any write.
+
+This change set stages `control/resident-execution-request.d/canonical-work-site-recheck-claim-cosv-remediation-001.json` using the existing `canonical_work_coordination` selector and one exact request spec. No new dispatcher, provider, device, authority, or runtime. It leaves Registry generation 431 and PROPOSED coordination state unchanged. The existing bootstrap explicitly requires authentic transport-origin evidence; the connected GitHub surface cannot supply the TV/TVC verifier and bilateral emission receipt or declare a StegOS node outbox authenticated. Obtain the actual origin from the existing authority owner and retain the task-specific `receipts/sovereign-host/canonical-work-site-recheck-claim-cosv-remediation-request-consumption.latest.json` plus nested original ingress/consumption references. For ALLOW, continue through real WorkerCoordinator admission and claim/fence; for refusal, retain the exact predicate and route it to the authority owner. GitHub CI and request staging prove neither ingress nor a claim. Do not bypass the original release predicates or historic claim failure. README general ingress contract is maintained without adding a new functional surface.
