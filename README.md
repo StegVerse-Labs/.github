@@ -2478,3 +2478,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ### KV Avatar / Personal Projection Gallery registration reconciliation (2026-12-25)
 
 [Canonical handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md): PR [#3642](https://github.com/StegVerse-Labs/.github/pull/3642) merged, Registry G434, goal KV-AVATAR-ARTKV-CREATOR-ECONOMY-001 / COSV 10100000110000 registered PROPOSED, claim/fence null. Original authority request on [#3641](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8061053372). Byte-pinned offline Site source candidate (locked MyKV panel, synthetic demo and 24 passing local tests) is not admitted Site mutation, native KV readback, browser verification or commercial launch. No real payments or listings.
+
+### Heartbeat response collector
+
+[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability.

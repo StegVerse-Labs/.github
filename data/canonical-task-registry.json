@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 434,
+  "generation": 435,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -31302,6 +31302,74 @@
       ],
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+      "correlation_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+      "root_correlation_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+      "parent_task_id": null,
+      "goal": "Repair Site heartbeat response collector coverage drift on public fetch failure. Revalidate complete local receipt chains against the outbox, expose pending refresh separately, and reject invalid evidence. Preserve the independent validator, historical receipts, transport authority limits and workflow schedule.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51850965188/job/160303455914",
+        "StegVerse-Labs/Site:docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md",
+        "docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-heartbeat-response-public-refresh-reconciliation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "SITE_HB_REFRESH_OUTAGE_REPLAY_PASS",
+        "SITE_HB_INVALID_RECEIPT_REJECTED",
+        "SITE_HB_COLLECTOR_CURRENT_MAIN_PASS"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "existing_evidence_refs": [
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51850965188/job/160303455914",
+        "StegVerse-Labs/Site:docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md",
+        "docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md"
+      ],
+      "handoff_projection_refs": [
+        "docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md"
+      ],
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SITE-HEARTBEAT-RECEIPT-REFRESH-001.json"
     }
   ],
   "human_actions": [],
