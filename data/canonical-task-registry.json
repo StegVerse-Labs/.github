@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 430,
+  "generation": 431,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30968,6 +30968,83 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGAPP-SUBDOMAIN-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+      "correlation_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+      "root_correlation_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+      "parent_task_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+      "goal": "Reconcile the historical, already-merged Site PR #1759 claim-provenance failure (workflow 51698575765) without retrospective authorization or relaxed admission, and restore exact Site-local COSV denominator accounting for the still-live SITE-DOMAIN-NODE-CONNECTION-001 claim observed unindexed in Bootstrap run 51698575157. Preserve original evidence and claim semantics; either project the live claim faithfully or terminalize only on full owner-verified release evidence, recompute and validate all relevant current-head checks, protected merge and verify current-main. No chain mutation, new runtime, credentials, release or publication authority.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/.github#3632",
+        "docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/COSV_SITE_ADOPTION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/DOMAIN_NODE_CONNECTION_MIRROR_HANDOFF.md",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-recheck-publication-claim-provenance-reconciliation",
+          "site-cosv-active-domain-node-claim-projection",
+          "site-cosv-effective-denominator-validation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "PR1759_HISTORICAL_FAILURE_PROVENANCE_RECONCILED_WITHOUT_RETROACTIVE_ADMISSION",
+        "DOMAIN_NODE_CONNECTION_OWNER_CLAIM_PRESERVED_OR_EVIDENCE_TERMINALIZED",
+        "SITE_COSV_EFFECTIVE_CLAIM_DENOMINATOR_RECOMPUTES_ZERO_UNINDEXED",
+        "SITE_EXACT_HEAD_AND_CURRENT_MAIN_REQUIRED_CHECKS_PASS",
+        "README_AND_CANONICAL_HANDOFF_CURRENT_WITH_EVIDENCE"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "existing_evidence_refs": [
+        "https://github.com/StegVerse-Labs/Site/pull/1759#issuecomment-8051813314",
+        "https://github.com/StegVerse-Labs/Site/pull/1713#issuecomment-8051813050",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51698575765",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51698575157",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/44536125375"
+      ],
+      "handoff_projection_refs": [
+        "docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md"
+      ],
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SITE-RECHECK-CLAIM-COSV-REMEDIATION-001.json"
     }
   ],
   "human_actions": [],
