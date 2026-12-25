@@ -1,0 +1,160 @@
+{
+  "schema": "stegverse.f08.operational-discharge-assessment/v1",
+  "observed_at_utc": "2026-12-25T04:26:11Z",
+  "local_date": "2026-12-24 America/Chicago",
+  "disposition": "NON_ALLOW",
+  "certification": "OPERATIONAL_DISCHARGE_NOT_CERTIFIED",
+  "authority_effect": "NONE_VERIFICATION_ONLY",
+  "subject": {
+    "issue": "StegVerse-Labs/.github#3600",
+    "task_identity": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+    "existing_canonical_goal": "MACHINE-ECONOMY-CHOICE-001",
+    "canonical_goal_state": "PROPOSED",
+    "cosv": "10100000110000"
+  },
+  "canonical_readback": {
+    "main": "ccaab8401d581680a61d242faedb0ac0bd67c25a",
+    "generation": 432,
+    "rows": 229,
+    "f08_registered": false,
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    }
+  },
+  "acceptance_criteria": {
+    "source": "https://github.com/StegVerse-Labs/.github/issues/3600",
+    "requirement": "Production function actually operable by a non-coordinator holder while coordinator VM is independently verifiably down; durable principal-controlled evidence; no grade borrowed from other component or read-only verification",
+    "nonpayment_scope": true
+  },
+  "checks": [
+    {
+      "predicate": "REGISTRATION_CANDIDATE_EXACT_HEAD_CI",
+      "result": "PASS",
+      "pr": 3637,
+      "head": "3756518ccb8747a2acc9dbf7582ffe11d09df432",
+      "runs": [
+        {
+          "run_id": 51709749516,
+          "conclusion": "success"
+        },
+        {
+          "run_id": 51709749490,
+          "conclusion": "success"
+        },
+        {
+          "run_id": 51709749413,
+          "conclusion": "success"
+        },
+        {
+          "run_id": 51709749500,
+          "conclusion": "success"
+        },
+        {
+          "run_id": 51709749371,
+          "conclusion": "success"
+        },
+        {
+          "run_id": 51709749367,
+          "conclusion": "success"
+        }
+      ],
+      "authority": "NONE_REGISTRATION_ONLY"
+    },
+    {
+      "predicate": "SOURCE_CANDIDATE_EXACT_HEAD_CI",
+      "result": "PASS",
+      "pr": 3636,
+      "head": "d488248ea65c1f9b9246c2938ab0ebbf69329819",
+      "runs": [
+        {
+          "run_id": 51710342199,
+          "conclusion": "success"
+        }
+      ],
+      "baseline_failures_observed": 143,
+      "new_ratchet_findings": 0
+    },
+    {
+      "predicate": "AUTHENTICATED_CANONICAL_ADMISSION_AND_HOLDER_CLAIM",
+      "result": "UNAVAILABLE_NOT_ESTABLISHED",
+      "reason": "F08 absent from canonical G432; existing goal proposed; no claim/fence or completion receipt; zero reviews on both draft PRs"
+    },
+    {
+      "predicate": "EXACT_ACTIVE_SOURCE_AND_AUTHORIZED_MIGRATION",
+      "result": "UNAVAILABLE_NOT_ESTABLISHED",
+      "reason": "Current Muse source remains unexported on observed evidence; archived endpoint digest mismatch; no connected device; public legacy reference commitment is not authorized migration",
+      "legacy_checkpoint": {
+        "count": 1690,
+        "terminal_head": "b143576e1da692fba03c6011bb053cceeaa2a85f64eaa08698e30750300445dc",
+        "accounted_problems": 442,
+        "verdict": "ACCOUNTED_STRUCTURAL_MATCH"
+      }
+    },
+    {
+      "predicate": "INDEPENDENT_CHECKPOINT_AND_CONDITIONAL_APPEND",
+      "result": "PASS_ISOLATED_NONPRODUCTION_ONLY",
+      "checkpoint": {
+        "ledger_id": "f08-nonpayment-fixture-20261224",
+        "count": 2,
+        "head": "9d5d8b952393c3004a2cfac1bc337771d213adbd2985bd11a6e96ce344627f66",
+        "blob_sha": "2c9e1b7676909eb8c64b7f1847abedfbf3335c9b",
+        "revision": "1d65094a74d0236f2c867017579ac6b6c39f5b42",
+        "source_ref": "candidate:583449800cd0918bc8606362343d4638d987319b",
+        "migration": null
+      },
+      "stale_pin_refused": true,
+      "duplicate_refused": true
+    },
+    {
+      "predicate": "VERIFIABLY_DOWN_COORDINATOR_INTERVAL",
+      "result": "UNAVAILABLE_NOT_OBSERVED"
+    },
+    {
+      "predicate": "ADMITTED_NONPAYMENT_OPERATION_ON_ACTUAL_INDEPENDENT_PRODUCTION_SURFACE_DURING_INTERVAL",
+      "result": "UNAVAILABLE_NOT_OBSERVED"
+    },
+    {
+      "predicate": "INDEPENDENT_IMMUTABLE_OPERATION_READBACK_AND_OWNER_DISCHARGE",
+      "result": "UNAVAILABLE_NOT_ESTABLISHED"
+    }
+  ],
+  "evidence_limits": [
+    "No inference of VM power state from service reachability or missing remote devices.",
+    "No full-goal discharge: the existing MACHINE-ECONOMY-CHOICE-001 goal separately requires settlement and listing, expressly excluded by user.",
+    "No cryptographic owner signature, admission, production receipt or runtime claim is minted by this assessment."
+  ],
+  "inspected_sources": {
+    "issue_3600": "OPEN; only existing recorder-scope comment",
+    "proof_branch_pin": "6dd8f35643a421ad3bdd2a8f5b27c3caaba1a584",
+    "gate_blob": "d7ee5938800fb439658e25555a28d62a6814bf58",
+    "drive_title_search": "No newer F08-specific source carriage or absence test filing found in targeted title searches; not exhaustive",
+    "desktop_commander": "NO_CONNECTED_DEVICES"
+  },
+  "six_field": {
+    "failure_code": "F08_OPERATIONAL_ABSENCE_EVIDENCE_NOT_ESTABLISHED",
+    "failed_predicate": "ACTUAL_AUTHORIZED_F08_OPERATION_WITH_COORDINATOR_VERIFIABLY_DOWN",
+    "required_evidence_or_repair": "Owner selects and lands current-tip registration; original registry-owner admission and WorkerCoordinator claim/fence; exact source holder export and authenticated migration; bounded independently evidenced coordinator-off interval; execute authorized nonpayment act on independent actual service; immutable before/after receipt verification and owner discharge.",
+    "retry_entrypoint": "https://github.com/StegVerse-Labs/.github/pull/3637 and proof branch machine_economy_8374/F08_SOURCE_EXPORT_PROTOCOL.md",
+    "owning_existing_goal": "MACHINE-ECONOMY-CHOICE-001 / existing F08 #3600",
+    "next_attempt": "After original-owner admission and verified Muse source export; perform absence proof without payment or listing."
+  },
+  "prohibitions": {
+    "payments": 0,
+    "purchases": 0,
+    "listing_submissions": 0,
+    "external_messages": 0,
+    "production_changes": 0,
+    "coordinator_vm_shutdown": false
+  },
+  "state_write": false,
+  "claim_or_fence_minted": false,
+  "completion_claimed": false
+}
