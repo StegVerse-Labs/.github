@@ -2450,6 +2450,8 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 ## Registry derivation
 
+[Site social-presence Bootstrap remediation handoff](docs/SITE_SOCIAL_PRESENCE_BOOTSTRAP_REMEDIATION_MIRROR_HANDOFF.md): separate source repair proposal for Site #1761, independently exposed after the original COSV denominator passed on Site #1760. Registration is not admission.
+
 [Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
 
 ### EVM rail domain bindings
