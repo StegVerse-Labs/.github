@@ -64,3 +64,13 @@ and exact-head CI, approved legacy migration with independently retained pins,
 holder-controlled operation, and F08 absence test with the coordinator VM
 verifiably down. Do not close #3600 on a code-only or read-only result. No
 new resident server or poller.
+
+## Independent follow-up evidence (proof branch; no operational authority)
+
+- `F08_SOURCE_EXPORT_PROTOCOL.md`: required exact live source, current registration reconciliation, and holder-controlled absence test.
+- `evidence/source_history_recovery.json`: full archived operation branch history and documented non-match to the filed live endpoint digest.
+- `evidence/nonpayment_operation_test.jsonl` and `evidence/nonpayment_operation_attestation.json`: actual isolated GitHub receipt operation, not production settlement.
+- `evidence/verify_nonpayment_evidence.py`: independently recompute count, canonical receipts, chain, and blob against the retained attestation. Run offline from this component: `python evidence/verify_nonpayment_evidence.py evidence/nonpayment_operation_test.jsonl evidence/nonpayment_operation_attestation.json`. Mutation, truncation, and trailing extra bytes refused; this does not rerun attested negative acts or establish VM-down evidence.
+- `evidence/f08_gate_reconciliation.json`: final registration, source and absence gate dispositions for this follow-up.
+
+The proof branch is not the production source candidate PR, active registry, or a merge authorization.
