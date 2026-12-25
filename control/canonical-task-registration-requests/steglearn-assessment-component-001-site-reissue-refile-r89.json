@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "steglearn-assessment-component-001-site-reissue",
   "task_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
-  "observed_registry_generation": 434,
+  "observed_registry_generation": 435,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/Site#1743",
   "allocation_request_ref": null,

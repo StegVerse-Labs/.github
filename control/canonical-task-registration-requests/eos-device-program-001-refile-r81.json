@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "eos-device-program-001",
   "task_id": "EOS-DEVICE-PROGRAM-001",
-  "observed_registry_generation": 434,
+  "observed_registry_generation": 435,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,

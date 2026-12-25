@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "offload-f04-anchor-service",
   "task_id": "OFFLOAD-F04-ANCHOR-SERVICE",
-  "observed_registry_generation": 434,
+  "observed_registry_generation": 435,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,
