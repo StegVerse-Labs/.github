@@ -1,8 +1,8 @@
 # F08 — source-custody and absence-test handoff (non-authorizing)
 
 ## Current standing
-- Goal MACHINE-ECONOMY-CHOICE-001 remains PROPOSED. F08 is staged in #3625, not registered on main G431.
-- Candidate #3636 is draft review, not a discharge or deployment. Original #3609 remains draft.
+- Goal MACHINE-ECONOMY-CHOICE-001 remains PROPOSED. F08 is staged in #3625 and fallback #3637, not registered on main G432. #3637 exact head 3756518ccb8747a2acc9dbf7582ffe11d09df432 has six successful CI workflows; Coordination must choose the mutually exclusive registration route.
+- Candidate #3636 is draft review, corrected head d488248ea65c1f9b9246c2938ab0ebbf69329819, not a discharge or deployment. Original #3609 remains draft.
 - The isolated synthetic non-payment v2 operation used the exact candidate code and actual GitHub file API; two NON_ALLOW receipts replay and stale/deduplicated acts were refused. No production ledger or payment was touched.
 - Coordinator power state was not independently observed. There is no absence result.
 
@@ -14,7 +14,10 @@ Existing Muse workspace: ~/workspace/machine-economy-endpoint (issue #3600). Fro
 4. Use one approved offer to derive both discovery spellings, both payment-required envelopes, the actual ingress recipient check, and OpenAPI/llms quote metadata. Do not silently activate a flat fee: verified facilitator mode or realized-cost upper bound plus margin is required. No payment/listing submission.
 
 ## Registration reconciliation
-#3625 rides on #3622 and superseded #3621 (#3629 is the replacement). The staged G432 omits the current main row SITE-RECHECK-CLAIM-COSV-REMEDIATION-001. Never merge that omission. Coordination must rederive the batch on the current registry tip, preserve all prior rows, and validate exact head; or authorize an F08-only registration and exclude F08 from the batch. The independently rederived F08 record, vector, index shard and scope seal are byte-identical to the staged four files. A one-row plan produced G432 / 229 tasks on the pinned G431 aggregate and engine inputs; it is not a full-checkout CI result and mints no authority.
+#3625 rides on #3622 and superseded #3621 (#3629 is the replacement). The staged G432 omits two current-main rows: SITE-RECHECK-CLAIM-COSV-REMEDIATION-001 and SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001. Never merge that omission. Coordination must rederive the batch on the current registry tip, preserve all prior rows, and validate exact head; or authorize an F08-only registration and exclude F08 from the batch. The independently rederived F08 record, vector, index shard and scope seal are byte-identical to the staged four files. The F08-only G432-to-G433 one-row fallback #3637 derives 230 tasks, preserves all 229 predecessor rows, and has six successful exact-head workflows, including the native transition verifier and collision check-in. It mints no operation authority.
 
 ## F08 absence gate
 Require the authorized non-author lane and holder-controlled nonpayment operation, approved migration of the actual legacy production receipt chain with independently retained checkpoint pins, and proof of a coordinator VM power-off interval from its existing authoritative infrastructure record. Schedule the test only after readiness and with the source holder's approved continuity/restore procedure. During that same evidenced interval, invoke a specifically admitted non-payment act on the actual alternate operational surface and read back the committed receipt independently. Reject replay-only read, synthetic ledger, HTTP 402, tunnel disconnection, and a coordinator assertion as discharge evidence. Never perform signing, settlement, transfers, refunds or listing submissions in this test.
+
+## Independent archived source comparison
+`evidence/source_history_recovery.json` enumerates 12 endpoint versions at the full SV-LLM/sandbox machine-economy-8374 branch history. None match the filed endpoint prefix 37290ec0. The x402_specimen.py full SHA-256 matches the filed November digest; public_proxy.py lacks an independently filed active-source digest. None establishes live custody. `evidence/verify_nonpayment_evidence.py` independently replays the isolated receipt bytes against the retained observation checkpoint without network calls, mutation or monetary operations.
