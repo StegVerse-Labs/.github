@@ -1,0 +1,29 @@
+{
+  "schema": "stegverse.f08.organization-ledger-return-readback/v1",
+  "observed_at_utc": "2026-12-25T22:04:57.480Z",
+  "organization_ledger_ref": "refs/stegverse/organization-ledger",
+  "pinned_ref_sha": "0d04594b1dee4378034c69f7029ce8e55f00c356",
+  "source_contract": ".stegverse/transition-ledger/org-contract.json",
+  "native_readback_entrypoint": "org-kernel/organization-ledger/organization_ledger_readback.py",
+  "native_readback_disposition": "ALLOW",
+  "authority_effect": "NONE_READBACK_ONLY",
+  "chain_length": 533,
+  "every_receipt_verifies_against_its_body": true,
+  "every_source_receipt_retained_and_verifies": true,
+  "head_receipt_sha256": "sha256:b14308cdefd3cbcf6c1ae66d645ff2f418116abfd9e9619ef5b40d2d7aad8a4d",
+  "json_objects_scanned": 1589,
+  "unavailable_objects": 0,
+  "counts": {
+    "head": 1,
+    "organization_receipts": 533,
+    "repository_ledger_objects": 522,
+    "source_receipts": 533
+  },
+  "search_terms": [
+    "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+    "f08_authenticated_operational_evidence_intake"
+  ],
+  "exact_matches": 0,
+  "consequence": "At this exact declared ledger ref, no F08 identity or intake receipt matched; no authenticated F08 admission, claim/fence or operational receipt can be consumed from these objects. This is a bounded readback, not proof that no other authority surface exists.",
+  "private_data_handling": "No raw ledger bodies or unrelated records copied; only aggregate verification, count and committed refs."
+}
