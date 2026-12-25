@@ -74,3 +74,7 @@ new resident server or poller.
 - `evidence/f08_gate_reconciliation.json`: final registration, source and absence gate dispositions for this follow-up.
 
 The proof branch is not the production source candidate PR, active registry, or a merge authorization.
+
+### Green exact-head CI and legacy checkpoint recheck
+
+Source #3636 run 51710342199 completed success at `d488248ea65c1f9b9246c2938ab0ebbf69329819` with baseline integrity pass and no new ratchet findings; this does not mean every historical baseline test passed. #3637 six exact-head checks also pass. `evidence/f08_residual_batch_projection.json` is the locally verified hypothetical G433-to-G434 continuation (44 residual requests, explicitly excludes F08); it does not land any rows. `evidence/legacy_checkpoint_review.json` includes the live 1,690-entry source export pin and structural accounting with 442 exact declarations, not an authorized v2 migration. Run `python evidence/verify_legacy_checkpoint.py <export.ndjson> <manifest_before.json> <manifest_after.json>` on separately fetched read-only exact bytes to verify the seal. Raw export is not filed here because it can carry authorization evidence; the verification result is content-addressed. No coordinator-off operation or payment is asserted.
