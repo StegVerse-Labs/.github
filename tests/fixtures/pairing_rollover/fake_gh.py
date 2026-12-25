@@ -3,7 +3,8 @@
 
 It serves the handful of `gh api` calls .github/scripts/rollover.sh makes from
 a JSON state file (FAKE_GH_STATE), records every call, and refuses a comment on
-an issue that already holds 2,500, as GitHub does. No network.
+an issue that already holds 2,500, as GitHub does. A test can also make a
+comment post fail in a chosen way (comment_post_failure). No network.
 """
 import json
 import os
@@ -83,7 +84,19 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"/(\d+)/comments", target or "")
     if match and method == "POST":
         number = match.group(1)
-        if len(issues[number]["comments"]) >= CAP or state.get("refuse_comments_on") == int(number):
+        failure = state.get("comment_post_failure") or {}
+        if str(failure.get("issue")) == number:
+            mode = failure["mode"]
+            if mode == "lost":
+                # The comment lands but the caller never hears so.
+                issues[number]["comments"].append(fields["body"])
+            elif mode == "race":
+                # Someone else takes the last slot first.
+                issues[number]["comments"].append("a comment that landed first")
+            save()
+            print(failure.get("stderr", "HTTP 500: Server Error"), file=sys.stderr)
+            return 1
+        if len(issues[number]["comments"]) >= CAP:
             save()
             print("HTTP 403: Commenting is disabled on issues with more than 2500 comments", file=sys.stderr)
             return 1
@@ -91,10 +104,11 @@ def main() -> int:
         print(json.dumps({"body": fields["body"]}))
         save()
         return 0
-    match = re.fullmatch(re.escape(base) + r"\?labels=([^&]+)&state=all&per_page=100", target or "")
+    match = re.fullmatch(re.escape(base) + r"\?labels=([^&]+)&state=all&per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
-        label = match.group(1)
-        print(json.dumps([view(n) for n, issue in issues.items() if label in issue.get("labels", [])]))
+        label, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        labelled = [view(n) for n, issue in issues.items() if label in issue.get("labels", [])]
+        print(json.dumps(labelled[(page - 1) * per_page: page * per_page]))
         save()
         return 0
     if target == base and method == "POST":

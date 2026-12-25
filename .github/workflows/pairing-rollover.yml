@@ -3,8 +3,9 @@ name: pairing-rollover
 # Rollover of Build Lane surface issues (label: lane-surface) is platform
 # automation, never lane hand-work (principal's directive, 2026-12-03).
 # Trigger is the state transition itself: a comment landing on a surface
-# issue. The job checks the count, prepares the successor at 2,400 comments
-# and rolls the surface at 2,499.
+# issue. The job checks the count, prepares the successor at 2,400 comments,
+# posts the final notice at 2,499, and closes the predecessor once the
+# registrar has acknowledged the move on the successor.
 #
 # Hold: the script writes nothing unless
 # control/pairing-rollover-activation.json says "enabled": true. Until then

@@ -7,8 +7,10 @@ issue holding 2,500, as GitHub does. No network is used.
 The cases are the ones the standing findings name
 (ROLLOVER_SHELL_PARSE_AND_RECOVERY_FAILURE, ROLLOVER_HOLD_NOT_ENFORCED_BY_TRIGGER):
 the script parses; a partial run resumes without a second successor; a marker
-late in the comment list is found; a surface already at the cap is still
-rolled; and nothing is written while the hold stands.
+anywhere in the comment list is found; a surface already at the cap is still
+handled; a refused final comment counts as the cap only when a fresh read shows
+the cap; the predecessor closes only after the registrar's acknowledgement; and
+nothing is written while the hold stands.
 """
 from __future__ import annotations
 
@@ -138,50 +140,180 @@ def test_resume_after_successor_opened_but_no_opening_comment(tmp_path):
     assert state["issues"]["3600"]["comments"][0].startswith("@StegVerse ")
 
 
-def test_final_posts_comment_2500_and_closes(tmp_path):
+OPENING = "@StegVerse opening\n\nPAIRING-ROLLOVER-AUTOMATION ROLLOVER-OPENING"
+ACK = "Registrar: every pointer naming #3507 now names this issue, read back. ROLLOVER-REGISTRY-ACK"
+FINAL = "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments. No further comment can be posted here."
+
+
+def patches(state: dict) -> list:
+    return [call for call in state["calls"] if call[0] == "PATCH"]
+
+
+def test_final_notice_is_comment_2500_and_the_surface_stays_open_without_ack(tmp_path):
     result, state = run(tmp_path, {SURFACE: surface(2499)})
     assert result.returncode == 0, result.stderr
     old = state["issues"][SURFACE]
     (number,) = successors_of(state)
-    assert old["state"] == "closed"
     assert len(old["comments"]) == 2500
     assert old["comments"][-1].startswith("PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499")
     assert f"/issues/{number}" in old["comments"][-1]
+    # The notice is not the route change: no close until the registrar says so.
+    assert old["state"] == "open"
+    assert patches(state) == []
+    assert "stays open" in result.stdout
 
 
-def test_surface_already_at_cap_is_still_rolled(tmp_path):
+def test_acknowledged_successor_lets_the_predecessor_close(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert len(state["issues"][SURFACE]["comments"]) == 2500
+
+
+def test_a_run_on_the_successor_finishes_the_predecessors_close(tmp_path):
+    # The predecessor is at the cap with its final notice, so comments can only
+    # arrive on the successor. The registrar's acknowledgement is one of them.
+    old = surface(2499)
+    old["comments"].append(FINAL)
+    result, state = run(
+        tmp_path,
+        {SURFACE: old, "3600": successor(comments=[OPENING, "lane traffic", ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert state["issues"]["3600"]["state"] == "open"
+
+
+def test_a_run_on_the_successor_without_ack_closes_nothing(tmp_path):
+    old = surface(2499)
+    old["comments"].append(FINAL)
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, "lane traffic"])},
+        env={"ISSUE_NUMBER": "3600"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+def test_a_run_on_the_successor_leaves_a_predecessor_still_in_traffic(tmp_path):
+    # Prepared at 2,400, acknowledged early by mistake: the predecessor has had
+    # no final notice and is not at the cap, so it is not closed.
+    result, state = run(
+        tmp_path, {SURFACE: surface(2450), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+def test_surface_already_at_cap_gets_a_note_and_waits_for_ack(tmp_path):
     # The state #3477 was left in: 2,500 comments, open, no final comment.
     result, state = run(tmp_path, {SURFACE: surface(2500)})
     assert result.returncode == 0, result.stderr
     old = state["issues"][SURFACE]
     (number,) = successors_of(state)
-    assert old["state"] == "closed"
-    assert len(old["comments"]) == 2500  # nothing could be added there
+    assert old["state"] == "open" and len(old["comments"]) == 2500
     notes = [c for c in state["issues"][number]["comments"] if "ROLLOVER-PREDECESSOR-CAPPED" in c]
     assert len(notes) == 1
     assert ["POST", f"repos/{REPO}/issues/{SURFACE}/comments"] not in state["calls"]
+    # Run again: still one note, still open.
+    result, state = run(tmp_path, {})
+    notes = [c for c in state["issues"][number]["comments"] if "ROLLOVER-PREDECESSOR-CAPPED" in c]
+    assert len(notes) == 1 and patches(state) == []
 
 
-def test_final_refused_by_a_race_to_the_cap_still_rolls(tmp_path):
-    # Read at 2,499, but another comment lands first and the final is refused.
-    result, state = run(tmp_path, {SURFACE: surface(2499)}, refuse_comments_on=int(SURFACE))
+def test_final_refused_because_the_cap_was_reached_first(tmp_path):
+    # Read at 2,499, but another comment lands first. A fresh read shows 2,500.
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "race",
+                              "stderr": "HTTP 403: Commenting is disabled on issues with more than 2500 comments"},
+    )
     assert result.returncode == 0, result.stderr
-    (number,) = successors_of(state)
+    assert any("ROLLOVER-PREDECESSOR-CAPPED" in c for c in state["issues"]["3600"]["comments"])
     assert state["issues"][SURFACE]["state"] == "closed"
-    assert any("ROLLOVER-PREDECESSOR-CAPPED" in c for c in state["issues"][number]["comments"])
+
+
+@pytest.mark.parametrize(
+    "stderr",
+    [
+        "HTTP 403: Resource not accessible by integration",
+        "HTTP 429: You have exceeded a secondary rate limit",
+        "HTTP 502: Server Error",
+        "context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+    ],
+)
+def test_final_refused_for_another_reason_closes_nothing(tmp_path, stderr):
+    # An acknowledged successor stands ready, so only the refusal stops a close.
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "refuse", "stderr": stderr},
+    )
+    assert result.returncode == 4
+    assert "RETRYABLE" in result.stdout
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert len(state["issues"][SURFACE]["comments"]) == 2499
+    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in c for c in state["issues"]["3600"]["comments"])
+
+
+def test_final_posted_but_the_answer_was_lost(tmp_path):
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "lost"},
+    )
+    assert result.returncode == 0, result.stderr
+    finals = [c for c in state["issues"][SURFACE]["comments"] if c.startswith("PAIRING-ROLLOVER-AUTOMATION: this surface")]
+    assert len(finals) == 1
+    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in c for c in state["issues"]["3600"]["comments"])
+    assert state["issues"][SURFACE]["state"] == "closed"
 
 
 def test_resume_after_final_posted_but_not_closed(tmp_path):
     # The final marker is comment 2,500, on the last page of the list.
     old = surface(2499)
-    old["comments"].append("PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments and is closed by automation.")
-    new = successor(comments=["@StegVerse opening\n\nPAIRING-ROLLOVER-AUTOMATION ROLLOVER-OPENING"])
-    result, state = run(tmp_path, {SURFACE: old, "3600": new})
+    old["comments"].append(FINAL)
+    result, state = run(tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, ACK])})
     assert result.returncode == 0, result.stderr
     assert writes(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
     assert state["issues"][SURFACE]["state"] == "closed"
     assert successors_of(state) == ["3600"]
-    assert len(state["issues"]["3600"]["comments"]) == 1
+    assert len(state["issues"]["3600"]["comments"]) == 2
+
+
+def test_marker_on_a_middle_page_is_found(tmp_path):
+    # A final notice posted under a lower threshold, with traffic after it.
+    old = surface(2499)
+    old["comments"][1234] = FINAL
+    new = successor(comments=["lane traffic"] * 150 + [OPENING] + ["lane traffic"] * 150)
+    result, state = run(tmp_path, {SURFACE: old, "3600": new})
+    assert result.returncode == 0, result.stderr
+    # Neither marker is posted a second time.
+    assert writes(state) == []
+    assert "is not that issue's first comment" in result.stdout
+
+
+def test_successor_on_the_second_page_of_labelled_issues_is_found(tmp_path):
+    issues = {SURFACE: surface(2400)}
+    for n in range(1000, 1100):
+        issues[str(n)] = {"state": "closed", "title": "old surface", "labels": ["lane-surface"], "comments": []}
+    issues["3600"] = successor(comments=[OPENING])
+    result, state = run(tmp_path, issues)
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == ["3600"]
+    assert writes(state) == []
+
+
+def test_a_closed_successor_stops_the_run_without_a_write(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2499), "3600": successor(state="closed")})
+    assert result.returncode == 3
+    assert "HOLD_SUCCESSOR_IDENTITY" in result.stdout
+    assert writes(state) == []
 
 
 def test_closed_surface_is_left_alone(tmp_path):
@@ -222,7 +354,7 @@ def test_dry_run_flag_means_no_write_even_when_enabled(tmp_path):
     result, state = run(tmp_path, {SURFACE: surface(2499)}, env={"ROLLOVER_DRY_RUN": "true"})
     assert result.returncode == 0, result.stderr
     assert writes(state) == []
-    assert "DRY RUN: would close #3507" in result.stdout
+    assert "DRY RUN: would post the final comment on #3507" in result.stdout
 
 
 def test_successor_title_can_be_given(tmp_path):

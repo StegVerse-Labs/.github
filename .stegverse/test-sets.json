@@ -13170,9 +13170,6 @@
   "tests/fixtures/d6_far_side_registry.py": [
    "tests/fixtures/d6-far-side-non-allow.json"
   ],
-  "tests/fixtures/pairing_rollover/fake_gh.py": [
-   ".github/scripts/rollover.sh"
-  ],
   "tests/intr_path_temp_ledger.py": [
    "tests/fixtures/intr-path-ledger/snapshots/**"
   ],
