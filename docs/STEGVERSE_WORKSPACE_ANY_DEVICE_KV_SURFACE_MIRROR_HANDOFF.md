@@ -1,6 +1,6 @@
 # StegVerse WorkSpace Any-Device KV Surface Mirror Handoff
 
-Updated: 2026-12-22
+Updated: 2026-12-25
 
 Goal Task ID: `STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001`  
 Handoff: `docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md`  
@@ -113,3 +113,9 @@ KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001 under STEGVERSE-WORKSPACE-ANY-DEVICE-KV-S
 - Original and supplemental Node suites passed. Browser checks C1–C5 passed with isolated test storage for name persistence, independent local activation, failed replay, project isolation and the 390 × 844 opening layout. Physical iOS and independent lane replay remain unverified.
 - The reported anonymous response at https://stegverse-coordination-kv.fabulousbluff6.chatgpt.site is HTTP 401 “Sign in required”. This platform staging surface requires OpenAI credentials and is not a StegVerse face.
 - Native AI inference, installation-package integration and authoritative StegOS capability activation remain outstanding. No release or authority change.
+
+### Public review runtime · 2026-12-25
+
+[StegVerse review](https://kv-review-v3.stegverse.org/) · [Runtime evidence and rebuild instructions](kv-assistant-v3-runtime/README.md) · [Ecosystem KV receipt](https://drive.google.com/file/d/1LzZC-0a9bLagQCUTRuEUNxdQcOOHg805/view)
+
+Anonymous HTTP 200 for landing, app and replay. Manifest and all 16 payload files matched with credentials omitted. Browser checks C1–C5 passed. This isolated review has no resident access or production authority. Independent lane acceptance remains open.

@@ -2463,3 +2463,5 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ## KV Assistant Version 3
 
 [Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
+
+[Public V3 review](https://kv-review-v3.stegverse.org/) · [Runtime evidence](docs/kv-assistant-v3-runtime/README.md)
