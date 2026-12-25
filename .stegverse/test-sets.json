@@ -6257,6 +6257,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_registration_request_template.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_registration_request_template.py"
+   ],
+   "tests": [
+    "tests/test_registration_request_template.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_registry_collision_checkin_gate.py",
    "inputs": [],
    "surfaces": [
@@ -16201,6 +16213,11 @@
    "tests/fixtures/**",
    "tests/fixtures/canonical_task_registration/**",
    "tests/fixtures/canonical_task_registration/fixture.request.json"
+  ],
+  "tests/test_registration_request_template.py": [
+   "control/canonical-task-registration-requests/README.md",
+   "data/canonical-task-registry.json",
+   "tests/fixtures/canonical_task_registration/new-identity-template/request.template.json"
   ],
   "tests/test_registry_collision_checkin_gate.py": [
    ".github/workflows/**",

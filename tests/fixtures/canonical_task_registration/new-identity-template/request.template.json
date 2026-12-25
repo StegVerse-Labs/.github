@@ -1,0 +1,132 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "replace-task-id-001",
+  "task_id": "REPLACE-TASK-ID-001",
+  "observed_registry_generation": 0,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "REPLACE-TASK-ID-001",
+    "correlation_id": "REPLACE-TASK-ID-001",
+    "root_correlation_id": "REPLACE-TASK-ID-001",
+    "parent_task_id": null,
+    "goal": "REPLACE: one sentence naming the outcome and its boundary.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-Labs/.github#3507"
+    ],
+    "targets": {
+      "organizations": [
+        "REPLACE-ORG"
+      ],
+      "repositories": [
+        "REPLACE-ORG/REPLACE-REPO"
+      ],
+      "components": [
+        "replace-component"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [],
+    "existing_evidence_refs": [],
+    "expected_evidence_predicates": [
+      "REPLACE_EVIDENCE_PREDICATE_ONE"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "REPLACE: one sentence naming the outcome and its boundary.",
+      "targets": {
+        "organizations": [
+          "REPLACE-ORG"
+        ],
+        "repositories": [
+          "REPLACE-ORG/REPLACE-REPO"
+        ],
+        "components": [
+          "replace-component"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "REPLACE_EVIDENCE_PREDICATE_ONE"
+      ],
+      "finish_point": {
+        "acceptance_test": "REPLACE: the test that decides the finish.",
+        "predicate": "REPLACE_FINISH_PREDICATE",
+        "verifier_entrypoint": "REPLACE: path or URL a verifier opens",
+        "lowest_supported_mode": "REPLACE: e.g. E0"
+      }
+    },
+    "scope_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "REPLACE: why this value holds.",
+      "archive_ready": "REPLACE: why this value holds.",
+      "unassigned_work": "REPLACE: why this value holds.",
+      "chat_owned_implementation": "REPLACE: why this value holds.",
+      "chat_owned_validation": "REPLACE: why this value holds.",
+      "chat_owned_integration": "REPLACE: why this value holds.",
+      "chat_owned_observation": "REPLACE: why this value holds.",
+      "chat_owned_credentials": "REPLACE: why this value holds.",
+      "canonical_owner_installed": "REPLACE: why this value holds.",
+      "thread_required": "REPLACE: why this value holds.",
+      "blocker_count": "REPLACE: why this value holds.",
+      "evidence_complete": "REPLACE: why this value holds.",
+      "activated": "REPLACE: why this value holds.",
+      "propagated": "REPLACE: why this value holds."
+    },
+    "evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3507"
+    ],
+    "observed_at": "REPLACE: ISO 8601 UTC time the metrics were observed"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY"
+}
