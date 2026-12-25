@@ -1,0 +1,42 @@
+{
+  "identity": "StegVerse-Labs/.github:task:SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3638",
+    "https://github.com/StegVerse-Labs/Site/pull/1766#issuecomment-8056448251",
+    "https://github.com/StegVerse-Labs/Site/actions/runs/51726877110/job/159906489227",
+    "https://github.com/StegVerse-Labs/Site/actions/runs/51726877159/job/159906488765",
+    "https://github.com/StegVerse-Labs/Site/actions/runs/51727122608/job/159907278659",
+    "https://api.github.com/repos/StegVerse-Labs/Site/branches/main",
+    "https://api.github.com/repos/StegVerse-Labs/Site/rules/branches/main",
+    "https://api.github.com/repos/StegVerse-Labs/Site/rulesets?includes_parents=true",
+    "https://github.com/StegVerse-Labs/.github/blob/ccaab8401d581680a61d242faedb0ac0bd67c25a/data/organization-role-exemption-register.json"
+  ],
+  "observed_at": "2026-12-25T05:11:19+00:00",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no admission, claim or fence; #3638 intake only",
+    "unassigned_work": "One bounded GitHub main merge-gate control repair with separate historical provenance",
+    "canonical_owner_installed": "Site claim/orchestration and canonical Registry / WorkerCoordinator boundary exist; no actual admission claimed",
+    "thread_required": "Open registry owner intake #3638"
+  },
+  "authority_effect": "NONE"
+}
