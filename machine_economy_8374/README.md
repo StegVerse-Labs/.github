@@ -1,43 +1,66 @@
-# 8374 receipt record
+# 8374 receipt record — F08 remediation candidate
 
-This checkout carries the initial 8374 home at `machine_economy_8374/`. It
-provides a deterministic, standard-library-only receipt ledger: Git records
-the append-only `receipts.jsonl` file, and readers derive current counts by
-folding that record when queried. There is no server, polling loop, scheduled
-workflow, or heartbeat-triggered action here.
+Scope: source candidate descending from PR #3609 head
+`5888b3b5c8adbbfd7af51b8832d5be65b6e8ef12`. No production ledger or
+endpoint migration, authorization, payment, listing submission, operation
+with coordinator absent, or canonical admission is asserted.
 
-Append one submitted crossing receipt using only a request digest:
+## Replay (Python 3.10+, standard library only)
 
-```python
-from machine_economy_8374 import append_crossing
+From repository root:
 
-append_crossing(
-    "data/machine-economy-8374/receipts.jsonl",
-    {"request_sha256": "<public request digest>"},
-    "NON_ALLOW",
-    "NOT_YET_AUTHORIZED",
-)
+```sh
+python -m unittest discover -s tests -p 'test_machine_economy_8374*.py' -v
 ```
 
-Read current state from the record:
+The offline captured unpaid challenge fixture is dated 2026-12-24 CST.
+It is historical evidence only; its quote is expired and cannot authorize
+a payment. Example payment responses in the fixture are schema examples,
+not observed settlements.
 
-```python
-from machine_economy_8374 import fold_receipts
+## Record / conditional update
 
-state = fold_receipts("data/machine-economy-8374/receipts.jsonl")
-```
+The v2 receipt API requires an independently retained, authenticated
+Checkpoint (ledger identity, count, head, Git blob SHA, immutable revision,
+and source reference) plus a ConditionalStore. The caller must obtain
+that pin from an existing authorized standing record, not from the file
+under inspection. The returned successor pin must be independently
+retained and authenticated before it becomes a new standing checkpoint.
+No local path or implicit genesis exists. A separately authorized fresh
+GenesisPermit is needed for empty genesis. Legacy migration requires
+a verified source export, exact checkpoint, and deterministic mapping
+attestation; this code binds that identity but does not migrate data or
+verify the authority behind it.
 
-Every call to this ledger is retained as an `ALLOW` or `NON_ALLOW` receipt.
-The stored disposition is the submitter's assertion, not authorization,
-settlement, or proof that a holder signed. The request input is limited to one
-SHA-256 digest; raw request contents, identity fields, and free-form reason
-text are not retained. The ledger verifies only JSON shape, sequence, hash
-linkage, and tamper evidence. It does not carry or use the legacy endpoint
-source, payment credentials, warrant keys, SKAP sealed material, participant
-personal information, or an external runtime.
+GitHubContentsStore accepts an authenticated transport from the existing
+lane and uses a per-file expected blob SHA. A concurrent stale writer is
+refused; an ambiguous write is not retried automatically. Reconcile the
+committed revision and act ID before reattempting. Raw request text,
+credentials, and free-form reason text are never retained. Stable act IDs
+must be bound to holder-authorized acts by the caller, not minted by this
+ledger. Dispositions are assertions, not holder authentication or payment
+settlement.
 
-This is a source-carriage and record/fold primitive, not the operational
-endpoint or an absence-test result. No coordinator-VM-down operation has been
-demonstrated. A future integration must preserve holder-controlled receipted
-acts, public readback, and the two-workflow rule for any app repository; it
-must not add a standing server or wall-clock poller.
+## Discovery and payment required (pure projections)
+
+Both manifest spellings use one function; the free router catalog is
+separately typed and not advertised as a payable resource. The authenticated
+offer is the sole recipient authority; each challenge version must preserve
+exactly the approved option set and the same current total. Run the same
+recipient guard on payment ingress before verifying or presenting any
+authorization. Do not deploy a projection-only fix without that guard.
+OpenAPI advertises a quote required, not fixed price. The existing governance
+fees remain 500 and 15000 micro-USDC; settlement charge is separate until
+a mode/cost-backed flat total is admitted. A receipt-only facilitator price
+of 1500 micro-USDC requires verified operating-mode evidence; self-relayer
+requires measured upper realized cost plus positive margin, not a gas quote.
+Full-evaluation requires separate determination.
+
+## Release gates (not met by these tests)
+
+Exact current live endpoint + proxy source custody, independently authenticated
+offer/recipient authority, current mode and cost evidence, governed integration
+and exact-head CI, approved legacy migration with independently retained pins,
+holder-controlled operation, and F08 absence test with the coordinator VM
+verifiably down. Do not close #3600 on a code-only or read-only result. No
+new resident server or poller.
