@@ -1,5 +1,5 @@
 {
-  "schema": "stegverse.f08.registration-source-and-operation-gates/v2",
+  "schema": "stegverse.f08.registration-source-and-operation-gates/v3",
   "date_local": "2026-12-24",
   "scope": "NONPAYMENT_REMEDIATION_ONLY_NO_EXECUTION_AUTHORITY",
   "canonical": {
@@ -73,7 +73,21 @@
     ],
     "authority": "NONE_REGISTRATION_ONLY",
     "mutually_exclusive_routes": true,
-    "merge": "NOT_MERGED_REQUIRES_COORDINATION_SELECTION_AND_CURRENT_TIP_RECHECK"
+    "merge": "NOT_MERGED_REQUIRES_COORDINATION_SELECTION_AND_CURRENT_TIP_RECHECK",
+    "residual_projection": {
+      "base": "PROPOSED_G433",
+      "successor": "HYPOTHETICAL_G434",
+      "existing_rows_preserved": 230,
+      "new_rows": 44,
+      "successor_rows": 274,
+      "duplicate_f08": 0,
+      "verified_paths": 177,
+      "disposition": "ALLOW_OFFLINE",
+      "batch_tooling": "UNMERGED_PIN_7102c1a8835edbc3d959700ff980c4c889027f57",
+      "source": "machine_economy_8374/evidence/f08_residual_batch_projection.json",
+      "immutable_commit": "abeb80801ef3d1616207208b1c6cd32b9b008ddd",
+      "canonical_write": false
+    }
   },
   "source": {
     "review_pr": 3636,
@@ -98,21 +112,33 @@
     },
     "review_ci": {
       "run_id": 51710342199,
-      "status": "IN_PROGRESS",
+      "status": "SUCCESS",
+      "conclusion": "success",
+      "head": "d488248ea65c1f9b9246c2938ab0ebbf69329819",
       "jobs": [
         {
           "id": 159852756090,
           "name": "ratchet",
-          "status": "in_progress",
-          "conclusion": null
+          "conclusion": "success"
         },
         {
           "id": 159852756364,
           "name": "consolidated-source-validators",
-          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 159857009219,
+          "name": "required-verification",
           "conclusion": "success"
         }
-      ]
+      ],
+      "ratchet": {
+        "existing_baseline_failures_observed": 143,
+        "baseline_expansion": 0,
+        "new_findings": 0,
+        "full_suite_all_tests_green": false,
+        "required_verification": "SUCCESS"
+      }
     },
     "archived_source": {
       "repository": "SV-LLM/sandbox",
@@ -127,8 +153,9 @@
       "history_blob": "004f1b500503b0acfbb8e3c2ec146e6ce70ab7e5",
       "evidence_commit": "24791c8132e9196a19ec0ec52f14dcaecf37e238"
     },
-    "live_source": "UNAVAILABLE",
-    "integration": "STAGED_CANDIDATE_ONLY_NO_PRODUCTION_DEPLOYMENT"
+    "live_source": "UNAVAILABLE_CURRENT_MUSE_WORKSPACE_SOURCE_NOT_EXPORTED",
+    "integration": "STAGED_CANDIDATE_ONLY_NO_PRODUCTION_DEPLOYMENT",
+    "source_holder_route": "Existing Muse source holder; Desktop Commander has no connected devices; no direct workspace access or native holder claim"
   },
   "operation": {
     "checkpoint": {
@@ -182,20 +209,131 @@
       "script_commit": "3d803aacc1ae72a7d6e74c7333e572346755e9e9",
       "script_blob": "878235295b3d7fc6796489b393d377e370c39620",
       "writes_executed": 0
+    },
+    "legacy_checkpoint": {
+      "accounted_problems": 442,
+      "accounting_sha256": "45e7bb0c4c4cd2f14e4247ed45a5da285338cd7ebdd1b9b63322d14eb7f2c1e1",
+      "coordinator_absence": "NOT_OBSERVED",
+      "cure_pair_count": 29,
+      "entry_count": 1690,
+      "export_bytes": 3636953,
+      "independent_verifier_sha256": "6f669e96d661fc68dac58180d095f13706ca9b8de59bc274cd402b7e33653978",
+      "index_offset_region": {
+        "first_position": 447,
+        "last_position": 886,
+        "offset": 2
+      },
+      "link_break_positions": [
+        447
+      ],
+      "manifest_after_sha256": "f0bf82daeda2ed41fa7c5c023972c3b634e1f7ad5b45e32c7fc048284d33b67b",
+      "manifest_before_sha256": "73b15a774cf4f6798b99d843f1aa719459a03e1d4791ddf5b0868e3f6f6ae5f2",
+      "migration_authority": "NONE",
+      "migration_mapping_status": "REFERENCE_PROJECTION_ONLY_NOT_V2_MIGRATION",
+      "negative_checks": [
+        {
+          "disposition": "REFUSED",
+          "reason": "incomplete export",
+          "test": "truncated"
+        },
+        {
+          "disposition": "REFUSED",
+          "reason": "segment mismatch: segment-0001.jsonl",
+          "test": "altered_byte"
+        },
+        {
+          "disposition": "REFUSED",
+          "reason": "bracketing manifest drift: terminal_anchor",
+          "test": "changed_manifest_head"
+        },
+        {
+          "disposition": "REFUSED",
+          "reason": "segment lengths not complete",
+          "test": "changed_manifest_segment"
+        }
+      ],
+      "next_required": "Source holder must provide immutable live service source identity and authorized exact legacy migration mapping; nonpayment operation on actual independent surface requires active holder claim, migrated checkpoint, verified VM-off interval.",
+      "observed_manifest_generated_at": "2026-12-25T02:52:56.205673+00:00",
+      "pair_id_count": 710,
+      "payment_or_listing_executed": false,
+      "published_verifier_executed": false,
+      "published_verifier_sha256": "55a690eb0db262be86d68b278f180b9357de1ad28ac7b496d6915e3c17e651c7",
+      "raw_export_published": false,
+      "raw_strict_match": false,
+      "reference_projection_count": 1690,
+      "reference_projection_sha256": "97cc7e0b473d145b80af1397d26fea5db37694869f1006137a74145c4d68ed01",
+      "repeated_pair_ids": [
+        {
+          "fragments_verified": 2,
+          "pair_id": "PAIR-000123",
+          "positions": [
+            445,
+            446,
+            447,
+            448
+          ]
+        }
+      ],
+      "rules": "receipt-chain-rules/1",
+      "schema": "stegverse.f08.legacy-checkpoint-review/v1",
+      "segments": [
+        {
+          "entries": 500,
+          "name": "segment-0001.jsonl",
+          "sha256": "f349cbe372f7cd7be01b3597702fdf1bc2f82509d1b71a98c55931ee840af514"
+        },
+        {
+          "entries": 500,
+          "name": "segment-0002.jsonl",
+          "sha256": "b599c5dab688055c536f4067f973480c8e5b7fa475f78ca431532002d83e556b"
+        },
+        {
+          "entries": 500,
+          "name": "segment-0003.jsonl",
+          "sha256": "09d27c440a23ab48043a045ed38437cb55de5b82dab4da37523501d6c3894004"
+        },
+        {
+          "entries": 190,
+          "name": "segment-0004.jsonl",
+          "sha256": "ba104635c5c5e44bce9e9ca06eefb69fe11e122f63674af588ea93da8388e66d"
+        }
+      ],
+      "singleton_count": 268,
+      "source_export_sha256": "e7adaa22ee7ad4ce525136a9b73ab12942dfac73c32fd7774a2f396b0451898d",
+      "source_holder_attestation": "UNAVAILABLE",
+      "source_urls": [
+        "https://8374.stegverse.org/chain/manifest.json",
+        "https://8374.stegverse.org/chain/export.ndjson",
+        "https://8374.stegverse.org/chain/verifier.py"
+      ],
+      "strict_diagnostics": {
+        "index_gap": 440,
+        "pair_members": 1,
+        "prev_link": 1
+      },
+      "structural_problems": 442,
+      "terminal_head": "b143576e1da692fba03c6011bb053cceeaa2a85f64eaa08698e30750300445dc",
+      "verdict": "ACCOUNTED_STRUCTURAL_MATCH",
+      "evidence_path": "machine_economy_8374/evidence/legacy_checkpoint_review.json",
+      "evidence_commit": "6bd7a1fa6b616e43298570f0a05878ea13763ae8"
     }
   },
   "next": [
     {
       "owner": "Coordination",
-      "predicate": "select one current-tip registration transition; exclude duplicate F08 in batch and rederive residual on live main; check intervening claims"
+      "predicate": "select exact F08 only G432→G433 PR #3637 and commit owner decision; 44 residual now replayed against projected G433. Recheck current tip and claims; rederive residual on actual live tip and mutually exclude original F08 batch request."
     },
     {
       "owner": "existing Muse source holder",
-      "predicate": "source-only export with independently pinned digest and current active service identity using existing authorized GitHub/KV surfaces"
+      "predicate": "provide allowlisted active service source bytes and hash manifest, no custody material; approve exact production source/offer/recipient/price and mapping."
+    },
+    {
+      "owner": "original Registry owner / WorkerCoordinator",
+      "predicate": "actual canonical admission and native claim/fence receipt; do not substitute user-delegated test or CI."
     },
     {
       "owner": "authorized holder and non-author verifier",
-      "predicate": "integrate approved source/offer/recipient/price/legacy checkpoint mapping; validate exact-head CI; establish coordinator VM off interval and operate one admitted nonpayment act at real alternate surface with independent immutable readback"
+      "predicate": "actual alternate non-payment operation during verifiably coordinator-off interval; independent immutable readback and discharge receipt."
     }
   ],
   "prohibitions": {
@@ -206,5 +344,5 @@
     "production_config_changes": 0,
     "coordinator_vm_shutdown_performed": false
   },
-  "recorded_at_utc": "2026-12-25T02:43:22Z"
+  "recorded_at_utc": "2026-12-25T02:56:00Z"
 }
