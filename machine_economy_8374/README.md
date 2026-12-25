@@ -1,0 +1,66 @@
+# 8374 receipt record — F08 remediation candidate
+
+Scope: source candidate descending from PR #3609 head
+`5888b3b5c8adbbfd7af51b8832d5be65b6e8ef12`. No production ledger or
+endpoint migration, authorization, payment, listing submission, operation
+with coordinator absent, or canonical admission is asserted.
+
+## Replay (Python 3.10+, standard library only)
+
+From repository root:
+
+```sh
+python -m unittest discover -s tests -p 'test_machine_economy_8374*.py' -v
+```
+
+The offline captured unpaid challenge fixture is dated 2026-12-24 CST.
+It is historical evidence only; its quote is expired and cannot authorize
+a payment. Example payment responses in the fixture are schema examples,
+not observed settlements.
+
+## Record / conditional update
+
+The v2 receipt API requires an independently retained, authenticated
+Checkpoint (ledger identity, count, head, Git blob SHA, immutable revision,
+and source reference) plus a ConditionalStore. The caller must obtain
+that pin from an existing authorized standing record, not from the file
+under inspection. The returned successor pin must be independently
+retained and authenticated before it becomes a new standing checkpoint.
+No local path or implicit genesis exists. A separately authorized fresh
+GenesisPermit is needed for empty genesis. Legacy migration requires
+a verified source export, exact checkpoint, and deterministic mapping
+attestation; this code binds that identity but does not migrate data or
+verify the authority behind it.
+
+GitHubContentsStore accepts an authenticated transport from the existing
+lane and uses a per-file expected blob SHA. A concurrent stale writer is
+refused; an ambiguous write is not retried automatically. Reconcile the
+committed revision and act ID before reattempting. Raw request text,
+credentials, and free-form reason text are never retained. Stable act IDs
+must be bound to holder-authorized acts by the caller, not minted by this
+ledger. Dispositions are assertions, not holder authentication or payment
+settlement.
+
+## Discovery and payment required (pure projections)
+
+Both manifest spellings use one function; the free router catalog is
+separately typed and not advertised as a payable resource. The authenticated
+offer is the sole recipient authority; each challenge version must preserve
+exactly the approved option set and the same current total. Run the same
+recipient guard on payment ingress before verifying or presenting any
+authorization. Do not deploy a projection-only fix without that guard.
+OpenAPI advertises a quote required, not fixed price. The existing governance
+fees remain 500 and 15000 micro-USDC; settlement charge is separate until
+a mode/cost-backed flat total is admitted. A receipt-only facilitator price
+of 1500 micro-USDC requires verified operating-mode evidence; self-relayer
+requires measured upper realized cost plus positive margin, not a gas quote.
+Full-evaluation requires separate determination.
+
+## Release gates (not met by these tests)
+
+Exact current live endpoint + proxy source custody, independently authenticated
+offer/recipient authority, current mode and cost evidence, governed integration
+and exact-head CI, approved legacy migration with independently retained pins,
+holder-controlled operation, and F08 absence test with the coordinator VM
+verifiably down. Do not close #3600 on a code-only or read-only result. No
+new resident server or poller.

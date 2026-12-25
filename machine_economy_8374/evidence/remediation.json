@@ -1,0 +1,134 @@
+{
+  "schema": "stegverse.f08.remediation-evidence/v1",
+  "as_of_local": "2026-12-24",
+  "baseline": {
+    "repo": "StegVerse-Labs/.github",
+    "issue": 3600,
+    "pr": 3609,
+    "head": "5888b3b5c8adbbfd7af51b8832d5be65b6e8ef12",
+    "ledger_blob": "b06a5b36003c65fec8d8a0b87a7f3976b12a2bce",
+    "results": [
+      [
+        "valid successor",
+        "PASS"
+      ],
+      [
+        "tamper refusal",
+        "PASS"
+      ],
+      [
+        "missing migrated state refusal",
+        "FAIL"
+      ],
+      [
+        "truncated valid prefix refusal",
+        "FAIL"
+      ],
+      [
+        "rehashed replacement refusal",
+        "FAIL"
+      ],
+      [
+        "duplicate act refusal",
+        "FAIL"
+      ],
+      [
+        "conditional append modeled interleaving",
+        "FAIL"
+      ]
+    ]
+  },
+  "candidate": {
+    "branch": "chatgpt/f08-x402-remediation-20261224",
+    "local_tests": {
+      "count": 28,
+      "passing": 28,
+      "failed": 0,
+      "classification": "OFFLINE_SOURCE_CANDIDATE"
+    },
+    "current_registry": {
+      "generation": 431,
+      "goal": "MACHINE-ECONOMY-CHOICE-001",
+      "state": "PROPOSED",
+      "claimed": false
+    },
+    "separate_F08_registration": {
+      "pr": 3625,
+      "state": "draft, not admitted when checked"
+    }
+  },
+  "live": {
+    "observed_utc": "2026-12-25T02:05:32Z",
+    "no_payment_authorization": true,
+    "discovery": {
+      "extensionless": [
+        "crossing",
+        "router/catalog"
+      ],
+      "json": [
+        "crossing"
+      ],
+      "status": "FAIL_MISMATCH"
+    },
+    "recipients": {
+      "offer": [
+        "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be"
+      ],
+      "challenge": [
+        "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+        "0xdCd36F615deAFFe305B4995DCA8dA716C1424288"
+      ],
+      "alternate_authority": "UNAVAILABLE",
+      "status": "FAIL_MISMATCH"
+    },
+    "pricing": {
+      "currency": "micro-USDC",
+      "governance_receipt": 500,
+      "governance_full": 15000,
+      "quoted_settlement": 1496,
+      "receipt_total": 1996,
+      "full_total": 16496,
+      "openapi_fixed": 15000,
+      "status": "FAIL_FIXED_TOTAL_MISREPRESENTATION",
+      "realized_cost": "UNAVAILABLE",
+      "facilitator_mode": "UNVERIFIED",
+      "flat_price": "NOT_ACTIVATED"
+    },
+    "payment_required": {
+      "v1": 402,
+      "v2_header": true,
+      "bazaar_extension": true
+    },
+    "actual_settlement": "UNAVAILABLE_NOT_EXECUTED",
+    "coordinator_independent_operation": "UNAVAILABLE_NOT_EXECUTED"
+  },
+  "actual_github_cas": {
+    "classification": "SYNTHETIC_ISOLATED_BRANCH_ONLY",
+    "initial_commit": "28220d0bda098cd7a27f0086e07f0e624273553d",
+    "initial_blob": "9f00eed2d5027e5bb312e4265a54f76e4e83d143",
+    "winner_commit": "bc042532178681d0df4c302fb7dd56ad8df7570b",
+    "winner_blob": "7124b801bcc711147255edcffd2fb3fa28429c9f",
+    "stale_result": "409",
+    "final_blob": "7124b801bcc711147255edcffd2fb3fa28429c9f",
+    "winner_preserved": true,
+    "status": "PASS",
+    "operation": "sequential stale-SHA probe; not simultaneous multi-holder traffic"
+  },
+  "unavailable": [
+    "current coordinator endpoint/proxy exact source",
+    "alternate recipient authorization",
+    "actual settlement",
+    "realized cost",
+    "authenticated checkpoint custody and migration",
+    "holder-controlled operation with coordinator verifiably down",
+    "candidate exact-head CI"
+  ],
+  "next": [
+    "admit F08 and machine-economy work through canonical registry",
+    "review exact live source from existing GitHub/KV",
+    "wire both projections and recipient ingress gate from one authenticated offer",
+    "confirm cost mode and all-inclusive price decision before activation",
+    "independently validate candidate CI and legacy migration",
+    "run authorized non-payment operation with verified coordinator absent; paid settlement/listing strictly deferred"
+  ]
+}
