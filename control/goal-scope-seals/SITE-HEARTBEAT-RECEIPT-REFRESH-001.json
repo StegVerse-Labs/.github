@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+  "scope": {
+    "goal": "Repair Site heartbeat response collector coverage drift on public fetch failure. Revalidate complete local receipt chains against the outbox, expose pending refresh separately, and reject invalid evidence. Preserve the independent validator, historical receipts, transport authority limits and workflow schedule.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "site-heartbeat-response-public-refresh-reconciliation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SITE_HB_REFRESH_OUTAGE_REPLAY_PASS",
+      "SITE_HB_INVALID_RECEIPT_REJECTED",
+      "SITE_HB_COLLECTOR_CURRENT_MAIN_PASS"
+    ],
+    "finish_point": {
+      "acceptance_test": "Replay five public outages with ten validated recoveries and five pending refreshes. Reject tampered local chains and invalid public responses. Require matching Site CI and successful current-main collector validation.",
+      "predicate": "SITE_HB_COLLECTOR_CURRENT_MAIN_PASS",
+      "verifier_entrypoint": "python -m unittest tests.test_collect_heartbeat_response_receipts tests.test_heartbeat_response_network && python scripts/check_heartbeat_response_network.py",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:c68d0de4bd524c2b7b71881a864a143b9e2782db76bdd2c00486b72750e6f896",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
