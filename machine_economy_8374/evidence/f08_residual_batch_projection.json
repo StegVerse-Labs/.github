@@ -1,0 +1,934 @@
+{
+  "schema": "stegverse.f08.residual-batch-projection/v1",
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "status": "HYPOTHETICAL_SUCCESSOR_NOT_CANONICAL",
+  "live_main_generation": 432,
+  "live_main_sha": "ccaab8401d581680a61d242faedb0ac0bd67c25a",
+  "hypothetical_predecessor_pr": 3637,
+  "hypothetical_predecessor_sha": "3756518ccb8747a2acc9dbf7582ffe11d09df432",
+  "source_batch_pr": 3625,
+  "source_batch_sha": "4c2159fb69f50f1d90bfdbf5101c43e806d7236e",
+  "tooling_pr": 3629,
+  "tooling_sha": "7102c1a8835edbc3d959700ff980c4c889027f57",
+  "tooling_authority": "UNMERGED_TOOL_OFFLINE_USE_ONLY",
+  "selection": {
+    "records": [
+      {
+        "task_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+        "path": "control/canonical-task-registration-requests/anchor-chain-assessment-001-refile-r81.json",
+        "original_sha256": "2ecf2e2c6f17a1ca55c6b3374f79b66a6096ca27536b6156b40d5f2e46fdd529",
+        "old_generation": 430,
+        "refiled_sha256": "82fe55c14ee85454eb2b3c5cacce0c0589201b588bb5c0bd12fc393aaf290898",
+        "new_generation": 433
+      },
+      {
+        "task_id": "ANCHOR-SERVICE-001",
+        "path": "control/canonical-task-registration-requests/anchor-service-001-refile-r89.json",
+        "original_sha256": "ba2f31a025e9d600d69152023975e3e6ff0a840cc1212ceafafca54e6c3e4618",
+        "old_generation": 431,
+        "refiled_sha256": "53b6268d3a44ac21bdf51586b330952d06c68189b31f7907605d3bc95ff0e20f",
+        "new_generation": 433
+      },
+      {
+        "task_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+        "path": "control/canonical-task-registration-requests/book-set-review-determination-001-refile-r87.json",
+        "original_sha256": "31936cde15ebb0782c66e85cc662dacd2c8f76317fe018d775d2478697a41768",
+        "old_generation": 431,
+        "refiled_sha256": "a237872691426b1afdb20c87c61a6423d21fa589017e18754b07ec04b2e7d39d",
+        "new_generation": 433
+      },
+      {
+        "task_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+        "path": "control/canonical-task-registration-requests/book-set-review-merits-positions-001-refile-r87.json",
+        "original_sha256": "1e1c0d94206fac7b2f044a983c7b837b6f63713e97a99e73f152fd5af7d82449",
+        "old_generation": 431,
+        "refiled_sha256": "1dff5493b8eb0e5523bbfbae882c92f680060337cfbe95e85401ec9772ec0ef1",
+        "new_generation": 433
+      },
+      {
+        "task_id": "CHAMBER-SOURCE-CARRIAGE-001",
+        "path": "control/canonical-task-registration-requests/chamber-source-carriage-001-refile-r89.json",
+        "original_sha256": "257cc164633257b7e3050dcf63050571aa3a81b5141a8df9bf2e6dc904ee1e69",
+        "old_generation": 431,
+        "refiled_sha256": "98e54b13a449094def7f1c3661c463c67c24cf8338a08d1ac0172aa4e6034b5b",
+        "new_generation": 433
+      },
+      {
+        "task_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+        "path": "control/canonical-task-registration-requests/conversions-determinations-2026-12-10-001-refile-r81.json",
+        "original_sha256": "2d07352a7f63c715d01bb971e0fa59b7406ce8ddfc9dd812ae4760b5e1c4fb50",
+        "old_generation": 430,
+        "refiled_sha256": "11ab5fca45e2b3285c3451cbc3fd23fd2458f15bbd73513632f5ecf4dc9b54b6",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-PROGRAM-001",
+        "path": "control/canonical-task-registration-requests/eos-device-program-001-refile-r81.json",
+        "original_sha256": "53a7ee1d01fa90b478a5b72207d99d5fd2bf23d052047fb44ebd80dfa87d8012",
+        "old_generation": 430,
+        "refiled_sha256": "81273ecfeaf749d79796a5b06199f947953c1bae5e1d2274c38200340466fdc4",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-1-ds7-harvest-census-protocol-001-refile-r81.json",
+        "original_sha256": "f9778be71729c9be621a4c38165a22b25332782f08f179dfb232ab89aa6ebad9",
+        "old_generation": 430,
+        "refiled_sha256": "be71d9cf7b979add6d964b25f5cdddfdafab90f9895293edb90549ab79da3b73",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-10-steglenses-reconciliation-001-refile-r81.json",
+        "original_sha256": "65004fd48034ee0d28e9271a88da4b610c36d3034bfc59be56c40cdea6b4d561",
+        "old_generation": 430,
+        "refiled_sha256": "fb116b58cb1b87d70252c717186507e963fe37c65cf92488c72313713562cdba",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-2-ds4-ds5-protocols-001-refile-r81.json",
+        "original_sha256": "0195cc1f1d72217313c8b607df8ba962985d9bb6efeb4d6f8ea85f73c0a83ab6",
+        "old_generation": 430,
+        "refiled_sha256": "27b6972d76d54463d6db3b3a87325884e04bb7492924a37ba9b6fea3a87b998b",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-3-ds8-ds9-protocols-001-refile-r81.json",
+        "original_sha256": "bfd1a450cde8854326e4d23e24790ccfc8d9100d720b1b8db9ffb8af632af8ca",
+        "old_generation": 430,
+        "refiled_sha256": "c69248ca7c7205e3ae7c5b8cb5450646ffd5be090d6ab0a2f4068a95e216814a",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-4-device-class-general-form-packet-001-refile-r81.json",
+        "original_sha256": "658ef8172746cce2c0e37167f7c5da4c9b6ed8bf4c99a6ee48bb0a8a1401b42b",
+        "old_generation": 430,
+        "refiled_sha256": "ee9e248f6f07e8c90b009cf41d9bdc4e692c464738c34126c5e8be7f93720e34",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-5-eos-data-plan-general-form-packet-001-refile-r81.json",
+        "original_sha256": "35d89c0c069d8a41fb575fd1380f87ecde9b6b875c8931969a2804ba514ba85d",
+        "old_generation": 430,
+        "refiled_sha256": "ca834220c129484d279f41caa37b5d19143b3529f3c89074801997e81fd73bbd",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-6-stegnode-participation-residue-001-refile-r81.json",
+        "original_sha256": "7c4a95fc7e1d2091f69032733586d16276dfd00579d2cb77b8f1798c0d080e66",
+        "old_generation": 430,
+        "refiled_sha256": "61926eeeed26585308d2a48f4162335807e92fef94fb35264bd5310e4dc96b98",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-7-carrier-card-certification-scoping-001-refile-r81.json",
+        "original_sha256": "51d5d12e202b3c4b78ba7e1460e39132299a900faa989a5a749d2071cb2da83d",
+        "old_generation": 430,
+        "refiled_sha256": "92cc8efb47310e2c9bb32afc330066b959c158105f2414985c6b915d529d3085",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-8-demo-library-anchored-segment-001-refile-r81.json",
+        "original_sha256": "cf2d4d3b9e127a0195546dd6aaaf0a98f72ea1b1c4919459b456c337a0d33317",
+        "old_generation": 430,
+        "refiled_sha256": "d813c8ff0472e49fa6df465734691d7e2c5aa911e026dfe8454c48a2509e3291",
+        "new_generation": 433
+      },
+      {
+        "task_id": "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+        "path": "control/canonical-task-registration-requests/eos-device-s0-9-sdk-sync-remainders-001-refile-r81.json",
+        "original_sha256": "b72147dda68607b63d4e0cca08f8b5390d0a89186a874091a2a46323d09632af",
+        "old_generation": 430,
+        "refiled_sha256": "0ad3b0016b6e12c95883ad75d930e0713e5ad116a85b279663a4a573db120b3a",
+        "new_generation": 433
+      },
+      {
+        "task_id": "FILING2-SPEC-REVIEW-001",
+        "path": "control/canonical-task-registration-requests/filing2-spec-review-001-refile-r81.json",
+        "original_sha256": "306af62635f676707fa7faa48e50b3c0372d755f0069c16ca294b7281268c29c",
+        "old_generation": 430,
+        "refiled_sha256": "8f384f8297bf74d26f70e24dd38e39cf6edd9914df0e99e9a073c5e41ca6cb41",
+        "new_generation": 433
+      },
+      {
+        "task_id": "HIL-RECEIVER-CENSUS-001",
+        "path": "control/canonical-task-registration-requests/hil-receiver-census-001-refile-r89.json",
+        "original_sha256": "95caf653abb1e29358aab3c981a6f770d630471817c6bc421c96fdd5962e58e0",
+        "old_generation": 431,
+        "refiled_sha256": "08b4e3c5c1da97902af6f236da722ddf5e14be552b9907fd4aabc0bc333e4ea1",
+        "new_generation": 433
+      },
+      {
+        "task_id": "JORDAN-CURES-REMAINDER-001",
+        "path": "control/canonical-task-registration-requests/jordan-cures-remainder-001-refile-r81.json",
+        "original_sha256": "eecda58af95b987e71a3cb12f548a4f6141152bcdeae07fded292484d67a2d5a",
+        "old_generation": 430,
+        "refiled_sha256": "19d50bb695b6f7dc8064ed8b72d8e3b57baf470c32b8694241754dd911f7dfd7",
+        "new_generation": 433
+      },
+      {
+        "task_id": "LANE-RESEAT-ADOPTION-001",
+        "path": "control/canonical-task-registration-requests/lane-reseat-adoption-001-refile-r81.json",
+        "original_sha256": "3a6f73af3766d3b44f6f96dfc28b821c36602b6c8724196507a93eaba2fe12f7",
+        "old_generation": 430,
+        "refiled_sha256": "6c9982967b748c94df2d1e723861b580c90d7d1f6e88ada2d97cadc0773dd5f7",
+        "new_generation": 433
+      },
+      {
+        "task_id": "LANE-SESSION-AMENDMENT-07-001",
+        "path": "control/canonical-task-registration-requests/lane-session-amendment-07-001-refile-r81.json",
+        "original_sha256": "787faedce2f3bfcaa9a17d964881566ae1c3fa6c031cd7f57ed6c30d71b42ee8",
+        "old_generation": 430,
+        "refiled_sha256": "bfde95f087779de6b85eff4af634482284900bc1621a2e54755eabf91615153c",
+        "new_generation": 433
+      },
+      {
+        "task_id": "M12-DEMONSTRATION-001",
+        "path": "control/canonical-task-registration-requests/m12-demonstration-001-refile-r81.json",
+        "original_sha256": "59bdc4ea0b9f0eebadaca02c886a95cbc3db5f5a26748c392932e3faaab93203",
+        "old_generation": 430,
+        "refiled_sha256": "c87532c79046cc8b806d79d49a5266a72cbb2d4ab9c93edc5af467c3b41edfd9",
+        "new_generation": 433
+      },
+      {
+        "task_id": "MAILED-SPEND-INSTRUMENT-001",
+        "path": "control/canonical-task-registration-requests/mailed-spend-instrument-001-refile-r89.json",
+        "original_sha256": "103b5a06335bb3e65130b144deaa8a028353233c63ebb5e7542154c9364c1c80",
+        "old_generation": 431,
+        "refiled_sha256": "3bbd04a05d619c44d34ef45ba0a81cdad28e64a5e005b9194b1a7af778a94739",
+        "new_generation": 433
+      },
+      {
+        "task_id": "MESSAGING-VISITOR-ARRIVAL-001",
+        "path": "control/canonical-task-registration-requests/messaging-visitor-arrival-001-refile-r89.json",
+        "original_sha256": "18ea5cf9a78b8dbc590ec626df9d37d77ef550bf75f2e05a535204cc0f9dcc7c",
+        "old_generation": 431,
+        "refiled_sha256": "0b346e5b18349ae1420c12d3e095f51683a0e40d457224f42c33083fe0fb9d17",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F02-SEAM-ATTACH",
+        "path": "control/canonical-task-registration-requests/offload-f02-seam-attach-refile-r89.json",
+        "original_sha256": "2f0eca123619bc5314c882b5b6be286a29ad6fd09c46a5011a3768a336dcac3b",
+        "old_generation": 431,
+        "refiled_sha256": "55eafa5106233ef7af3572034feda0896332e0d530f20ccefbbc8c1dd0dc98fe",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F03-BUILD-LANES-V2-RUNNERS",
+        "path": "control/canonical-task-registration-requests/offload-f03-build-lanes-v2-runners-refile-r89.json",
+        "original_sha256": "a4e097f23e50319461d95f978e6471438fc1133cba0c354d5d7c4830c4b8251d",
+        "old_generation": 431,
+        "refiled_sha256": "f2a0b699cb625224a6116997a980679b987bde53731c4304009a48001602ddee",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F04-ANCHOR-SERVICE",
+        "path": "control/canonical-task-registration-requests/offload-f04-anchor-service-refile-r89.json",
+        "original_sha256": "7766c7382457ddb0d03409bb1c33afa89cf1270fead2aa2b1aaeb66df6b46ac2",
+        "old_generation": 431,
+        "refiled_sha256": "e346dc5daff20501c6aca3003e162a9734056a1c87e63864b66a8e71dd9cd4c3",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING",
+        "path": "control/canonical-task-registration-requests/offload-f05-canonical-registry-derivation-tooling-refile-r89.json",
+        "original_sha256": "2070c31ae7abf4e775517c7262af43c8d8ba3e1b27352967f3241755006a5480",
+        "old_generation": 431,
+        "refiled_sha256": "a2898a365a575a2873907eb24b6d6ae34b0106b50073c4b7c89feab16538c02d",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN",
+        "path": "control/canonical-task-registration-requests/offload-f06-steglearn-face-and-site-chain-refile-r89.json",
+        "original_sha256": "a29c4534ad76dd6c45ba0891076c230b89e00e2dc94d18ccdf665afd58bab6f8",
+        "old_generation": 431,
+        "refiled_sha256": "3f1f8778a81517922dacfbb343527e4fcbb89a0e3b8224bd71684ddc15c45be3",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS",
+        "path": "control/canonical-task-registration-requests/offload-f07-stegapp-faces-and-org-chains-refile-r89.json",
+        "original_sha256": "1d881b638eacf868fa765fb1cad41a4b32810d2ffac55e02e9506d189abb1684",
+        "old_generation": 431,
+        "refiled_sha256": "2ecad3a6310ec2f0bb9bebc1f2770c22798025b0c588a05fb63f00205c2b5954",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F09-MACHINE-ECONOMY-ROUTER",
+        "path": "control/canonical-task-registration-requests/offload-f09-machine-economy-router-refile-r89.json",
+        "original_sha256": "e77d39bfe1aa0ad199755dbea5cf2d14887ff31c4c17c1825265e6a0e3f14e21",
+        "old_generation": 431,
+        "refiled_sha256": "3d9ae7ebfa6b97e44b90c174db065233757c02b206182395083aefc41aa859b7",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F10-BORE-TUNNEL",
+        "path": "control/canonical-task-registration-requests/offload-f10-bore-tunnel-refile-r89.json",
+        "original_sha256": "e92609bbced19034c8fb42c23c0054bcfbe2c5bdaa6e1fb8c749f1f3ed125ae7",
+        "old_generation": 431,
+        "refiled_sha256": "0d25e05e8a528e583f8d136fbfaf59e4b36953cb741142a7feaee4074c2ed97f",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F11-SKAP-VAULT",
+        "path": "control/canonical-task-registration-requests/offload-f11-skap-vault-refile-r89.json",
+        "original_sha256": "d3fbbeea81e28be834a358de304f6ff5c67b0f77dc244805f22ec55bbf625a8e",
+        "old_generation": 431,
+        "refiled_sha256": "784f5e3bf232915fc48e67a0a6cb4efb9a3d1d79c4ecba0ada46da76f26c983d",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F12-SKAP-SIGNING",
+        "path": "control/canonical-task-registration-requests/offload-f12-skap-signing-refile-r89.json",
+        "original_sha256": "705938de822b9f8f29fb848b22a106f3eee6cc13862cc5263d1cbac127519283",
+        "old_generation": 431,
+        "refiled_sha256": "32f4925e6194e128f04be47c15e06c226e9e1a83049e844e291de939933b1907",
+        "new_generation": 433
+      },
+      {
+        "task_id": "OFFLOAD-F13-EOS-FACES",
+        "path": "control/canonical-task-registration-requests/offload-f13-eos-faces-refile-r89.json",
+        "original_sha256": "394159051a5f80deb67e4b5d7fc51276caed23670f44b88432f0e9edd05cdf1a",
+        "old_generation": 431,
+        "refiled_sha256": "f090173556529502e1b017c951cf89641e11147130ec7057c4487cd4dbfeaa1b",
+        "new_generation": 433
+      },
+      {
+        "task_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+        "path": "control/canonical-task-registration-requests/pairing-rollover-workflow-placement-001-refile-r81.json",
+        "original_sha256": "dd588c9915e70d03e60fd94a1094cf0f16b9a2d931d9fc41edbfa590ed35a914",
+        "old_generation": 430,
+        "refiled_sha256": "69060ad51b28d193d0819ab95c932929104cbb9243f4db176fa899fcea8c6eb7",
+        "new_generation": 433
+      },
+      {
+        "task_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+        "path": "control/canonical-task-registration-requests/public-surface-node-read-census-001-refile-r89.json",
+        "original_sha256": "d0f125e9ed93fc15f2172bda54895e67809a71776a3df6de3ec6d9c86d0919a5",
+        "old_generation": 431,
+        "refiled_sha256": "c3e89a686a18971e80a4061d659a9b07aa86a2d2ad05a710492f38dfb72be61f",
+        "new_generation": 433
+      },
+      {
+        "task_id": "SKAP-VAULT-DEMO-LIBRARY-001",
+        "path": "control/canonical-task-registration-requests/skap-vault-demo-library-001-refile-r89.json",
+        "original_sha256": "2a460f133257abbe565d55cd1e8663aa54591ed7f6a79040f277c7e27f463513",
+        "old_generation": 431,
+        "refiled_sha256": "41836cf9f1ff1c887d9c283cfa1f57ec190f93e98c36b27b0802b21e34a761f5",
+        "new_generation": 433
+      },
+      {
+        "task_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+        "path": "control/canonical-task-registration-requests/stegcoin-issuance-and-metering-002-refile-r87.json",
+        "original_sha256": "1165f39b82105d844de41f64414527d4a5a61a4f350af0c9863661e0d8c092d5",
+        "old_generation": 431,
+        "refiled_sha256": "5b57c329c80a2b66d45f3b0318ea704309a99e1702561a1f25a646719b076ede",
+        "new_generation": 433
+      },
+      {
+        "task_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+        "path": "control/canonical-task-registration-requests/steglearn-assessment-component-001-site-reissue-refile-r89.json",
+        "original_sha256": "636a871d220af4c9d3716b533b86001b8e62a90381fc7d0af3a73752ae9bca37",
+        "old_generation": 431,
+        "refiled_sha256": "5629c93b6bebe91a8d574d73cc1fc8b279eddee4c20201fbc825c4477ce6b229",
+        "new_generation": 433
+      },
+      {
+        "task_id": "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+        "path": "control/canonical-task-registration-requests/stegneuro-boundary-definitions-001-refile-r81.json",
+        "original_sha256": "18d3d08616047d67970b09886c2e603ec1d50ac8808079da692f451fe7e7d999",
+        "old_generation": 430,
+        "refiled_sha256": "d9ace45cc801fa07fef7b6605ce1e7fdc6e4aeda4d543f2d575eeb2cd74805b0",
+        "new_generation": 433
+      },
+      {
+        "task_id": "STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001",
+        "path": "control/canonical-task-registration-requests/stegtalk-residue-packet-readiness-review-002-refile-r81.json",
+        "original_sha256": "5c2c458c622d1b36e404d2551f70261947265325816f13192cc1dfb725fa17e9",
+        "old_generation": 430,
+        "refiled_sha256": "17b5f9a390cc51f69db141f0e70a52ae223c12cbc4f2f025ad3bca38ea9320be",
+        "new_generation": 433
+      },
+      {
+        "task_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+        "path": "control/canonical-task-registration-requests/stripe-payment-links-eos-door-001-refile-r81.json",
+        "original_sha256": "fbae372476470f63afd6b79716aa14956401cdb4d1614798df741fce620ca51e",
+        "old_generation": 430,
+        "refiled_sha256": "2c78cb591ac427188a3519f51b71a8fa8ca2006f08a59ebc187f8e8640b644d8",
+        "new_generation": 433
+      }
+    ],
+    "excluded": [
+      {
+        "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+        "file": "control/canonical-task-registration-requests/offload-f08-machine-economy-endpoint-refile-r89.json",
+        "sha256": "286b47914939b6b817ddfbf7b88ab83d67ef97561b8e9d70ac1177d1770b10f5"
+      }
+    ]
+  },
+  "derived": {
+    "disposition": "ALLOW",
+    "base_generation": 433,
+    "successor_generation": 434,
+    "base_rows": 230,
+    "successor_rows": 274,
+    "predecessor_rows_unchanged": true,
+    "f08_identity_count": 1,
+    "added_rows": [
+      "ANCHOR-CHAIN-ASSESSMENT-001",
+      "ANCHOR-SERVICE-001",
+      "BOOK-SET-REVIEW-DETERMINATION-001",
+      "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+      "CHAMBER-SOURCE-CARRIAGE-001",
+      "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+      "EOS-DEVICE-PROGRAM-001",
+      "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+      "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001",
+      "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+      "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+      "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+      "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+      "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+      "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+      "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+      "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+      "FILING2-SPEC-REVIEW-001",
+      "HIL-RECEIVER-CENSUS-001",
+      "JORDAN-CURES-REMAINDER-001",
+      "LANE-RESEAT-ADOPTION-001",
+      "LANE-SESSION-AMENDMENT-07-001",
+      "M12-DEMONSTRATION-001",
+      "MAILED-SPEND-INSTRUMENT-001",
+      "MESSAGING-VISITOR-ARRIVAL-001",
+      "OFFLOAD-F02-SEAM-ATTACH",
+      "OFFLOAD-F03-BUILD-LANES-V2-RUNNERS",
+      "OFFLOAD-F04-ANCHOR-SERVICE",
+      "OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING",
+      "OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN",
+      "OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS",
+      "OFFLOAD-F09-MACHINE-ECONOMY-ROUTER",
+      "OFFLOAD-F10-BORE-TUNNEL",
+      "OFFLOAD-F11-SKAP-VAULT",
+      "OFFLOAD-F12-SKAP-SIGNING",
+      "OFFLOAD-F13-EOS-FACES",
+      "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+      "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+      "SKAP-VAULT-DEMO-LIBRARY-001",
+      "STEGCOIN-ISSUANCE-AND-METERING-001",
+      "STEGLEARN-ASSESSMENT-COMPONENT-001",
+      "STEGNEURO-BOUNDARY-DEFINITIONS-001",
+      "STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001",
+      "STRIPE-PAYMENT-LINKS-EOS-DOOR-001"
+    ],
+    "verify_paths": {
+      "control/goal-scope-seals/ANCHOR-CHAIN-ASSESSMENT-001.json": "sha256:8d9a93465c1609c3d79597a15eb6062b21ee5fcf1a108d8535921a59f7982d9e",
+      "control/goal-scope-seals/ANCHOR-SERVICE-001.json": "sha256:c08570be310e7700be6f153cf6ce5b83472a6f3988cb25a62e303a185132c2fc",
+      "control/goal-scope-seals/BOOK-SET-REVIEW-DETERMINATION-001.json": "sha256:f4f2bc43e76d2a48d5a42b3938e81aea60117ab97851bd36b9706b3d0cf70992",
+      "control/goal-scope-seals/BOOK-SET-REVIEW-MERITS-POSITIONS-001.json": "sha256:bff2cedf8e1ae2b8ee7bdf7862146e54a75eef3a6a94094785553f396221e73e",
+      "control/goal-scope-seals/CHAMBER-SOURCE-CARRIAGE-001.json": "sha256:4fc88a7c8653d71d1165aba710df5ed64c5f47794d0bc1466a40a1f9394f1a37",
+      "control/goal-scope-seals/CONVERSIONS-DETERMINATIONS-2026-12-10-001.json": "sha256:dae6380417e1965b51f3c52249078be9179521d2f4d5225adbf33cf2c921e0c0",
+      "control/goal-scope-seals/EOS-DEVICE-PROGRAM-001.json": "sha256:db6fbb2e18defd82d4a96f292a0ba3456d4ccabf8c35d199436ab2a5d6ed040c",
+      "control/goal-scope-seals/EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001.json": "sha256:c0e12f403649d3e1d18f733d0e2003a17f078f06d5a43e5694ff6d0ed8b4afe5",
+      "control/goal-scope-seals/EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001.json": "sha256:f1c889cf2d32b8af42d6646c0e0e3f6870bbaa3ce2d620770f63d243570ba64a",
+      "control/goal-scope-seals/EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001.json": "sha256:ad94592102f3c7731a06bab14ff6e34ec7a9fb94ec151eb94c928eebd7c8c003",
+      "control/goal-scope-seals/EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001.json": "sha256:9362fe468775b301b7df59d9b084a8f2829ef532cc09960830a4dc9e2097de89",
+      "control/goal-scope-seals/EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001.json": "sha256:3cc901f52c24196247bd8b7625a433d6e41bf9e892abbc990c0bd0273868f998",
+      "control/goal-scope-seals/EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001.json": "sha256:05c3b2de49de9c4425193f033d7124c3a74fba4c9fbdee6f5b62e69a6732d561",
+      "control/goal-scope-seals/EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001.json": "sha256:91bbce4b8b953a30d2dcc773a4c96bb0a6c30abd04945ab7d76388dfe3acccff",
+      "control/goal-scope-seals/EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001.json": "sha256:671d892c13d4c2c7a7db349df139cfd47c49cee21391a3a34ace81dd26630117",
+      "control/goal-scope-seals/EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001.json": "sha256:c48f0ba109f3b44f2a48a4d4c6111f7d5a6ad4b07bf636d74fff723674ec9135",
+      "control/goal-scope-seals/EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001.json": "sha256:d1466c23a42700a7a3d8d418646aeaa383d7e0c4f74b7ab972dbaaace7a42cc4",
+      "control/goal-scope-seals/FILING2-SPEC-REVIEW-001.json": "sha256:04b35e85a2636a28b99b9967395341a323e7b6825a365b51500411d4e937b2f1",
+      "control/goal-scope-seals/HIL-RECEIVER-CENSUS-001.json": "sha256:7c80bfc3e2467f187a14fd58d5d761bf04154694e88c4e3a15835fe17669a658",
+      "control/goal-scope-seals/JORDAN-CURES-REMAINDER-001.json": "sha256:ac2ccf77d8f6b369e351999c44f38daee43cc02b1d37445637b4194ead7840e0",
+      "control/goal-scope-seals/LANE-RESEAT-ADOPTION-001.json": "sha256:90188e2481320d2a59b7d9260431c10acbb8f78a4028a1a32e9d128982cd0f39",
+      "control/goal-scope-seals/LANE-SESSION-AMENDMENT-07-001.json": "sha256:f343c387bcf711ef6fce8fe4dfd057974e65aac72c8982a3ba677e49a6cda8a4",
+      "control/goal-scope-seals/M12-DEMONSTRATION-001.json": "sha256:fba63cdaa6817508f88289c124e491fd7d3ee8a03dc59f04266458ec8e981ade",
+      "control/goal-scope-seals/MAILED-SPEND-INSTRUMENT-001.json": "sha256:086dbd6573905fc88a33aa16af41b47f2f81379c6d7bbe71a389c956a5805371",
+      "control/goal-scope-seals/MESSAGING-VISITOR-ARRIVAL-001.json": "sha256:dafcb04093984e611ea30dcb069f22ba5f4b28f529bb5c0652c5f58bd5c90201",
+      "control/goal-scope-seals/OFFLOAD-F02-SEAM-ATTACH.json": "sha256:adc6df3467b7e0300003038c696ffd4abde573f1d469bbee6fee1d9625e3e7d1",
+      "control/goal-scope-seals/OFFLOAD-F03-BUILD-LANES-V2-RUNNERS.json": "sha256:902fd5a8fbb72f57a75cf009319ca3a53e2ca8836044d4aa11bbb320f97a07e8",
+      "control/goal-scope-seals/OFFLOAD-F04-ANCHOR-SERVICE.json": "sha256:2db820e46c6356c7f6aa6500c0c800818dfac39a84cf4e3a920090491639ab00",
+      "control/goal-scope-seals/OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING.json": "sha256:c22421ed4d6ca1de223585d7a5c872317807a21ee6aab4dd836738b0aae41897",
+      "control/goal-scope-seals/OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN.json": "sha256:860302338f4f23791877da2182e8a7116def5f008a0cc478bf8630d83dba8d72",
+      "control/goal-scope-seals/OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS.json": "sha256:73cab3ad0fc6dfe517ff143f82f9fae4af800678955b53720df1040a5424342f",
+      "control/goal-scope-seals/OFFLOAD-F09-MACHINE-ECONOMY-ROUTER.json": "sha256:e7dde91b3887f64be70902b35f6c7bc67e749f842ff360f539ba96d0e014dfb5",
+      "control/goal-scope-seals/OFFLOAD-F10-BORE-TUNNEL.json": "sha256:2041c57dc84d0cbc9ca5028f3648a94614a4f04945ecb44631c57866e0de6cdb",
+      "control/goal-scope-seals/OFFLOAD-F11-SKAP-VAULT.json": "sha256:4f0a28903549f97ea36192a43a872dd0fe48a88729135d083386a792997b2be3",
+      "control/goal-scope-seals/OFFLOAD-F12-SKAP-SIGNING.json": "sha256:e0d013abeb309f79f9592190c7e418b0ab87bd26dd1f57bfc07bc0d5cfbb031c",
+      "control/goal-scope-seals/OFFLOAD-F13-EOS-FACES.json": "sha256:c35a35b199d5d3ac5c7fb68a9fcb842229e298fb96f21b90ada9b1938535e61c",
+      "control/goal-scope-seals/PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001.json": "sha256:56fc6e97b2df64e33adc7f57f9bdfed7b5403532ba798e4493410aea63a809de",
+      "control/goal-scope-seals/PUBLIC-SURFACE-NODE-READ-CENSUS-001.json": "sha256:cc3799b3394ee7f499c6d2151b5a4eda95e169750a8c491ba15e80ef82a2efb0",
+      "control/goal-scope-seals/SKAP-VAULT-DEMO-LIBRARY-001.json": "sha256:bfe4862a822914e08bab869153d10b4f1ed17a95f81d48794d08a2da4f0ce6ba",
+      "control/goal-scope-seals/STEGCOIN-ISSUANCE-AND-METERING-001.json": "sha256:c36dc8d4ec61ed5129cb9631292e8b21d3baba23f6de1537beca1c6b8955e670",
+      "control/goal-scope-seals/STEGLEARN-ASSESSMENT-COMPONENT-001.json": "sha256:804e83453738753b8ec2652285aef1545bf3a73012547a0354ea5f8524a2a3f9",
+      "control/goal-scope-seals/STEGNEURO-BOUNDARY-DEFINITIONS-001.json": "sha256:3af4eb8b6607479a97ebcd8b00c7fbbd7a237d3ef3cb23b51de5a8e0b8730e77",
+      "control/goal-scope-seals/STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001.json": "sha256:9cb4260d47ab5aade614b62d6805ca4530c1d178e719c1c7a1beea61891b01dd",
+      "control/goal-scope-seals/STRIPE-PAYMENT-LINKS-EOS-DOOR-001.json": "sha256:89c6735d14574101e476314d9cecd3c1fee3842428dea9245bd9a094cdd89466",
+      "control/task-vector-index.d/ANCHOR-CHAIN-ASSESSMENT-001.json": "sha256:ce2ee7ccd9a71ab1e8efca3a7271fd6783715f117df6393bd770d8dcfba0413e",
+      "control/task-vector-index.d/ANCHOR-SERVICE-001.json": "sha256:a1dcee3fe379fc53c75900398f0983a4b9a0def981f5d31ad7b408b0daf65013",
+      "control/task-vector-index.d/BOOK-SET-REVIEW-DETERMINATION-001.json": "sha256:c29c4618ba8a99c5f084a103f3e7469b3d7b924e03a42ae9ee4c37884ff46f56",
+      "control/task-vector-index.d/BOOK-SET-REVIEW-MERITS-POSITIONS-001.json": "sha256:44c8314adb2e1a91ab820263a10637d775982105711af8e12742f8a48d83a753",
+      "control/task-vector-index.d/CHAMBER-SOURCE-CARRIAGE-001.json": "sha256:5ad4d294d590e9a9c56ef1567268083557d59bac8aaa9ed6e1bd0b984adac8bd",
+      "control/task-vector-index.d/CONVERSIONS-DETERMINATIONS-2026-12-10-001.json": "sha256:ff73a3d6ec285ab2508835e101724e31e2d5a5b54bc969bf04d52d5b325c2ac1",
+      "control/task-vector-index.d/EOS-DEVICE-PROGRAM-001.json": "sha256:ff1ad87508cc23d071760af66b907c84d123f81b6a00d532e8fd2e624c3ff659",
+      "control/task-vector-index.d/EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001.json": "sha256:f75f8d1063f5f676674dbf514fde705f987cc129657d5ace62ce2524eab63bc3",
+      "control/task-vector-index.d/EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001.json": "sha256:634dcf8a2158656046cff241fb3e015e5d5be8f8a588dc69c62653da20a58110",
+      "control/task-vector-index.d/EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001.json": "sha256:8ff51bf12b4da02b92cfc2ff66f5b8a0af3f1da852ae4146df76944fea91125c",
+      "control/task-vector-index.d/EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001.json": "sha256:27835c2c026eea7a91f56efbbd7a8bd401d6e3c0cbb912fad9d258870336a802",
+      "control/task-vector-index.d/EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001.json": "sha256:79715b734c924b142ee63e93536f5b71b6b07715da021f9ae2ab91b23484e071",
+      "control/task-vector-index.d/EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001.json": "sha256:82a17fe02990b84c681b8740729174426988591b9f08d891bd2ead2b3bcd34f4",
+      "control/task-vector-index.d/EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001.json": "sha256:c9f7ec23eda62221ef5bb4e5e0e5931b378e957c8afad582185e360f1fb2ffa4",
+      "control/task-vector-index.d/EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001.json": "sha256:f8d5233bfb3497fae8f0b951b1d5524488f7929611eb5f67788563ac8fcc19ae",
+      "control/task-vector-index.d/EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001.json": "sha256:2ea0dde98730800ff65920493b5640454f005a75dec7a294173a32ddb1ae9187",
+      "control/task-vector-index.d/EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001.json": "sha256:1acb66aa821d2cc19333977be9d5eff2910826cadf619245375e2c5ea85b8015",
+      "control/task-vector-index.d/FILING2-SPEC-REVIEW-001.json": "sha256:f4ba7c636632007dbc8b2a1c574dd1a0d75aad09415247cc64a79ddd7fe3b3dd",
+      "control/task-vector-index.d/HIL-RECEIVER-CENSUS-001.json": "sha256:6b375097b6c19a64176790dd8f53c11d90f163aa5bfbd8697fca61b883062159",
+      "control/task-vector-index.d/JORDAN-CURES-REMAINDER-001.json": "sha256:1d5b9f11860542a964667a458a76d8aaf91668792599f9c2e7a755951338769f",
+      "control/task-vector-index.d/LANE-RESEAT-ADOPTION-001.json": "sha256:17a3833cdb3b9f924898ad0ff1881a2d0205d74a5796b1052cfc79470a96586a",
+      "control/task-vector-index.d/LANE-SESSION-AMENDMENT-07-001.json": "sha256:142109900761fc4d72b3e628859983b284649c7c85ad511015f1a81a5ad80e24",
+      "control/task-vector-index.d/M12-DEMONSTRATION-001.json": "sha256:b7fbbd66f73dca591fbdfd690be93038fba3f1039b2c7a04d0658c6c4bf4d35e",
+      "control/task-vector-index.d/MAILED-SPEND-INSTRUMENT-001.json": "sha256:46c7c50de93633de7529f020b8cdca99cfb34bfce2d95b8d1578a40cadcf84ce",
+      "control/task-vector-index.d/MESSAGING-VISITOR-ARRIVAL-001.json": "sha256:30b39162168735596ed0cdfbea9541a4b6d611f21fc149cd61a736c947377890",
+      "control/task-vector-index.d/OFFLOAD-F02-SEAM-ATTACH.json": "sha256:add492991940c7d9b18ad62c9926e5dcfef1344c712b6f065bc543eacdb96afe",
+      "control/task-vector-index.d/OFFLOAD-F03-BUILD-LANES-V2-RUNNERS.json": "sha256:c322727f3d4eff580a78356f4fad8e9d34a03d997f7f56dbb31195e28d750222",
+      "control/task-vector-index.d/OFFLOAD-F04-ANCHOR-SERVICE.json": "sha256:8797d8dfebb745ddeba0c88d0d15d993d6711c1cd82a15e3c638dcd382819a92",
+      "control/task-vector-index.d/OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING.json": "sha256:c4dadeec80a0096147ceb61602f5196627838bc9d54b0b2125c95cc129bfa7bb",
+      "control/task-vector-index.d/OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN.json": "sha256:3a4ad47e6b864d0cce956d4a9cfa101d1575686ad9bd88978f25117c1a6f1a8d",
+      "control/task-vector-index.d/OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS.json": "sha256:a4f86dc289c8519e80f808723cebe3b3b18d594dbbea688187dd578826629f6e",
+      "control/task-vector-index.d/OFFLOAD-F09-MACHINE-ECONOMY-ROUTER.json": "sha256:37a096ff69f993901311716ba9dd301a83ee805a677a9abf1a930afbb28a243c",
+      "control/task-vector-index.d/OFFLOAD-F10-BORE-TUNNEL.json": "sha256:1de2b9aa175e75b1b9d27dbee9b6ad8783d5f2d94c54e2af2209ac94b87b60ea",
+      "control/task-vector-index.d/OFFLOAD-F11-SKAP-VAULT.json": "sha256:535dd9f13258fa74887f911fc892931558d84d1eaeec9b94ce8ba8a39f0f5838",
+      "control/task-vector-index.d/OFFLOAD-F12-SKAP-SIGNING.json": "sha256:7d61c598ed06042deac749361826b96495e3cb1ab1a11ea04b87bdfcd2f5a603",
+      "control/task-vector-index.d/OFFLOAD-F13-EOS-FACES.json": "sha256:414c9ffef3e219d57354e893d94b41eda7506e3eda5a1ec73a0a8584ab1fbf39",
+      "control/task-vector-index.d/PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001.json": "sha256:72e89814d47dd5db218decbb386c465e24df5f635204a91faa832838df7528f9",
+      "control/task-vector-index.d/PUBLIC-SURFACE-NODE-READ-CENSUS-001.json": "sha256:145d4fd054262b8db7d2f64c4e4301bdd08d4d82bd1d19dbf18e83cf65e0a6f2",
+      "control/task-vector-index.d/SKAP-VAULT-DEMO-LIBRARY-001.json": "sha256:cee089202a4d7ab87df0ce73642b134407aa916adcdce2d49c475c7613c56490",
+      "control/task-vector-index.d/STEGCOIN-ISSUANCE-AND-METERING-001.json": "sha256:ef417441543a6e789fb447214782d1a1ceec79a45ceedac9dc37d451a1a28483",
+      "control/task-vector-index.d/STEGLEARN-ASSESSMENT-COMPONENT-001.json": "sha256:73418a5bebe13d4c21094b63090d9caf3876944a070d7b63248e56a943aa9734",
+      "control/task-vector-index.d/STEGNEURO-BOUNDARY-DEFINITIONS-001.json": "sha256:e5e311f49e5c96c45642acd8cf46f05382e0f56e54fab45992f9354fdaa33794",
+      "control/task-vector-index.d/STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001.json": "sha256:c3965e35144e0b2899bd30ddb579114be3b91bbf0e2262e3f7bbc9746ee31ba5",
+      "control/task-vector-index.d/STRIPE-PAYMENT-LINKS-EOS-DOOR-001.json": "sha256:b636604d3286a65af4902e75583395c5f7757f5e3cc0bcc7b720b4f87daf0454",
+      "control/task-vectors/ANCHOR-CHAIN-ASSESSMENT-001.json": "sha256:55a167d32dce637a56027ebfed21b6f97d00dbda731a1e7a399fea0c91230b55",
+      "control/task-vectors/ANCHOR-SERVICE-001.json": "sha256:1bfe512c3eecbffbd3c65e7e6a02f9aa005fd3f5bc7b497a787c534e45688891",
+      "control/task-vectors/BOOK-SET-REVIEW-DETERMINATION-001.json": "sha256:5f41edda9550ba8edbb2cc22d58d298fc5afe8a439aa3174a136826d04f2c621",
+      "control/task-vectors/BOOK-SET-REVIEW-MERITS-POSITIONS-001.json": "sha256:25bd291c3b79918c8b84b9b7ca7279e3c3037d3de1658eb54f000b1c4ed39204",
+      "control/task-vectors/CHAMBER-SOURCE-CARRIAGE-001.json": "sha256:c6caa05e9856e32ad252801727d2939adeaeb86b38bf8cceeeb2aaff4a70a320",
+      "control/task-vectors/CONVERSIONS-DETERMINATIONS-2026-12-10-001.json": "sha256:0625e6057f54dad8640501371c4f50d68a2fb31ab1de661f2b6e7aba43fc18f2",
+      "control/task-vectors/EOS-DEVICE-PROGRAM-001.json": "sha256:2afa174fe286cedce498d1edec981d4cefb04d03cbdb04eb79b7d199eca3d5e6",
+      "control/task-vectors/EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001.json": "sha256:dc6ef8893be008a4dc907cf686bf583aa0023a19631a8d45805d1490b0cfd9b2",
+      "control/task-vectors/EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001.json": "sha256:d84cf59fb528bd84a4828bee0da7958a4204cb168a45c0aa2da935045108d90d",
+      "control/task-vectors/EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001.json": "sha256:7fb20bec4bb43e88029323a4a94c281532159c1b91be5b7fea62a5ae2887b727",
+      "control/task-vectors/EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001.json": "sha256:bbbe0112f100b5a9c107eec89b2980ca755a4c137c1c5d696bf2ea29b41a5b9a",
+      "control/task-vectors/EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001.json": "sha256:9a8bf029b822eeb4f2de06186ef95306408a749ec14ee69c90b8cb698ab5c678",
+      "control/task-vectors/EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001.json": "sha256:98aaba357872a6dae135dd548ab8b34523792231effd81769d241ee66202d39c",
+      "control/task-vectors/EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001.json": "sha256:12d130f65f88491dcf3204f7dbcff3b43d752815b283860d9d0cd3a49aac472f",
+      "control/task-vectors/EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001.json": "sha256:88b3e49c6c2434d0dda5469db068f3745feb16ba1342461238331b2d128ca0c1",
+      "control/task-vectors/EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001.json": "sha256:15c7cdb332ce1f57215f07a035e6d5f69a6a9c916336a03f17d2e6b703209654",
+      "control/task-vectors/EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001.json": "sha256:9b47e281da41bc4a71b6d49ba7f7a0e19366c3dc6de5237006a6775da86e1d2f",
+      "control/task-vectors/FILING2-SPEC-REVIEW-001.json": "sha256:b29dc47c6b710beb9fb833328a5e3fb2ee793bcff904bc4286d7a844d935963d",
+      "control/task-vectors/HIL-RECEIVER-CENSUS-001.json": "sha256:4f1acb9acb57166102276994f7a3dc1c519fc92b82f9ec2f8f5d72e5c837a6a1",
+      "control/task-vectors/JORDAN-CURES-REMAINDER-001.json": "sha256:e2284c1cc917976519b476c4c7698ee694632f844c9939699cff08222e1e1f13",
+      "control/task-vectors/LANE-RESEAT-ADOPTION-001.json": "sha256:bd2a86a02c92d4bd1e70d8f4a1cb8130d7ecc6e4351df26c0c74f52e404a4b97",
+      "control/task-vectors/LANE-SESSION-AMENDMENT-07-001.json": "sha256:b34854be5a1212aa8e4c49bec03458405bd4b9a88b00ca93a85763aab8cb36cb",
+      "control/task-vectors/M12-DEMONSTRATION-001.json": "sha256:598ed66a37722eea9cca9f4dfd4ff0d7646ee8bd78db36a0245cfe327bb0e13c",
+      "control/task-vectors/MAILED-SPEND-INSTRUMENT-001.json": "sha256:5bf0f08aa536beba29f92574a9b30123f0a2c354c24f383c4ac56f531adeea66",
+      "control/task-vectors/MESSAGING-VISITOR-ARRIVAL-001.json": "sha256:ff2bdd3d2cb12c33aab168e6d633f492b0ffcbd0817486a3b5572253b4e00ec1",
+      "control/task-vectors/OFFLOAD-F02-SEAM-ATTACH.json": "sha256:c134ace4007aa73dca05ab1b243d39fd2d44c3453305e7344ad59a2ff880240e",
+      "control/task-vectors/OFFLOAD-F03-BUILD-LANES-V2-RUNNERS.json": "sha256:4ee3a308f080a4956cc294082e04e124e96bbae8335eb88ca8274080f106b348",
+      "control/task-vectors/OFFLOAD-F04-ANCHOR-SERVICE.json": "sha256:94dbb82b207d911405b3d58d7b9a900c195dcbe3510f1754ce4a2e5783093f27",
+      "control/task-vectors/OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING.json": "sha256:4479cd5b65c67df952654c0ae19892f132f144cd8d4e1e45b52c0be13d396ea7",
+      "control/task-vectors/OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN.json": "sha256:2e6707ad9575076c75b5d2aea6782feab0bb9b7d19d66d668ac93b29e12e00d8",
+      "control/task-vectors/OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS.json": "sha256:745d2d5a3fc06bc9be0d0b6b3a59e87110595fae437096e90cc89681b221ffb6",
+      "control/task-vectors/OFFLOAD-F09-MACHINE-ECONOMY-ROUTER.json": "sha256:4dd4efc073a0dc042c631d4c5743a130271a370e5d8634a29c1d0393cc42d42e",
+      "control/task-vectors/OFFLOAD-F10-BORE-TUNNEL.json": "sha256:ed9c1d05b8ff18e29a8f02bf15159900c068a96f808ea79fad753ffc14c7179e",
+      "control/task-vectors/OFFLOAD-F11-SKAP-VAULT.json": "sha256:d46211c11dd6e13877addb80eb4738629991fe5e48977de151fe7c19997858f9",
+      "control/task-vectors/OFFLOAD-F12-SKAP-SIGNING.json": "sha256:ab616fa653e9d7c836f6d74fd7339bcbcc6671e37203edd79587f6353e63ff3b",
+      "control/task-vectors/OFFLOAD-F13-EOS-FACES.json": "sha256:22ec7336eb37d29c67177676754500461e0719de3e3e9b8ee95dbf60e565d66b",
+      "control/task-vectors/PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001.json": "sha256:52e1a652b273f39e001e53c2714731ace3bd3c28a952844dd0f7aa854b8d66b6",
+      "control/task-vectors/PUBLIC-SURFACE-NODE-READ-CENSUS-001.json": "sha256:2d99655b1ef03e608362ec43c0e6009d3ca5a5d26f50e28ea8abce9460f8e27c",
+      "control/task-vectors/SKAP-VAULT-DEMO-LIBRARY-001.json": "sha256:d17438810ddb645d3890dd0368f858a55748ea01be2461fd04546ecace825592",
+      "control/task-vectors/STEGCOIN-ISSUANCE-AND-METERING-001.json": "sha256:133e39bb04a4e464100c629f5ce91efd437c8c816d77cca7aa0cce656b599cd2",
+      "control/task-vectors/STEGLEARN-ASSESSMENT-COMPONENT-001.json": "sha256:ba7aac24366d321ea980a7b068dd9c1ec5b4989ea2669ddb18b362dbe6ee5409",
+      "control/task-vectors/STEGNEURO-BOUNDARY-DEFINITIONS-001.json": "sha256:4e2ed97e859586a351b275e5573db01c7df88b8b31d83f2291a9c81c5ef7bb7f",
+      "control/task-vectors/STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001.json": "sha256:48783c83aaf5dcdbac6fc0255b97575f3af70ba707548b278e61075b89d37ba3",
+      "control/task-vectors/STRIPE-PAYMENT-LINKS-EOS-DOOR-001.json": "sha256:8e76184093a5be22436fe84ebb6aef1bbe7b13d9e459127f4f8500509386fcab",
+      "data/canonical-task-records/ANCHOR-CHAIN-ASSESSMENT-001.json": "sha256:56a94b475e247f8ccbba3716bc3d0b7cb16ac9260d164952854a449abd8d472e",
+      "data/canonical-task-records/ANCHOR-SERVICE-001.json": "sha256:c5e0b4f3f6619503f41e61f37c4427282d041b135bd18e5318dee6af1949e6f5",
+      "data/canonical-task-records/BOOK-SET-REVIEW-DETERMINATION-001.json": "sha256:3a21e29273e7734e3edefff6e8f70cafc1095a3c34900c549cac113af90a2ba0",
+      "data/canonical-task-records/BOOK-SET-REVIEW-MERITS-POSITIONS-001.json": "sha256:e545056baa30b31b6340ccc10683077ec02dae3eaec08d48a8f1cd7bd9ed573a",
+      "data/canonical-task-records/CHAMBER-SOURCE-CARRIAGE-001.json": "sha256:24088e6204a0c987b2063a038b405bede8eb40edc9415d9f1b2dd9c72cb6cd3e",
+      "data/canonical-task-records/CONVERSIONS-DETERMINATIONS-2026-12-10-001.json": "sha256:26224e3772579e455f72ddf7db82afd692075d309fd34c2bcd8e19d9343392a6",
+      "data/canonical-task-records/EOS-DEVICE-PROGRAM-001.json": "sha256:fa6eb48b4e97bc48de553a06616585ec22e73a5be145ff66c9700d9e4f57c2ea",
+      "data/canonical-task-records/EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001.json": "sha256:f7ec8403b10f7ce0304579515cd9ecf4a3a1f0bf274e064256d1b32eaf910ed5",
+      "data/canonical-task-records/EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001.json": "sha256:7dca67e26e5fc2fa6aaa83fac67bca315a52a39fbbc8c2dcccdb361890aba01b",
+      "data/canonical-task-records/EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001.json": "sha256:cbcf68cbef3c5235ce8a04b1e30456815174609ad10604a94d88d508a50b841c",
+      "data/canonical-task-records/EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001.json": "sha256:cd6998194837b2c2d43b2818a6701590d5973f4e325b3aec4365715e27c46b4a",
+      "data/canonical-task-records/EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001.json": "sha256:54b471425a0ac55a1eaebdc7fb41937a0829a37119a4f5562e722ba06e8f764c",
+      "data/canonical-task-records/EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001.json": "sha256:e1c196889972a4d6cf9c25127a8470fa2d8689f5e2b644f462caaf2e1ea38df7",
+      "data/canonical-task-records/EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001.json": "sha256:760ea18def5caae2eed79d2ba7ce49ec5db93682f07348b1f5422566ed5c9983",
+      "data/canonical-task-records/EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001.json": "sha256:fcce76d21d3bd6b503b1cbfdec665d61e99c21baa77c724f22beb74c25ed3caa",
+      "data/canonical-task-records/EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001.json": "sha256:b04658e4a94e0a00af6499f20cc28f63a345627ea29f71c34e091ad2487cfcac",
+      "data/canonical-task-records/EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001.json": "sha256:831f3aa9f4d6e32619f09789e2d57361bd81744388ca09191c4b9e33305d0376",
+      "data/canonical-task-records/FILING2-SPEC-REVIEW-001.json": "sha256:3aac4f0bd313e2d95b4cd1a17fd422daa5bec12d79244e4bfcf17d67c1df11eb",
+      "data/canonical-task-records/HIL-RECEIVER-CENSUS-001.json": "sha256:b0cc895724d63b55c92b50622eab5e821c093dff4f18b6ee8e618350e82d76eb",
+      "data/canonical-task-records/JORDAN-CURES-REMAINDER-001.json": "sha256:54902d937920ae588500fe4acc60fff4d77bdca189291b000313879bba784b98",
+      "data/canonical-task-records/LANE-RESEAT-ADOPTION-001.json": "sha256:b5a65901e723c7cfe10fb34db054322eca3aa17c20b896c64b8aa9c509b594c7",
+      "data/canonical-task-records/LANE-SESSION-AMENDMENT-07-001.json": "sha256:106ec26f6eb5706ade8258a17ed04708a9485d0815f53c907307d02b71c7f508",
+      "data/canonical-task-records/M12-DEMONSTRATION-001.json": "sha256:f6a4187e1b7c610c569b86d0dcb64aaa0b232b3764f709ef9846923c342d4fa2",
+      "data/canonical-task-records/MAILED-SPEND-INSTRUMENT-001.json": "sha256:d8b80e70b2140c5464a2075ac90a0dcb55ade47c4b1a1f0d5c27014952993c90",
+      "data/canonical-task-records/MESSAGING-VISITOR-ARRIVAL-001.json": "sha256:8fcb3200e78c32d76ed4d153b61c14c57c915b51cb4f87d94889b454457121c1",
+      "data/canonical-task-records/OFFLOAD-F02-SEAM-ATTACH.json": "sha256:879bfb4b8493972ad1c524ba5762c9d4a9c464ab19d28402a21bae6fd4c8d0de",
+      "data/canonical-task-records/OFFLOAD-F03-BUILD-LANES-V2-RUNNERS.json": "sha256:392ba57c4cece2f4d31f81466a980120c7ef83ca4899fa052dd3aa4b7f495122",
+      "data/canonical-task-records/OFFLOAD-F04-ANCHOR-SERVICE.json": "sha256:4c9c09eda13ab73d77a97b9176220dcf170d1d58500928ca9030f984afeadcbd",
+      "data/canonical-task-records/OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING.json": "sha256:898be7637d47ae9fe1d65c02b0558625dc9b9de5e4f12601c670bb94181f4039",
+      "data/canonical-task-records/OFFLOAD-F06-STEGLEARN-FACE-AND-SITE-CHAIN.json": "sha256:6756a85e23e996d05250e48efe696b67b2f2be67b4daa566004847bbe28d8966",
+      "data/canonical-task-records/OFFLOAD-F07-STEGAPP-FACES-AND-ORG-CHAINS.json": "sha256:6e76c34df3bc5dd4de94420887fea25db908e1aa9d7ceae3de1dd3c8b8a8e8e9",
+      "data/canonical-task-records/OFFLOAD-F09-MACHINE-ECONOMY-ROUTER.json": "sha256:80776bf292985a26ea3faab6caf18c960b365f75d22043291ee37688de61c77c",
+      "data/canonical-task-records/OFFLOAD-F10-BORE-TUNNEL.json": "sha256:e7d3b71ffad4437ba03263086ef1cba15ad0547fcef370738c76032f2c9baa1d",
+      "data/canonical-task-records/OFFLOAD-F11-SKAP-VAULT.json": "sha256:b253d6671e56f5a0d58c3fb767ee079de6307b4f4faea138396b60e056f0a3f1",
+      "data/canonical-task-records/OFFLOAD-F12-SKAP-SIGNING.json": "sha256:c794eb685e8c91ab91fc8200b8d1c31adcb47efd2a922054cfbb6d9d0f936ede",
+      "data/canonical-task-records/OFFLOAD-F13-EOS-FACES.json": "sha256:b32e1cd921b341c3b317a6ad8ee387d96126662bcb991b2fedf042e1fb72e146",
+      "data/canonical-task-records/PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001.json": "sha256:abb78c90c67a1598c9500b4f060c4e8c6d47a08f3ea63345f376512d2698bab8",
+      "data/canonical-task-records/PUBLIC-SURFACE-NODE-READ-CENSUS-001.json": "sha256:29c43ae3604a0308b728c56b656d32944c142514fc33bbfa897553bd0ad77a58",
+      "data/canonical-task-records/SKAP-VAULT-DEMO-LIBRARY-001.json": "sha256:c2df572b5238eda2df1e6df2beb90c4dea3a2074f22f1ab60d9d3e17a5d68c5d",
+      "data/canonical-task-records/STEGCOIN-ISSUANCE-AND-METERING-001.json": "sha256:64fa73f0e09a729a79eb911075627aa946c4324d39e4d5816bfa96988d814afa",
+      "data/canonical-task-records/STEGLEARN-ASSESSMENT-COMPONENT-001.json": "sha256:f1fe3bab15212455f2b1a85a97f4cecc04aaf455befde6dd9be562e983255a0d",
+      "data/canonical-task-records/STEGNEURO-BOUNDARY-DEFINITIONS-001.json": "sha256:f3d51fb89e896d7312c05a83ea5cecc61b4956027df43139fe86b342846d7715",
+      "data/canonical-task-records/STEGTALK-RESIDUE-PACKET-READINESS-REVIEW-001.json": "sha256:2095970536a60e82e40d1e45ae1a0425159fd6e0a7ae97cde1d70ae2443e2b61",
+      "data/canonical-task-records/STRIPE-PAYMENT-LINKS-EOS-DOOR-001.json": "sha256:62fb7a60cf6c1e0914b047ebfc4ca267318d996659778c8732f338a60a1b2a9f",
+      "data/canonical-task-registry.json": "sha256:e596ba6e101e099fadbd0b4e1dba047ffc0fda539b26fc9bf1d42781c9be3874"
+    },
+    "registry_sha256": "e596ba6e101e099fadbd0b4e1dba047ffc0fda539b26fc9bf1d42781c9be3874",
+    "steps": [
+      {
+        "name": "anchor-chain-assessment-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:82fe55c14ee85454eb2b3c5cacce0c0589201b588bb5c0bd12fc393aaf290898",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "anchor-service-001-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:53b6268d3a44ac21bdf51586b330952d06c68189b31f7907605d3bc95ff0e20f",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "book-set-review-determination-001-refile-r87.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:a237872691426b1afdb20c87c61a6423d21fa589017e18754b07ec04b2e7d39d",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "book-set-review-merits-positions-001-refile-r87.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:1dff5493b8eb0e5523bbfbae882c92f680060337cfbe95e85401ec9772ec0ef1",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "chamber-source-carriage-001-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:98e54b13a449094def7f1c3661c463c67c24cf8338a08d1ac0172aa4e6034b5b",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "conversions-determinations-2026-12-10-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:11ab5fca45e2b3285c3451cbc3fd23fd2458f15bbd73513632f5ecf4dc9b54b6",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-program-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:81273ecfeaf749d79796a5b06199f947953c1bae5e1d2274c38200340466fdc4",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-1-ds7-harvest-census-protocol-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:be71d9cf7b979add6d964b25f5cdddfdafab90f9895293edb90549ab79da3b73",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-10-steglenses-reconciliation-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:fb116b58cb1b87d70252c717186507e963fe37c65cf92488c72313713562cdba",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-2-ds4-ds5-protocols-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:27b6972d76d54463d6db3b3a87325884e04bb7492924a37ba9b6fea3a87b998b",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-3-ds8-ds9-protocols-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:c69248ca7c7205e3ae7c5b8cb5450646ffd5be090d6ab0a2f4068a95e216814a",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-4-device-class-general-form-packet-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:ee9e248f6f07e8c90b009cf41d9bdc4e692c464738c34126c5e8be7f93720e34",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-5-eos-data-plan-general-form-packet-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:ca834220c129484d279f41caa37b5d19143b3529f3c89074801997e81fd73bbd",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-6-stegnode-participation-residue-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:61926eeeed26585308d2a48f4162335807e92fef94fb35264bd5310e4dc96b98",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-7-carrier-card-certification-scoping-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:92cc8efb47310e2c9bb32afc330066b959c158105f2414985c6b915d529d3085",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-8-demo-library-anchored-segment-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:d813c8ff0472e49fa6df465734691d7e2c5aa911e026dfe8454c48a2509e3291",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "eos-device-s0-9-sdk-sync-remainders-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:0ad3b0016b6e12c95883ad75d930e0713e5ad116a85b279663a4a573db120b3a",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "filing2-spec-review-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:8f384f8297bf74d26f70e24dd38e39cf6edd9914df0e99e9a073c5e41ca6cb41",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "hil-receiver-census-001-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:08b4e3c5c1da97902af6f236da722ddf5e14be552b9907fd4aabc0bc333e4ea1",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "jordan-cures-remainder-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:19d50bb695b6f7dc8064ed8b72d8e3b57baf470c32b8694241754dd911f7dfd7",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "lane-reseat-adoption-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:6c9982967b748c94df2d1e723861b580c90d7d1f6e88ada2d97cadc0773dd5f7",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "lane-session-amendment-07-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:bfde95f087779de6b85eff4af634482284900bc1621a2e54755eabf91615153c",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "m12-demonstration-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:c87532c79046cc8b806d79d49a5266a72cbb2d4ab9c93edc5af467c3b41edfd9",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "mailed-spend-instrument-001-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:3bbd04a05d619c44d34ef45ba0a81cdad28e64a5e005b9194b1a7af778a94739",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "messaging-visitor-arrival-001-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:0b346e5b18349ae1420c12d3e095f51683a0e40d457224f42c33083fe0fb9d17",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f02-seam-attach-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:55eafa5106233ef7af3572034feda0896332e0d530f20ccefbbc8c1dd0dc98fe",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f03-build-lanes-v2-runners-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:f2a0b699cb625224a6116997a980679b987bde53731c4304009a48001602ddee",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f04-anchor-service-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:e346dc5daff20501c6aca3003e162a9734056a1c87e63864b66a8e71dd9cd4c3",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f05-canonical-registry-derivation-tooling-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:a2898a365a575a2873907eb24b6d6ae34b0106b50073c4b7c89feab16538c02d",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f06-steglearn-face-and-site-chain-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:3f1f8778a81517922dacfbb343527e4fcbb89a0e3b8224bd71684ddc15c45be3",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f07-stegapp-faces-and-org-chains-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:2ecad3a6310ec2f0bb9bebc1f2770c22798025b0c588a05fb63f00205c2b5954",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f09-machine-economy-router-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:3d9ae7ebfa6b97e44b90c174db065233757c02b206182395083aefc41aa859b7",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f10-bore-tunnel-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:0d25e05e8a528e583f8d136fbfaf59e4b36953cb741142a7feaee4074c2ed97f",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f11-skap-vault-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:784f5e3bf232915fc48e67a0a6cb4efb9a3d1d79c4ecba0ada46da76f26c983d",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f12-skap-signing-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:32f4925e6194e128f04be47c15e06c226e9e1a83049e844e291de939933b1907",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "offload-f13-eos-faces-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:f090173556529502e1b017c951cf89641e11147130ec7057c4487cd4dbfeaa1b",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "pairing-rollover-workflow-placement-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:69060ad51b28d193d0819ab95c932929104cbb9243f4db176fa899fcea8c6eb7",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "public-surface-node-read-census-001-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:c3e89a686a18971e80a4061d659a9b07aa86a2d2ad05a710492f38dfb72be61f",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "skap-vault-demo-library-001-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:41836cf9f1ff1c887d9c283cfa1f57ec190f93e98c36b27b0802b21e34a761f5",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "stegcoin-issuance-and-metering-002-refile-r87.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:5b57c329c80a2b66d45f3b0318ea704309a99e1702561a1f25a646719b076ede",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "steglearn-assessment-component-001-site-reissue-refile-r89.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:5629c93b6bebe91a8d574d73cc1fc8b279eddee4c20201fbc825c4477ce6b229",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "stegneuro-boundary-definitions-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:d9ace45cc801fa07fef7b6605ce1e7fdc6e4aeda4d543f2d575eeb2cd74805b0",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "stegtalk-residue-packet-readiness-review-002-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:17b5f9a390cc51f69db141f0e70a52ae223c12cbc4f2f025ad3bca38ea9320be",
+        "disposition": "ALLOW",
+        "failure_code": null
+      },
+      {
+        "name": "stripe-payment-links-eos-door-001-refile-r81.json",
+        "observed_generation": 433,
+        "request_sha256": "sha256:2c78cb591ac427188a3519f51b71a8fa8ca2006f08a59ebc187f8e8640b644d8",
+        "disposition": "ALLOW",
+        "failure_code": null
+      }
+    ]
+  },
+  "replay": [
+    "Check out exact projected G433 predecessor in a temporary read-only base.",
+    "Read added canonical-registration request files from exact #3625 tree versus G432, excluding OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.",
+    "For the remaining 44 copies change only observed_registry_generation to 433; retain original task/goals/scope/evidence.",
+    "From pinned #3629 use scripts/registration_chain_verify.py --base <G433> --head <empty-output> --write --receipt-out <receipt> <44-request-copies>.",
+    "Require ALLOW, 230 predecessor rows unchanged, 44 appended, 274 total, F08 once, 177 verified paths."
+  ],
+  "limits": [
+    "No changes made to #3625, #3622, #3629, or canonical main.",
+    "This hypothetical residual is not an independently reviewed successor PR or canonical authority.",
+    "Recheck live predecessor, claims and tooling admission before any landing."
+  ]
+}
