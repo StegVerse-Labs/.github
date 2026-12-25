@@ -187,5 +187,154 @@ class WriteDomainTest(unittest.TestCase):
             conf.main(["--write"])
 
 
+class SealLocationTest(unittest.TestCase):
+    """A seal outside the request root is reported, never repaired or written."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.dir = root / "requests"
+        self.dir.mkdir()
+        self.registry = root / "registry.json"
+        self.registry.write_text(json.dumps({"generation": 430, "tasks": []}))
+        self.plans = []
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def plan_fn(self, req):
+        self.plans.append(req)
+        return {"disposition": "ALLOW"}
+
+    @staticmethod
+    def nested(both=False):
+        req = request()
+        seal = req["sealed_scope"] if both else req.pop("sealed_scope")
+        req["record"]["sealed_scope"] = copy.deepcopy(seal)
+        return req
+
+    def put(self, name, req):
+        path = self.dir / name
+        path.write_text(json.dumps(req, indent=2) + "\n")
+        return path, path.read_bytes()
+
+    def survey(self, selection=()):
+        return conf.survey(write_selection=frozenset(selection), requests_dir=self.dir,
+                           registry=self.registry, plan_fn=self.plan_fn)
+
+    def test_locations(self):
+        self.assertEqual(conf.seal_location(request()), "ROOT")
+        self.assertEqual(conf.seal_location(self.nested()), "NESTED")
+        self.assertEqual(conf.seal_location(self.nested(both=True)), "BOTH")
+        bare = request()
+        del bare["sealed_scope"]
+        self.assertEqual(conf.seal_location(bare), "NONE")
+
+    def test_nested_only_is_reported_with_its_digest_and_not_planned(self):
+        path, before = self.put("n.json", self.nested())
+        rows = self.survey()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["seal_status"], "NESTED_SEAL")
+        self.assertEqual(rows[0]["nested_seal_schema_filed"], "stegverse.dual-scope-seal/v1")
+        self.assertTrue(rows[0]["nested_scope_digest_recomputes"])
+        self.assertEqual(rows[0]["disposition"], "NESTED_SEAL_REPORTED_UNCHANGED")
+        self.assertEqual(self.plans, [], "a report-only row must not be planned as if repaired")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_nested_only_selected_for_write_is_refused_unchanged(self):
+        path, before = self.put("n.json", self.nested())
+        rows = self.survey({"n.json"})
+        self.assertEqual(rows, [r for r in rows if r["request"] == "n.json"])
+        self.assertEqual(rows[0]["disposition"], "WRITE_REFUSED_UNCHANGED")
+        self.assertEqual(rows[0]["refusal"], "SEAL_LOCATION_NOT_IN_REPAIR_DOMAIN:NESTED")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_both_locations_are_ambiguous_and_refused(self):
+        path, before = self.put("b.json", self.nested(both=True))
+        rows = self.survey({"b.json"})
+        self.assertEqual(rows[0]["seal_status"], "AMBIGUOUS_SEAL_LOCATION")
+        self.assertEqual(rows[0]["refusal"], "SEAL_LOCATION_NOT_IN_REPAIR_DOMAIN:BOTH")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_tampered_nested_digest_is_reported_false(self):
+        req = self.nested()
+        req["record"]["sealed_scope"]["scope"]["goal"] = "changed"
+        self.put("t.json", req)
+        self.assertFalse(self.survey()[0]["nested_scope_digest_recomputes"])
+
+    def test_registered_nested_request_is_skipped(self):
+        self.registry.write_text(json.dumps({"generation": 430, "tasks": [{"task_id": "X-001"}]}))
+        self.put("n.json", self.nested())
+        self.assertEqual(self.survey(), [])
+
+    def test_root_legacy_rows_are_unchanged_beside_a_nested_one(self):
+        self.put("a.json", request())
+        self.put("n.json", self.nested())
+        rows = self.survey()
+        self.assertEqual([r["seal_status"] for r in rows], ["LEGACY", "NESTED_SEAL"])
+        self.assertEqual(rows[0]["repairs"], ["seal_schema", "self_parent", "authority_model", "completion",
+                                              "worker_claim"])
+        self.assertEqual(len(self.plans), 1)
+
+
+MALFORMED_ROOTS = (False, [], "bad", 0, {"schema": []}, {"schema": {}}, {"schema": 1})
+
+
+class MalformedSealTest(SealLocationTest):
+    """A present but malformed root seal is reported, never planned, repaired or written."""
+
+    @staticmethod
+    def malformed(root, both=False):
+        req = request()
+        seal = req.pop("sealed_scope")
+        req["sealed_scope"] = root
+        if both:
+            req["record"]["sealed_scope"] = seal
+        return req
+
+    def test_classifier_types_before_membership(self):
+        for root in MALFORMED_ROOTS:
+            with self.subTest(root=root):
+                self.assertEqual(conf.seal_status({"sealed_scope": root}), "MALFORMED")
+                self.assertFalse(conf.needs_seal_repair({"sealed_scope": root}))
+        self.assertEqual(conf.seal_status({"sealed_scope": None}), "NO_SEAL")
+        self.assertEqual(conf.seal_status({}), "NO_SEAL")
+        self.assertEqual(conf.seal_status({"sealed_scope": {}}), "NO_SEAL")
+
+    def test_root_only_malformed_is_reported_and_refused(self):
+        for i, root in enumerate(MALFORMED_ROOTS):
+            with self.subTest(root=root):
+                name = f"m{i}.json"
+                path, before = self.put(name, self.malformed(root))
+                row = [r for r in self.survey({name}) if r["request"] == name][0]
+                self.assertEqual(row["seal_status"], "MALFORMED")
+                self.assertEqual(row["refusal"], "SEAL_MALFORMED_NOT_IN_REPAIR_DOMAIN")
+                self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(self.plans, [])
+
+    def test_both_with_malformed_root_is_ambiguous_not_a_crash(self):
+        for i, root in enumerate(MALFORMED_ROOTS):
+            with self.subTest(root=root):
+                name = f"b{i}.json"
+                path, before = self.put(name, self.malformed(root, both=True))
+                row = [r for r in self.survey({name}) if r["request"] == name][0]
+                self.assertEqual(row["seal_status"], "AMBIGUOUS_SEAL_LOCATION")
+                self.assertTrue(row["root_seal_malformed"])
+                self.assertEqual(row["refusal"], "SEAL_LOCATION_NOT_IN_REPAIR_DOMAIN:BOTH")
+                self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(self.plans, [])
+
+    def test_registered_malformed_is_skipped_and_census_continues(self):
+        self.registry.write_text(json.dumps({"generation": 430, "tasks": [{"task_id": "REG-001"}]}))
+        reg = self.malformed({"schema": []})
+        reg["task_id"] = "REG-001"
+        self.put("a-registered.json", reg)
+        self.put("b-valid.json", request())
+        rows = self.survey()
+        self.assertEqual([r["request"] for r in rows], ["b-valid.json"])
+        self.assertEqual(rows[0]["seal_status"], "LEGACY")
+        self.assertEqual(len(self.plans), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
