@@ -107,7 +107,7 @@ def run(tmp_path: Path, issues: dict, *, enabled: bool = True, env: dict | None 
     content = {
         "enabled": enabled,
         "acknowledgement": {"author_logins": ["StegVerse"]},
-        "surfaces": {SURFACE: {"roles": ROLES}},
+        "surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": DIGEST}},
     }
     content.update(activation or {})
     activation_file.write_text(json.dumps(content), encoding="utf-8")
@@ -411,20 +411,28 @@ def test_no_close_before_the_successor_has_its_opening_comment(tmp_path):
 REJECTED_ACKS = {
     "absent": [],
     "bare marker, as an advisory might quote it": [ack("Please post ROLLOVER-REGISTRY-ACK when done.")],
-    "marker alone at line start": [ack("ROLLOVER-REGISTRY-ACK")],
+    "marker alone": [ack("ROLLOVER-REGISTRY-ACK")],
     "quoted": [ack("> " + ack_line())],
-    "inside a code block": [ack("The form is:\n```\n" + ack_line() + "\n```")],
+    "inside a backtick fence": [ack("```\n" + ack_line() + "\n```")],
+    "inside a tilde fence": [ack("~~~text\n" + ack_line() + "\n~~~")],
+    "inside an indented backtick fence": [ack("  ```\n" + ack_line() + "\n  ```")],
+    "inside a four-space code block": [ack("    " + ack_line())],
+    "a line of a longer comment": [ack("The form is:\n\n" + ack_line())],
+    "followed by other text": [ack(ack_line() + "\n\nPosted as an example only.")],
+    "led by a space": [ack(" " + ack_line())],
+    "inline code": [ack("`" + ack_line() + "`")],
     "wrong predecessor": [ack(ack_line(pred="3477"))],
     "predecessor 35070": [ack(ack_line(pred="35070"))],
     "wrong successor": [ack(ack_line(succ="3601"))],
     "successor 36000": [ack(ack_line(succ="36000"))],
     "one role missing": [ack(ack_line(roles="PAIR"))],
     "digest not 64 hex": [ack(ack_line(digest="1d91fb7a"))],
+    "digest well formed but not the one on file": [ack(ack_line(digest="0" * 64))],
     "no digest": [ack(ack_line().replace(f" registry_sha256={DIGEST}", ""))],
     "wrong login": [ack(login="someone-else")],
     "login without write access": [ack(association="NONE")],
     "stale: posted before the final notice": [ack(at="2026-11-30T00:00:00Z")],
-    "duplicate": [ack(), ack(ack_line(digest="a" * 64), at="2026-12-26T00:00:01Z")],
+    "duplicate": [ack(), ack(at="2026-12-26T00:00:01Z")],
 }
 
 
@@ -443,7 +451,7 @@ def test_an_invalid_acknowledgement_closes_nothing(tmp_path, name, on):
 
 
 def test_one_valid_acknowledgement_among_invalid_ones_is_enough(tmp_path):
-    comments = [OPENING, ack("> " + ack_line()), ack(ack_line(pred="35070")), ACK]
+    comments = [OPENING, ack("~~~text\n" + ack_line() + "\n~~~"), ack(ack_line(pred="35070")), ACK]
     result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)})
     assert result.returncode == 0, result.stderr
     assert state["issues"][SURFACE]["state"] == "closed"
@@ -453,11 +461,13 @@ def test_one_valid_acknowledgement_among_invalid_ones_is_enough(tmp_path):
     "activation",
     [
         {"surfaces": {}},
-        {"surfaces": {"35070": {"roles": ROLES}}},
+        {"surfaces": {"35070": {"roles": ROLES, "registry_sha256": DIGEST}}},
+        {"surfaces": {SURFACE: {"roles": ROLES}}},
+        {"surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": "0" * 64}}},
         {"acknowledgement": {"author_logins": []}},
     ],
 )
-def test_no_close_without_a_role_inventory_and_an_allowed_login(tmp_path, activation):
+def test_no_close_without_roles_a_digest_on_file_and_an_allowed_login(tmp_path, activation):
     result, state = run(
         tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
         activation=activation,
@@ -465,6 +475,13 @@ def test_no_close_without_a_role_inventory_and_an_allowed_login(tmp_path, activa
     assert result.returncode == 0, result.stderr
     assert writes(state) == []
     assert "not acknowledged" in result.stdout
+
+
+def test_a_trailing_newline_or_carriage_returns_do_not_spoil_a_valid_acknowledgement(tmp_path):
+    comments = [OPENING, ack(ack_line() + "\r\n")]
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
 
 
 def test_an_extra_role_in_the_acknowledgement_is_accepted(tmp_path):

@@ -21,15 +21,18 @@
 #
 #   CLOSE (after the registrar's acknowledgement)
 #     The predecessor is closed only when the successor carries exactly one
-#     valid acknowledgement line, posted after the final notice:
+#     valid acknowledgement comment, posted after the final notice. The whole
+#     comment must be this one line and nothing else:
 #
 #       ROLLOVER-REGISTRY-ACK predecessor=<repo>#<n> successor=<repo>#<m> registry_sha256=<64 hex> roles=<ROLE,ROLE>
 #
-#     It is valid only if it starts a line outside a code block (a quoted or
-#     pasted copy does not count), names this exact predecessor and successor,
-#     lists every role the activation file records for the predecessor, and
-#     was posted by a login the activation file allows. Anything else leaves
-#     the predecessor open. A run on the successor finishes the close.
+#     No Markdown is read, so a quoted, fenced, indented or pasted copy inside
+#     a longer comment never counts. The line must name this exact predecessor
+#     and successor, list every role the activation file records for the
+#     predecessor, carry the registry digest the activation file records for
+#     it (put there by a reviewed change once the registry is amended), and be
+#     posted by a login the activation file allows. Anything else leaves the
+#     predecessor open. A run on the successor finishes the close.
 #
 # Hold: nothing is written unless control/pairing-rollover-activation.json
 # says "enabled": true. Until then every run is a dry run that prints what it
@@ -166,11 +169,16 @@ require_unambiguous() {
 # Is there exactly one valid acknowledgement of pred -> succ on the successor,
 # posted after a given time? Prints why not.
 acknowledged() {
-  local pred="$1" succ="$2" after="$3" roles logins verdict comments
+  local pred="$1" succ="$2" after="$3" roles logins digest verdict comments
   roles="$(jq -c --arg p "$pred" '.surfaces[$p].roles // []' <<<"$activation")"
   logins="$(jq -c '.acknowledgement.author_logins // []' <<<"$activation")"
   if [ "$(jq 'length' <<<"$roles")" -eq 0 ]; then
     echo "not acknowledged: ${ACTIVATION_FILE} records no roles for #${pred}, so no acknowledgement can cover them"
+    return 1
+  fi
+  digest="$(jq -r --arg p "$pred" '.surfaces[$p].registry_sha256 // ""' <<<"$activation")"
+  if ! [[ "$digest" =~ ^[0-9a-f]{64}$ ]]; then
+    echo "not acknowledged: ${ACTIVATION_FILE} records no registry digest for #${pred}; the amended registry's SHA-256 is put on file by a reviewed change before a close"
     return 1
   fi
   if [ "$(jq 'length' <<<"$logins")" -eq 0 ]; then
@@ -180,19 +188,17 @@ acknowledged() {
   comments="$(all_comments "$succ")" || die "could not read the comments of #${succ}"
   verdict="$(jq -r \
     --arg marker "$ACK_MARKER" --arg p "${REPO}#${pred}" --arg s "${REPO}#${succ}" \
-    --arg after "$after" --argjson roles "$roles" --argjson logins "$logins" '
-    def ack_lines:
-      reduce (.body | split("\n")[]) as $l ({fence: false, out: []};
-        if ($l | startswith("```")) then .fence |= not
-        elif (.fence | not) and ($l | startswith($marker + " ")) then .out += [$l | sub("\\s+$"; "")]
-        else . end) | .out;
-    [ .[] as $c | ($c | ack_lines[]) as $l
-      | ($l | capture("^" + $marker + " predecessor=(?<p>\\S+) successor=(?<s>\\S+) registry_sha256=(?<d>[0-9a-f]{64}) roles=(?<r>\\S+)$")? // null) as $m
-      | { line: $l,
-          why: ( if $m == null then "malformed"
+    --arg after "$after" --arg digest "$digest" --argjson roles "$roles" --argjson logins "$logins" '
+    [ .[] | select(.body | contains($marker)) as $c
+      # The acknowledgement must be the whole comment: one line and nothing
+      # else. No Markdown is read, so no quote, fence or indent can carry one.
+      | ($c.body | gsub("\r"; "") | sub("\\s+$"; "")) as $text
+      | ($text | capture("^" + $marker + " predecessor=(?<p>[^ \n]+) successor=(?<s>[^ \n]+) registry_sha256=(?<d>[0-9a-f]{64}) roles=(?<r>[^ \n]+)$")? // null) as $m
+      | { why: ( if $m == null then "not a whole-comment acknowledgement of the required form"
                  elif $m.p != $p then "names another predecessor"
                  elif $m.s != $s then "names another successor"
                  elif (($roles - ($m.r | split(","))) | length) > 0 then "does not list every role"
+                 elif $m.d != $digest then "carries a registry digest other than the one on file"
                  elif (($logins | index($c.user.login)) == null) then "posted by a login that is not allowed"
                  elif (["OWNER", "MEMBER", "COLLABORATOR"] | index($c.author_association)) == null then "posted by a login without write access"
                  elif ($after == "" or $c.created_at <= $after) then "posted before the final notice"
