@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:STEGNEURO-BOUNDARY-DEFINITIONS-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Perplexity S56 #3507/7605516770 (R4 request)",
+    "Ecosystem KV CLAIM__CC-B__WORKER__STEGNEURO-BOUNDARY-DEFINITIONS-001 (2026-12-10)",
+    "Ecosystem KV Drive 1EgzsXiw4D51k_jPJkdcWwFlqZORuqQpq (candidate definitions, CC-B)"
+  ],
+  "observed_at": "2026-12-11T01:20:00Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the operative filing named in source_refs",
+    "blocker_count": "no blocker recorded; dependencies UNRESOLVED"
+  },
+  "authority_effect": "NONE"
+}

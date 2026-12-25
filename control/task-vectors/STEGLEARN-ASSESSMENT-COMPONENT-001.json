@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:STEGLEARN-ASSESSMENT-COMPONENT-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "StegVerse-Labs/Site#1743",
+    "StegVerse-Labs/StegLearn#12",
+    "StegVerse-Labs/StegLearn PR #13 (draft, blocked; superseded for placement by Site #1743)"
+  ],
+  "observed_at": "2026-12-22T12:14:53Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; re-issued in StegVerse-Labs/Site as issue #1743 at the owner's direction (Cure A, 2026-12-22); Copilot assigned, pickup verified by assignee readback (Copilot, StegVerse)",
+    "unassigned_work": "Open per StegVerse-Labs/Site#1743",
+    "blocker_count": "no blocker stands: the placement predicate that blocked StegVerse-Labs/StegLearn PR #13 is cured by the owner's Cure A decision, receipted on Site #1743"
+  },
+  "authority_effect": "NONE"
+}

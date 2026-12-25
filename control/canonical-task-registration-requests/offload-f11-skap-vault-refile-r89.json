@@ -1,0 +1,139 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "offload-f11-skap-vault",
+  "task_id": "OFFLOAD-F11-SKAP-VAULT",
+  "observed_registry_generation": 432,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no lane claim at filing",
+      "unassigned_work": "Open per StegVerse-Labs/.github#3602 and the Ecosystem KV coordination filing (Drive 1mPtIcEaxeVbQmRI4R5jXIqZUkrYVb_lN)",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Ecosystem KV OFFLOAD__F11__SKAP_VAULT.md (Drive 1mPtIcEaxeVbQmRI4R5jXIqZUkrYVb_lN)",
+      "StegVerse-Labs/.github#3602",
+      "StegVerse-Labs/.github#3591",
+      "StegVerse-Labs/.github#3507",
+      "SVAI consultation segment svai-offload-consult-20261221 (EOS, sealed, replay CHAIN VALID)"
+    ],
+    "observed_at": "2026-12-21T20:38:26Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries OFFLOAD-F11-SKAP-VAULT (G430, 227 tasks, read 2026-12-21 from data/canonical-task-registry.json at main) and control/canonical-task-registration-requests/ carries no other request for it",
+    "Distinct from master carriage #3591: that issue carries the whole offload; this item carries this one function's discharge at its own grade."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "OFFLOAD-F11-SKAP-VAULT",
+    "correlation_id": "OFFLOAD-F11-SKAP-VAULT",
+    "root_correlation_id": "OFFLOAD-F11-SKAP-VAULT",
+    "parent_task_id": null,
+    "goal": "OFFLOAD F11: SKAP vault — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine)",
+      "Ecosystem KV OFFLOAD__F11__SKAP_VAULT.md (filed with this registration)",
+      "data/canonical-task-registry.json G430"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "offload-f11-skap-vault"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "OFFLOAD-MASTER-CARRIAGE (#3591)"
+    ],
+    "allowed_next_transitions": [
+      "CLAIMED",
+      "DISCHARGED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "StegVerse-Labs/.github#3602",
+      "StegVerse-Labs/.github#3591"
+    ],
+    "expected_evidence_predicates": [
+      "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+      "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+      "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+    ],
+    "handoff_projection_refs": [],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "OFFLOAD F11: SKAP vault — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-f11-skap-vault"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+        "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+        "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+      ],
+      "finish_point": {
+        "acceptance_test": "The function operates with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane close filed from its own seat); the discharge receipt is filed on the #3507 pairing.",
+        "predicate": "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE AND FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN AND PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE",
+        "verifier_entrypoint": "Readback of the surfaces the record names: Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine); Ecosystem KV OFFLOAD__F11__SKAP_VAULT.md (filed with this registration); data/canonical-task-registry.json G430",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:02ba460a40d738121cc2bcd53290a979fac23aee3571acbfc0c207f88f8fcc2a",
+    "supersedes_scope_digest": null
+  }
+}

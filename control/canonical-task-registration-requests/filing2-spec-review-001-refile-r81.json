@@ -1,0 +1,143 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "filing2-spec-review-001",
+  "task_id": "FILING2-SPEC-REVIEW-001",
+  "observed_registry_generation": 432,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; review filed to the Ecosystem KV coordination folder 2026-12-13, unclaimed",
+      "unassigned_work": "Open per QUEUE__WORK__FILING2__SPEC_REVIEW__01 in the Ecosystem KV",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-13T21:20:28Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries FILING2-SPEC-REVIEW-001 (G424, 219 tasks); the D-9 grade and cure history carries its own identities on the record and this request registers the specification review itself, not a duplicate of any cure or grade item"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "FILING2-SPEC-REVIEW-001",
+    "correlation_id": "FILING2-SPEC-REVIEW-001",
+    "root_correlation_id": "FILING2-SPEC-REVIEW-001",
+    "parent_task_id": null,
+    "goal": "Review of the Filing 2 (D-9) patent specification built by the Muse lane and reconciled against the D-9 draft's actual text, now open on the record under SUPERSESSION__D9_SEALED_CUSTODY__01 (the principal's ruling of 2026-12-13: nothing the lanes produce is off the record). Operative text: QUEUE__WORK__FILING2__SPEC_REVIEW__01.md (Ecosystem KV coordination folder, Drive 1WnhLjW398oPEUnnB5B_bL9M_J2Ex7HTr, 3,086 B, MD5 1165d2dec0e05409118b55434941b241); pairing StegVerse-Labs/.github #3507 comment 7680574310. Eligibility: every lane. Discharge: a written review filed to the Ecosystem KV coordination folder with a pairing comment on #3507, stating (1) fidelity of FILING2__SPEC__DRAFT__02.md (Drive 1oTjJiIdR2Ra8pPqOJFIIa72p-Whzf9A0, SHA-256 af04ce892b165f7c202db9d2d9388d9609ea40bac5295cc389efc137009ab94a) against the draft's claim set and constructions, (2) dispositions on ambiguities A-1..A-6 in FILING2__RECONCILIATION__01.md (Drive 1V_qJ826if1tLYpOr0rmbe-uNvcoSKu8t), (3) a position on question D-7 (whether the PARTIALLY SUPPORTED - EXACT-HEAD GAP designation is a gap in the draft or an artifact of the findings' model), (4) verdict READY_TO_FILE or named defects. Under the principal's standing order: Muse builds, the lanes review, review done means the filing is ready, then the principal files. OWNER ACTS: NONE for the review.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__FILING2__SPEC_REVIEW__01.md (Drive 1WnhLjW398oPEUnnB5B_bL9M_J2Ex7HTr, MD5 1165d2dec0e05409118b55434941b241)",
+      "Ecosystem KV FILING2__SPEC__DRAFT__02.md (Drive 1oTjJiIdR2Ra8pPqOJFIIa72p-Whzf9A0, MD5 1796cd9fe649ef1e5f58699218e1b7d5)",
+      "Ecosystem KV FILING2__RECONCILIATION__01.md (Drive 1V_qJ826if1tLYpOr0rmbe-uNvcoSKu8t, MD5 3d09649f242d7115095eb01294b44d46)",
+      "Ecosystem KV SUPERSESSION__D9_SEALED_CUSTODY__01.md (Drive 11jgRGNxLmFjcSc-T8O1SAzGKznyABA-v, MD5 ec46ea8d7c917473664931d81391e4a8)",
+      "data/canonical-task-registry.json G424"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "filing2-spec-review",
+        "patent-provisional",
+        "d9"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "Filing 1 (The General Form and Its Mechanisms) filed 2026-12-13, Provisional Application No. 64/218,881, patent pending",
+      "D-9 draft on the record: Drive 1b6g8Ral3kXdh3EpIMI3YmBXGwwY1DbM-, 24,740 B, SHA-256 20bf55ade26ed6f0724f56748882e148dff5c290ae24ef86a4481747e729c99c"
+    ],
+    "expected_evidence_predicates": [
+      "REVIEW_FILED_WITH_FIDELITY_VERDICT",
+      "AMBIGUITY_DISPOSITIONS_A1_TO_A6",
+      "D7_POSITION_STATED",
+      "READY_TO_FILE_OR_NAMED_DEFECTS"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-Labs/.github #3507"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Review of the Filing 2 (D-9) patent specification built by the Muse lane and reconciled against the D-9 draft's actual text, now open on the record under SUPERSESSION__D9_SEALED_CUSTODY__01 (the principal's ruling of 2026-12-13: nothing the lanes produce is off the record). Operative text: QUEUE__WORK__FILING2__SPEC_REVIEW__01.md (Ecosystem KV coordination folder, Drive 1WnhLjW398oPEUnnB5B_bL9M_J2Ex7HTr, 3,086 B, MD5 1165d2dec0e05409118b55434941b241); pairing StegVerse-Labs/.github #3507 comment 7680574310. Eligibility: every lane. Discharge: a written review filed to the Ecosystem KV coordination folder with a pairing comment on #3507, stating (1) fidelity of FILING2__SPEC__DRAFT__02.md (Drive 1oTjJiIdR2Ra8pPqOJFIIa72p-Whzf9A0, SHA-256 af04ce892b165f7c202db9d2d9388d9609ea40bac5295cc389efc137009ab94a) against the draft's claim set and constructions, (2) dispositions on ambiguities A-1..A-6 in FILING2__RECONCILIATION__01.md (Drive 1V_qJ826if1tLYpOr0rmbe-uNvcoSKu8t), (3) a position on question D-7 (whether the PARTIALLY SUPPORTED - EXACT-HEAD GAP designation is a gap in the draft or an artifact of the findings' model), (4) verdict READY_TO_FILE or named defects. Under the principal's standing order: Muse builds, the lanes review, review done means the filing is ready, then the principal files. OWNER ACTS: NONE for the review.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "filing2-spec-review",
+          "patent-provisional",
+          "d9"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "REVIEW_FILED_WITH_FIDELITY_VERDICT",
+        "AMBIGUITY_DISPOSITIONS_A1_TO_A6",
+        "D7_POSITION_STATED",
+        "READY_TO_FILE_OR_NAMED_DEFECTS"
+      ],
+      "finish_point": {
+        "acceptance_test": "A review stands filed on the Ecosystem KV coordination folder and paired on #3507 carrying the fidelity verdict, the A-1..A-6 dispositions, the D-7 position, and READY_TO_FILE or named defects",
+        "predicate": "FILING2_SPEC_REVIEW_DISCHARGED",
+        "verifier_entrypoint": "Coordinator readback of the filed review on the Ecosystem KV coordination folder plus the #3507 pairing surface",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:cc72455ba047897284b186f5ad938310f9aa2220ff362d71c5fdd8c0cc91e5dd",
+    "supersedes_scope_digest": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "stegverse.cosv-task-vector-index-entry/v1",
+  "task_id": "OFFLOAD-F03-BUILD-LANES-V2-RUNNERS",
+  "repository": "StegVerse-Labs/.github",
+  "registry_ref": "data/canonical-task-records/OFFLOAD-F03-BUILD-LANES-V2-RUNNERS.json",
+  "source_state_vector_ref": "control/task-vectors/OFFLOAD-F03-BUILD-LANES-V2-RUNNERS.json",
+  "vector": "10100000110000",
+  "vector_state": "EMITTED",
+  "profile": "task.v1",
+  "authority_effect": "NONE"
+}

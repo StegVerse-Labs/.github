@@ -1,0 +1,75 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+  "correlation_id": "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+  "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+  "parent_task_id": "EOS-DEVICE-PROGRAM-001",
+  "goal": "DS-8 (carrier modules, live SIMs) and DS-9 (set behaviour) measurement protocols for the EOS Device program (Build Sheet S0-3) under QUEUE__WORK__EOS__DEVICE__S0_3__DS8__DS9__PROTOCOLS__01.md (Ecosystem KV coordination folder, Drive 10tVYdnsRwCjvBj4leSVN4jrkPDst9rS0, MD5 645e09257c62be06157d55ea6ae83ddd), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_3__DS8__DS9__PROTOCOLS__01.md (Drive 10tVYdnsRwCjvBj4leSVN4jrkPDst9rS0, MD5 645e09257c62be06157d55ea6ae83ddd)"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "eos-device",
+      "ds8-carrier-modules",
+      "ds9-set-behaviour"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+    "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+    "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+    "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+    "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+    "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+    "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+    "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+    "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Queue item filed in the Ecosystem KV coordination folder (size 3774, MD5 645e09257c62be06157d55ea6ae83ddd); stored size/MD5 read back identical to the coordinator-workspace original",
+    "Suite of record filed in the same folder (EOS__DEVICE__PROGRAM__SUITE__GEN__01, Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt), conformance proof in-suite at CONFORMANT"
+  ],
+  "expected_evidence_predicates": [
+    "DS8_PROTOCOL_FILED_WITH_PREDICATES",
+    "DS9_PROTOCOL_FILED_WITH_PREDICATES"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__EOS__DEVICE__S0_3__DS8__DS9__PROTOCOLS__01.md (Drive 10tVYdnsRwCjvBj4leSVN4jrkPDst9rS0, MD5 645e09257c62be06157d55ea6ae83ddd)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001.json"
+}
