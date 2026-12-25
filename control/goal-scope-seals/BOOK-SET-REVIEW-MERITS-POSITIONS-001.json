@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "BOOK-SET-REVIEW-MERITS-POSITIONS-001",
+  "scope": {
+    "goal": "Merits review of the completed State Transitions book set in Sandbox chamber matter THE-BOOK-SET-REVIEW-001 under QUEUE__WORK__BOOK__SET__REVIEW__MERITS__POSITIONS__01 (Ecosystem KV coordination folder, Drive 1NLbW5d9w5qQ6oyYcxCiVfwwcibPw8Hy7): each claiming lane verifies the ten pinned sources against the locator manifest, reads the set, and files a merits position (CONCUR, CONCUR WITH CHANGES with narrowings named, or DEFEAT with failed predicates named) in the chamber matter under its own identity, closing in settlement form on the queue surface. The Claude lane authored the set and does not grade it.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "book-set-review",
+        "ecosystem-kv-coordination"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "BOOK_SET_SOURCES_VERIFIED_10_OF_10",
+      "BOOK_SET_MERITS_POSITION_FILED",
+      "BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM"
+    ],
+    "finish_point": {
+      "acceptance_test": "Each claiming lane's merits position stands in chamber matter THE-BOOK-SET-REVIEW-001 with its settlement-form close filed on the queue surface; the review completes when the matter determines under the chamber's own rules.",
+      "predicate": "BOOK_SET_SOURCES_VERIFIED_10_OF_10 AND BOOK_SET_MERITS_POSITION_FILED AND BOOK_SET_REVIEW_CLOSE_SETTLEMENT_FORM",
+      "verifier_entrypoint": "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (read at https://stegverse.me/node/sandbox/matter/THE-BOOK-SET-REVIEW-001): each claiming lane's merits position standing in the matter, and the matter's determination under the chamber's own rules; the settlement-form closes read on the queue surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:6dd4218580b89ec73a2860e227809d2e72b24998c2365ada5063aa31d612bdda",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

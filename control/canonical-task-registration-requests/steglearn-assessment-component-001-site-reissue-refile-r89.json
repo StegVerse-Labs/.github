@@ -1,0 +1,145 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "steglearn-assessment-component-001-site-reissue",
+  "task_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+  "observed_registry_generation": 435,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/Site#1743",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; re-issued in StegVerse-Labs/Site as issue #1743 at the owner's direction (Cure A, 2026-12-22); Copilot assigned, pickup verified by assignee readback (Copilot, StegVerse)",
+      "unassigned_work": "Open per StegVerse-Labs/Site#1743",
+      "blocker_count": "no blocker stands: the placement predicate that blocked StegVerse-Labs/StegLearn PR #13 is cured by the owner's Cure A decision, receipted on Site #1743"
+    },
+    "evidence_refs": [
+      "StegVerse-Labs/Site#1743",
+      "StegVerse-Labs/StegLearn#12",
+      "StegVerse-Labs/StegLearn PR #13 (draft, blocked; superseded for placement by Site #1743)"
+    ],
+    "observed_at": "2026-12-22T12:14:53Z"
+  },
+  "collision_analysis": [
+    "Same task_id as steglearn-assessment-component-001.json (StegVerse-Labs/StegLearn#12); this request supersedes that request's scope for placement only, by the owner's Cure A decision of 2026-12-22, and its sealed scope carries that request's scope digest as supersedes_scope_digest",
+    "Distinct from SKAP-VAULT-LESSON-001 (StegVerse-Labs/StegLearn#10) and from the StegLearn subdomain binding/serving tasks"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+    "correlation_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+    "root_correlation_id": "STEGLEARN-ASSESSMENT-COMPONENT-001",
+    "parent_task_id": null,
+    "goal": "Add the graded assessment component to StegLearn, in the form determined by Rigel Randolph (2026-12-21), per StegVerse-Labs/Site issue #1743 (Site re-issue of StegVerse-Labs/StegLearn issue #12; placement decided by the owner 2026-12-22, Cure A: build home StegVerse-Labs/Site, path steglearn/, beside the served lessons; design unchanged): assessment items generated over the learner's own lesson artifacts (their chain, device-generated key, placed anchors, receipts) so correct responses differ per learner and no answer key exists; responses are performances verified by recompute (chain extension, divergence location in a per-attempt mutated copy of the learner's own chain, replay-verdict prediction, fresh per-session challenge signed with the device-held key); open-resource by design, the lesson itself the resource, recall and retracing both legitimate; graded assessments receipted in the dual-receipt form on the ratified validation rail, the grade recheckable by replay; assessments expandable over the lessons the learner has completed, cross-lesson items included, expansion appending never rewriting; lessons added to StegLearn enter as not completed on the face and stand in the appendix when completed.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-Labs/Site#1743",
+      "StegVerse-Labs/StegLearn#12",
+      "Ecosystem KV CARRIAGE__STEGLEARN__ASSESSMENT__COMPONENT__SITE__REISSUE__01 (filed with this registration)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site",
+        "StegVerse-Labs/StegLearn"
+      ],
+      "components": [
+        "steglearn-assessment-component",
+        "steglearn-served-lessons",
+        "validation-rail"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "StegVerse-Labs/StegLearn#10",
+      "StegVerse-Labs/StegLearn#12",
+      "StegVerse-Labs/Site#1743"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [],
+    "expected_evidence_predicates": [
+      "The component live at steglearn.stegverse.org, served from StegVerse infrastructure.",
+      "A worked demonstration: an assessment generated over a specimen learner's artifacts, performed, graded, and receipted, with the grade recomputed from the receipt by a reader other than the builder.",
+      "Two specimen learners with different artifacts receive different correct responses to the same item form, shown from the record.",
+      "A completed lesson stands in the specimen learner's appendix and a newly entered lesson stands as not completed on their face, from the same state."
+    ],
+    "handoff_projection_refs": [],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Add the graded assessment component to StegLearn, in the form determined by Rigel Randolph (2026-12-21), per StegVerse-Labs/Site issue #1743 (Site re-issue of StegVerse-Labs/StegLearn issue #12; placement decided by the owner 2026-12-22, Cure A: build home StegVerse-Labs/Site, path steglearn/, beside the served lessons; design unchanged): assessment items generated over the learner's own lesson artifacts (their chain, device-generated key, placed anchors, receipts) so correct responses differ per learner and no answer key exists; responses are performances verified by recompute (chain extension, divergence location in a per-attempt mutated copy of the learner's own chain, replay-verdict prediction, fresh per-session challenge signed with the device-held key); open-resource by design, the lesson itself the resource, recall and retracing both legitimate; graded assessments receipted in the dual-receipt form on the ratified validation rail, the grade recheckable by replay; assessments expandable over the lessons the learner has completed, cross-lesson items included, expansion appending never rewriting; lessons added to StegLearn enter as not completed on the face and stand in the appendix when completed.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site",
+          "StegVerse-Labs/StegLearn"
+        ],
+        "components": [
+          "steglearn-assessment-component",
+          "steglearn-served-lessons",
+          "validation-rail"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "The component live at steglearn.stegverse.org, served from StegVerse infrastructure.",
+        "A worked demonstration: an assessment generated over a specimen learner's artifacts, performed, graded, and receipted, with the grade recomputed from the receipt by a reader other than the builder.",
+        "Two specimen learners with different artifacts receive different correct responses to the same item form, shown from the record.",
+        "A completed lesson stands in the specimen learner's appendix and a newly entered lesson stands as not completed on their face, from the same state."
+      ],
+      "finish_point": {
+        "acceptance_test": "The assessment component stands live on the served StegLearn face with its discharge evidence filed on StegVerse-Labs/Site issue #1743; the placement question stands decided by the owner (Cure A, 2026-12-22): the build home is StegVerse-Labs/Site beside the served lessons, superseding the original registration's StegLearn-checkout placement for placement only.",
+        "predicate": "The component live at steglearn.stegverse.org, served from StegVerse infrastructure. AND A worked demonstration: an assessment generated over a specimen learner's artifacts, performed, graded, and receipted, with the grade recomputed from the receipt by a reader other than the builder. AND Two specimen learners with different artifacts receive different correct responses to the same item form, shown from the record. AND A completed lesson stands in the specimen learner's appendix and a newly entered lesson stands as not completed on their face, from the same state.",
+        "verifier_entrypoint": "Readback of the surfaces the record names: StegVerse-Labs/Site#1743; StegVerse-Labs/StegLearn#12; Ecosystem KV CARRIAGE__STEGLEARN__ASSESSMENT__COMPONENT__SITE__REISSUE__01 (filed with this registration)",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:9031378e54f3061a3a7ec8bee7f4e4df4d577805099a6ab762e936e6b366c143",
+    "supersedes_scope_digest": null
+  }
+}

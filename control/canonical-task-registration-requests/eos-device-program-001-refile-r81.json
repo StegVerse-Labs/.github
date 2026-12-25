@@ -1,0 +1,151 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "eos-device-program-001",
+  "task_id": "EOS-DEVICE-PROGRAM-001",
+  "observed_registry_generation": 435,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Ecosystem KV EOS__DEVICE__PROGRAM__SUITE__GEN__01 (Drive folder 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt)",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-21T01:41:37Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries EOS-DEVICE-PROGRAM-001 and no EOS-DEVICE-* identity exists in the registry (G430, 227 tasks, read in full 2026-12-20)",
+    "This request is the registration parent for the ten EOS-DEVICE-S0-* requests filed in the same carriage act; it is their root correlation",
+    "Distinct from EOS__CLOUDFLARE__HOSTNAME__CODEX__01 and other EOS-named requests: this identity is the EOS Device hardware program (Build Sheet S0), not the EOS chat surface or its hosting"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "EOS-DEVICE-PROGRAM-001",
+    "correlation_id": "EOS-DEVICE-PROGRAM-001",
+    "root_correlation_id": "EOS-DEVICE-PROGRAM-001",
+    "parent_task_id": null,
+    "goal": "EOS Device Program — suite of record and Stage S0 work program. The EOS Device Program Suite GEN 01 stands filed in the Ecosystem KV coordination folder (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752; conformance proof in-suite, CONFORMANT, self-check 29 PASS / 0 FAIL). This parent carries the ten S0 queue items EOS-DEVICE-S0-1…S0-10, each filed as a single self-contained queue document in the same folder.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV EOS__DEVICE__PROGRAM__SUITE__GEN__01 (Drive folder 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-device-program",
+        "suite-of-record",
+        "stage-s0"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "EOS-DEVICE-S0-1-DS7-HARVEST-CENSUS-PROTOCOL-001",
+      "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+      "EOS-DEVICE-S0-3-DS8-DS9-PROTOCOLS-001",
+      "EOS-DEVICE-S0-4-DEVICE-CLASS-GENERAL-FORM-PACKET-001",
+      "EOS-DEVICE-S0-5-EOS-DATA-PLAN-GENERAL-FORM-PACKET-001",
+      "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
+      "EOS-DEVICE-S0-7-CARRIER-CARD-CERTIFICATION-SCOPING-001",
+      "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+      "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+      "EOS-DEVICE-S0-10-STEGLENSES-RECONCILIATION-001"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "Suite filed in the Ecosystem KV coordination folder: 11 files, stored size/MD5 verified byte-identical to the local suite; anyone-with-link reader set on the suite folder and verified by permissions readback",
+      "In-suite CONFORMANCE__PROOF__01.json verdict CONFORMANT (E1/E2/E2b/E3/E4/E5 PASS; self-check 29 PASS / 0 FAIL); PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752"
+    ],
+    "expected_evidence_predicates": [
+      "SUITE_CONFORMANT_IN_SUITE_PROOF",
+      "SUITE_FILED_KV_VERIFIED",
+      "S0_ITEMS_FILED_AND_REGISTERED"
+    ],
+    "handoff_projection_refs": [
+      "Ecosystem KV EOS__DEVICE__PROGRAM__SUITE__GEN__01 (Drive folder 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt)"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "EOS Device Program — suite of record and Stage S0 work program. The EOS Device Program Suite GEN 01 stands filed in the Ecosystem KV coordination folder (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752; conformance proof in-suite, CONFORMANT, self-check 29 PASS / 0 FAIL). This parent carries the ten S0 queue items EOS-DEVICE-S0-1…S0-10, each filed as a single self-contained queue document in the same folder.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-device-program",
+          "suite-of-record",
+          "stage-s0"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SUITE_CONFORMANT_IN_SUITE_PROOF",
+        "SUITE_FILED_KV_VERIFIED",
+        "S0_ITEMS_FILED_AND_REGISTERED"
+      ],
+      "finish_point": {
+        "acceptance_test": "The suite reads back from the Ecosystem KV with stored size/MD5 verified for every member and the in-suite conformance proof at CONFORMANT; the ten S0 queue items stand filed and registered",
+        "predicate": "EOS_DEVICE_PROGRAM_SUITE_AND_S0_QUEUE_DISCHARGED",
+        "verifier_entrypoint": "Independent lane readback of the filed deliverable against the queue item in the Ecosystem KV coordination folder",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:7c6cc15a3816a5bc0574d2f143572ff7bedbbeb82dfbe4418e3e9242235fea09",
+    "supersedes_scope_digest": null
+  }
+}

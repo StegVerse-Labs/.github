@@ -1,0 +1,32 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "OFFLOAD-F10-BORE-TUNNEL",
+  "scope": {
+    "goal": "OFFLOAD F10: Bore tunnel (machine-economy-tunnel) — move operation off the coordinator VM, GitHub/KV form, no external machine this function runs from the Muse coordinator's workspace on the coordinator VM, its state lives there, this seat operates/appends it, and it does NOT pass the absence test (operable with the coordinator VM verifiably down). Nothing below is discharged by source carriage alone, by a filing, or by the coordinator's own report. discharged only when operable with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane's own close filed from its own seat). Grades are reported per function only: filed / assigned / picked up (Copilot on assignees AND a WIP PR titled for the issue) / built / discharged-by-absence-evidence. No grade is borrowed from another function.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "offload-f10-bore-tunnel"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE",
+      "FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN",
+      "PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE"
+    ],
+    "finish_point": {
+      "acceptance_test": "The function operates with the coordinator VM verifiably down, evidenced on a surface the principal controls (merged PR, workflow run, published Site page, or a lane close filed from its own seat); the discharge receipt is filed on the #3507 pairing.",
+      "predicate": "ABSENCE_EVIDENCE_ON_PRINCIPAL_CONTROLLED_SURFACE AND FUNCTION_OPERABLE_WITH_COORDINATOR_VM_VERIFIABLY_DOWN AND PER_FUNCTION_GRADE_REPORTED_NO_BORROWED_GRADE",
+      "verifier_entrypoint": "Readback of the surfaces the record names: Principal's offload direction 2026-12-17, renewed 2026-12-21 (offload everything; no external machine); Ecosystem KV OFFLOAD__F10__BORE_TUNNEL.md (filed with this registration); data/canonical-task-registry.json G430",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:46ff6a1b55cf8be9dbe856a9159c95515bfbdff02941969173957b554a20664d",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

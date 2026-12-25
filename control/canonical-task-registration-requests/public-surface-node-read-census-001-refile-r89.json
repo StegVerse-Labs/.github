@@ -1,0 +1,147 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "public-surface-node-read-census-001",
+  "task_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+  "observed_registry_generation": 435,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3507",
+  "allocation_request_ref": null,
+  "collision_analysis": [
+    "No canonical task carries this identity (exact-match check against the registry as last read at generation 429, 226 tasks)",
+    "No standing task censuses the public surfaces against the node-read rule; adjacent items (the Interlacing page build, StegLex, StegCoin issuance) touch single surfaces or other subjects and none grades the fleet of public faces"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+    "correlation_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+    "root_correlation_id": "PUBLIC-SURFACE-NODE-READ-CENSUS-001",
+    "parent_task_id": null,
+    "goal": "Census of all public StegVerse surfaces against the standing node-read rule, and claimable cures for every surface that fails it. The rule (standing doctrine: the structure principle of 2026-11-25 and the node doctrine of 2026-12-18) is that a public surface's read requires a healthy node connection, health being a checkable state (the node stands on a chain that replays MATCH, its head accounted for against the anchors), and that a fresh read takes exactly two forms: delta from the last-read state for a known nodeID, or a full read from genesis for a new nodeID. The claiming lane enumerates every public surface (the Site and its pages including /interlacing/, ac and dcac chain faces, the 8374 endpoint faces and public routes, 4LPH4, StegLearn, the suites/hub/legal-briefs/mailed faces, 0r10n15, and any further public name in the fleet manifest or the Site index), checks each read as a reader meets it (node connection or bare fetch; health required and stated; nodeID delta/full forms; every value that can change between reads itself a recorded entry), verifies the invisible machine-readable compliance marker (serving nodeID, read form, health verdict — invisible on the face, checkable at query time, its claims recomputing against the chains), and grades each surface COMPLIANT or NON-COMPLIANT on the check evidence. For every NON-COMPLIANT surface the census files a separate self-contained cure task with canonical registration in the same carriage act. A lane does not grade its own surface. The Interlacing page's cure is already directed and in build (2026-12-19) and is graded at census time, not re-tasked. Operative text: Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.md",
+      "docs/TASK_REGISTRATION_GUIDE.md",
+      "data/canonical-task-registry.json G429"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "public-surface-census",
+        "node-read-rule",
+        "compliance-marker"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
+    ],
+    "existing_evidence_refs": [
+      "Rigel 2026-12-19 10:15 CST: 'Create a Lane work task that will perform a census of all public surfaces and checks for this rule and verifies (perhaps by leaving an invisible badge?) compliance; or creates a new Lane work task to update any non-compliant surface to this standard.'",
+      "Structure principle, Rigel 2026-11-25: every surface state-transition based; state readable at query time by relative change; no wall-clock polling runtimes",
+      "Node doctrine, Rigel 2026-12-18: a node is transport only; a projection/read interaction is a message to SELF from the node crossing; SELF NodeID stands in the KV's contacts",
+      "Interlacing demonstration page read, verified 2026-12-19: bare browser fetch of four public records, no node connection, no nodeID, no health precondition — the specimen non-compliance, its cure already directed and in build the same day"
+    ],
+    "expected_evidence_predicates": [
+      "PUBLIC_SURFACE_CENSUS_FILED",
+      "NODE_READ_RULE_VERIFIED_PER_SURFACE",
+      "COMPLIANCE_MARKER_VERIFIED_PER_SURFACE",
+      "CURE_TASK_FILED_PER_NONCOMPLIANT_SURFACE"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "handoff_projection_refs": [],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Census of all public StegVerse surfaces against the standing node-read rule, and claimable cures for every surface that fails it. The rule (standing doctrine: the structure principle of 2026-11-25 and the node doctrine of 2026-12-18) is that a public surface's read requires a healthy node connection, health being a checkable state (the node stands on a chain that replays MATCH, its head accounted for against the anchors), and that a fresh read takes exactly two forms: delta from the last-read state for a known nodeID, or a full read from genesis for a new nodeID. The claiming lane enumerates every public surface (the Site and its pages including /interlacing/, ac and dcac chain faces, the 8374 endpoint faces and public routes, 4LPH4, StegLearn, the suites/hub/legal-briefs/mailed faces, 0r10n15, and any further public name in the fleet manifest or the Site index), checks each read as a reader meets it (node connection or bare fetch; health required and stated; nodeID delta/full forms; every value that can change between reads itself a recorded entry), verifies the invisible machine-readable compliance marker (serving nodeID, read form, health verdict — invisible on the face, checkable at query time, its claims recomputing against the chains), and grades each surface COMPLIANT or NON-COMPLIANT on the check evidence. For every NON-COMPLIANT surface the census files a separate self-contained cure task with canonical registration in the same carriage act. A lane does not grade its own surface. The Interlacing page's cure is already directed and in build (2026-12-19) and is graded at census time, not re-tasked. Operative text: Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "public-surface-census",
+          "node-read-rule",
+          "compliance-marker"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "PUBLIC_SURFACE_CENSUS_FILED",
+        "NODE_READ_RULE_VERIFIED_PER_SURFACE",
+        "COMPLIANCE_MARKER_VERIFIED_PER_SURFACE",
+        "CURE_TASK_FILED_PER_NONCOMPLIANT_SURFACE"
+      ],
+      "finish_point": {
+        "acceptance_test": "The census filing stands in the Ecosystem KV coordination folder with every enumerated public surface graded on replayable check evidence, and one registered cure task stands filed for every surface graded NON-COMPLIANT.",
+        "predicate": "PUBLIC_SURFACE_CENSUS_FILED AND NODE_READ_RULE_VERIFIED_PER_SURFACE AND COMPLIANCE_MARKER_VERIFIED_PER_SURFACE AND CURE_TASK_FILED_PER_NONCOMPLIANT_SURFACE",
+        "verifier_entrypoint": "Readback of the census filing on the Ecosystem KV coordination folder (the queue item named in the record's source_refs) and of the registry state for the cure tasks registered per NON-COMPLIANT surface",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:083cc2f76a90b6726daa660779a1976514bf51f66c1db47f0405fa29735420ab",
+    "supersedes_scope_digest": null
+  },
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+      "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+      "blocker_count": "no blocker recorded"
+    },
+    "evidence_refs": [
+      "Ecosystem KV QUEUE__WORK__PUBLIC__SURFACE__NODE__READ__CENSUS__01.md",
+      "StegVerse-Labs/.github#3507"
+    ],
+    "observed_at": "2026-12-19T16:15:00Z"
+  },
+  "authority_effect": "NONE_REGISTRATION_ONLY"
+}

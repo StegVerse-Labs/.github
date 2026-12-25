@@ -1,0 +1,40 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "HIL-RECEIVER-CENSUS-001",
+  "scope": {
+    "goal": "Grade every existing StegVerse endpoint and service against the principal's HIL-receiver rule (2026-12-04, general form): readiness checked first and shown on the face, failing closed and visible; the worker ephemeral, born by the act and dead at its receipt, with a service's down-transition submitted to the one governed receiver whose restart responder restarts, verifies, receipts and dies under bounded attempts; acceptance returned as a governed determination (health plus chain replay MATCH), never a transport success; every receipt fenced against overreading; one governed receiver path for all surfaces. Each surface is graded CONFORMANT or NON_CONFORMANT per point with evidence, every divergence is named, and each cure is stated as claimable generation work. The Mailed vendor-lane stall (MAILED-SPEND-INSTRUMENT-001) is the calibration specimen: a live-looking face over a lane with no dollar-spend instrument.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "fleet-restore-manifest",
+        "eos-app",
+        "skap-vault",
+        "doc-escrow",
+        "mailed-service",
+        "mailhub",
+        "machine-economy-endpoint-8374",
+        "4lph4-crossing",
+        "anchor-service"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "EVERY_IN_SCOPE_SURFACE_GRADED_PER_POINT_WITH_EVIDENCE",
+      "DIVERGENCES_NAMED_WITH_CURE_ITEMS",
+      "MAILED_SPECIMEN_GRADED_AGAINST_ALL_FIVE_POINTS"
+    ],
+    "finish_point": {
+      "acceptance_test": "A non-author lane replays the census: every in-scope surface from the fleet-restore manifest appears with a per-point grade and an evidence citation that resolves (probe output, replay verdict, or filed record); the Mailed specimen is graded against all five points from its own record; each NON_CONFORMANT grade names a filed claimable cure item",
+      "predicate": "EVERY_IN_SCOPE_SURFACE_GRADED_PER_POINT_WITH_EVIDENCE",
+      "verifier_entrypoint": "Independent lane readback of the census filing against the fleet-restore manifest and the cited evidence",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:1a39d40ab7b750b073de873ad38d1cdedf3c7ef4cb4c8c9ebbdf463ad18ea96a",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
