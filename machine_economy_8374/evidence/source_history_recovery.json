@@ -1,0 +1,125 @@
+{
+  "schema": "stegverse.f08.source-history-recovery/v1",
+  "repository": "SV-LLM/sandbox",
+  "branch": "machine-economy-8374",
+  "branch_head": "7258af13d882a0b9e1f03912527c64b000140084",
+  "file_versions": {
+    "endpoint.py": [
+      {
+        "commit": "f99d69e21937cb5db20bc1ba31f07985c7c6f089",
+        "sha256": "6361910e125ef577d4e01b6866137e8d941dde9b6153f8f43d56913e36a26dd3"
+      },
+      {
+        "commit": "09790ed51a7de1d7a57d9f142d43e892ccd26fbd",
+        "sha256": "96c604b13bd2c8e8428b08476ff9f433ca52c2922060bd2445a31b32c81eea1f"
+      },
+      {
+        "commit": "1ec4af5c45bac1c2affcc8f8daab108bbc870bbc",
+        "sha256": "abc9b6e013b0b5971dea32d4090aefadbd41bc7b7ce1b4cec93093d7601b4bf2"
+      },
+      {
+        "commit": "4d997a136e234f8c63501108d1d056a3a5018e71",
+        "sha256": "f7bff0f727d2813de53fab07e701427383a2cb06cdc2f966cd16057c338c7efc"
+      },
+      {
+        "commit": "cab12e13b843269d75f17d929b9f7f4e774cceb8",
+        "sha256": "8fdb583225ff8ba9b58d2e9982acbcf745e5aa5f70a49987d4ae16a115ad2741"
+      },
+      {
+        "commit": "1d2e2f94155f2c01204e5c3b98574b0b289a6928",
+        "sha256": "61239d866aa87d289663a7b469ac1979723172952f18381c4d44887ce811b57e"
+      },
+      {
+        "commit": "a473e461b1e76f3ea1980de155e1ab4d2e70f335",
+        "sha256": "cdda78d11b71328c0638db7a693b0fdb4e065d333b4100a7892f23fdd01e277d"
+      },
+      {
+        "commit": "bc523c50b2a9ffd66dd6bd59e46051f6b4f0f18d",
+        "sha256": "918a30004e78b841a5046224e68fac5f054a9afcaf2813e7bbb1a879cbc0831f"
+      },
+      {
+        "commit": "a740ef3d2b9721623f0713043afb035f61b8fb55",
+        "sha256": "24c4db734259d4c1f5d77d37ad8480f21a2ffec618280cb9a8e85d46b6cc46ea"
+      },
+      {
+        "commit": "46e8cd5c24347c104a3373c7918d2ecdb1d5955c",
+        "sha256": "25694f55a603db23e7faf13a3ce401b465225bc08dee2450848fc0e3207a5561"
+      },
+      {
+        "commit": "9a31a4493242d65518c9fb331cf181c323e847f0",
+        "sha256": "395969e8e6936fbd70e0f6bc8fb47103aa250ca6e3e854cab51c564e0b4a0030"
+      },
+      {
+        "commit": "a51fa4cc80c134fbc3c3ff91428708012283e0c7",
+        "sha256": "641da49271581416a619aa2741b21e1d2402954d8044f7f8db494bcc1f6eacd7"
+      }
+    ],
+    "public_proxy.py": [
+      {
+        "commit": "f99d69e21937cb5db20bc1ba31f07985c7c6f089",
+        "sha256": "2be7af5e9e67d45a8714666dacdf683ad6e71b55679d717c81727d3b52582974"
+      },
+      {
+        "commit": "09790ed51a7de1d7a57d9f142d43e892ccd26fbd",
+        "sha256": "24b4329e281700bb03bdcdb2afd6104553efab69c063dc5a0c3a17c1af7ec6bb"
+      },
+      {
+        "commit": "1ec4af5c45bac1c2affcc8f8daab108bbc870bbc",
+        "sha256": "9992846786ae4e961921c98a27ae165102ce65e94936dc2819a563d246e27608"
+      },
+      {
+        "commit": "9ff60e193f5be2afcc432d5ddf4437f7453f1746",
+        "sha256": "4bfe8f5a79fda12415fe81454f7f6d3f67d5d108211f178030e0ee394942ff65"
+      },
+      {
+        "commit": "3562b513454ef2efa156ddeaabde50a24fec5c79",
+        "sha256": "48c8411c14ff366c21bbc613579f8b7de0981fea041171d187ceab833ac7cd6f"
+      },
+      {
+        "commit": "1d2e2f94155f2c01204e5c3b98574b0b289a6928",
+        "sha256": "a9150e0225b3781cf5e590f96d4d5fcc4e3db0aa4c0e1d95f26d57379710cb79"
+      },
+      {
+        "commit": "bc523c50b2a9ffd66dd6bd59e46051f6b4f0f18d",
+        "sha256": "7a37e4c4b325f8005e2229d94e55c569d4c464708aaa553278cfb19f2690b403"
+      },
+      {
+        "commit": "46e8cd5c24347c104a3373c7918d2ecdb1d5955c",
+        "sha256": "018a844f162fa08181ad5a7f75b1dd0e89303fadae34a963ec7ea0faa9124c1c"
+      },
+      {
+        "commit": "a51fa4cc80c134fbc3c3ff91428708012283e0c7",
+        "sha256": "9707caea1012dd8a03c35b51b9f4535eb1ba022f5026d9019529d698eb0407ee"
+      }
+    ],
+    "x402_specimen.py": [
+      {
+        "commit": "a51fa4cc80c134fbc3c3ff91428708012283e0c7",
+        "sha256": "6e3fd2f6e133bcc405741fc9c22c9ddff7e91fa884069e4462497f39ae899a56"
+      }
+    ]
+  },
+  "filed_source_hash_prefix": {
+    "endpoint.py": "37290ec0",
+    "x402_specimen.py": "6e3fd2f6",
+    "public_proxy.py": null
+  },
+  "grade": "SOURCE_ARCHIVE_ONLY_NOT_ACTIVE_HOST_READBACK",
+  "actual_live_source": "UNAVAILABLE",
+  "vm_power_state": "UNAVAILABLE",
+  "matches_filed_prefix": {
+    "endpoint.py": [],
+    "public_proxy.py": [],
+    "x402_specimen.py": [
+      {
+        "commit": "a51fa4cc80c134fbc3c3ff91428708012283e0c7",
+        "sha256": "6e3fd2f6e133bcc405741fc9c22c9ddff7e91fa884069e4462497f39ae899a56"
+      }
+    ]
+  },
+  "verdict": {
+    "endpoint.py": "NO_VERSION_MATCHES_FILED_LIVE_DIGEST_PREFIX",
+    "public_proxy.py": "NO_FILED_LIVE_DIGEST_TO_COMPARE",
+    "x402_specimen.py": "MATCHES_FILED_PREFIX_AND_NOVEMBER_MANIFEST_FULL_DIGEST_NOT_CURRENT_VM_CUSTODY"
+  }
+}
