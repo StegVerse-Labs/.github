@@ -4673,6 +4673,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_machine_economy_8374_ledger.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_machine_economy_8374_ledger.py"
+   ],
+   "tests": [
+    "tests/test_machine_economy_8374_ledger.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_manifest_capability_dispatch_fail_closed.py",
    "inputs": [],
    "surfaces": [
@@ -10763,6 +10775,14 @@
    "heartbeat_runtime/__init__.py",
    "heartbeat_runtime/independent_oscillator.py"
   ],
+  "machine_economy_8374/__init__.py": [
+   "machine_economy_8374/github_store.py",
+   "machine_economy_8374/ledger.py"
+  ],
+  "machine_economy_8374/github_store.py": [
+   "machine_economy_8374/__init__.py",
+   "machine_economy_8374/ledger.py"
+  ],
   "org-boundary/runtime/capability_ingress.py": [
    "org-runtime/interlock-intr.json"
   ],
@@ -15383,6 +15403,12 @@
    "control/local-source-generation-executor.json",
    "handoffs/SHWP-ADMISSIBLE-SOURCE-GENERATION-CAPABILITY-001.json",
    "workers/local_source_generation_executor.py"
+  ],
+  "tests/test_machine_economy_8374_ledger.py": [
+   "machine_economy_8374/__init__.py",
+   "machine_economy_8374/ledger.py",
+   "machine_economy_8374/terms.py",
+   "tests/fixtures/8374_unpaid_capture.json"
   ],
   "tests/test_manifest_capability_dispatch_fail_closed.py": [
    "workers/manifest_state_transition_intr_ingress.py"

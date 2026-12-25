@@ -1,0 +1,1157 @@
+{
+  "offer": {
+    "payment_requirements": {
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+          "resource": "governed-evaluation / receipt-pair-issuance",
+          "mimeType": "application/json",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    }
+  },
+  "openapi": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "0R10N15-8374 - Governed Crossing Evaluation",
+      "version": "11",
+      "description": "Governed evaluation at a signing boundary, operated by StegVerse LLC. Each crossing is a manifest-governed packet evaluated against the admitted scope; every crossing, ALLOW or NON-ALLOW, produces a matched receipt pair, and the fee is paid either way. Posted tiers: receipt-only $0.0005; full-evaluation $0.015 (select via the body's tier field; defaults to receipt-only). The posted tiers are the governance fee; settlement gas is charged additionally on each crossing, quoted live at challenge time, and the 402 challenge amount is the total authorized (governance fee + settlement charge). Payment: x402 exact scheme, USDC on Base, to the recipient published in the service's authenticated offer; authorizations are accepted only for that recipient. Scope ME-PRESPEND-01 is a pre-spend oracle: an agent presents an intended USDC spend under its declared policy (per-transaction and window caps) and receives a receipted ALLOW / NON-ALLOW verdict against that policy and its receipted window history, at the full-evaluation tier; the verdict binds the decision, not the spend. Patent pending: U.S. Application No. 64/198,910."
+    },
+    "paths": {
+      "/crossing": {
+        "post": {
+          "summary": "Submit a governed crossing for evaluation",
+          "operationId": "submitCrossing",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tier": {
+                      "type": "string",
+                      "enum": [
+                        "receipt-only",
+                        "full-evaluation"
+                      ],
+                      "description": "Posted fee tier for this crossing (see the offer document); defaults to receipt-only."
+                    },
+                    "counterparty": {
+                      "type": "string",
+                      "description": "Caller's declared identity for the crossing record."
+                    },
+                    "action": {
+                      "type": "string",
+                      "description": "The governed action requested at this crossing."
+                    },
+                    "scope_ref": {
+                      "type": "string",
+                      "description": "Reference to the admitted scope under which the action is requested. Admitted scopes: ME-EVAL-01 (actions evaluate, issue-receipt-pair), ME-AGREE-01 (record-agreement), ME-PRESPEND-01 (pre-spend-verdict: a pre-spend oracle verdict on an intended USDC spend, judged against the spender's declared policy and its receipted window history on this chain; full-evaluation tier only, requires the intent object)."
+                    },
+                    "resource": {
+                      "type": "string",
+                      "description": "The resource the action targets."
+                    },
+                    "intent": {
+                      "type": "object",
+                      "description": "Required for scope ME-PRESPEND-01: the intended spend {target: EVM address (0x, 40 hex) or http(s) URL; asset: 'USDC'; amount_micro: positive integer (micro-USDC); policy: {per_tx_cap_micro: positive integer, window_seconds + window_cap_micro: optional, together}}. The response carries the verdict and the receipt pair; ALLOW means the spend is within the declared policy and the receipted window history."
+                    },
+                    "sublane": {
+                      "type": "string",
+                      "description": "Optional routing name (two uppercase alphanumeric characters, e.g. \"AA\"); receipts land on that sub-lane's chain under 8374's one identity."
+                    }
+                  },
+                  "required": [
+                    "counterparty",
+                    "action",
+                    "scope_ref",
+                    "resource"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Crossing evaluated; the response carries the disposition, the receipt pair identifiers, and the caller's retention bundle (BUILD-Q-44)."
+            },
+            "402": {
+              "description": "Payment required (x402): see the challenge body's accepts[] and extensions.bazaar."
+            },
+            "422": {
+              "description": "Crossing refused (NON-ALLOW); the response carries the refusal receipt pair."
+            }
+          },
+          "x-payment-info": {
+            "price": {
+              "mode": "fixed",
+              "currency": "USD",
+              "amount": "0.015"
+            },
+            "protocols": [
+              "x402"
+            ]
+          }
+        }
+      },
+      "/pass-through": {
+        "post": {
+          "summary": "Take the nonce pass-through (discovery)",
+          "operationId": "passThrough",
+          "description": "A one-time, free traversal of the governed surface. Declare a subject (your origin URL or agent id; optionally a payer address); the endpoint mints a nonce bound to the subject and to the governed terms as they stand, receipts the traversal, and returns the record. Later challenges and crossings for the subject carry the distinction that the pass-through has already been taken. A repeat traversal returns the existing record as ALREADY_TAKEN. Identity is declared, not proven (v1).",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subject": {
+                      "type": "string"
+                    },
+                    "payer": {
+                      "type": "string"
+                    },
+                    "nonce": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Pass-through taken; the response is the discovery record (nonce, subject, terms, terms_hash, log anchor)."
+            },
+            "200": {
+              "description": "ALREADY_TAKEN (the existing record, state marked) or a nonce replay (the record as issued)."
+            },
+            "400": {
+              "description": "No subject declared (or a malformed payer): FAIL_CLOSED with the six-field detail."
+            }
+          }
+        }
+      },
+      "/badges": {
+        "post": {
+          "summary": "Declare an origin for public receipt chains (mint a badge)",
+          "operationId": "declareBadge",
+          "description": "Declares an origin (an absolute http(s) URL, normalized to scheme + host + port) and mints its declaration badge. One badge per origin: re-declaring the same origin returns the existing badge and receipts an ALREADY_DECLARED observation. The response carries the badge_id and the embed snippets (HTML and Markdown).",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "origin": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Declared; the response carries the badge_id, the declaration record, and the embed snippets."
+            },
+            "200": {
+              "description": "ALREADY_DECLARED: the origin's existing badge, with the observation receipted."
+            },
+            "400": {
+              "description": "Origin missing or not an absolute http(s) URL: FAIL_CLOSED with the six-field detail."
+            }
+          }
+        },
+        "get": {
+          "summary": "The public badge registry",
+          "operationId": "badgeRegistry",
+          "description": "Every declaration (badge_id, origin, declared_at) with per-badge counts and the badge log's live replay verdict and terminal anchor. Clicks are exact; impressions are rollup-grade as of the last rollup. Identity is declared, not proven (v1).",
+          "responses": {
+            "200": {
+              "description": "The registry document."
+            }
+          }
+        }
+      },
+      "/badge/{badge_id}.svg": {
+        "get": {
+          "summary": "A badge's image",
+          "operationId": "badgeImage",
+          "description": "The two-segment SVG: PUBLIC RECEIPT CHAINS | SUPPORTED HERE, plus the badge's receipted click count when it has one. Each serve is an impression, graded bound when the Referer host equals the registered origin's host, and receipted in rollup entries.",
+          "parameters": [
+            {
+              "name": "badge_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The badge SVG (image/svg+xml, Cache-Control: no-store)."
+            },
+            "404": {
+              "description": "Unknown badge_id."
+            }
+          }
+        }
+      },
+      "/badge/{badge_id}/click": {
+        "get": {
+          "summary": "A badge's click-through",
+          "operationId": "badgeClick",
+          "description": "Receipts the click in the badge log as its own entry, then redirects (302) to the 0R10N15 protocol page.",
+          "parameters": [
+            {
+              "name": "badge_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "302": {
+              "description": "Redirect to https://stegverse.org/0r10n15/ after the click is receipted."
+            },
+            "404": {
+              "description": "Unknown badge_id; no entry is written."
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://8374.stegverse.org"
+      }
+    ]
+  },
+  "llms": "# 0R10N15-8374 - StegVerse governed crossing endpoint\n\n> A governed crossing service: a caller submits an intent, pays via x402, and receives a governed disposition (ALLOW, DENY, or FAIL_CLOSED) receipted as a pair on a public, replayable hash chain. 1 receipt pair = 1 unit of compute. Every disposition can be re-verified by any reader from the published chain export; no account or key is needed to verify.\n\n## Payable resource\n\n- POST https://8374.stegverse.org/crossing - the crossing. Unpaid calls answer 402 with the payment requirements.\n  - scheme: exact\n  - network: eip155:8453 (chain id 8453)\n  - asset: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (USDC)\n  - payTo: 0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be\n  - tiers (micro-USDC): full-evaluation 15000, receipt-only 500\n\n## Machine-readable documents\n\n- [Offer](https://8374.stegverse.org/offer): the machine-readable offer - tiers, receptor, settlement terms.\n- [OpenAPI](https://8374.stegverse.org/openapi.json): the API document for the crossing.\n- [x402 discovery](https://8374.stegverse.org/.well-known/x402.json): the payable resource list.\n- [Chain manifest](https://8374.stegverse.org/chain/manifest.json): the receipt chain's pairs, entries, and terminal anchor.\n- [Inspect](https://8374.stegverse.org/inspect): the settled table, readable by anyone.\n\n## Verification\n\nThe receipt chain replays from the published export: any reader can recompute every link and check the terminal anchor against the manifest.\n",
+  "challenges": {
+    "receipt-only": {
+      "v1": {
+        "x402Version": 1,
+        "error": "payment required: the governed crossing bears the posted fee under the active pricing mode",
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+            "maxAmountRequired": "1996",
+            "mimeType": "application/json",
+            "maxTimeoutSeconds": 60,
+            "resource": "governed-evaluation / receipt-pair-issuance",
+            "tier": "receipt-only",
+            "amount_usd": 0.0005,
+            "unit": "per governed crossing",
+            "amount_status": "ratified",
+            "governance_fee_micro_usdc": 500,
+            "settlement_charge_micro_usdc": 1496,
+            "settlement_charge_quote": {
+              "settlement_charge_micro_usdc": 1496,
+              "gas_units_basis": 86679,
+              "base_fee_per_gas_wei": 5000000,
+              "priority_fee_per_gas_wei": 1000000,
+              "max_fee_per_gas_wei": 11000000,
+              "eth_usd": 1568.35,
+              "quoted_at_unix": 1798164326,
+              "quote_stale": false,
+              "quote_ttl_seconds": 45,
+              "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+            },
+            "total_micro_usdc": 1996,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2",
+              "settlement": "authorization verified at crossing; the receipt pair is written first with settlement_state PENDING (pair-first, BUILD-Q-45) and settlement is submitted by the endpoint's gas-only relayer over the Base public RPC as an eventual leg -- the outcome (tx hash, or a named SETTLEMENT_* failure code) is receipted as an appended settlement record bound to the crossing's pair. The relayer holds no USDC; it pays gas only."
+            },
+            "note": "Receptor declared 2026-11-17 (BUILD-Q-17, 8374@StegVerse.ai) as tonight's operating configuration, revisable by a later principal determination. Present the payment authorization in the X-PAYMENT header (x402 exact scheme; EIP-3009 transferWithAuthorization signed under the USDC domain on Base). The amount is the TOTAL for this crossing: the tier governance fee plus the settlement charge quoted at challenge time (BUILD-Q-43, offer v07) -- settlement gas is charged on the crossing, never absorbed.",
+            "outputSchema": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "receipt-only",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xdCd36F615deAFFe305B4995DCA8dA716C1424288",
+            "maxAmountRequired": "1996",
+            "mimeType": "application/json",
+            "maxTimeoutSeconds": 60,
+            "resource": "governed-evaluation / receipt-pair-issuance",
+            "tier": "receipt-only",
+            "amount_usd": 0.0005,
+            "unit": "per governed crossing",
+            "amount_status": "ratified",
+            "governance_fee_micro_usdc": 500,
+            "settlement_charge_micro_usdc": 1496,
+            "settlement_charge_quote": {
+              "settlement_charge_micro_usdc": 1496,
+              "gas_units_basis": 86679,
+              "base_fee_per_gas_wei": 5000000,
+              "priority_fee_per_gas_wei": 1000000,
+              "max_fee_per_gas_wei": 11000000,
+              "eth_usd": 1568.35,
+              "quoted_at_unix": 1798164326,
+              "quote_stale": false,
+              "quote_ttl_seconds": 45,
+              "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+            },
+            "total_micro_usdc": 1996,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2",
+              "settlement": "authorization verified at crossing; the receipt pair is written first with settlement_state PENDING (pair-first, BUILD-Q-45) and settlement is submitted by the endpoint's gas-only relayer over the Base public RPC as an eventual leg -- the outcome (tx hash, or a named SETTLEMENT_* failure code) is receipted as an appended settlement record bound to the crossing's pair. The relayer holds no USDC; it pays gas only.",
+              "governance": "8374",
+              "option": "governed"
+            },
+            "note": "The governed option (UPTAKE Amendments 03/04; CHOICE-POINT CENSUS 01 CP-4): terms identical to the standard entry, paid to the governed receptor (SKAP specimen 8374-GOVERNED-ENTRY-01). A crossing taken under this entry is receipted with the governed entry marked as taken; this entry's presence in the served challenge is archived whether or not it is chosen, so its not-chosen state is countable from the record.",
+            "outputSchema": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "receipt-only",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            },
+            "option": "governed"
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "receipt-only",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "const": "POST"
+                    },
+                    "bodyType": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "body": {
+                      "type": "object",
+                      "properties": {
+                        "tier": {
+                          "type": "string",
+                          "enum": [
+                            "receipt-only",
+                            "full-evaluation"
+                          ],
+                          "description": "Posted fee tier for this crossing (see the offer document); defaults to receipt-only."
+                        },
+                        "counterparty": {
+                          "type": "string",
+                          "description": "Caller's declared identity for the crossing record."
+                        },
+                        "action": {
+                          "type": "string",
+                          "description": "The governed action requested at this crossing."
+                        },
+                        "scope_ref": {
+                          "type": "string",
+                          "description": "Reference to the admitted scope under which the action is requested. Admitted scopes: ME-EVAL-01 (actions evaluate, issue-receipt-pair), ME-AGREE-01 (record-agreement), ME-PRESPEND-01 (pre-spend-verdict: a pre-spend oracle verdict on an intended USDC spend, judged against the spender's declared policy and its receipted window history on this chain; full-evaluation tier only, requires the intent object)."
+                        },
+                        "resource": {
+                          "type": "string",
+                          "description": "The resource the action targets."
+                        },
+                        "intent": {
+                          "type": "object",
+                          "description": "Required for scope ME-PRESPEND-01: the intended spend {target: EVM address (0x, 40 hex) or http(s) URL; asset: 'USDC'; amount_micro: positive integer (micro-USDC); policy: {per_tx_cap_micro: positive integer, window_seconds + window_cap_micro: optional, together}}. The response carries the verdict and the receipt pair; ALLOW means the spend is within the declared policy and the receipted window history."
+                        },
+                        "sublane": {
+                          "type": "string",
+                          "description": "Optional routing name (two uppercase alphanumeric characters, e.g. \"AA\"); receipts land on that sub-lane's chain under 8374's one identity."
+                        }
+                      },
+                      "required": [
+                        "counterparty",
+                        "action",
+                        "scope_ref",
+                        "resource"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method",
+                    "bodyType",
+                    "body"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "pricing": {
+          "active_mode": "fee-follows-all-dispositions",
+          "fee_negotiable": false,
+          "fee_paid_either_way": true,
+          "settlement_charge": {
+            "settlement_charge_micro_usdc": 1496,
+            "gas_units_basis": 86679,
+            "base_fee_per_gas_wei": 5000000,
+            "priority_fee_per_gas_wei": 1000000,
+            "max_fee_per_gas_wei": 11000000,
+            "eth_usd": 1568.35,
+            "quoted_at_unix": 1798164326,
+            "quote_stale": false,
+            "quote_ttl_seconds": 45,
+            "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+          },
+          "governance_fee_micro_usdc": 500,
+          "total_micro_usdc": 1996
+        }
+      },
+      "v2": {
+        "x402Version": 2,
+        "error": "payment required: the governed crossing bears the posted fee under the active pricing mode",
+        "resource": {
+          "url": "https://8374.stegverse.org/crossing",
+          "description": "Governed crossing evaluation: a manifest-governed packet evaluated against the admitted scope; every crossing, ALLOW or NON-ALLOW, produces a matched receipt pair and the fee is paid either way.",
+          "mimeType": "application/json",
+          "serviceName": "0R10N15-8374"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1996",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1996",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xdCd36F615deAFFe305B4995DCA8dA716C1424288",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2",
+              "governance": "8374",
+              "option": "governed"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "receipt-only",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "const": "POST"
+                    },
+                    "bodyType": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "body": {
+                      "type": "object",
+                      "properties": {
+                        "tier": {
+                          "type": "string",
+                          "enum": [
+                            "receipt-only",
+                            "full-evaluation"
+                          ],
+                          "description": "Posted fee tier for this crossing (see the offer document); defaults to receipt-only."
+                        },
+                        "counterparty": {
+                          "type": "string",
+                          "description": "Caller's declared identity for the crossing record."
+                        },
+                        "action": {
+                          "type": "string",
+                          "description": "The governed action requested at this crossing."
+                        },
+                        "scope_ref": {
+                          "type": "string",
+                          "description": "Reference to the admitted scope under which the action is requested. Admitted scopes: ME-EVAL-01 (actions evaluate, issue-receipt-pair), ME-AGREE-01 (record-agreement), ME-PRESPEND-01 (pre-spend-verdict: a pre-spend oracle verdict on an intended USDC spend, judged against the spender's declared policy and its receipted window history on this chain; full-evaluation tier only, requires the intent object)."
+                        },
+                        "resource": {
+                          "type": "string",
+                          "description": "The resource the action targets."
+                        },
+                        "intent": {
+                          "type": "object",
+                          "description": "Required for scope ME-PRESPEND-01: the intended spend {target: EVM address (0x, 40 hex) or http(s) URL; asset: 'USDC'; amount_micro: positive integer (micro-USDC); policy: {per_tx_cap_micro: positive integer, window_seconds + window_cap_micro: optional, together}}. The response carries the verdict and the receipt pair; ALLOW means the spend is within the declared policy and the receipted window history."
+                        },
+                        "sublane": {
+                          "type": "string",
+                          "description": "Optional routing name (two uppercase alphanumeric characters, e.g. \"AA\"); receipts land on that sub-lane's chain under 8374's one identity."
+                        }
+                      },
+                      "required": [
+                        "counterparty",
+                        "action",
+                        "scope_ref",
+                        "resource"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method",
+                    "bodyType",
+                    "body"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "pricing": {
+          "governance_fee_micro_usdc": 500,
+          "settlement_charge_micro_usdc": 1496,
+          "settlement_charge_quote": {
+            "settlement_charge_micro_usdc": 1496,
+            "gas_units_basis": 86679,
+            "base_fee_per_gas_wei": 5000000,
+            "priority_fee_per_gas_wei": 1000000,
+            "max_fee_per_gas_wei": 11000000,
+            "eth_usd": 1568.35,
+            "quoted_at_unix": 1798164326,
+            "quote_stale": false,
+            "quote_ttl_seconds": 45,
+            "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+          },
+          "total_micro_usdc": 1996
+        }
+      },
+      "observed_at_unix": 1798164327
+    },
+    "full-evaluation": {
+      "v1": {
+        "x402Version": 1,
+        "error": "payment required: the governed crossing bears the posted fee under the active pricing mode",
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+            "maxAmountRequired": "16496",
+            "mimeType": "application/json",
+            "maxTimeoutSeconds": 60,
+            "resource": "governed-evaluation / receipt-pair-issuance",
+            "tier": "full-evaluation",
+            "amount_usd": 0.015,
+            "unit": "per evaluated outcome",
+            "amount_status": "ratified",
+            "governance_fee_micro_usdc": 15000,
+            "settlement_charge_micro_usdc": 1496,
+            "settlement_charge_quote": {
+              "settlement_charge_micro_usdc": 1496,
+              "gas_units_basis": 86679,
+              "base_fee_per_gas_wei": 5000000,
+              "priority_fee_per_gas_wei": 1000000,
+              "max_fee_per_gas_wei": 11000000,
+              "eth_usd": 1568.35,
+              "quoted_at_unix": 1798164326,
+              "quote_stale": false,
+              "quote_ttl_seconds": 45,
+              "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+            },
+            "total_micro_usdc": 16496,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2",
+              "settlement": "authorization verified at crossing; the receipt pair is written first with settlement_state PENDING (pair-first, BUILD-Q-45) and settlement is submitted by the endpoint's gas-only relayer over the Base public RPC as an eventual leg -- the outcome (tx hash, or a named SETTLEMENT_* failure code) is receipted as an appended settlement record bound to the crossing's pair. The relayer holds no USDC; it pays gas only."
+            },
+            "note": "Receptor declared 2026-11-17 (BUILD-Q-17, 8374@StegVerse.ai) as tonight's operating configuration, revisable by a later principal determination. Present the payment authorization in the X-PAYMENT header (x402 exact scheme; EIP-3009 transferWithAuthorization signed under the USDC domain on Base). The amount is the TOTAL for this crossing: the tier governance fee plus the settlement charge quoted at challenge time (BUILD-Q-43, offer v07) -- settlement gas is charged on the crossing, never absorbed.",
+            "outputSchema": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "full-evaluation",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xdCd36F615deAFFe305B4995DCA8dA716C1424288",
+            "maxAmountRequired": "16496",
+            "mimeType": "application/json",
+            "maxTimeoutSeconds": 60,
+            "resource": "governed-evaluation / receipt-pair-issuance",
+            "tier": "full-evaluation",
+            "amount_usd": 0.015,
+            "unit": "per evaluated outcome",
+            "amount_status": "ratified",
+            "governance_fee_micro_usdc": 15000,
+            "settlement_charge_micro_usdc": 1496,
+            "settlement_charge_quote": {
+              "settlement_charge_micro_usdc": 1496,
+              "gas_units_basis": 86679,
+              "base_fee_per_gas_wei": 5000000,
+              "priority_fee_per_gas_wei": 1000000,
+              "max_fee_per_gas_wei": 11000000,
+              "eth_usd": 1568.35,
+              "quoted_at_unix": 1798164326,
+              "quote_stale": false,
+              "quote_ttl_seconds": 45,
+              "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+            },
+            "total_micro_usdc": 16496,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2",
+              "settlement": "authorization verified at crossing; the receipt pair is written first with settlement_state PENDING (pair-first, BUILD-Q-45) and settlement is submitted by the endpoint's gas-only relayer over the Base public RPC as an eventual leg -- the outcome (tx hash, or a named SETTLEMENT_* failure code) is receipted as an appended settlement record bound to the crossing's pair. The relayer holds no USDC; it pays gas only.",
+              "governance": "8374",
+              "option": "governed"
+            },
+            "note": "The governed option (UPTAKE Amendments 03/04; CHOICE-POINT CENSUS 01 CP-4): terms identical to the standard entry, paid to the governed receptor (SKAP specimen 8374-GOVERNED-ENTRY-01). A crossing taken under this entry is receipted with the governed entry marked as taken; this entry's presence in the served challenge is archived whether or not it is chosen, so its not-chosen state is countable from the record.",
+            "outputSchema": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "full-evaluation",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            },
+            "option": "governed"
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "full-evaluation",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "const": "POST"
+                    },
+                    "bodyType": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "body": {
+                      "type": "object",
+                      "properties": {
+                        "tier": {
+                          "type": "string",
+                          "enum": [
+                            "receipt-only",
+                            "full-evaluation"
+                          ],
+                          "description": "Posted fee tier for this crossing (see the offer document); defaults to receipt-only."
+                        },
+                        "counterparty": {
+                          "type": "string",
+                          "description": "Caller's declared identity for the crossing record."
+                        },
+                        "action": {
+                          "type": "string",
+                          "description": "The governed action requested at this crossing."
+                        },
+                        "scope_ref": {
+                          "type": "string",
+                          "description": "Reference to the admitted scope under which the action is requested. Admitted scopes: ME-EVAL-01 (actions evaluate, issue-receipt-pair), ME-AGREE-01 (record-agreement), ME-PRESPEND-01 (pre-spend-verdict: a pre-spend oracle verdict on an intended USDC spend, judged against the spender's declared policy and its receipted window history on this chain; full-evaluation tier only, requires the intent object)."
+                        },
+                        "resource": {
+                          "type": "string",
+                          "description": "The resource the action targets."
+                        },
+                        "intent": {
+                          "type": "object",
+                          "description": "Required for scope ME-PRESPEND-01: the intended spend {target: EVM address (0x, 40 hex) or http(s) URL; asset: 'USDC'; amount_micro: positive integer (micro-USDC); policy: {per_tx_cap_micro: positive integer, window_seconds + window_cap_micro: optional, together}}. The response carries the verdict and the receipt pair; ALLOW means the spend is within the declared policy and the receipted window history."
+                        },
+                        "sublane": {
+                          "type": "string",
+                          "description": "Optional routing name (two uppercase alphanumeric characters, e.g. \"AA\"); receipts land on that sub-lane's chain under 8374's one identity."
+                        }
+                      },
+                      "required": [
+                        "counterparty",
+                        "action",
+                        "scope_ref",
+                        "resource"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method",
+                    "bodyType",
+                    "body"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "pricing": {
+          "active_mode": "fee-follows-all-dispositions",
+          "fee_negotiable": false,
+          "fee_paid_either_way": true,
+          "settlement_charge": {
+            "settlement_charge_micro_usdc": 1496,
+            "gas_units_basis": 86679,
+            "base_fee_per_gas_wei": 5000000,
+            "priority_fee_per_gas_wei": 1000000,
+            "max_fee_per_gas_wei": 11000000,
+            "eth_usd": 1568.35,
+            "quoted_at_unix": 1798164326,
+            "quote_stale": false,
+            "quote_ttl_seconds": 45,
+            "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+          },
+          "governance_fee_micro_usdc": 15000,
+          "total_micro_usdc": 16496
+        }
+      },
+      "v2": {
+        "x402Version": 2,
+        "error": "payment required: the governed crossing bears the posted fee under the active pricing mode",
+        "resource": {
+          "url": "https://8374.stegverse.org/crossing",
+          "description": "Governed crossing evaluation: a manifest-governed packet evaluated against the admitted scope; every crossing, ALLOW or NON-ALLOW, produces a matched receipt pair and the fee is paid either way.",
+          "mimeType": "application/json",
+          "serviceName": "0R10N15-8374"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "16496",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x7721aB66161e60fCcA59CCe2A86817cbdd9b16Be",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          },
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "16496",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0xdCd36F615deAFFe305B4995DCA8dA716C1424288",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2",
+              "governance": "8374",
+              "option": "governed"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "tier": "full-evaluation",
+                  "counterparty": "0x0000000000000000000000000000000000000000",
+                  "action": "evaluate",
+                  "scope_ref": "ME-EVAL-01",
+                  "resource": "governed-evaluation"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "disposition": "ALLOW",
+                  "executed": true,
+                  "pair_id": "PAIR-000000",
+                  "settlement": {
+                    "status": "SETTLED",
+                    "tx_hash": "0x..."
+                  }
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "const": "POST"
+                    },
+                    "bodyType": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "body": {
+                      "type": "object",
+                      "properties": {
+                        "tier": {
+                          "type": "string",
+                          "enum": [
+                            "receipt-only",
+                            "full-evaluation"
+                          ],
+                          "description": "Posted fee tier for this crossing (see the offer document); defaults to receipt-only."
+                        },
+                        "counterparty": {
+                          "type": "string",
+                          "description": "Caller's declared identity for the crossing record."
+                        },
+                        "action": {
+                          "type": "string",
+                          "description": "The governed action requested at this crossing."
+                        },
+                        "scope_ref": {
+                          "type": "string",
+                          "description": "Reference to the admitted scope under which the action is requested. Admitted scopes: ME-EVAL-01 (actions evaluate, issue-receipt-pair), ME-AGREE-01 (record-agreement), ME-PRESPEND-01 (pre-spend-verdict: a pre-spend oracle verdict on an intended USDC spend, judged against the spender's declared policy and its receipted window history on this chain; full-evaluation tier only, requires the intent object)."
+                        },
+                        "resource": {
+                          "type": "string",
+                          "description": "The resource the action targets."
+                        },
+                        "intent": {
+                          "type": "object",
+                          "description": "Required for scope ME-PRESPEND-01: the intended spend {target: EVM address (0x, 40 hex) or http(s) URL; asset: 'USDC'; amount_micro: positive integer (micro-USDC); policy: {per_tx_cap_micro: positive integer, window_seconds + window_cap_micro: optional, together}}. The response carries the verdict and the receipt pair; ALLOW means the spend is within the declared policy and the receipted window history."
+                        },
+                        "sublane": {
+                          "type": "string",
+                          "description": "Optional routing name (two uppercase alphanumeric characters, e.g. \"AA\"); receipts land on that sub-lane's chain under 8374's one identity."
+                        }
+                      },
+                      "required": [
+                        "counterparty",
+                        "action",
+                        "scope_ref",
+                        "resource"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method",
+                    "bodyType",
+                    "body"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "pricing": {
+          "governance_fee_micro_usdc": 15000,
+          "settlement_charge_micro_usdc": 1496,
+          "settlement_charge_quote": {
+            "settlement_charge_micro_usdc": 1496,
+            "gas_units_basis": 86679,
+            "base_fee_per_gas_wei": 5000000,
+            "priority_fee_per_gas_wei": 1000000,
+            "max_fee_per_gas_wei": 11000000,
+            "eth_usd": 1568.35,
+            "quoted_at_unix": 1798164326,
+            "quote_stale": false,
+            "quote_ttl_seconds": 45,
+            "formula": "ceil(gas_units_basis * (2*base_fee_per_gas + priority_fee_per_gas) * eth_usd / 1e18, to the next micro-USDC)"
+          },
+          "total_micro_usdc": 16496
+        }
+      },
+      "observed_at_unix": 1798164327
+    }
+  }
+}
