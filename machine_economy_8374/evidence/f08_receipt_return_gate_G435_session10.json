@@ -1,0 +1,194 @@
+{
+  "schema": "stegverse.f08.authenticated-receipt-return-gate/v1",
+  "date": "2026-12-25",
+  "subject": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+  "goal": "MACHINE-ECONOMY-CHOICE-001",
+  "cosv": "10100000110000",
+  "session_prompt_count": 10,
+  "goal_prompt_count": 10,
+  "authority_effect": "NONE_VERIFICATION_ONLY",
+  "disposition": "NON_ALLOW_OPERATIONAL_DISCHARGE_NOT_CERTIFIED",
+  "current_registry": {
+    "repository": "StegVerse-Labs/.github",
+    "ref": "2437536ca03f5e2fabce3db2485249ba9b531d06",
+    "generation": 435,
+    "rows": 232,
+    "goal_coordination_state": "PROPOSED",
+    "f08_present": false,
+    "claim_ref": null,
+    "fence_ref": null
+  },
+  "owner_evidence_search": {
+    "issue_3600": {
+      "comments": 1,
+      "latest_comment_id": "7928490148"
+    },
+    "issue_3591": {
+      "comments": 6,
+      "no_custody_or_adoption_return_observed": true
+    },
+    "issue_3507": {
+      "visible_latest_comments_read": 29,
+      "last_visible_comment_id": "8077957920",
+      "matching_f08_return": 0,
+      "full_comment_history": "UNAVAILABLE_CONNECTOR_TIMEOUT"
+    },
+    "issue_3480_full_comments": "UNAVAILABLE_CONNECTOR_TIMEOUT",
+    "gmail": "targeted F08 search across three connected accounts found only historical CI notification",
+    "drive": "targeted F08 and source custody searches no matching new return",
+    "library": "prior verification attestation explicitly unavailable, not owner evidence",
+    "connected_desktop_devices": 0
+  },
+  "repository_adoption": {
+    "nominated_repository": "StegVerse-Labs/machine-economy-endpoint",
+    "authenticated_repository_lookup": "404_NOT_FOUND",
+    "exact_repository_search_matches": 0,
+    "provider_stable_id": null,
+    "owner_custody_ref": null,
+    "owner_adoption_ref": null,
+    "conditional_scope": "sha256:dbbcfd7e27e92acba6978c7723b7900e2aab71d26a1c16c06cfcf59bd905fb0d",
+    "canonical_scope_changed": false,
+    "conditional_plan": "machine_economy_8374/evidence/source_custody_preparation_G435/conditional_registration_plan.json"
+  },
+  "candidate_registration": {
+    "pr_3625": "CLOSED_UNMERGED",
+    "pr_3637": {
+      "head": "c09c2d98e546ba998ca5bd31cd4aff5ab422d699",
+      "state": "OPEN_UNMERGED",
+      "mergeable_at_observation": true,
+      "verified_prior_exact_head_ci": "6/6 success"
+    },
+    "pr_3639": {
+      "head": "b5e86f0ffbb263869b52ebe262e456bf4eb029b1",
+      "state": "OPEN_UNMERGED",
+      "mergeable_at_observation": true
+    },
+    "exclusive_owner_selection": null,
+    "adoption_required_before_registration": true,
+    "merge_performed": false
+  },
+  "native_allocator": {
+    "organization_ref": "f0c29aa313c89a806579abea26dd6b969e010925",
+    "ledger_head": "sha256:e8632cd1029742114ad92e999bd4b5b7265573e31ca5f658c7e4bd2cab93dd57",
+    "verification": "ALLOW",
+    "receipts_verified": 535,
+    "json_objects_scanned": 1595,
+    "subject_candidate_id_or_repository_matches": 0,
+    "actual_native_task_id": null,
+    "claim_ref": null,
+    "fence_ref": null
+  },
+  "checkpoint": {
+    "accounted_problems": 442,
+    "accounting_sha256": "45e7bb0c4c4cd2f14e4247ed45a5da285338cd7ebdd1b9b63322d14eb7f2c1e1",
+    "coordinator_absence": "NOT_OBSERVED",
+    "cure_pair_count": 29,
+    "entry_count": 1738,
+    "export_bytes": 3746856,
+    "index_offset_region": {
+      "first_position": 447,
+      "last_position": 886,
+      "offset": 2
+    },
+    "link_break_positions": [
+      447
+    ],
+    "migration_authority": "NONE",
+    "migration_mapping_status": "REFERENCE_PROJECTION_ONLY_NOT_V2_MIGRATION",
+    "pair_id_count": 734,
+    "payment_or_listing_executed": false,
+    "raw_strict_match": false,
+    "reference_projection_count": 1738,
+    "reference_projection_sha256": "92c2769594a6cc0c0a663641943e3f7fd79900684863386a439d9610a4379ba0",
+    "repeated_pair_ids": [
+      {
+        "fragments_verified": 2,
+        "pair_id": "PAIR-000123",
+        "positions": [
+          445,
+          446,
+          447,
+          448
+        ]
+      }
+    ],
+    "rules": "receipt-chain-rules/1",
+    "schema": "stegverse.f08.legacy-checkpoint-review/v1",
+    "segments": [
+      {
+        "entries": 500,
+        "name": "segment-0001.jsonl",
+        "sha256": "f349cbe372f7cd7be01b3597702fdf1bc2f82509d1b71a98c55931ee840af514"
+      },
+      {
+        "entries": 500,
+        "name": "segment-0002.jsonl",
+        "sha256": "b599c5dab688055c536f4067f973480c8e5b7fa475f78ca431532002d83e556b"
+      },
+      {
+        "entries": 500,
+        "name": "segment-0003.jsonl",
+        "sha256": "09d27c440a23ab48043a045ed38437cb55de5b82dab4da37523501d6c3894004"
+      },
+      {
+        "entries": 238,
+        "name": "segment-0004.jsonl",
+        "sha256": "4d60d1dcef226647f0b0bf27081a625510edff43cbb27468e7cc11b961b96177"
+      }
+    ],
+    "singleton_count": 268,
+    "source_export_sha256": "eb7e92e6d595c88c46fbd96d8695aa4b3c39a11357078f51fb75445dffd4c188",
+    "source_holder_attestation": "UNAVAILABLE",
+    "structural_problems": 442,
+    "terminal_head": "b788126482c7e7640d7392639f0ad8701a76f241401f4a898d6512230cb18d13",
+    "verdict": "ACCOUNTED_STRUCTURAL_MATCH",
+    "manifest_url": "https://8374.stegverse.org/chain/manifest.json",
+    "export_url": "https://8374.stegverse.org/chain/export.ndjson",
+    "github_manifest_blob": "12cce282ad4dcc026644d4b8ade6b525f02c773f",
+    "manifest_before_sha256": "96b38315ce597d9085836a54ac0a67cd274e544b9116b85010753bc594a9db04",
+    "manifest_after_sha256": "96b38315ce597d9085836a54ac0a67cd274e544b9116b85010753bc594a9db04",
+    "independent_verifier_sha256": "6f669e96d661fc68dac58180d095f13706ca9b8de59bc274cd402b7e33653978",
+    "prior_1690_prefix_sha256": "e7adaa22ee7ad4ce525136a9b73ab12942dfac73c32fd7774a2f396b0451898d",
+    "prior_prefix_unchanged": true,
+    "new_entries": 48,
+    "new_pairs": 24,
+    "authority_effect": "NONE_READ_ONLY_LEGACY_REFERENCE_PROJECTION"
+  },
+  "required_receipts": {
+    "authenticated_active_source_custody": {
+      "ref": null,
+      "required": "original source holder attests exact current active endpoint/proxy/dependency/runtime revision, allowlisted byte manifest, archive hash, active process/deployment binding; no secrets"
+    },
+    "repository_adoption": {
+      "ref": null,
+      "required": "repository owner returns stable provider ID, full name, source custody and lawful adoption, exclusive registration selection"
+    },
+    "canonical_sealed_scope": {
+      "ref": null,
+      "required": "owner accepts rederived scope against current registry; exact landed canonical task and generation"
+    },
+    "native_allocator_identity_and_admission": {
+      "ref": null,
+      "required": "owner-issued native correlation identity and authenticated CanonicalWork ingress receipt bound to exact adopted scope"
+    },
+    "claim_and_fence": {
+      "ref": null,
+      "required": "native WorkerCoordinator claim, fence and expiry bound to current identity, holder, exact scope"
+    },
+    "migration_and_absence_window": {
+      "ref": null,
+      "required": "authorized migration mapping from checkpoint and independent VM-down evidence spanning admitted operation"
+    },
+    "non_payment_operation_and_independent_replay": {
+      "ref": null,
+      "required": "actual admitted nonpayment act on approved existing alternate surface; immutable receipt, prior and resulting checkpoint, fence, and independent non-author replay"
+    }
+  },
+  "resume_predicate": "Do not repeat a polling-only prompt. Resume on authenticated source custody and repository adoption evidence references; reverify current canonical generation, scope, native identity and authority in order before any live act. Never execute a payment, purchase, listing submission, or send messages.",
+  "operation_executed": false,
+  "independently_replayed_operation": false,
+  "payment_executed": false,
+  "listing_submitted": false,
+  "messages_sent": false,
+  "canonical_discharge": false
+}
