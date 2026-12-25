@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "messaging-visitor-arrival-001",
   "task_id": "MESSAGING-VISITOR-ARRIVAL-001",
-  "observed_registry_generation": 432,
+  "observed_registry_generation": 433,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/kv-workspace-app#16",
   "allocation_request_ref": null,

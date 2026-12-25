@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "eos-device-s0-6-stegnode-participation-residue-001",
   "task_id": "EOS-DEVICE-S0-6-STEGNODE-PARTICIPATION-RESIDUE-001",
-  "observed_registry_generation": 432,
+  "observed_registry_generation": 433,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,

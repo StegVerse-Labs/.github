@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "offload-f11-skap-vault",
   "task_id": "OFFLOAD-F11-SKAP-VAULT",
-  "observed_registry_generation": 432,
+  "observed_registry_generation": 433,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,

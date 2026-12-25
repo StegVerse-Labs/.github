@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "skap-vault-demo-library-001",
   "task_id": "SKAP-VAULT-DEMO-LIBRARY-001",
-  "observed_registry_generation": 432,
+  "observed_registry_generation": 433,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-org/StegVerse-SDK#617",
   "allocation_request_ref": null,

@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "eos-device-s0-2-ds4-ds5-protocols-001",
   "task_id": "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
-  "observed_registry_generation": 432,
+  "observed_registry_generation": 433,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3507",
   "allocation_request_ref": null,
