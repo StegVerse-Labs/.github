@@ -1,0 +1,176 @@
+{
+  "schema": "stegverse.f08.authenticated-operational-evidence-intake/v1",
+  "issued_at_utc": "2026-12-25T17:10:42.449852+00:00",
+  "subject": {
+    "task_id": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+    "existing_goal_id": "MACHINE-ECONOMY-CHOICE-001",
+    "canonical_goal_state": "PROPOSED",
+    "cosv": "10100000110000",
+    "issue": "https://github.com/StegVerse-Labs/.github/issues/3600",
+    "source_filing": "https://drive.google.com/file/d/1k_qac_ZexJ9THxw-SOjYwq3KpkPu-MZP/view"
+  },
+  "authority_effect": "NONE_EVIDENCE_INTAKE_ONLY",
+  "disposition": "NON_ALLOW_OPERATIONAL_DISCHARGE_NOT_CERTIFIED",
+  "registration": {
+    "current_main": "fc70cd62978723f6856298f644496a67c0b58dfd",
+    "generation": 434,
+    "aggregate_count": 231,
+    "f08_present": false,
+    "worker_registry_f08_present": false,
+    "batch_pr": 3639,
+    "batch_head": "f0b5d00eca9e54762b0d00882f95c533c34ae7b5",
+    "base_registry_blob": "e2e1447e0c559d008af8add30a98080f22d3498b",
+    "same_base_registry_on_current_main": true,
+    "candidate_generation": 435,
+    "candidate_count": 276,
+    "predecessor_rows_preserved": 231,
+    "new_rows": 45,
+    "f08_occurrences": 1,
+    "f08_candidate_state": "PROPOSED",
+    "f08_candidate_claim_ref": null,
+    "f08_candidate_fence_ref": null,
+    "f08_candidate_allowed_next_transitions": [
+      "CLAIMED",
+      "DISCHARGED"
+    ],
+    "native_verifier": "ALLOW",
+    "native_verifier_receipt": "f08_registration_batch_readback_G434_G435.json",
+    "f08_request_sha256": "f96cd923060e9b69c85cdc8517d6fa78d6bfbe47ebab35ea2a34e841f16b9b6c",
+    "f08_record_sha256": "18161508a7d356dbc91e3a0f8af030cc477c2bd977b158e8cc0ab77afce214da",
+    "exact_head_successful_runs": [
+      51755639473,
+      51755639384,
+      51755639425,
+      51755639360,
+      51755639374,
+      51755639355
+    ],
+    "obsolete_batch_pr_3625": "CLOSED_UNMERGED",
+    "obsolete_single_pr_3637": "OPEN_STALE_G432_NOT_MERGEABLE",
+    "selected_path": "Coordination to select current batch #3639 or its freshly rederived exclusive successor; no duplicate F08; no claim minted."
+  },
+  "source_candidate": {
+    "pr": 3636,
+    "exact_head": "d488248ea65c1f9b9246c2938ab0ebbf69329819",
+    "prior_exact_head_ci_run": 51710342199,
+    "prior_exact_head_ci_result": "SUCCESS",
+    "current_pr_state": "OPEN_DRAFT_NOT_MERGEABLE",
+    "active_vm_source_custody": "UNAVAILABLE",
+    "connected_desktop_devices": 0,
+    "f08_source_specific_drive_filing": "2026-12-21; no newer source or absence evidence located",
+    "old_endpoint_digest_is_not_live_source": true
+  },
+  "required_return_contract": [
+    {
+      "id": "R1_NATIVE_REGISTRATION",
+      "authority": "canonical registration owner / Coordination",
+      "observed_receipt": null,
+      "required_evidence": [
+        "selected registration PR merged on verified predecessor",
+        "current main exact generation and F08 row, scope seal, vector/index readback",
+        "proof no duplicate F08 registration and no omitted predecessor row"
+      ],
+      "next_action": "Owner selects #3639, or an exclusive successor, and records native merge/registration evidence. Do not merge all 45 tasks as an F08-only act."
+    },
+    {
+      "id": "R2_AUTHENTIC_ADMISSION_AND_CLAIM",
+      "authority": "existing Interlock/InTr and WorkerCoordinator",
+      "observed_receipt": null,
+      "required_evidence": [
+        "exact F08 identity, immutable approved scope digest, current authority-path disposition ALLOW",
+        "authentic ingress/transfer receipt reference (or applicable current permitted transition)",
+        "native worker claim_ref and fence_ref; named authorized non-coordinator holder; epoch and validity interval",
+        "authoritative ledger readback and canonical state projection"
+      ],
+      "next_action": "After registration, resolve the permitted transition from current canonical row (candidate says CLAIMED/DISCHARGED, not INGRESS_ADMITTED). Use established owner path for claim/admission; do not synthesize a task state, add INGRESS_ADMITTED casually, or mint a second worker authority. If no permitted ingress adapter resolves it, return native non-ALLOW to owner for governed reconciliation."
+    },
+    {
+      "id": "R3_SOURCE_CUSTODY",
+      "authority": "existing Muse source holder",
+      "observed_receipt": null,
+      "required_evidence": [
+        "allowlisted source bytes endpoint.py, public_proxy.py, x402_specimen.py, install.sh and source-only transitive manifest",
+        "per-file SHA-256 and sizes, actual running revision and path, time of active-source observation",
+        "independent byte verification and secret scan; no config/key/tokens or sealed material",
+        "current run source provenance bound to immutable revision"
+      ],
+      "next_action": "Use existing Muse workspace and approved GitHub/KV carriage; see F08_SOURCE_EXPORT_PROTOCOL.md. Historical inventory is not current source."
+    },
+    {
+      "id": "R4_ACTUAL_MIGRATION_AND_INTEGRATION",
+      "authority": "admitted implementation holder and non-author verifier",
+      "observed_receipt": null,
+      "required_evidence": [
+        "approved current legacy receipt count/head and full chain provenance; accounted structural deviations not silently rewritten",
+        "migration checkpoint binds source revision, destination ledger ID, count, head and actual committed blob",
+        "integrated source candidate on owner-approved destination GitHub/KV surface, exact-head required CI and protected merge, independent post-merge readback",
+        "record-and-crossing authority enforced; distinct discovery, 402 and settlement semantics; no monetary route invoked"
+      ],
+      "next_action": "Integrate only after source custody and authorized hold; refresh draft #3636 against selected owner-approved target and recover actual migration checkpoint, not fixture."
+    },
+    {
+      "id": "R5_AUTHORIZED_ABSENCE_INTERVAL",
+      "authority": "existing authoritative VM infrastructure owner, independent verifier",
+      "observed_receipt": null,
+      "required_evidence": [
+        "approved continuity/cutover and restoration plan; no new host",
+        "authenticated independent infrastructure power-off evidence with VM identity and interval start/end, same clock basis",
+        "absence of coordinator operation during act interval; readback of independent power-state evidence",
+        "restoration/continuity result after test"
+      ],
+      "next_action": "Existing authority schedules a bounded absence window only after readiness, then supplies authoritative platform records. Do not infer VM power from tunnel or HTTP behavior; do not shut down an unready production VM."
+    },
+    {
+      "id": "R6_AUTHENTIC_NONPAYMENT_ACT",
+      "authority": "authorized non-coordinator holder during R5",
+      "observed_receipt": null,
+      "required_evidence": [
+        "act_id and exact admitted non-payment scope; signed/authority-issued ingress or holder-bound equivalent",
+        "act execution and conditional expected-head advancement on actual independent surface within R5 interval",
+        "prior and resulting committed count/head/blob/revision; durable returned operation receipt with disposition and actor, no synthetic ledger",
+        "payment_signatures_submitted=0, settlements_executed=0, listings_submitted=0",
+        "non-author readback from immutable principal-controlled surface; independent checkpoint replay and exact act_id verification"
+      ],
+      "next_action": "Invoke the existing admitted non-monetary crossing only. If no defined such operation exists, return native non-ALLOW, do not manufacture a paid crossing or substitute a read-only probe."
+    },
+    {
+      "id": "R7_DISCHARGE",
+      "authority": "canonical owner/authorized independent verifier",
+      "observed_receipt": null,
+      "required_evidence": [
+        "all R1-R6 present and authenticated for same F08 target/revision/scope, with independently verifiable provenance",
+        "no borrowed grade, no coordinator-only assertion, no source/CI-only or read-only grade",
+        "canonical authorized transition and immutable independent settlement record"
+      ],
+      "next_action": "Only certify F08 absence discharge once all predicates replay. Keep full machine economy settlement/listing goal distinct."
+    }
+  ],
+  "prohibitions": [
+    "payments",
+    "purchases",
+    "listing submissions",
+    "third-party messages",
+    "unapproved production deployments or VM shutdown",
+    "custody material disclosure",
+    "new infrastructure",
+    "self-admission",
+    "self-issued claim/fence",
+    "synthetic operational proof substitution"
+  ],
+  "negative_observations": [
+    "F08 absent in current-main G434 registry and worker registry",
+    "no native claim/fence",
+    "no connected source-holder device",
+    "exact active endpoint/proxy custody unavailable",
+    "no authority-issued VM-down interval or real admitted alternate operation found"
+  ],
+  "no_actions_taken": {
+    "payments": 0,
+    "listing_submissions": 0,
+    "messages_sent": 0,
+    "production_operations": 0,
+    "vm_shutdowns": 0,
+    "canonical_merges": 0,
+    "native_admissions_claimed": 0
+  }
+}
