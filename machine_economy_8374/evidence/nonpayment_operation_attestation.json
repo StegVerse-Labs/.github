@@ -1,0 +1,281 @@
+{
+  "schema": "stegverse.f08.admission-and-operation-followup/v1",
+  "date_local": "2026-12-24",
+  "scope": "NONPAYMENT_REMEDIATION_AND_VERIFICATION_ONLY",
+  "registration": {
+    "current_main": "39a4f85f16fe205e9e11ac40bb0986e695ff8a48",
+    "generation": 431,
+    "main_rows": 228,
+    "canonical_F08": "NOT_REGISTERED",
+    "existing_goal": "MACHINE-ECONOMY-CHOICE-001",
+    "existing_goal_state": "PROPOSED",
+    "F08_staged_pr": 3625,
+    "F08_staged_head": "4c2159fb69f50f1d90bfdbf5101c43e806d7236e",
+    "six_exact_head_runs": "SUCCESS_ON_STACK_BASE_NOT_CURRENT_MAIN",
+    "tooling_pr_3621": "CLOSED_UNMERGED_SUPERSEDED_BY_3629",
+    "tooling_pr_3629": "OPEN_UNMERGED",
+    "stack_pr_3622": "OPEN_DRAFT_UNMERGED",
+    "comparison": {
+      "checks": [
+        {
+          "path": "control/goal-scope-seals/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json",
+          "staged": "6c11e38f7e916be68d9c65a8d2977de084c06326",
+          "local": "6c11e38f7e916be68d9c65a8d2977de084c06326",
+          "match": true
+        },
+        {
+          "path": "control/task-vector-index.d/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json",
+          "staged": "ef3bc4914975dc371fbabab743f00f1be104a5e4",
+          "local": "ef3bc4914975dc371fbabab743f00f1be104a5e4",
+          "match": true
+        },
+        {
+          "path": "control/task-vectors/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json",
+          "staged": "11ed95cfb0a370f957759a800a6bb30707cea8d3",
+          "local": "11ed95cfb0a370f957759a800a6bb30707cea8d3",
+          "match": true
+        },
+        {
+          "path": "data/canonical-task-records/OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT.json",
+          "staged": "88040ba4ec6aacae5613bf3d0289873d3739fa58",
+          "local": "88040ba4ec6aacae5613bf3d0289873d3739fa58",
+          "match": true
+        }
+      ],
+      "main": {
+        "generation": 431,
+        "rows": 228,
+        "sha": "40bfa70d5dd48ad8d5d1cf05521aede421633037"
+      },
+      "staged": {
+        "generation": 432,
+        "rows": 272,
+        "sha": "193194327e5e2db593839fb4d2d22e1e71b54463",
+        "added_vs_current_main": 45,
+        "omitted_current_main": [
+          "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001"
+        ],
+        "changed_current_rows": []
+      }
+    },
+    "local_plan": "ALLOW_ON_LOCALLY_RECONSTRUCTED_PINNED_AGGREGATE_AND_ENGINE_INPUTS_NOT_FULL_CHECKOUT",
+    "scope_digest": "sha256:d3ca7a18e270098d35191b054dc43a43431b0c53559e099d0937310b880ff013",
+    "candidate_single_task_generation": 432,
+    "candidate_single_task_count": 229,
+    "claim_or_fence": null,
+    "latest_inputs_match": true,
+    "original_batch_landing": "NOT_AUTHORIZED_TO_DROP_LIVE_ROW_OR_MERGE_UNRELATED_44_TASKS"
+  },
+  "source_custody": {
+    "known_live_source_filing": "https://github.com/StegVerse-Labs/.github/issues/3600",
+    "filed_endpoint_sha256_prefix": "37290ec0",
+    "recovered": [
+      {
+        "file": "x402_specimen.py",
+        "blob": "61d98158eebc798c57b65d96ea4637f514e47830",
+        "sha256": "6e3fd2f6e133bcc405741fc9c22c9ddff7e91fa884069e4462497f39ae899a56",
+        "standing": "MATCH_FULL_HISTORICAL_MANIFEST_AND_F08_FILED_PREFIX_NOT_CURRENT_VM_BYTES"
+      },
+      {
+        "file": "endpoint.py",
+        "blob": "2eb8e4de06f0a7d656bbfc84fc23423cc5089a80",
+        "sha256": "6361910e125ef577d4e01b6866137e8d941dde9b6153f8f43d56913e36a26dd3",
+        "standing": "NONMATCH_HISTORICAL_NOT_LIVE"
+      },
+      {
+        "file": "public_proxy.py",
+        "blob": "0e01cf21cff50abe3a268059fb9572db2ebc213b",
+        "sha256": "2be7af5e9e67d45a8714666dacdf683ad6e71b55679d717c81727d3b52582974",
+        "standing": "HISTORICAL_NO_LIVE_DIGEST_AVAILABLE"
+      }
+    ],
+    "coordinator_vm_remote_access": "NO_CONNECTED_DESKTOP_COMMANDER_DEVICES",
+    "provider_tunnel_state": "UNAVAILABLE_HTTP_403_READ_SCOPE",
+    "exact_live_source_integration": "NOT_APPLIED"
+  },
+  "review": {
+    "pr": 3636,
+    "head": "583449800cd0918bc8606362343d4638d987319b",
+    "original_pr": 3609,
+    "status": "DRAFT_REVIEW_ONLY",
+    "ci": [
+      {
+        "id": 51709077051,
+        "name": "Test suite ratchet",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_number": 2109,
+        "jobs_url": "https://api.github.com/repos/StegVerse-Labs/.github/actions/runs/51709077051/jobs",
+        "logs_url": "https://api.github.com/repos/StegVerse-Labs/.github/actions/runs/51709077051/logs",
+        "workflow_id": 370488074
+      }
+    ]
+  },
+  "nonpayment_operation": {
+    "schema": "stegverse.f08.nonpayment-operation-test/v1",
+    "scope": "ISOLATED_SYNTHETIC_REPOSITORY_LEDGER",
+    "authority": "DIRECT_USER_AUTHORIZATION_FOR_NONPAYMENT_TEST_ONLY",
+    "source_head": "583449800cd0918bc8606362343d4638d987319b",
+    "branch": "chatgpt/f08-nonpayment-proof-20261224",
+    "path": "machine_economy_8374/evidence/nonpayment_operation_test.jsonl",
+    "vm_down": "UNAVAILABLE_NOT_OBSERVED",
+    "holder_native_claim": "UNAVAILABLE",
+    "settlement": "NOT_EXECUTED",
+    "retained_genesis": {
+      "ledger_id": "f08-nonpayment-fixture-20261224",
+      "count": 0,
+      "head": "GENESIS",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "revision": "1603c1cfa5d91d4daa2a584a7437ef15c76d9694",
+      "source_ref": "candidate:583449800cd0918bc8606362343d4638d987319b",
+      "migration": null
+    },
+    "first": {
+      "receipt": {
+        "schema": "stegverse.machine-economy-8374.receipt/v2",
+        "ledger_id": "f08-nonpayment-fixture-20261224",
+        "sequence": 1,
+        "previous_sha256": "GENESIS",
+        "act_id": "301a1aa599776c884b9410af74b06949f44be386ab8bad5dcfa65d35a21f257a",
+        "crossing": {
+          "request_sha256": "6a6a93b37c3335c2f70dde9c52e75561e307603da898df4bbff3a65531fbf530",
+          "disposition": "NON_ALLOW",
+          "reason_code": "NOT_YET_AUTHORIZED"
+        },
+        "receipt_sha256": "325226a9f1bbf44bdd19a8db645cd4d00bb698a56d66725d42a5a7c1255abefd"
+      },
+      "checkpoint": {
+        "ledger_id": "f08-nonpayment-fixture-20261224",
+        "count": 1,
+        "head": "325226a9f1bbf44bdd19a8db645cd4d00bb698a56d66725d42a5a7c1255abefd",
+        "blob_sha": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f",
+        "revision": "c92e1feaff208f312268e163b9a6eee64a9d8ee1",
+        "source_ref": "candidate:583449800cd0918bc8606362343d4638d987319b",
+        "migration": null
+      },
+      "fold": {
+        "receipt_count": 1,
+        "last_receipt_sha256": "325226a9f1bbf44bdd19a8db645cd4d00bb698a56d66725d42a5a7c1255abefd",
+        "disposition_counts": {
+          "ALLOW": 0,
+          "NON_ALLOW": 1
+        },
+        "checkpoint_revision": "c92e1feaff208f312268e163b9a6eee64a9d8ee1"
+      }
+    },
+    "stale_pin_refused": true,
+    "duplicate_refused": true,
+    "second": {
+      "receipt": {
+        "schema": "stegverse.machine-economy-8374.receipt/v2",
+        "ledger_id": "f08-nonpayment-fixture-20261224",
+        "sequence": 2,
+        "previous_sha256": "325226a9f1bbf44bdd19a8db645cd4d00bb698a56d66725d42a5a7c1255abefd",
+        "act_id": "b8b9741172e21438e2695eb246f08d032cddac443753c21d60888c5e763e9a61",
+        "crossing": {
+          "request_sha256": "7a355d1710a815fb565a56b3954a214ee86455a7920739e58be4ab1a769f8d83",
+          "disposition": "NON_ALLOW",
+          "reason_code": "POLICY_DECLINED"
+        },
+        "receipt_sha256": "9d5d8b952393c3004a2cfac1bc337771d213adbd2985bd11a6e96ce344627f66"
+      },
+      "checkpoint": {
+        "ledger_id": "f08-nonpayment-fixture-20261224",
+        "count": 2,
+        "head": "9d5d8b952393c3004a2cfac1bc337771d213adbd2985bd11a6e96ce344627f66",
+        "blob_sha": "2c9e1b7676909eb8c64b7f1847abedfbf3335c9b",
+        "revision": "1d65094a74d0236f2c867017579ac6b6c39f5b42",
+        "source_ref": "candidate:583449800cd0918bc8606362343d4638d987319b",
+        "migration": null
+      },
+      "fold": {
+        "receipt_count": 2,
+        "last_receipt_sha256": "9d5d8b952393c3004a2cfac1bc337771d213adbd2985bd11a6e96ce344627f66",
+        "disposition_counts": {
+          "ALLOW": 0,
+          "NON_ALLOW": 2
+        },
+        "checkpoint_revision": "1d65094a74d0236f2c867017579ac6b6c39f5b42"
+      }
+    },
+    "pass": true,
+    "transport": [
+      {
+        "method": "GET",
+        "status": 404,
+        "blob": null
+      },
+      {
+        "method": "PUT_CREATE",
+        "status": 201,
+        "commit": "1603c1cfa5d91d4daa2a584a7437ef15c76d9694",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "method": "PUT",
+        "status": 200,
+        "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "commit": "c92e1feaff208f312268e163b9a6eee64a9d8ee1",
+        "blob": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f"
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "blob": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f"
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "blob": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f"
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "blob": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f"
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "blob": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f"
+      },
+      {
+        "method": "PUT",
+        "status": 200,
+        "expected_blob": "3093187fb22cb157c0e5197d1cd8b6c7e2636f7f",
+        "commit": "1d65094a74d0236f2c867017579ac6b6c39f5b42",
+        "blob": "2c9e1b7676909eb8c64b7f1847abedfbf3335c9b"
+      },
+      {
+        "method": "GET",
+        "status": 200,
+        "blob": "2c9e1b7676909eb8c64b7f1847abedfbf3335c9b"
+      }
+    ],
+    "readback": {
+      "github_blob": "2c9e1b7676909eb8c64b7f1847abedfbf3335c9b",
+      "local": "count 2 head 9d5d8b952393c3004a2cfac1bc337771d213adbd2985bd11a6e96ce344627f66 blob 2c9e1b7676909eb8c64b7f1847abedfbf3335c9b\n",
+      "expected": "2c9e1b7676909eb8c64b7f1847abedfbf3335c9b"
+    },
+    "actual_git_writes": true,
+    "production_crossing": false,
+    "absence_discharge": false
+  },
+  "prohibitions": {
+    "payments": 0,
+    "listing_submissions": 0,
+    "production_config_changes": 0,
+    "coordinator_shutdowns": 0
+  },
+  "remaining": [
+    "Coordination re-derive #3625 stack against current main, preserving SITE-RECHECK-CLAIM-COSV-REMEDIATION-001, or authorize a scoped one-row transition and exclude duplicate F08 from batch",
+    "Source owner export approved live files plus full file digests and deployment/source pin via existing authorized GitHub/KV",
+    "Obtain governed WorkerCoordinator admission/holder authorization and migrate state preserving every existing receipt and independent checkpoint",
+    "Integrate and validate discovery/recipient/quote policy; non-payment only",
+    "Verify non-author operation while coordinator VM power state is independently evidenced down; do not equate tunnel failure or local synthetic proof with absence"
+  ]
+}
