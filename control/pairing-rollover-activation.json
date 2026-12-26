@@ -1,8 +1,19 @@
 {
   "schema": "stegverse.pairing-rollover-activation/v1",
-  "enabled": false,
+  "enabled": true,
+  "enabled_record": {
+    "pull_request": "StegVerse-Labs/.github#3654",
+    "cycle": "CC-CHAT-R122",
+    "surface": "3507",
+    "dry_run_at": "2026-12-26T04:27Z",
+    "dry_run_would": [
+      "open one successor",
+      "post the successor's opening comment"
+    ],
+    "note": "The evidence the flag was turned on against. An enabled file with no such record fails the test suite."
+  },
   "goal": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
-  "note": "The hold. While enabled is false, .github/scripts/rollover.sh writes nothing: every run prints what it would do. Enabling is a reviewed change to this file, made after the script and its tests have had a non-author review.",
+  "note": "The hold. While enabled is false, .github/scripts/rollover.sh writes nothing: every run prints what it would do. Enabled on review of the dry run of 2026-12-26T04:23Z against #3507 (2,438 comments: it would open one successor and post its opening comment, and nothing else). Setting this back to false is the stop.",
   "acknowledgement": {
     "author_logins": [
       "StegVerse"
@@ -16,7 +27,8 @@
         "PAIR"
       ],
       "note": "LANE_REGISTRY__01 (change note of 2026-12-17) names #3507 as both the Claude lane's home queue and the all-lane pairing surface. An acknowledgement must list both. registry_sha256 is null until the registry has been amended for the move: its new SHA-256 is put here by a reviewed change, and only an acknowledgement carrying that digest can close #3507.",
-      "registry_sha256": null
+      "registry_sha256": null,
+      "successor_title": "PAIRING SURFACE — CONTINUATION 04 · [QUEUE] Claude — CONTINUATION 02 · successor to #3507 (rollover at the 2,500-comment cap)"
     }
   }
 }
