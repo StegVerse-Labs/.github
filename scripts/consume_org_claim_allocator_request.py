@@ -249,6 +249,12 @@ SITE_ROUTES = {
 }
 
 
+SITE_DEPENDENCY_SURFACES = {
+    "TASK-2026-0017": "site:social-presence",
+    "TASK-2026-0018": "site:main-merge-enforcement",
+}
+
+
 def single_site_request(source: Path, root: Path, rel: Path):
     path = root / rel
     if path.is_symlink() or not path.is_file() or path.resolve() != root.resolve() / rel:
@@ -258,6 +264,7 @@ def single_site_request(source: Path, root: Path, rel: Path):
     target, goal, request_id = SITE_ROUTES[rel]
     floor = request.get("source_catalog_floor") or {}
     if (request.get("target_task_id") != target or request.get("request_id") != request_id
+            or floor.get("required_dependency_surface") != SITE_DEPENDENCY_SURFACES[target]
             or floor.get("task_id") != target or floor.get("repository_full_name") != "StegVerse-Labs/Site"):
         raise RuntimeError("SITE_REQUEST_BINDING_MISMATCH")
     observed = validate_source_catalog_floor(source, request)
@@ -1134,6 +1141,32 @@ def run_allocator(runner, runtime: Path, env: Mapping[str, str], *args: str) -> 
     return result
 
 
+def verify_exact_grant_scope(source: Path, runtime: Path, task_id: str,
+                             expected_scope: str | None) -> dict[str, Any]:
+    """Compare the complete source and runtime mandatory lists before issuing
+    or projecting a fence. One repository's catalog floor is insufficient.
+    """
+    values = []
+    for root in (source, runtime):
+        try:
+            task = load_json(root / "tasks" / f"{task_id}.json")
+            mandatory = task["requirements"]["mandatory"]
+            exact = (task.get("task_id") == task_id and isinstance(mandatory, list)
+                     and bool(mandatory) and stable_hash(mandatory) == expected_scope)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError):
+            exact = False
+        if not exact:
+            raise ClaimFailClosed("PRIOR_GRANT_SCOPE_MISMATCH",
+                                  "current source or runtime mandatory scope differs from the planned or recorded grant",
+                                  "reconcile exact scope with the native owner; do not issue or reproject a mismatched fence")
+        values.append(task)
+    if values[0].get("canonical_task_record") != values[1].get("canonical_task_record"):
+        raise ClaimFailClosed("GRANT_CANONICAL_BINDING_MISMATCH",
+                              "source and runtime canonical task binding differ",
+                              "reconcile canonical task binding before granting or reprojecting")
+    return values[0]
+
+
 def runtime_claim_projection(runtime: Path, task_id: str) -> tuple[int, list[dict[str, Any]], str | None]:
     claims_state = load_json(runtime / "control/claims-active.json")
     generation = claims_state.get("generation", 0)
@@ -1369,7 +1402,29 @@ def consume_request(source: Path, runtime: Path, request_rel: Path, *, custody: 
                                        else retained_repository_receipt_sha256(custody, grant_row)),
             transition_id=transition_id)
         generation, claims, status = runtime_claim_projection(runtime, claim_task)
-        projected = any((c.get("lease") or {}).get("fencing_token") == fence for c in claims)
+        # A source-catalog floor covers one requirement, not the full grant.
+        # Bind both the current source catalog and the preserved runtime task to
+        # the entire historical grant BEFORE projecting a prior fence. A scope
+        # change requires an independent new owner disposition, not a replay.
+        expected_scope = evidence.get("claim_scope_sha256")
+        task = verify_exact_grant_scope(source, runtime, claim_task, expected_scope)
+        if task_cosv(source, task) != evidence.get("cosv_task_vector"):
+            raise ClaimFailClosed("PRIOR_GRANT_CANONICAL_VECTOR_MISMATCH",
+                                  "current canonical task vector differs from the recorded grant",
+                                  "reconcile the canonical task identity and original grant with the native owner")
+        same_fence = [c for c in claims if (c.get("lease") or {}).get("fencing_token") == fence]
+        projected = bool(same_fence)
+        if claims:
+            observed_scope = [{k: v for k, v in c.items() if k not in {"task_id", "lease"}} for c in same_fence]
+            if (len(claims) != len(same_fence) or stable_hash(observed_scope) != expected_scope
+                    or status not in {"active", "checkin_pending"}):
+                raise ClaimFailClosed("PRIOR_GRANT_PROJECTION_SCOPE_MISMATCH",
+                                      "retained claim projection does not match the complete recorded scope and fence",
+                                      "reconcile all native claims against the original grant; do not widen or renew it")
+        elif status != "queued":
+            raise ClaimFailClosed("PRIOR_GRANT_PROJECTION_NOT_ELIGIBLE",
+                                  "historical grant has neither a valid active projection nor an eligible queued task",
+                                  "reconcile the live owner disposition before any re-projection")
         if not projected and status == "queued":
             if generation >= fence:
                 raise ClaimFailClosed("PRIOR_GRANT_PROJECTION_UNRECONCILABLE",
@@ -1492,10 +1547,13 @@ def consume_request(source: Path, runtime: Path, request_rel: Path, *, custody: 
                 fence = issued + 1
                 task = load_json(runtime / "tasks" / f"{selected}.json")
                 requested = plan.get("requested_claims") or task["requirements"]["mandatory"]
+                # Do not append a new grant from stale preserved runtime scope
+                # even when the source-catalog minimum floor still matches.
+                source_task = verify_exact_grant_scope(source, runtime, selected, stable_hash(requested))
                 evidence = {
                     "disposition": "ALLOW",
                     "task_id": selected,
-                    "cosv_task_vector": task_cosv(source, task),
+                    "cosv_task_vector": task_cosv(source, source_task),
                     "claim_scope_sha256": stable_hash(requested),
                     "claimed_repositories": sorted({(r.get("repository") or {}).get("full_name") for r in requested}),
                     "fencing_token": fence,

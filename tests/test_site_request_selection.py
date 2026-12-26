@@ -39,9 +39,10 @@ class Selection(unittest.TestCase):
         target, goal, reqid = c.SITE_ROUTES[self.rel]
         req = c.load_json(ROOT / c.REQUEST_REL)
         req.update(target_task_id=target, request_id=reqid)
-        scope = {"dependency_surfaces":["fixture"]}
+        surface = ("site:social-presence", "site:main-merge-enforcement")[idx]
+        scope = {"dependency_surfaces":[surface]}
         req["source_catalog_floor"].update(task_id=target, requested_at="fixture",
-            required_dependency_surface="fixture", scope_sha256=c.stable_hash(scope))
+            required_dependency_surface=surface, scope_sha256=c.stable_hash(scope))
         self.write(Path("tasks")/(target+".json"), dict(task_id=target, status=status,
             canonical_task_record="data/canonical-task-records/"+goal+".json", requested_at="fixture",
             requirements={"mandatory":[dict(repository={"full_name":"StegVerse-Labs/Site"},scope=scope)]}))
@@ -59,6 +60,26 @@ class Selection(unittest.TestCase):
             self.assertEqual(c.workflow_request_paths(self.src,"pull_request",
                 {"pull_request":{"base":{"sha":self.base}}}),(self.rel,))
             self.base=self.git("rev-parse","HEAD")
+
+    def test_consistent_but_wrong_site_surface(self):
+        for idx in (0, 1):
+            with self.subTest(index=idx):
+                self.stage(idx)
+                task_path = Path("tasks") / (self.req["target_task_id"] + ".json")
+                task = c.load_json(self.src / task_path)
+                other = ("site:main-merge-enforcement", "site:social-presence")[idx]
+                scope = task["requirements"]["mandatory"][0]["scope"]
+                scope["dependency_surfaces"] = [other]
+                self.req["source_catalog_floor"].update(
+                    required_dependency_surface=other, scope_sha256=c.stable_hash(scope))
+                self.write(task_path, task)
+                self.write(self.rel, self.req)
+                self.commit()
+                try:
+                    with self.assertRaisesRegex(RuntimeError, "SITE_REQUEST_BINDING_MISMATCH"):
+                        self.select()
+                finally:
+                    self.base = self.git("rev-parse", "HEAD")
 
     def test_legacy(self):
         self.assertEqual(self.select(),(c.REQUEST_REL,))

@@ -324,3 +324,12 @@ A prior grant must match the exact original canonical request digest and task be
 The hosted event still provides no epoch of its own. The PR dry run and writer read their respective pinned ledgers. Both must stop before the consumer if the read fails. Preserve the historical test identities so baseline comparisons continue to track these checks.
 
 Regenerate with `python scripts/test_set_selection.py generate --spec .stegverse/test-set-spec.json --out .stegverse/test-sets.json`. The new wrapper test requires the same real TVC fixture and bilateral reader as the other relay conformance tests. Its test ID is listed in the TVC input group. A missing authenticated conformance receipt remains a verification failure. No baseline, receipt consumer or execution grant changes here.
+
+## Site allocator route binding
+The single-event selector requires 0017 to use `site:social-presence` and 0018 to use `site:main-merge-enforcement` even if the request and catalog both change together. Run `python -m pytest -q tests/test_site_request_selection.py`. Keep both out of the legacy request list. No owner decision, P4 coverage, live claim or authorization follows from this test.
+
+### Grant scope and replay
+
+Check every mandatory repository and path against the source and runtime task before issuing a grant. For a replay, compare the original scope digest, canonical task vector, fence and retained projection. A mismatch requires owner reconciliation. A historical grant cannot authorize a wider scope.
+
+Run `python -m pytest -q tests/test_org_claim_custody.py tests/test_allocator_grant_request_binding.py tests/test_site_request_selection.py` to exercise these checks. Source review leaves the Site requests, ledger and worker registry unchanged.
