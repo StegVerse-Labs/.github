@@ -1,0 +1,29 @@
+{
+  "allocator_remains_claim_authority": true,
+  "authority_effect": "NONE_REQUEST_ONLY",
+  "canonical_allocator": "scripts/allocate_claims.py",
+  "credential_authority": "TV/TVC",
+  "entrypoint": "scripts/consume_org_claim_allocator_request.py",
+  "github_token_required": false,
+  "github_token_runtime_authority": "NONE",
+  "heartbeat_grants_execution_authority": false,
+  "mode": "CANONICAL_ORGANIZATION_CLAIM_ALLOCATION",
+  "network_source_fetch_allowed": false,
+  "repeat_on_resident_dispatch": true,
+  "request_grants_claim_authority": false,
+  "request_id": "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-GALLERY-001",
+  "schema": "stegverse.resident-execution-request/v1",
+  "second_machine_required": false,
+  "source_catalog_floor": {
+    "purpose": "MINIMUM_SOURCE_CATALOG_FRESHNESS_ONLY",
+    "repository_full_name": "StegVerse-Labs/Site",
+    "requested_at": "2026-12-26T20:24:00Z",
+    "required_dependency_surface": "site:workspace-device-kv",
+    "scope_sha256": "f28735c8053ffae45ef04bfb9613f875b0dbbefcaed4046b011f616bcf225b81",
+    "task_eligibility_effect": "NONE",
+    "task_id": "TASK-2026-0020"
+  },
+  "state": "REQUESTED",
+  "target_task_id": "TASK-2026-0020",
+  "task_id": "SHWP-ORG-CLAIM-ALLOCATOR-001"
+}
