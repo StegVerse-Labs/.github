@@ -16922,7 +16922,10 @@
   ],
   "tests/test_site_request_selection.py": [
    "data/canonical-task-records/**",
-   "scripts/consume_org_claim_allocator_request.py"
+   "data/canonical-task-records/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json",
+   "docs/evidence/kv-gallery-allocator/gallery.request.json.txt",
+   "scripts/consume_org_claim_allocator_request.py",
+   "tasks/TASK-2026-0020.json"
   ],
   "tests/test_source_receipt_on_ledger.py": [
    "org-kernel/kernel.py",
