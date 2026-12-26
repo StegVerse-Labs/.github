@@ -42,6 +42,9 @@
 # control/pairing-rollover-activation.json is ever acted on. A labelled issue
 # the file does not list gets no successor, no comment and no close.
 #
+# Writes happen only on a comment event on the default branch, so only merged
+# configuration can write. Any other event or ref is a dry run.
+#
 # Hold: nothing is written unless control/pairing-rollover-activation.json
 # says "enabled": true. Until then every run is a dry run that prints what it
 # would do. ROLLOVER_DRY_RUN=true forces a dry run even when enabled.
@@ -77,6 +80,19 @@ dry_run="${ROLLOVER_DRY_RUN:-false}"
 if [ "$enabled" != "true" ]; then
   dry_run="true"
   echo "hold: ${ACTIVATION_FILE} does not enable the automation; dry run only"
+fi
+
+# Only a comment event on the default branch may write. GitHub takes an
+# issue_comment workflow from the default branch, so that pairing means the
+# script and the activation file being read are the merged ones. A manual
+# dispatch can name any branch, and a branch can carry "enabled": true that no
+# one has reviewed; so every other event, and every other ref, is a dry run.
+default_ref="refs/heads/${ROLLOVER_DEFAULT_BRANCH:-main}"
+if [ "${GITHUB_EVENT_NAME:-}" != "issue_comment" ] || [ "${GITHUB_REF:-}" != "$default_ref" ]; then
+  if [ "$dry_run" != "true" ]; then
+    echo "dry run only: writes need a comment event on ${default_ref}; this is event '${GITHUB_EVENT_NAME:-none}' on '${GITHUB_REF:-none}'"
+  fi
+  dry_run="true"
 fi
 
 issue_url() { echo "https://github.com/${REPO}/issues/$1"; }

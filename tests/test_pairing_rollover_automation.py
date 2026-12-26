@@ -134,6 +134,10 @@ def run(tmp_path: Path, issues: dict, *, enabled: bool = True, env: dict | None 
         "ISSUE_NUMBER": SURFACE,
         "FAKE_GH_STATE": str(state_file),
         "ROLLOVER_ACTIVATION_FILE": str(activation_file),
+        # What a comment-triggered run on the default branch looks like.
+        "GITHUB_EVENT_NAME": "issue_comment",
+        "GITHUB_REF": "refs/heads/main",
+        "ROLLOVER_DEFAULT_BRANCH": "main",
     }
     run_env.update(env or {})
     result = subprocess.run(
@@ -828,4 +832,74 @@ def test_workflow_can_check_out_and_passes_untrusted_text_by_environment():
     # The successor title is typed by a person; it must reach the script as an
     # environment value, never be spliced into the command line.
     run_lines = [line for line in text.splitlines() if line.strip().startswith("run:")]
-    assert run_lines == ["        run: bash .github/scripts/rollover.sh"]
+    assert run_lines == ["        run: bash .github/scripts/rollover.sh"] * 2
+
+
+# ---- only merged configuration can write ------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "env",
+    [
+        {"GITHUB_EVENT_NAME": "workflow_dispatch"},
+        {"GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF": "refs/heads/claudechat/some-branch"},
+        {"GITHUB_REF": "refs/heads/claudechat/some-branch"},
+        {"GITHUB_REF": "refs/tags/v1"},
+        {"GITHUB_REF": "refs/pull/3654/merge"},
+        {"GITHUB_EVENT_NAME": "pull_request"},
+        {"GITHUB_EVENT_NAME": "", "GITHUB_REF": ""},
+        {"ROLLOVER_DEFAULT_BRANCH": "trunk"},
+    ],
+)
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+def test_an_enabled_file_writes_nothing_off_a_comment_event_on_the_default_branch(tmp_path, env, count):
+    # The file says enabled, as an unmerged branch could. A manual dispatch, a
+    # branch, a tag or a pull request ref gets a dry run all the same.
+    result, state = run(tmp_path, {SURFACE: surface(count)}, env=env)
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "dry run only: writes need a comment event on refs/heads/" in result.stdout
+
+
+def test_a_dispatch_cannot_close_even_with_everything_else_in_order(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"GITHUB_EVENT_NAME": "workflow_dispatch"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "DRY RUN: would close #3507" in result.stdout
+
+
+def test_the_default_branch_name_is_respected(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2400)},
+        env={"ROLLOVER_DEFAULT_BRANCH": "trunk", "GITHUB_REF": "refs/heads/trunk"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert len(successors_of(state)) == 1
+
+
+def test_only_the_comment_job_holds_a_write_token():
+    import yaml
+
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    assert workflow["permissions"] == {}
+    jobs = workflow["jobs"]
+    writers = [name for name, job in jobs.items() if "write" in job.get("permissions", {}).values()]
+    assert writers == ["rollover"]
+    rollover, dry = jobs["rollover"], jobs["dry-run"]
+    # The writing job runs on a comment only and reads the default branch by name.
+    assert "github.event_name == 'issue_comment'" in rollover["if"]
+    assert "workflow_dispatch" not in rollover["if"]
+    checkout = rollover["steps"][0]
+    assert checkout["uses"].startswith("actions/checkout@")
+    assert checkout["with"]["ref"] == "${{ github.event.repository.default_branch }}"
+    assert "ROLLOVER_DRY_RUN" not in rollover["steps"][1]["env"]
+    # The dispatch job cannot write and is always a dry run.
+    assert dry["if"] == "github.event_name == 'workflow_dispatch'"
+    assert dry["permissions"] == {"contents": "read", "issues": "read"}
+    assert dry["steps"][1]["env"]["ROLLOVER_DRY_RUN"] == "true"
+    # No input chooses whether to write.
+    inputs = workflow[True]["workflow_dispatch"]["inputs"]
+    assert "dry_run" not in inputs
