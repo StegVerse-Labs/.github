@@ -7,9 +7,21 @@ name: pairing-rollover
 # posts the final notice at 2,499, and closes the predecessor once the
 # registrar has acknowledged the move on the successor.
 #
+# Two jobs, so that only merged configuration can ever write:
+#
+#   rollover   runs on a comment only. GitHub always takes an issue_comment
+#              workflow from the default branch, and the job checks out the
+#              default branch by name, so the script and the activation file
+#              it reads are the merged ones. This is the only job with
+#              issues: write.
+#
+#   dry-run    runs on manual dispatch only. A dispatch can name any branch,
+#              so this job gets a read-only token and the script is forced
+#              into a dry run. It can show what a branch would do; it cannot
+#              do it.
+#
 # Hold: the script writes nothing unless
-# control/pairing-rollover-activation.json says "enabled": true. Until then
-# every run, by comment or by dispatch, is a dry run.
+# control/pairing-rollover-activation.json says "enabled": true.
 
 on:
   issue_comment:
@@ -17,43 +29,60 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: "Surface issue number to check"
+        description: "Surface issue number to check (dry run only: nothing is written)"
         required: true
         type: number
-      dry_run:
-        description: "Print what would be done and write nothing"
-        required: false
-        type: boolean
-        default: true
       successor_title:
-        description: "Title for the successor (optional; derived from the predecessor if empty)"
+        description: "Title to preview for the successor (optional)"
         required: false
         type: string
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 concurrency:
-  group: pairing-rollover-${{ github.event.issue.number || inputs.issue_number }}
+  group: pairing-rollover-${{ github.event_name }}-${{ github.event.issue.number || inputs.issue_number }}
   cancel-in-progress: false
 
 jobs:
   rollover:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (!github.event.issue.pull_request &&
-       contains(github.event.issue.labels.*.name, 'lane-surface'))
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'lane-surface')
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - name: Check and roll the surface
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ROLLOVER_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           ROLLOVER_PREPARE_THRESHOLD: "2400"
           ROLLOVER_THRESHOLD: "2499"
-          ROLLOVER_DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+        run: bash .github/scripts/rollover.sh
+
+  dry-run:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show what the automation would do (writes nothing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+          ROLLOVER_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          ROLLOVER_PREPARE_THRESHOLD: "2400"
+          ROLLOVER_THRESHOLD: "2499"
+          ROLLOVER_DRY_RUN: "true"
           ROLLOVER_SUCCESSOR_TITLE: ${{ inputs.successor_title }}
         run: bash .github/scripts/rollover.sh

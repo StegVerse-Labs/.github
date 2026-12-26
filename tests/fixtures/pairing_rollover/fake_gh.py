@@ -12,6 +12,8 @@ import re
 import sys
 
 CAP = 2500
+# What the script posts, it posts as the workflow's own identity.
+BOT = "github-actions[bot]"
 
 
 def main() -> int:
@@ -57,6 +59,7 @@ def main() -> int:
             "comments": len(issue["comments"]),
             "labels": [{"name": name} for name in issue.get("labels", [])],
             "html_url": f"https://github.com/{repo}/issues/{number}",
+            "user": {"login": issue.get("login", "StegVerse")},
         }
         if issue.get("pull_request"):
             out["pull_request"] = {}
@@ -65,6 +68,26 @@ def main() -> int:
     base = f"repos/{repo}/issues"
     match = re.fullmatch(re.escape(base) + r"/(\d+)", target or "")
     if match and method == "GET":
+        number = match.group(1)
+        seen = state.setdefault("issue_reads", {})
+        seen[number] = seen.get(number, 0) + 1
+        failing = state.get("fail_issue_reads_on") or {}
+        posted = number in state.get("posts_attempted", [])
+        if str(failing.get("issue")) == number and seen[number] > failing.get("after", 0) \
+                and (posted or not failing.get("after_post")):
+            save()
+            print("HTTP 502: Server Error", file=sys.stderr)
+            return 1
+        odd = state.get("odd_issue_read") or {}
+        if str(odd.get("issue")) == number and seen[number] > odd.get("after", 0) \
+                and (posted or not odd.get("after_post")):
+            # An answer that is not one issue object.
+            save()
+            print(odd.get("body", ""))
+            return 0
+        dropping = state.get("drop_label_after_reads") or {}
+        if str(dropping.get("issue")) == number and seen[number] > dropping.get("reads", 0):
+            issues[number]["labels"] = []
         print(json.dumps(view(match.group(1))))
         save()
         return 0
@@ -87,6 +110,17 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"/(\d+)/comments\?per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
         number, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        odd = state.get("odd_comment_page") or {}
+        if str(odd.get("issue")) == number and page == odd.get("page", 1):
+            # A page that is not a list of comments, as a provider error body would be.
+            save()
+            print(odd.get("body", '{"message": "Server Error"}'))
+            return 0
+        after = state.get("fail_comment_reads_after_post")
+        if after is not None and int(after) == int(number) and number in state.get("posts_attempted", []):
+            save()
+            print("HTTP 502: Server Error", file=sys.stderr)
+            return 1
         if state.get("fail_comment_reads_on") == int(number):
             save()
             print("HTTP 502: Server Error", file=sys.stderr)
@@ -99,12 +133,13 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"/(\d+)/comments", target or "")
     if match and method == "POST":
         number = match.group(1)
+        state.setdefault("posts_attempted", []).append(number)
         failure = state.get("comment_post_failure") or {}
         if str(failure.get("issue")) == number:
             mode = failure["mode"]
             if mode == "lost":
                 # The comment lands but the caller never hears so.
-                issues[number]["comments"].append({"body": fields["body"], "at": "2026-12-25T00:00:00Z"})
+                issues[number]["comments"].append({"body": fields["body"], "at": "2026-12-25T00:00:00Z", "login": BOT})
             elif mode == "race":
                 # Someone else takes the last slot first.
                 issues[number]["comments"].append("a comment that landed first")
@@ -117,7 +152,7 @@ def main() -> int:
             return 1
         state["clock"] = state.get("clock", 0) + 1
         issues[number]["comments"].append(
-            {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"]}
+            {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"], "login": BOT}
         )
         print(json.dumps({"body": fields["body"]}))
         save()
@@ -125,11 +160,51 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"\?labels=([^&]+)&state=all&per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
         label, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
-        labelled = [view(n) for n, issue in issues.items() if label in issue.get("labels", [])]
+        if state.get("odd_listing_after_create") and state.get("created"):
+            save()
+            print(state["odd_listing_after_create"])
+            return 0
+        if state.get("odd_label_listing"):
+            save()
+            print(state["odd_label_listing"])
+            return 0
+        # label_index_lag: issues the by-label listing has not caught up with.
+        lagging = [str(n) for n in state.get("label_index_lag", [])]
+        labelled = [
+            view(n) for n, issue in issues.items()
+            if label in issue.get("labels", []) and n not in lagging
+        ]
         print(json.dumps(labelled[(page - 1) * per_page: page * per_page]))
         save()
         return 0
+    if target == base + "?state=all&sort=created&direction=desc&per_page=100" and method == "GET":
+        if state.get("odd_listing_after_create") and state.get("created"):
+            save()
+            print(state["odd_listing_after_create"])
+            return 0
+        if state.get("odd_newest_listing"):
+            save()
+            print(state["odd_newest_listing"])
+            return 0
+        newest = sorted(issues, key=int, reverse=True)[:100]
+        print(json.dumps([view(n) for n in newest]))
+        save()
+        return 0
     if target == base and method == "POST":
+        # issue_create_failure: what happens to the next `times` posts that open an issue.
+        #   refuse   nothing is opened and the post fails
+        #   lost     the issue is opened but the post reports a failure
+        #   garbled  the issue is opened and the answer is two objects run together
+        #   empty    the issue is opened and the answer is nothing
+        #   nameless the issue is opened and the answer is one object with no number
+        failure = state.get("issue_create_failure") or {}
+        mode = failure.get("mode") if failure.get("times", 1) > state.get("create_failures", 0) else None
+        if mode:
+            state["create_failures"] = state.get("create_failures", 0) + 1
+        if mode == "refuse":
+            save()
+            print("HTTP 500: Server Error", file=sys.stderr)
+            return 1
         number = str(max(int(n) for n in issues) + 1)
         issues[number] = {
             "state": "open",
@@ -137,9 +212,21 @@ def main() -> int:
             "body": fields["body"],
             "labels": fields.get("labels", []),
             "comments": [],
+            "login": BOT,
         }
-        print(json.dumps(view(number)))
+        state["created"] = True
         save()
+        if mode == "lost":
+            print("HTTP 502: Bad Gateway", file=sys.stderr)
+            return 1
+        if mode == "garbled":
+            print(json.dumps(view(number)) + "\n" + json.dumps(view(number)))
+        elif mode == "empty":
+            pass
+        elif mode == "nameless":
+            print('{"message": "accepted"}')
+        else:
+            print(json.dumps(view(number)))
         return 0
     save()
     print(f"fake gh: unserved call {method} {target}", file=sys.stderr)
