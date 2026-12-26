@@ -1,0 +1,145 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "reconstruction-case-service-001",
+ "task_id": "RECONSTRUCTION-CASE-SERVICE-001",
+ "observed_registry_generation": 435,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01.md (Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b)",
+   "Ecosystem KV PRICING__OF__RECORD__09.md (Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19)",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-26T22:52:45Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries RECONSTRUCTION-CASE-SERVICE-001 and no RECONSTRUCTION-* task identity exists in the registry (G435, 232 tasks, read in full 2026-12-26)",
+  "Distinct from the fixed-scope AI Governance & Continuity Assessment (#3370): that offer assesses a customer's governance posture; this service reconstructs a submitted transaction record set into a determination. The forms converge (fixed scope, ratified price, LLC contracting) without overlapping deliverables"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "RECONSTRUCTION-CASE-SERVICE-001",
+  "correlation_id": "RECONSTRUCTION-CASE-SERVICE-001",
+  "root_correlation_id": "RECONSTRUCTION-CASE-SERVICE-001",
+  "parent_task_id": null,
+  "goal": "Reconstruction case service (Rigel, ratified 2026-12-26): stand up the fixed-scope record reconstruction and determination case service at the ratified price - $25 per case (up to 200 records, receipt-level resolution, one settlement export, one evidence packet with reproducible arithmetic and named unknowns; overage $6.50 per additional 100 records, span x resolution at the landed rail prices), entered in PRICING__OF__RECORD__09 (Ecosystem KV, Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19). Leg A: a public case-intake route issuing a receipted case ID and stating the terms before work (fixed scope, price, overage form, data terms - redacted inputs only, case-scoped, deletion date named at intake, no private keys or API secrets accepted). Leg B: deterministic reconstruction of the submitted record set against its checkpoints and reconciliation of quoted value, fees, spread, and proceeds on the existing record machinery, the determination and packet hash on the record, customer inputs never on any public record. Leg C: delivery of the recomputable evidence packet and payment collected by StegVerse LLC, the contracting entity, through its standing routes. Boundaries: the ratified price form only (no lane repricing or scope extension); no custody of customer funds at any point (the service sells the determination, never intermediation); the Personal-Information Invariant binds the ecosystem side; ST-002 governs any build. Derivation of record: REVENUE__PROPOSALS__GRADING__01 under the StegVerse product revenue launch goal (SV-RECON-001 measured governed reconstruction costs; span x resolution; the $300 lane-month capacity basis). Operative text: QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01 (Ecosystem KV, Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01.md (Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b)",
+   "Ecosystem KV PRICING__OF__RECORD__09.md (Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19)",
+   "StegVerse-Labs/.github#3507",
+   "data/canonical-task-registry.json G435"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "reconstruction-case-service",
+    "case-intake",
+    "determination-delivery"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "DIRECTORY-PRESENCE-AUTOMATION-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Price ratified by the principal 2026-12-26 and entered in PRICING__OF__RECORD__09, filed in the Ecosystem KV coordination folder with stored size/MD5 verified",
+   "Derivation of record: REVENUE__PROPOSALS__GRADING__01 (revenue launch goal documents) - SV-RECON-001 measured governed reconstruction at $0.006880-$0.007116 per admissible outcome; span x resolution price form; $300 lane-month capacity basis"
+  ],
+  "expected_evidence_predicates": [
+   "CASE_INTAKE_LIVE_WITH_TERMS",
+   "CASE_EXECUTION_PROVED_ON_FIXTURE",
+   "CASE_SERVICE_STANDING"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github#3507"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Reconstruction case service (Rigel, ratified 2026-12-26): stand up the fixed-scope record reconstruction and determination case service at the ratified price - $25 per case (up to 200 records, receipt-level resolution, one settlement export, one evidence packet with reproducible arithmetic and named unknowns; overage $6.50 per additional 100 records, span x resolution at the landed rail prices), entered in PRICING__OF__RECORD__09 (Ecosystem KV, Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19). Leg A: a public case-intake route issuing a receipted case ID and stating the terms before work (fixed scope, price, overage form, data terms - redacted inputs only, case-scoped, deletion date named at intake, no private keys or API secrets accepted). Leg B: deterministic reconstruction of the submitted record set against its checkpoints and reconciliation of quoted value, fees, spread, and proceeds on the existing record machinery, the determination and packet hash on the record, customer inputs never on any public record. Leg C: delivery of the recomputable evidence packet and payment collected by StegVerse LLC, the contracting entity, through its standing routes. Boundaries: the ratified price form only (no lane repricing or scope extension); no custody of customer funds at any point (the service sells the determination, never intermediation); the Personal-Information Invariant binds the ecosystem side; ST-002 governs any build. Derivation of record: REVENUE__PROPOSALS__GRADING__01 under the StegVerse product revenue launch goal (SV-RECON-001 measured governed reconstruction costs; span x resolution; the $300 lane-month capacity basis). Operative text: QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01 (Ecosystem KV, Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "reconstruction-case-service",
+     "case-intake",
+     "determination-delivery"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "CASE_INTAKE_LIVE_WITH_TERMS",
+    "CASE_EXECUTION_PROVED_ON_FIXTURE",
+    "CASE_SERVICE_STANDING"
+   ],
+   "finish_point": {
+    "acceptance_test": "The service stands: a public intake route carries the ratified terms and issues receipted case IDs, a fixture case executes end to end on the record machinery and produces a recomputable evidence packet, and the payment route at the ratified price is proved ready",
+    "predicate": "CASE_SERVICE_STANDING",
+    "verifier_entrypoint": "Independent lane readback of the intake route and the fixture case's receipts against the queue item in the Ecosystem KV coordination folder",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:0e9b8ff0d3b36b031f9e5fbc00918e6d8ceb47719f2fa3f6bfd491e881442942",
+  "supersedes_scope_digest": null
+ }
+}
