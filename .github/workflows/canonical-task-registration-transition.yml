@@ -105,6 +105,14 @@ jobs:
             exit 0
           fi
           status=0
+          if [ "$(printf '%s\n' $changed | wc -l)" -gt 1 ]; then
+            # Several requests: verify them as one contiguous chain from the live base
+            # (scripts/registration_chain_verify.py applies them in generation order on a copy of the base).
+            python scripts/registration_chain_verify.py --base "$RUNNER_TEMP/base" --head . \
+              --receipt-out "$RUNNER_TEMP/receipts/chain.json" $changed || status=1
+            { echo "### registration chain"; echo '```json'; cat "$RUNNER_TEMP/receipts/chain.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit $status
+          fi
           for manifest in $changed; do
             name=$(basename "$manifest" .json)
             python scripts/canonical_task_registration_transition.py verify --request "$manifest" \
