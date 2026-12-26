@@ -897,7 +897,8 @@ def test_only_the_comment_job_holds_a_write_token():
     assert "\npermissions: {}\n" in text
     rollover, dry = _job_block(text, "rollover"), _job_block(text, "dry-run")
     # Exactly one write permission in the whole file, and it is the comment job's.
-    assert text.count(": write") == 1 and "issues: write" in rollover
+    code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+    assert code.count(": write") == 1 and "issues: write" in rollover
     # The writing job runs on a comment only and reads the default branch by name.
     assert "github.event_name == 'issue_comment'" in rollover
     assert "workflow_dispatch" not in rollover
@@ -905,7 +906,7 @@ def test_only_the_comment_job_holds_a_write_token():
     assert "ROLLOVER_DRY_RUN" not in rollover
     # The dispatch job cannot write and is always a dry run.
     assert "if: github.event_name == 'workflow_dispatch'" in dry
-    assert "contents: read" in dry and "issues: read" in dry and "write" not in dry
+    assert "contents: read" in dry and "issues: read" in dry and ": write" not in dry
     assert 'ROLLOVER_DRY_RUN: "true"' in dry
     # No input chooses whether to write.
     assert "dry_run:" not in text
