@@ -1,6 +1,17 @@
 {
   "schema": "stegverse.pairing-rollover-activation/v1",
   "enabled": true,
+  "enabled_record": {
+    "pull_request": "StegVerse-Labs/.github#3654",
+    "cycle": "CC-CHAT-R122",
+    "surface": "3507",
+    "dry_run_at": "2026-12-26T04:27Z",
+    "dry_run_would": [
+      "open one successor",
+      "post the successor's opening comment"
+    ],
+    "note": "The evidence the flag was turned on against. An enabled file with no such record fails the test suite."
+  },
   "goal": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
   "note": "The hold. While enabled is false, .github/scripts/rollover.sh writes nothing: every run prints what it would do. Enabled on review of the dry run of 2026-12-26T04:23Z against #3507 (2,438 comments: it would open one successor and post its opening comment, and nothing else). Setting this back to false is the stop.",
   "acknowledgement": {

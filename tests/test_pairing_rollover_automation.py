@@ -624,6 +624,19 @@ def test_dry_run_flag_means_no_write_even_when_enabled(tmp_path):
     assert "DRY RUN: would post the final comment on #3507" in result.stdout
 
 
+def test_the_repository_ships_with_the_hold_on():
+    # The hold is on unless the file itself records what it was turned on
+    # against: the reviewed pull request, the surface, and what the dry run said
+    # the automation would do. A bare "enabled": true fails here.
+    data = json.loads(ACTIVATION.read_text(encoding="utf-8"))
+    if data["enabled"] is False:
+        return
+    record = data.get("enabled_record") or {}
+    assert record.get("pull_request"), "enabled without naming the reviewed change"
+    assert record.get("surface") in data["surfaces"], "enabled for a surface the file does not list"
+    assert record.get("dry_run_at") and record.get("dry_run_would"), "enabled without a dry run on record"
+
+
 def test_the_activation_file_on_record_is_well_formed():
     # Whether the automation is enabled is a reviewed decision, so this does not
     # pin the flag. It pins what an enabled file must still carry: a boolean
