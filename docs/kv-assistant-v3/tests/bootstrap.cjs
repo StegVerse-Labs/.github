@@ -1,0 +1,1 @@
+const crypto=require('node:crypto').webcrypto,assert=require('node:assert/strict'),el={style:{},close(){},classList:{toggle(){}}},document={querySelector:k=>k==='#question'?null:el,body:el},window={scrollTo(){}},localStorage={getItem(){},setItem(){}}

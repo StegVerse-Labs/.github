@@ -1,6 +1,14 @@
 ## Site allocator review for #3632 and #3638
 
-[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover the social source and prospective controls separately. Both remain outside the execution queue.
+[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue.
+
+## KV Assistant Version 3
+
+[Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
+
+[Public V3 review](https://kv-review-v3.stegverse.org/) · [Runtime evidence](docs/kv-assistant-v3-runtime/README.md)
+
+[Muse package verdict](https://drive.google.com/file/d/15k4C4z5-GqhOsO573YLlpVn-jJg9O6wC/view) · [Hosted replay request](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8082715384)
 
 ## KV Avatar Projection and ArtKV creator economy — registration intake
 
@@ -2485,7 +2493,10 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 ### Heartbeat response collector
 
-[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. The preventive change awaits Site admission.
+[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. [Version 2](docs/evidence/site-heartbeat-refresh-2284/Site_Heartbeat_2284_v2.patch) addresses permanent HTTP errors and interrupted downloads. Site admission and a matching worker claim and fence remain pending.
 
 ### KV Gallery G435 evidence continuation (2026-12-25)
 [Mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) records Vibe S173 independent 24/24 fixture pass on immutable 15/15 hash-verified package, and [exact unsigned native owner preparation](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8077500684). G435 target remains PROPOSED, claim/fence null; source compatibility remains intact; native origin/claim and admitted Site CI/final review outstanding. No payments, live writes or deployment.
+
+### KV Gallery native allocator interface reconciliation (2026-12-25)
+[Canonical handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md), [owner cure #3183](https://github.com/StegVerse-Labs/.github/issues/3183#issuecomment-8078701030) and [Gallery disposition #3641](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8078706068): 535/535 designated Organization ledger receipt digests recomputed; no Gallery or grant match, no Gallery allocator identity in 16 source catalog entries. Four-file B-P8 epoch-wiring source candidate passed bounded owner-preflight only. G435 PROPOSED, no authentic admission/claim, no native workflow invoked, no Site mutation/payment/deployment or discharge. Existing owner must reconcile original ingress and exact Gallery claim scope before admitted Site integration.

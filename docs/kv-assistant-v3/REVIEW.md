@@ -1,0 +1,11 @@
+# KV Assistant Version 3 review
+
+Start in this directory, including the hidden .openai folder. Use an unmodified checkout with LF line endings or the extracted ZIP. Compare the SHA-256 of manifest.json against the handoff before running code. Node.js 22+ and a current browser with local storage are sufficient. No package install, ChatGPT session, API key or network service is required.
+
+1. Run `node review.cjs --serve`. To enforce the external pin in a POSIX shell, prefix the command with `MANIFEST_SHA256=<digest>`, replacing the placeholder with the filed digest.
+2. Expect payload integrity, original suite PASS and separate independent tests. Open the printed loopback address in a fresh browser origin. Expect “PASS · 5 of 5 browser checks”. A failure displays the last completed checks and error. Record the first failed claim, browser version and manifest digest. Stop with Ctrl+C. Restart for a fresh port. The fixture creates synthetic local state and rejects a pre-existing workspace.
+3. For a headless logic check only, run `node review.cjs`. This omits layout and actual browser persistence. The original Node fixture combines a minimal DOM stub, the four scripts in their runtime order and tests/replay.cjs. The added tests use the same order.
+
+The application starts at dist/index.html. The root index.html is the added review harness. Inspect dist/assistant.js for setupName, assistantScreen, respond, askLocal, library, replay, trials and passed. Messaging and owner interactions live in dist/owner.js. Projection also uses projectionScreen in dist/assistant.js. Coordination uses dist/app.js and the frozen snapshot in dist/data.js. See manifest.json for provenance and limits. README.md is the upstream document.
+
+Review evidence used Node 24.24.0 and a Chromium browser. The managed preview used a temporary localStorage key to protect an existing workspace. The packaged source retains the original key. C5 covers the opening assistant at one viewport, without physical iOS, Safari keyboard or safe-area validation. C4 tests separate project state within one browser, without proving access control. Capability proofs use local fixtures. No live messages, network identity checks, publication or coordination writes occur in these tests.
