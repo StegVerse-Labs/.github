@@ -1,0 +1,95 @@
+{
+  "schema": "stegverse.f08.owner-return-watch-handoff/v1",
+  "date_local": "2026-12-25",
+  "goal": "MACHINE-ECONOMY-CHOICE-001",
+  "subject": "OFFLOAD-F08-MACHINE-ECONOMY-ENDPOINT",
+  "cosv": "10100000110000",
+  "session_prompt_count": 12,
+  "goal_prompt_count": 12,
+  "authority_effect": "NONE_VERIFICATION_AND_CONTINUATION_ONLY",
+  "main": {
+    "sha": "06160cf180b39a7ed12767e14ebf5ecdc0b9a717",
+    "generation": 435,
+    "rows": 232,
+    "goal_state": "PROPOSED",
+    "f08_present": false,
+    "claim_ref": null,
+    "fence_ref": null
+  },
+  "source_custody": {
+    "request_id": "F08-SOURCE-CUSTODY-ADOPTION-G435",
+    "drive_id": "1qvQmVM3BvY7qj3tFT1qgRk37akdV1R5n",
+    "provider_sha256": "f6463676174f86d1493358c7db4e66c004616b183fc17a8bcb7522f06fb067c1",
+    "provider_file_unchanged": true,
+    "request_modified_at": "2026-12-25T23:11:21.957Z",
+    "f08_issue_3600_comments": 1,
+    "most_recent_comment_id": 7928490148,
+    "new_matching_drive_returns": 0,
+    "native_exact_issue_search_matches": 0,
+    "paired_comments": {
+      "issue_3507": {
+        "since": "2026-12-25T23:09:45Z",
+        "inspected": 7,
+        "last_seen": 8081042167,
+        "matching_returns": 0
+      },
+      "issue_3480": {
+        "since": "2026-12-25T22:58:27Z",
+        "inspected": 15,
+        "last_seen": 8082665196,
+        "matching_returns": 0
+      }
+    },
+    "source_device_connected_count": 0,
+    "authenticated_source_custody_ref": null,
+    "repository_adoption_ref": null
+  },
+  "repository": {
+    "proposed": "StegVerse-Labs/machine-economy-endpoint",
+    "lookup": "404_NOT_FOUND",
+    "stable_id": null,
+    "registration_3637": {
+      "head": "c09c2d98e546ba998ca5bd31cd4aff5ab422d699",
+      "state": "OPEN_UNMERGED",
+      "mergeable": null
+    },
+    "registration_3639": {
+      "head": "b5e86f0ffbb263869b52ebe262e456bf4eb029b1",
+      "state": "OPEN_UNMERGED",
+      "mergeable": true
+    },
+    "selected_registration": null
+  },
+  "native_ledger": {
+    "ref": "f83d33a71bc28a3e3579bb6db47343d49e7e42a2",
+    "previous_ref": "f0c29aa313c89a806579abea26dd6b969e010925",
+    "chain_length": 537,
+    "previous_chain_length": 535,
+    "previous_chain_exact_prefix_retained": true,
+    "disposition": "ALLOW",
+    "head": "sha256:9f1df7852bd73d1ece66201c2206e7bc43fbc4062933df4b757b0a2554311d56",
+    "all_receipts_verified": true,
+    "all_source_receipts_verified": true,
+    "json_objects_scanned": 1601,
+    "missing_objects": 0,
+    "matching_subject_or_provisional_id_or_intake": 0
+  },
+  "continuation": {
+    "id": "Automation_afac2b2d51a08191b8d4903b2963c786",
+    "title": "F08 Owner Receipt Continuation",
+    "mode": "condition_watch",
+    "cadence": "HOURLY",
+    "thread_mode": "new_chat",
+    "active": true,
+    "condition": "Genuine substantive owner return or materially new evidence; do not emit quiet polls; execute actual nonpayment only after all authenticated authority and absence predicates",
+    "not_canonical_runtime_or_authority": true
+  },
+  "disposition": "NON_ALLOW_OPERATIONAL_DISCHARGE_UNCERTIFIED",
+  "operation_executed": false,
+  "payment_executed": false,
+  "purchase_executed": false,
+  "listing_submitted": false,
+  "messages_sent": false,
+  "production_mutation": false,
+  "required_next": "Fresh session when genuine receipt(s) arrive; use current registry, exact source/adoption, independent scope and claim/fence, and actual verified absence interval. No manual prompt needed to poll while watch is active."
+}
