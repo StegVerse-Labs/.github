@@ -11,11 +11,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -71,6 +72,79 @@ def validate_target_task(*, registry: Path, registry_shards: Path, task_id: str)
     require(authority.get("task_registry_mints_execution_authority") is False, "canonical_task_registry_authority_drift")
     require(authority.get("interlock_intr_required_for_governed_ingress_egress") is True, "canonical_task_intr_boundary_missing")
     return task
+
+
+class ExactResume(NamedTuple):
+    request_path: Path
+    materialization_id: str
+    request_raw_sha256: str
+    payload_raw_sha256: str
+
+
+def _resume_require(condition: bool, reason: str) -> None:
+    if not condition:
+        raise SystemExit("FAIL_CLOSED: exact_resume_" + reason)
+
+
+def _resume_checked_bytes(path: Path, expected: str) -> bytes:
+    _resume_require(bool(re.fullmatch(r"[0-9a-f]{64}", expected)), "filed_hash_invalid")
+    _resume_require(path.is_file() and not path.is_symlink(), "file_missing_or_symlink")
+    raw = path.read_bytes()
+    _resume_require(hashlib.sha256(raw).hexdigest() == expected, "filed_raw_hash_mismatch")
+    return raw
+
+
+def _resume_object_from(raw: bytes) -> dict[str, Any]:
+    value = json.loads(raw)
+    _resume_require(isinstance(value, dict), "object_required")
+    return value
+
+
+def require_no_local_activity(runtime: Path, materialization_id: str) -> None:
+    # Existing native paths. Any artifact, authentic or not, requires custody
+    # reconciliation; never re-submit automatically or infer consumption.
+    names = (
+        "intr-materialization",
+        "receipts/sovereign-network/canonical-work-intr-ingress",
+        "receipts/sovereign-host/canonical-work-intr-materialization",
+    )
+    for name in names:
+        candidate = runtime / name / (materialization_id + ".json")
+        _resume_require(not candidate.exists() and not candidate.is_symlink(),
+                "prior_local_activity_requires_owner_reconciliation")
+
+
+def select_original(*, resume: ExactResume, runtime: Path,
+                    task: Mapping[str, Any]) -> tuple[Path, bytes, dict[str, Any]]:
+    mid = resume.materialization_id
+    _resume_require(bool(re.fullmatch(r"INTR-MAT-[0-9a-f]{24}", mid)), "materialization_id_invalid")
+    _resume_require(runtime.is_dir(), "existing_owner_runtime_required")
+    require_no_local_activity(runtime, mid)
+    request_path = resume.request_path
+    raw = _resume_checked_bytes(request_path, resume.request_raw_sha256)
+    request = _resume_object_from(raw)
+    _resume_require(request.get("schema") == "stegverse.universal-intr-materialization-request/v1",
+            "request_schema_mismatch")
+    _resume_require(request.get("materialization_id") == mid, "materialization_id_mismatch")
+    _resume_require(request.get("operation_id") == "TASK_INGRESS", "operation_mismatch")
+    _resume_require(request.get("exact_packet_transport_retry_allowed") is True and
+            request.get("blind_consequence_retry_allowed") is False, "retry_boundary_mismatch")
+    payload_rel = Path("intr-payloads/canonical-work") / (mid + ".json")
+    _resume_require(request.get("payload_ref") == "runtime://" + payload_rel.as_posix(),
+            "payload_ref_mismatch")
+    payload_path = runtime / payload_rel
+    _resume_require(payload_path.resolve().is_relative_to(runtime.resolve()), "payload_outside_runtime")
+    payload = _resume_object_from(_resume_checked_bytes(payload_path, resume.payload_raw_sha256))
+    _resume_require(payload.get("schema") == "stegverse.canonical-work-transition-payload/v1",
+            "payload_schema_mismatch")
+    _resume_require(payload.get("operation") == "TASK_INGRESS", "payload_operation_mismatch")
+    _resume_require(payload.get("task_id") == task.get("task_id") and
+            payload.get("correlation_id") == task.get("correlation_id"), "task_binding_mismatch")
+    _resume_require(payload.get("coordination_state") == task.get("coordination_state"),
+            "current_state_binding_mismatch")
+    _resume_require(payload.get("worker_claim_ref") == task.get("worker_claim"),
+            "current_claim_binding_mismatch")
+    return request_path, raw, request
 
 
 def require_shared_route() -> None:
@@ -200,12 +274,13 @@ def _origin_fail_closed_record(exc: BaseException) -> dict[str, Any] | None:
     return None
 
 
-def post_one(*, runtime: Path, request_path: Path, provenance: dict[str, Any], admit: Any = None) -> dict[str, Any]:
+def post_one(*, runtime: Path, request_path: Path, provenance: dict[str, Any], admit: Any = None, request_raw: bytes | None = None) -> dict[str, Any]:
     """Admit the bound transport body through the shared router's CanonicalWork route, in-process."""
     require(provenance.get("state") == "BOUND", "transport_origin_provenance_unbound")
     origin = provenance.get("transport_origin")
     require(origin in {transport_boundary.ORIGIN_NODE, transport_boundary.ORIGIN_RELAY}, "transport_origin_provenance_invalid")
-    raw = provenance["transport_body"] if origin == transport_boundary.ORIGIN_NODE else request_path.read_bytes()
+    raw = (provenance["transport_body"] if origin == transport_boundary.ORIGIN_NODE
+           else request_raw if request_raw is not None else request_path.read_bytes())
     headers = {
         "Content-Type": "application/json",
         "X-StegVerse-Transport": "InTr",
@@ -345,11 +420,14 @@ def main() -> int:
 
 def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
         emission_verifier: Callable[[str], Mapping[str, Any] | None] | None = None,
-        argv: list[str] | None = None) -> int:
+        argv: list[str] | None = None, resume_exact: ExactResume | None = None) -> int:
     """One cycle. `origin_verifier` is the custody owner's TV/TVC surface and
     `emission_verifier` the existing recorded_emission over the claimed origin's
     chain, both injected by the materializer; there is no default and no
-    environment fallback."""
+    environment fallback. For an existing intake, the authenticated single-writer
+    owner supplies the original request/payload byte hashes and materialization
+    identity via resume_exact. No CLI option supplies this object. The owner
+    must first reconcile all live custody and prior-consumption evidence."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--task-id", default=DEFAULT_TASK_ID)
     parser.add_argument("--registry", default=str(ROOT / "data" / "canonical-task-registry.json"))
@@ -369,21 +447,35 @@ def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
 
     require_shared_route()
     runtime = Path(args.runtime_root).expanduser().resolve()
-    runtime.mkdir(parents=True, exist_ok=True)
+    if resume_exact is None:
+        runtime.mkdir(parents=True, exist_ok=True)
     registry = Path(args.registry).expanduser().resolve()
     registry_shards = Path(args.registry_shards).expanduser().resolve()
-    validate_target_task(registry=registry, registry_shards=registry_shards, task_id=args.task_id)
+    task = validate_target_task(registry=registry, registry_shards=registry_shards, task_id=args.task_id)
 
-    request_path = run_builder(
-        task_id=args.task_id,
-        runtime=runtime,
-        registry=registry,
-        registry_shards=registry_shards,
-        without_carrier_binding=args.without_carrier_binding,
-    )
-    request = load(request_path)
+    original_raw = None
+    if resume_exact is not None:
+        require(provenance.get("transport_origin") == transport_boundary.ORIGIN_RELAY,
+                "exact_resume_requires_owner_relay")
+        request_path, original_raw, request = select_original(
+            resume=resume_exact, runtime=runtime, task=task,
+        )
+        require_no_local_activity(runtime, resume_exact.materialization_id)
+    else:
+        request_path = run_builder(
+            task_id=args.task_id,
+            runtime=runtime,
+            registry=registry,
+            registry_shards=registry_shards,
+            without_carrier_binding=args.without_carrier_binding,
+        )
+        request = load(request_path)
     try:
-        ingress = post_one(runtime=runtime, request_path=request_path, provenance=provenance)
+        if resume_exact is None:
+            ingress = post_one(runtime=runtime, request_path=request_path, provenance=provenance)
+        else:
+            ingress = post_one(runtime=runtime, request_path=request_path, provenance=provenance,
+                               request_raw=original_raw)
     except ValueError as exc:
         refused = _origin_fail_closed_record(exc)
         if refused is None:
@@ -391,6 +483,9 @@ def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
         print(json.dumps({**refused, "retry_entrypoint": RETRY_ENTRYPOINT}, indent=2, sort_keys=True))
         return 2
     materialization_id = str(ingress["materialization_id"])
+    if resume_exact is not None:
+        require(materialization_id == resume_exact.materialization_id, "exact_resume_ingress_identity_mismatch")
+        require(ingress.get("request_hash") == request.get("request_hash"), "exact_resume_ingress_hash_mismatch")
     ingress_path = runtime / "receipts" / "sovereign-network" / "canonical-work-intr-ingress" / f"{materialization_id}.json"
     require(ingress_path.is_file(), "write_once_ingress_receipt_missing")
     consumption_path = wait_for_consumption(runtime=runtime, materialization_id=materialization_id, timeout_seconds=args.consumer_timeout_seconds)

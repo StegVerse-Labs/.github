@@ -418,6 +418,28 @@ class ClaimFailClosed(Exception):
         self.repair = repair
 
 
+def require_grant_request_binding(evidence: Mapping[str, Any], request_sha256: str,
+                                  claim_task: str, target: str | None) -> None:
+    """Refuse a retained grant unless its consumed request is this exact request.
+
+    The Organization boundary carries request_sha256 (canonical request JSON,
+    which binds request_id and target_task_id). Task identity alone is not
+    intake identity. A mismatched prior grant remains in fence history and
+    must be reconciled; this guard never allocates a replacement fence.
+    """
+    if (not isinstance(request_sha256, str) or len(request_sha256) != 64
+            or any(char not in "0123456789abcdef" for char in request_sha256)
+            or not isinstance(claim_task, str) or not claim_task.startswith("TASK-")
+            or evidence.get("request_sha256") != request_sha256
+            or evidence.get("task_id") != claim_task
+            or (target is not None and target != claim_task)):
+        raise ClaimFailClosed(
+            "PRIOR_GRANT_REQUEST_BINDING_MISMATCH",
+            "retained Organization grant does not bind the current request digest and task",
+            "reconcile the original intake and retained grant with the existing owner; "
+            "do not reissue or project a different request's grant")
+
+
 # The repair each allocator refusal names, so a refused claim always carries
 # required_evidence_or_repair. Predicates are scripts/allocate_claims.py's.
 ALLOCATOR_REFUSAL_REPAIR = {
@@ -1337,6 +1359,7 @@ def consume_request(source: Path, runtime: Path, request_rel: Path, *, custody: 
               *, replayed: bool) -> dict[str, Any]:
         """Project a recorded grant (committing it only if absent) and retain its record."""
         evidence = grant_row["boundary_evidence"]
+        require_grant_request_binding(evidence, request_hash, claim_task, target)
         fence = evidence["fencing_token"]
         transition_id = grant_row["source_transition_id"]
         # Nothing is projected and claims-active never advances unless the grant reads back.
@@ -1627,10 +1650,23 @@ def readback(source_root: Path, repo_ledger_root: str, result: Mapping[str, Any]
                     custody["organization_ledger"].ledger_store.receipt_key(digest)) or {}
                 repository = retained_repository_receipt_sha256(custody, grant)
             try:
+                if attempt.get("transition_class") == GRANTED:
+                    retained_grant = custody["organization_store"].get(
+                        custody["organization_ledger"].ledger_store.receipt_key(digest)) or {}
+                    require_grant_request_binding(
+                        retained_grant.get("boundary_evidence") or {},
+                        attempt.get("request_sha256"), attempt.get("claim_task_id"),
+                        attempt.get("target_task_id"))
                 row["organization_readback_custody_basis"] = organization_readback(
                     custody, digest, repository_receipt_sha256=repository,
                     transition_id=attempt.get("transition_id"))
                 row["organization_readback"] = "VERIFIED"
+            except ClaimFailClosed as exc:
+                row["organization_readback"] = "REFUSED:" + exc.predicate
+                row["organization_readback_refusal"] = {
+                    "failed_predicate": exc.predicate, "detail": exc.detail,
+                    "required_evidence_or_repair": exc.repair,
+                    "authority_effect": "NONE_REFUSAL_ONLY"}
             except OrganizationReadbackRefused as exc:
                 row["organization_readback"] = readback_state(exc.refusal)
                 row["organization_readback_refusal"] = exc.refusal

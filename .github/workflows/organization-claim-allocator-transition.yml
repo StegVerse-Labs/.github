@@ -22,6 +22,7 @@ on:
       - 'scripts/allocate_claims.py'
       - 'tests/test_resident_org_claim_allocator.py'
       - 'tests/test_site_request_selection.py'
+      - 'tests/test_allocator_grant_request_binding.py'
       - 'tests/test_org_claim_custody.py'
       - 'tests/test_organization_ledger_explicit_root_guard.py'
       - 'tests/test_transition_job_runs_on_pull_request.py'
@@ -55,6 +56,7 @@ jobs:
           python -m pytest -q --tb=short \
             tests/test_resident_org_claim_allocator.py \
             tests/test_site_request_selection.py \
+            tests/test_allocator_grant_request_binding.py \
             tests/test_org_claim_custody.py \
             tests/test_organization_ledger_explicit_root_guard.py
           python scripts/validate_task_registry_global_invariants.py

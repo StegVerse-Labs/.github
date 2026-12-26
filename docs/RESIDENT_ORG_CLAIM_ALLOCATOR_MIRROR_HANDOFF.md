@@ -314,3 +314,7 @@ none of this is runtime evidence.
 ### Site request selection — pending incumbent review
 
 A PR or main push changing a single recognized Site request stages only that request. Social maps to TASK-2026-0017 and enforcement to TASK-2026-0018. Manual dispatch retains legacy behavior. Mixed changes, unqueued catalog entries and mismatched results fail closed. Run tests/test_site_request_selection.py before adoption. This change installs no request and conveys no authority. Verify the live ledger receipt, current fence, scope and independent P4 separately before any Site write. Neither administrative enforcement nor social paths cover the parent's maintenance, claim or projection changes.
+
+### Retained grant original-request binding (review candidate)
+
+A prior grant must match the exact original canonical request digest and task before projection or fresh readback. Missing or mismatched binding refuses without reissuing a fence. See tests/test_allocator_grant_request_binding.py. Source validation is not authority.

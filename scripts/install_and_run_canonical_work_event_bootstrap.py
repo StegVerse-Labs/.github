@@ -205,12 +205,15 @@ def run_with_materializer(
     origin_verifier: Callable[..., Mapping[str, Any]] | None,
     emission_verifier: Callable[[str], Mapping[str, Any] | None] | None,
     argv: list[str] | None = None,
+    resume_exact: Any = None,
 ) -> int:
     """The existing custody owner supplies both established verifier callables.
 
     Keep these bindings in process. The exact request is still verified by the
     existing shared ingress, never by this wrapper. A CLI caller supplies no
     authority; no credential is loaded, exported, or inferred here.
+    An original intake supplies resume_exact only in-process; read-only checks
+    precede registry refresh/install, and the runner rechecks before posting.
     """
     parser = argparse.ArgumentParser()
     parser.add_argument("--runtime-root", required=True)
@@ -231,6 +234,16 @@ def run_with_materializer(
         return 2
 
     registry_path = Path(args.registry).expanduser().resolve()
+    if resume_exact is not None:
+        # Read-only original-intake preflight before projection refresh or install.
+        task = bootstrap.validate_target_task(
+            registry=registry_path, registry_shards=ROOT / "data/canonical-task-records",
+            task_id=args.task_id,
+        )
+        bootstrap.select_original(
+            resume=resume_exact, runtime=Path(args.runtime_root).expanduser().resolve(),
+            task=task,
+        )
     refresh = refresh_registry_projection_from_shard(args.task_id, registry_path)
     print("TASK_REGISTRY_PROJECTION_REFRESH:" + json.dumps(refresh, sort_keys=True, separators=(",", ":")))
     checkin = collision_preflight(args.task_id, registry_path)
@@ -257,8 +270,10 @@ def run_with_materializer(
     ]
     if args.without_carrier_binding:
         command.append("--without-carrier-binding")
+    resume_kwargs = {"resume_exact": resume_exact} if resume_exact is not None else {}
     result = bootstrap.run(
         argv=command, origin_verifier=origin_verifier, emission_verifier=emission_verifier,
+        **resume_kwargs,
     )
     if result != 0:
         return result
