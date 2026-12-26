@@ -121,15 +121,19 @@ all_comments() {
   local n="$1" page=1 body size pages
   pages="$(mktemp)"
   while :; do
-    body="$(gh api "repos/${REPO}/issues/${n}/comments?per_page=100&page=${page}")" || return 1
-    size="$(jq 'length' <<<"$body")" || return 1
+    body="$(gh api "repos/${REPO}/issues/${n}/comments?per_page=100&page=${page}")" || { rm -f "$pages"; return 1; }
+    size="$(jq 'if type == "array" then length else error("a page of comments is not a list") end' <<<"$body")" || { rm -f "$pages"; return 1; }
     [ "$size" -gt 0 ] || break
     printf '%s\n' "$body" >> "$pages"
     [ "$size" -eq 100 ] || break
     page=$(( page + 1 ))
   done
-  jq -c -s 'add // []' "$pages"
+  # Keep jq's verdict: the cleanup after it must not turn a failure into success.
+  local out status=0
+  out="$(jq -c -s 'if all(.[]; type == "array") then add // [] else error("a page of comments is not a list") end' "$pages")" || status=$?
   rm -f "$pages"
+  [ "$status" -eq 0 ] || return 1
+  printf '%s\n' "$out"
 }
 
 # The automation's own comments are receipts. A receipt is a comment that
@@ -195,22 +199,26 @@ successors_of() {
   line="$(successor_line "$pred")"
   pages="$(mktemp)"
   while :; do
-    listing="$(gh api "repos/${REPO}/issues?labels=${LABEL}&state=all&per_page=100&page=${page}")" || return 1
-    size="$(jq 'length' <<<"$listing")" || return 1
+    listing="$(gh api "repos/${REPO}/issues?labels=${LABEL}&state=all&per_page=100&page=${page}")" || { rm -f "$pages"; return 1; }
+    size="$(jq 'if type == "array" then length else error("a page of issues is not a list") end' <<<"$listing")" || { rm -f "$pages"; return 1; }
     [ "$size" -gt 0 ] || break
     printf '%s\n' "$listing" >> "$pages"
     [ "$size" -eq 100 ] || break
     page=$(( page + 1 ))
   done
-  listing="$(gh api "repos/${REPO}/issues?state=all&sort=created&direction=desc&per_page=100")" || return 1
+  listing="$(gh api "repos/${REPO}/issues?state=all&sort=created&direction=desc&per_page=100")" || { rm -f "$pages"; return 1; }
   printf '%s\n' "$listing" >> "$pages"
-  jq -c -s --arg m "$line" --arg l "$LABEL" --argjson logins "$(automation_logins)" \
-    '(add // []) | [.[] | select(has("pull_request") | not)
+  local out status=0
+  out="$(jq -c -s --arg m "$line" --arg l "$LABEL" --argjson logins "$(automation_logins)" \
+    'if all(.[]; type == "array") then . else error("a page of issues is not a list") end
+     | (add // []) | [.[] | select(has("pull_request") | not)
                        | .user.login as $who | select(($logins | index($who)) != null)
                        | select([.labels[].name] | index($l) != null)
                        | select((.body // "") | split("\n") | map(sub("\\s+$"; "")) | index($m) != null)]
-                 | unique_by(.number)' "$pages"
+                 | unique_by(.number)' "$pages")" || status=$?
   rm -f "$pages"
+  [ "$status" -eq 0 ] || return 1
+  printf '%s\n' "$out"
 }
 
 # Stop with exit 3 unless a predecessor has no successor or exactly one open one.

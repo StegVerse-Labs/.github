@@ -101,6 +101,12 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"/(\d+)/comments\?per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
         number, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        odd = state.get("odd_comment_page") or {}
+        if str(odd.get("issue")) == number and page == odd.get("page", 1):
+            # A page that is not a list of comments, as a provider error body would be.
+            save()
+            print(odd.get("body", '{"message": "Server Error"}'))
+            return 0
         if state.get("fail_comment_reads_on") == int(number):
             save()
             print("HTTP 502: Server Error", file=sys.stderr)
@@ -139,6 +145,10 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"\?labels=([^&]+)&state=all&per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
         label, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        if state.get("odd_label_listing"):
+            save()
+            print(state["odd_label_listing"])
+            return 0
         # label_index_lag: issues the by-label listing has not caught up with.
         lagging = [str(n) for n in state.get("label_index_lag", [])]
         labelled = [
@@ -149,6 +159,10 @@ def main() -> int:
         save()
         return 0
     if target == base + "?state=all&sort=created&direction=desc&per_page=100" and method == "GET":
+        if state.get("odd_newest_listing"):
+            save()
+            print(state["odd_newest_listing"])
+            return 0
         newest = sorted(issues, key=int, reverse=True)[:100]
         print(json.dumps([view(n) for n in newest]))
         save()

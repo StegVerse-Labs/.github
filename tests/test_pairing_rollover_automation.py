@@ -803,6 +803,50 @@ def test_an_unreadable_predecessor_stops_the_run_before_any_close(tmp_path):
     assert writes(state) == []
 
 
+# ---- a read that comes back wrong stops the run -------------------------------------
+
+
+@pytest.mark.parametrize(
+    "state_over",
+    [
+        # An error object where a page of comments should be, on the first page...
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 1}},
+        # ...and on a later one, after real pages have been gathered.
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 3}},
+        {"odd_comment_page": {"issue": 3600, "page": 1}},
+        # Not JSON at all.
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 2, "body": "<html>502 Bad Gateway</html>"}},
+        # A string, a number and null are JSON, and are not pages either.
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 2, "body": '"rate limited"'}},
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 2, "body": "null"}},
+        # The two listings successors are found through.
+        {"odd_label_listing": '{"message": "Server Error"}'},
+        {"odd_label_listing": "not json"},
+        {"odd_newest_listing": '{"message": "Server Error"}'},
+        {"odd_newest_listing": "null"},
+    ],
+)
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_page_that_is_not_a_list_stops_the_run_with_no_write(tmp_path, state_over, on):
+    # Everything a close needs is in place, so only the bad read can stop it.
+    # Taking the bad page for "no comments" or "no successor" would post a
+    # second notice, open a second successor, or skip a check.
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, **state_over,
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+
+
+def test_a_bad_listing_during_prepare_opens_no_successor(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, odd_label_listing='{"message": "Server Error"}')
+    assert result.returncode == 70
+    assert writes(state) == []
+    assert list(state["issues"]) == [SURFACE]
+
+
 # ---- things left alone -------------------------------------------------------------
 
 
