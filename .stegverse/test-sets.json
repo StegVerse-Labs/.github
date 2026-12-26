@@ -1577,6 +1577,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_declared_tasks.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_declared_tasks.py"
+   ],
+   "tests": [
+    "tests/test_declared_tasks.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_deepseek_intr_resident_bridge.py",
    "inputs": [],
    "surfaces": [
@@ -10420,6 +10432,10 @@
   }
  ],
  "surface_graph": {
+  ".github/merge-gate/stegverse_merge_gate.py": [
+   "data/canonical-task-registry.json",
+   "declared-tasks.yaml"
+  ],
   ".stegverse/transition-ledger/emit.py": [
    ".stegverse/transition-ledger/contract.json",
    "org-kernel/kernel.py",
@@ -13911,6 +13927,11 @@
    "heartbeat_runtime/runtime_presence_projection.py",
    "management/HB_RUNTIME_PRESENCE_RESIDENT_OBSERVABILITY_CONTRACT.json",
    "scripts/project_de006_runtime_observability.py"
+  ],
+  "tests/test_declared_tasks.py": [
+   ".github/merge-gate/**",
+   ".github/merge-gate/stegverse_merge_gate.py",
+   "declared-tasks.yaml"
   ],
   "tests/test_deepseek_intr_resident_bridge.py": [
    "control/process-worker-adapters.d/deepseek-intr-runtime-001.json",

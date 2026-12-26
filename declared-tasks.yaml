@@ -1,0 +1,45 @@
+# README_SECTIONS: Verification
+# README_FACTS: Declares the validation that .github/merge-gate/stegverse_merge_gate.py runs on a pull request head (ST-002, ST-019).
+# README_AUTHORITY: authoritative
+# README_GENERATED: false
+#
+# Every command uses the standard library only, needs no network and no credential, and leaves the
+# tree unchanged. The full suite stays in .github/workflows/test-suite-ratchet.yml.
+# Do not declare a validator that already fails on main: the gate would refuse every pull request.
+
+tasks:
+  org_control_plane:
+    description: Check the organization task projection, the task registry's global invariants, substrate resolution and COSV adoption.
+    command: python scripts/validate_org_control_plane.py
+    inputs:
+      - control/org-state.json
+      - tasks/
+      - data/task-registry-global-invariants.json
+      - data/canonical-task-records/
+      - scripts/validate_org_control_plane.py
+
+  task_record_actionable_disposition:
+    description: Refuse a canonical task record whose standing state is a bare unknown instead of an actionable disposition.
+    command: python scripts/validate_task_record_actionable_disposition.py --strict
+    inputs:
+      - data/canonical-task-records/
+      - scripts/validate_task_record_actionable_disposition.py
+
+  handoff_execution_ownership:
+    description: Refuse a mirror handoff whose execution ownership section is incomplete.
+    command: python scripts/validate_handoff_execution_ownership.py
+    inputs:
+      - control/handoff-execution-ownership-policy.json
+      - docs/
+      - scripts/validate_handoff_execution_ownership.py
+
+  registration_engine_tests:
+    description: Run the unit tests of the registration engine, the scope seal and this declaration.
+    command: python -m unittest tests.test_canonical_task_registration_transition tests.test_goal_scope_seal tests.test_declared_tasks
+    inputs:
+      - declared-tasks.yaml
+      - scripts/canonical_task_registration_transition.py
+      - scripts/goal_scope_seal.py
+      - tests/test_canonical_task_registration_transition.py
+      - tests/test_goal_scope_seal.py
+      - tests/test_declared_tasks.py
