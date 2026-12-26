@@ -35,8 +35,24 @@ SUCCESSOR_LINE = f"ROLLOVER-SUCCESSOR-OF: {REPO}#{SURFACE}"
 DIGEST = "1d91fb7a19b0c7bdf5a14d343e060039f2eb23522fd82b111f98d7d08f6aad14"
 ROLES = ["CLAUDE_HOME", "PAIR"]
 
-OPENING = "@StegVerse opening\n\nPAIRING-ROLLOVER-AUTOMATION ROLLOVER-OPENING"
-FINAL = "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments. No further comment can be posted here."
+BOT = "github-actions[bot]"
+
+
+def receipt(kind: str, pred: str = SURFACE, succ: str = "3600") -> str:
+    return f"PAIRING-ROLLOVER-AUTOMATION {kind} predecessor={REPO}#{pred} successor={REPO}#{succ}"
+
+
+def by_bot(body: str, **over) -> dict:
+    record = {"body": body, "login": BOT}
+    record.update(over)
+    return record
+
+
+OPENING = by_bot("@StegVerse this is the prepared successor.\n\n" + receipt("OPENING"))
+FINAL = by_bot(
+    "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments. "
+    "No further comment can be posted here.\n\n" + receipt("FINAL")
+)
 
 pytestmark = pytest.mark.skipif(
     shutil.which("bash") is None or shutil.which("jq") is None,
@@ -86,6 +102,7 @@ def successor(**over) -> dict:
         "body": f"Successor surface.\n\n{SUCCESSOR_LINE}",
         "labels": ["lane-surface"],
         "comments": [],
+        "login": BOT,
     }
     issue.update(over)
     return issue
@@ -303,11 +320,11 @@ def test_surface_already_at_cap_gets_a_note_and_waits_for_ack(tmp_path):
     (number,) = successors_of(state)
     assert state["issues"][SURFACE]["state"] == "open"
     assert len(state["issues"][SURFACE]["comments"]) == 2500
-    assert len([b for b in bodies(state, number) if "ROLLOVER-PREDECESSOR-CAPPED" in b]) == 1
+    assert len([b for b in bodies(state, number) if " CAPPED predecessor=" in b]) == 1
     assert ["POST", f"repos/{REPO}/issues/{SURFACE}/comments"] not in state["calls"]
     # Run again: still one note, still open.
     result, state = run(tmp_path, {})
-    assert len([b for b in bodies(state, number) if "ROLLOVER-PREDECESSOR-CAPPED" in b]) == 1
+    assert len([b for b in bodies(state, number) if " CAPPED predecessor=" in b]) == 1
     assert patches(state) == []
 
 
@@ -320,7 +337,7 @@ def test_final_refused_because_the_cap_was_reached_first(tmp_path):
                               "stderr": "HTTP 403: Commenting is disabled on issues with more than 2500 comments"},
     )
     assert result.returncode == 0, result.stderr
-    assert any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    assert any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
     # The acknowledgement on file is later than the capped note, so it counts.
     assert state["issues"][SURFACE]["state"] == "closed"
 
@@ -346,7 +363,7 @@ def test_final_refused_for_another_reason_closes_nothing(tmp_path, stderr):
     assert patches(state) == []
     assert state["issues"][SURFACE]["state"] == "open"
     assert len(state["issues"][SURFACE]["comments"]) == 2499
-    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    assert not any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
 
 
 def test_final_posted_but_the_answer_was_lost(tmp_path):
@@ -358,7 +375,7 @@ def test_final_posted_but_the_answer_was_lost(tmp_path):
     assert result.returncode == 0, result.stderr
     finals = [b for b in bodies(state, SURFACE) if b.startswith("PAIRING-ROLLOVER-AUTOMATION: this surface")]
     assert len(finals) == 1
-    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    assert not any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
     assert state["issues"][SURFACE]["state"] == "closed"
 
 
@@ -372,6 +389,98 @@ def test_marker_on_a_middle_page_is_found(tmp_path):
     # Neither marker is posted a second time.
     assert writes(state) == []
     assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+
+
+# ---- receipts: the automation's own comments, not words that look like them -------
+
+
+FALSE_OPENINGS = {
+    "a lane quoting the opening line": "Review note: the opening ends with\n\n" + receipt("OPENING"),
+    "a lane posting the exact opening text": "@StegVerse this is the prepared successor.\n\n" + receipt("OPENING"),
+    "a lane mention that carries the token": "@StegVerse see ROLLOVER-OPENING and OPENING predecessor= above",
+}
+
+
+@pytest.mark.parametrize("name", sorted(FALSE_OPENINGS))
+def test_words_that_look_like_an_opening_do_not_stand_in_for_one(tmp_path, name):
+    # Posted by a lane (the shared account), first on the successor. The
+    # automation must still post its own opening comment.
+    result, state = run(tmp_path, {SURFACE: surface(2410), "3600": successor(comments=[FALSE_OPENINGS[name]])})
+    assert result.returncode == 0, result.stderr
+    posted = [c for c in state["issues"]["3600"]["comments"] if isinstance(c, dict) and c.get("login") == BOT]
+    assert len(posted) == 1 and posted[0]["body"].endswith(receipt("OPENING"))
+
+
+@pytest.mark.parametrize(
+    "fake",
+    [
+        "Quoting the notice: PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments.",
+        "The final receipt will read\n\n" + receipt("FINAL"),
+        receipt("FINAL"),
+    ],
+)
+def test_words_that_look_like_a_final_notice_do_not_suppress_the_real_one(tmp_path, fake):
+    old = surface(2499)
+    old["comments"][2000] = fake  # a lane's comment, by the shared account
+    result, state = run(tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING])})
+    assert result.returncode == 0, result.stderr
+    last = state["issues"][SURFACE]["comments"][-1]
+    assert isinstance(last, dict) and last["login"] == BOT
+    assert last["body"].endswith(receipt("FINAL"))
+    assert len(state["issues"][SURFACE]["comments"]) == 2500
+
+
+@pytest.mark.parametrize(
+    "fake",
+    [
+        "Quoting the notice: PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments.",
+        receipt("FINAL"),
+        by_bot(receipt("FINAL", succ="3601")),
+        by_bot(receipt("FINAL", pred="35070")),
+        by_bot(receipt("OPENING")),
+        by_bot("text after the line\n\n" + receipt("FINAL") + "\n\ntrailing words"),
+    ],
+)
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_false_final_marker_with_a_valid_acknowledgement_closes_nothing(tmp_path, fake, on):
+    # 2,480 comments: no real final notice exists and the surface is not at the
+    # cap. A false marker must not make the close think the notice was given.
+    old = surface(2480)
+    old["comments"][1000] = fake
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, ACK])}, env={"ISSUE_NUMBER": on}
+    )
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_an_issue_a_lane_opened_is_not_a_successor_whatever_its_body_says(tmp_path):
+    hand_made = successor(login="StegVerse", comments=[OPENING])
+    result, state = run(tmp_path, {SURFACE: surface(2410), "3600": hand_made})
+    assert result.returncode == 0, result.stderr
+    made = [n for n in successors_of(state) if state["issues"][n].get("login") == BOT]
+    assert len(made) == 1 and made[0] != "3600"
+
+
+def test_an_acknowledgement_on_a_hand_made_successor_closes_nothing(tmp_path):
+    hand_made = successor(login="StegVerse", comments=[OPENING, ACK])
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": hand_made}, env={"ISSUE_NUMBER": "3600"})
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == []
+
+
+def test_the_automation_login_can_be_set_in_the_activation_file(tmp_path):
+    other = "stegverse-rollover[bot]"
+    comments = [by_bot(OPENING["body"], login=other), ACK]
+    old = surface(2499)
+    old["comments"].append(by_bot(FINAL["body"], login=other))
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(login=other, comments=comments)},
+        activation={"automation": {"author_logins": [other]}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
 
 
 # ---- close: only on one valid acknowledgement ------------------------------------

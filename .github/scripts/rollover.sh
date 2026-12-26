@@ -59,10 +59,7 @@ FINAL_THRESHOLD="${ROLLOVER_THRESHOLD:-2499}"
 CAP=2500
 LABEL="lane-surface"
 MARKER="PAIRING-ROLLOVER-AUTOMATION"
-OPENING_MARKER="ROLLOVER-OPENING"
-CAPPED_MARKER="ROLLOVER-PREDECESSOR-CAPPED"
 ACK_MARKER="ROLLOVER-REGISTRY-ACK"
-FINAL_MARKER="${MARKER}: this surface has reached"
 ACTIVATION_FILE="${ROLLOVER_ACTIVATION_FILE:-control/pairing-rollover-activation.json}"
 SUCCESSOR_TITLE="${ROLLOVER_SUCCESSOR_TITLE:-}"
 
@@ -119,34 +116,61 @@ all_comments() {
   rm -f "$pages"
 }
 
-# Time of the first comment carrying a marker, left in MARKER_TIME (empty if
-# none). It sets a variable rather than printing so that a failed read can stop
-# the run from here.
-marker_time() {
-  local comments
-  comments="$(all_comments "$1")" || die "could not read the comments of #$1"
-  MARKER_TIME="$(jq -r --arg m "$2" '[.[] | select(.body | contains($m))][0].created_at // ""' <<<"$comments")" \
-    || die "could not search the comments of #$1"
+# The automation's own comments are receipts. A receipt is a comment that
+#   - was posted by a login the activation file lists as the automation's
+#     (github-actions[bot] unless it says otherwise), and
+#   - ends with exactly this line, naming the kind and both issues:
+#       PAIRING-ROLLOVER-AUTOMATION <KIND> predecessor=<repo>#<n> successor=<repo>#<m>
+# A comment that only quotes or mentions those words, or that any other login
+# posted, is not a receipt, whatever it says.
+receipt_line() {
+  echo "${MARKER} $1 predecessor=${REPO}#$2 successor=${REPO}#$3"
 }
 
-has_marker() {
-  marker_time "$1" "$2"
-  [ -n "$MARKER_TIME" ]
+automation_logins() {
+  jq -c '.automation.author_logins // ["github-actions[bot]"]' <<<"$activation"
 }
 
-# Is the first comment on an issue the opening comment, with its mention?
+# Leave in RECEIPT_TIME the time of the first receipt of a kind on an issue
+# (empty if none). With no successor known yet (a dry run before one exists),
+# any successor number is accepted.
+receipt_time() {
+  local n="$1" kind="$2" pred="$3" succ="$4" comments
+  comments="$(all_comments "$n")" || die "could not read the comments of #${n}"
+  RECEIPT_TIME="$(jq -r --arg marker "$MARKER" --arg kind "$kind" \
+      --arg p "predecessor=${REPO}#${pred}" --arg sprefix "successor=${REPO}#" --arg succ "$succ" \
+      --argjson logins "$(automation_logins)" '
+    [ .[] | .user.login as $who | select(($logins | index($who)) != null)
+          | (.body | gsub("\r"; "") | sub("\\s+$"; "") | split("\n") | last | split(" ")) as $t
+          | select(($t | length) == 4 and $t[0] == $marker and $t[1] == $kind and $t[2] == $p)
+          | select($t[3] | startswith($sprefix))
+          | ($t[3] | ltrimstr($sprefix)) as $n
+          | select(if $succ == "" then ($n | test("^[0-9]+$")) else $n == $succ end)
+    ][0].created_at // ""' <<<"$comments")" || die "could not search the comments of #${n}"
+}
+
+has_receipt() {
+  receipt_time "$1" "$2" "$3" "$4"
+  [ -n "$RECEIPT_TIME" ]
+}
+
+# Is the first comment on the successor the opening receipt, with its mention?
 first_comment_is_opening() {
-  local page first
-  page="$(gh api "repos/${REPO}/issues/$1/comments?per_page=100&page=1")" || die "could not read the first comments of #$1"
-  first="$(jq -r '.[0].body // ""' <<<"$page")" || die "could not read the first comment of #$1"
-  case "$first" in
-    "@StegVerse "*"${OPENING_MARKER}"*) return 0 ;;
-  esac
-  return 1
+  local pred="$1" succ="$2" page ok
+  page="$(gh api "repos/${REPO}/issues/${succ}/comments?per_page=100&page=1")" || die "could not read the first comments of #${succ}"
+  ok="$(jq -r --arg line "$(receipt_line OPENING "$pred" "$succ")" --argjson logins "$(automation_logins)" '
+    (.[0] // null) as $c
+    | if $c == null then "no"
+      elif ($logins | index($c.user.login)) == null then "no"
+      elif ($c.body | startswith("@StegVerse ") | not) then "no"
+      elif ($c.body | gsub("\r"; "") | sub("\\s+$"; "") | split("\n") | last) != $line then "no"
+      else "yes" end' <<<"$page")" || die "could not read the first comment of #${succ}"
+  [ "$ok" = "yes" ]
 }
 
-# Every labelled issue, all pages, whose body carries the successor line for a
-# predecessor. Pull requests are not surfaces. GitHub's by-label listing can
+# Every labelled issue, all pages, that the automation opened and whose body
+# carries the successor line for a predecessor. An issue any other login opened
+# is not a successor, whatever its body says. Pull requests are not surfaces. GitHub's by-label listing can
 # trail a new issue by some seconds, and a second run in that gap would open a
 # second successor; so the newest 100 issues are read as well, by creation
 # time, and the two readings are merged.
@@ -164,8 +188,9 @@ successors_of() {
   done
   listing="$(gh api "repos/${REPO}/issues?state=all&sort=created&direction=desc&per_page=100")" || return 1
   printf '%s\n' "$listing" >> "$pages"
-  jq -c -s --arg m "$line" --arg l "$LABEL" \
+  jq -c -s --arg m "$line" --arg l "$LABEL" --argjson logins "$(automation_logins)" \
     '(add // []) | [.[] | select(has("pull_request") | not)
+                       | .user.login as $who | select(($logins | index($who)) != null)
                        | select([.labels[].name] | index($l) != null)
                        | select((.body // "") | split("\n") | map(sub("\\s+$"; "")) | index($m) != null)]
                  | unique_by(.number)' "$pages"
@@ -252,11 +277,11 @@ close_if_acknowledged() {
     echo "waiting: #${succ} is not the one open successor of #${pred}, so #${pred} stays open"
     return 0
   fi
-  if ! has_marker "$succ" "$OPENING_MARKER"; then
+  if ! has_receipt "$succ" OPENING "$pred" "$succ"; then
     echo "waiting: #${succ} has no opening comment yet, so #${pred} stays open"
     return 0
   fi
-  if ! first_comment_is_opening "$succ"; then
+  if ! first_comment_is_opening "$pred" "$succ"; then
     echo "NOTIFICATION_PREDICATE_FAILED: the opening comment on #${succ} is not its first comment; the principal was not a participant from comment 1"
     # The order of comments cannot be repaired afterwards. So this stops the
     # close, unless a reviewed change has recorded, for this surface, that the
@@ -267,11 +292,11 @@ close_if_acknowledged() {
     fi
     echo "CONTINUITY_ONLY_EXCEPTION: ${ACTIVATION_FILE} records accept_late_opening for #${pred}; the close may proceed, and the notification predicate remains failed"
   fi
-  marker_time "$pred" "$FINAL_MARKER"
-  after="$MARKER_TIME"
+  receipt_time "$pred" FINAL "$pred" "$succ"
+  after="$RECEIPT_TIME"
   if [ -z "$after" ]; then
-    marker_time "$succ" "$CAPPED_MARKER"
-    after="$MARKER_TIME"
+    receipt_time "$succ" CAPPED "$pred" "$succ"
+    after="$RECEIPT_TIME"
   fi
   if ! acknowledged "$pred" "$succ" "$after"; then
     echo "waiting: #${pred} stays open"
@@ -307,7 +332,7 @@ if [[ "$own_line" =~ ^ROLLOVER-SUCCESSOR-OF:\ (.+)#([0-9]+)[[:space:]]*$ ]] && [
   else
     pred_json="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred}"
     if [ "$(jq -r '.state' <<<"$pred_json")" = "open" ]; then
-      if [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_marker "$pred" "$FINAL_MARKER"; then
+      if [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_receipt "$pred" FINAL "$pred" "$ISSUE"; then
         close_if_acknowledged "$pred" "$ISSUE"
       fi
     fi
@@ -379,12 +404,12 @@ fi
 
 if [ -z "$successor_number" ]; then
   echo "DRY RUN: would post the opening comment on the successor"
-elif ! has_marker "$successor_number" "$OPENING_MARKER"; then
+elif ! has_receipt "$successor_number" OPENING "$ISSUE" "$successor_number"; then
   opening="@StegVerse this is the prepared successor to ${predecessor_url}. You are a participant from this first comment, so comment notifications reach you for this surface from its start.
 
 Every lane: this issue is prepared, not yet a route. Keep to the routes the lane registry names.
 
-${MARKER} ${OPENING_MARKER}"
+$(receipt_line OPENING "$ISSUE" "$successor_number")"
   if [ "$dry_run" = "true" ]; then
     echo "DRY RUN: would post the opening comment on #${successor_number}"
   else
@@ -400,23 +425,25 @@ fi
 
 # ---- FINAL NOTICE on the predecessor, then CLOSE once acknowledged ---------
 
-final_body="${FINAL_MARKER} ${count} comments. No further comment can be posted here.
+final_body="${MARKER}: this surface has reached ${count} comments. No further comment can be posted here.
 
 Prepared successor: ${successor_url}
 
-This notice does not move any route. Routes are what the lane registry names. The move takes effect, and this issue is closed, when the registrar's acknowledgement stands on the prepared successor."
+This notice does not move any route. Routes are what the lane registry names. The move takes effect, and this issue is closed, when the registrar's acknowledgement stands on the prepared successor.
+
+$(receipt_line FINAL "$ISSUE" "$successor_number")"
 
 post_capped_note() {
   if [ -z "$successor_number" ]; then
     echo "DRY RUN: would note on the successor that the predecessor capped without a final comment"
     return 0
   fi
-  if has_marker "$successor_number" "$CAPPED_MARKER"; then
+  if has_receipt "$successor_number" CAPPED "$ISSUE" "$successor_number"; then
     return 0
   fi
   local note="The predecessor ${predecessor_url} reached GitHub's ${CAP}-comment cap before a final comment could be posted there. This issue is its prepared successor. Routes are what the lane registry names.
 
-${MARKER} ${CAPPED_MARKER}"
+$(receipt_line CAPPED "$ISSUE" "$successor_number")"
   if [ "$dry_run" = "true" ]; then
     echo "DRY RUN: would note on #${successor_number} that the predecessor capped without a final comment"
   else
@@ -425,7 +452,7 @@ ${MARKER} ${CAPPED_MARKER}"
   fi
 }
 
-if has_marker "$ISSUE" "$FINAL_MARKER"; then
+if has_receipt "$ISSUE" FINAL "$ISSUE" "$successor_number"; then
   echo "final comment already present on #${ISSUE}"
 elif [ "$count" -ge "$CAP" ]; then
   echo "#${ISSUE} is at the ${CAP}-comment cap; no final comment can be posted there"
@@ -439,7 +466,7 @@ else
   # comment may have landed even though the answer was lost.
   reread="$(gh api "repos/${REPO}/issues/${ISSUE}")" || die "could not re-read #${ISSUE} after the refused post"
   recount="$(jq -r '.comments' <<<"$reread")"
-  if has_marker "$ISSUE" "$FINAL_MARKER"; then
+  if has_receipt "$ISSUE" FINAL "$ISSUE" "$successor_number"; then
     echo "final comment is present on #${ISSUE} although the post reported a failure"
   elif [ "$recount" -ge "$CAP" ]; then
     echo "final comment refused and #${ISSUE} now stands at ${recount} comments: the cap"

@@ -12,6 +12,8 @@ import re
 import sys
 
 CAP = 2500
+# What the script posts, it posts as the workflow's own identity.
+BOT = "github-actions[bot]"
 
 
 def main() -> int:
@@ -57,6 +59,7 @@ def main() -> int:
             "comments": len(issue["comments"]),
             "labels": [{"name": name} for name in issue.get("labels", [])],
             "html_url": f"https://github.com/{repo}/issues/{number}",
+            "user": {"login": issue.get("login", "StegVerse")},
         }
         if issue.get("pull_request"):
             out["pull_request"] = {}
@@ -104,7 +107,7 @@ def main() -> int:
             mode = failure["mode"]
             if mode == "lost":
                 # The comment lands but the caller never hears so.
-                issues[number]["comments"].append({"body": fields["body"], "at": "2026-12-25T00:00:00Z"})
+                issues[number]["comments"].append({"body": fields["body"], "at": "2026-12-25T00:00:00Z", "login": BOT})
             elif mode == "race":
                 # Someone else takes the last slot first.
                 issues[number]["comments"].append("a comment that landed first")
@@ -117,7 +120,7 @@ def main() -> int:
             return 1
         state["clock"] = state.get("clock", 0) + 1
         issues[number]["comments"].append(
-            {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"]}
+            {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"], "login": BOT}
         )
         print(json.dumps({"body": fields["body"]}))
         save()
@@ -147,6 +150,7 @@ def main() -> int:
             "body": fields["body"],
             "labels": fields.get("labels", []),
             "comments": [],
+            "login": BOT,
         }
         print(json.dumps(view(number)))
         save()
