@@ -931,6 +931,170 @@ def test_a_bad_listing_during_prepare_opens_no_successor(tmp_path):
     assert list(state["issues"]) == [SURFACE]
 
 
+# ---- a write whose outcome is not known ---------------------------------------------
+#
+# A failed read before any write leaves nothing changed. A post that reports a
+# failure, or answers unreadably, is different: it may have landed. The script
+# reads back, and what is there decides. A retry runs against the same state.
+
+NEW = str(int(SURFACE) + 1)  # the number the stand-in gives the first issue opened
+
+
+def creates(state: dict) -> list:
+    return [c for c in state["calls"] if c[0] == "POST" and c[1].endswith("/issues")]
+
+
+def openings(state: dict, number: str = NEW) -> list:
+    return [b for b in bodies(state, number) if b.endswith(receipt("OPENING", succ=number))]
+
+
+def edit_state(tmp_path: Path, **changes) -> None:
+    path = tmp_path / "state.json"
+    state = json.loads(path.read_text(encoding="utf-8"))
+    for key, value in changes.items():
+        if value is None:
+            state.pop(key, None)
+        else:
+            state[key] = value
+    path.write_text(json.dumps(state), encoding="utf-8")
+
+
+@pytest.mark.parametrize("mode", ["lost", "garbled", "empty", "nameless"])
+def test_a_successor_that_opened_with_an_unreadable_answer_is_found_not_reopened(tmp_path, mode):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, issue_create_failure={"mode": mode})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert "reading back" in result.stdout and "successor found on read-back" in result.stdout
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert bodies(state, NEW)[0].startswith("@StegVerse ")
+
+    # The retry: same state, nothing to do, nothing written.
+    before = len(writes(state))
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert len(writes(state)) == before
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+
+
+def test_a_refused_open_is_retryable_and_the_retry_opens_exactly_one(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, issue_create_failure={"mode": "refuse"})
+    assert result.returncode == 4, (result.returncode, result.stdout[-600:])
+    assert "RETRYABLE" in result.stdout
+    assert "WRITE_OUTCOME_UNKNOWN" not in result.stdout and "TOOL_FAILURE" not in result.stdout
+    assert successors_of(state) == []
+    assert [c for c in writes(state) if c not in creates(state)] == []
+
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 2  # the refused one and the one that opened it
+    assert len(openings(state)) == 1
+
+
+@pytest.mark.parametrize("mode", ["lost", "garbled", "empty"])
+@pytest.mark.parametrize("readback", ['{"message": "Server Error"}', "[]\n[]", " ", "not json"])
+def test_an_open_that_cannot_be_read_back_is_labelled_unknown_and_recovers(tmp_path, mode, readback):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        issue_create_failure={"mode": mode}, odd_listing_after_create=readback,
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-600:])
+    assert "WRITE_OUTCOME_UNKNOWN: opening the successor to #" + SURFACE in result.stdout
+    assert "TOOL_FAILURE" in result.stdout
+    # One write was attempted and nothing after it.
+    assert writes(state) == creates(state) and len(creates(state)) == 1
+    assert successors_of(state) == [NEW]
+    assert bodies(state, NEW) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+    # The provider recovers. The retry finds the successor; it does not open another.
+    edit_state(tmp_path, odd_listing_after_create=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert "successor already exists" in result.stdout
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+
+
+def test_a_read_that_fails_before_any_write_is_not_labelled_unknown(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, odd_label_listing="[]\n[]")
+    assert result.returncode == 70
+    assert "TOOL_FAILURE" in result.stdout
+    assert "WRITE_OUTCOME_UNKNOWN" not in result.stdout
+    assert writes(state) == []
+
+
+def test_a_lost_open_is_found_even_while_the_label_listing_trails(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        issue_create_failure={"mode": "lost"}, label_index_lag=[int(NEW)],
+    )
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+
+
+def test_an_opening_comment_that_landed_with_a_lost_answer_is_not_posted_twice(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        comment_post_failure={"issue": int(NEW), "mode": "lost"},
+    )
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert "is present on #" + NEW + " although the post reported a failure" in result.stdout
+    assert len(openings(state)) == 1
+
+    edit_state(tmp_path, comment_post_failure=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0
+    assert len(openings(state)) == 1 and len(bodies(state, NEW)) == 1
+
+
+def test_a_refused_opening_comment_is_retryable_and_the_retry_posts_exactly_one(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        comment_post_failure={"issue": int(NEW), "mode": "refuse"},
+    )
+    assert result.returncode == 4, (result.returncode, result.stdout[-600:])
+    assert "RETRYABLE: opening comment on #" + NEW in result.stdout
+    assert openings(state) == []
+    assert successors_of(state) == [NEW]
+
+    edit_state(tmp_path, comment_post_failure=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW] and len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert bodies(state, NEW)[0].startswith("@StegVerse ")
+
+
+@pytest.mark.parametrize("mode", ["lost", "garbled", "empty", "nameless"])
+def test_recovery_from_an_unknown_open_never_closes_without_the_acknowledgement(tmp_path, mode):
+    # At the final threshold, with the open answering unreadably. The successor
+    # is found, the opening and the final notice are posted once each, and the
+    # predecessor stays open: nothing on the successor acknowledges the registry.
+    result, state = run(tmp_path, {SURFACE: surface(2499)}, issue_create_failure={"mode": mode})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW] and len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert len([b for b in bodies(state, SURFACE) if b.endswith(receipt("FINAL", succ=NEW))]) == 1
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+    for _ in range(2):
+        result, state = run(tmp_path, {})
+        assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW] and len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert len([b for b in bodies(state, SURFACE) if b.endswith(receipt("FINAL", succ=NEW))]) == 1
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
 # ---- things left alone -------------------------------------------------------------
 
 

@@ -151,6 +151,10 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"\?labels=([^&]+)&state=all&per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
         label, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        if state.get("odd_listing_after_create") and state.get("created"):
+            save()
+            print(state["odd_listing_after_create"])
+            return 0
         if state.get("odd_label_listing"):
             save()
             print(state["odd_label_listing"])
@@ -165,6 +169,10 @@ def main() -> int:
         save()
         return 0
     if target == base + "?state=all&sort=created&direction=desc&per_page=100" and method == "GET":
+        if state.get("odd_listing_after_create") and state.get("created"):
+            save()
+            print(state["odd_listing_after_create"])
+            return 0
         if state.get("odd_newest_listing"):
             save()
             print(state["odd_newest_listing"])
@@ -174,6 +182,20 @@ def main() -> int:
         save()
         return 0
     if target == base and method == "POST":
+        # issue_create_failure: what happens to the next `times` posts that open an issue.
+        #   refuse   nothing is opened and the post fails
+        #   lost     the issue is opened but the post reports a failure
+        #   garbled  the issue is opened and the answer is two objects run together
+        #   empty    the issue is opened and the answer is nothing
+        #   nameless the issue is opened and the answer is one object with no number
+        failure = state.get("issue_create_failure") or {}
+        mode = failure.get("mode") if failure.get("times", 1) > state.get("create_failures", 0) else None
+        if mode:
+            state["create_failures"] = state.get("create_failures", 0) + 1
+        if mode == "refuse":
+            save()
+            print("HTTP 500: Server Error", file=sys.stderr)
+            return 1
         number = str(max(int(n) for n in issues) + 1)
         issues[number] = {
             "state": "open",
@@ -183,8 +205,19 @@ def main() -> int:
             "comments": [],
             "login": BOT,
         }
-        print(json.dumps(view(number)))
+        state["created"] = True
         save()
+        if mode == "lost":
+            print("HTTP 502: Bad Gateway", file=sys.stderr)
+            return 1
+        if mode == "garbled":
+            print(json.dumps(view(number)) + "\n" + json.dumps(view(number)))
+        elif mode == "empty":
+            pass
+        elif mode == "nameless":
+            print('{"message": "accepted"}')
+        else:
+            print(json.dumps(view(number)))
         return 0
     save()
     print(f"fake gh: unserved call {method} {target}", file=sys.stderr)

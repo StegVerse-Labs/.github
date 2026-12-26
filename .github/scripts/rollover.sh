@@ -99,9 +99,41 @@ issue_url() { echo "https://github.com/${REPO}/issues/$1"; }
 
 # A read that fails must stop the run. Inside an `if`, bash would otherwise
 # carry on as though the answer were "no", and the wrong branch would be taken.
+#
+# A failed read before any write leaves nothing changed. A failed read while
+# checking on a write that was just attempted is different: the write may or
+# may not have landed. PENDING_WRITE names such a write while it is unconfirmed,
+# and the stop then says so, so the two cases can be told apart in the log.
+PENDING_WRITE=""
 die() {
+  if [ -n "$PENDING_WRITE" ]; then
+    echo "WRITE_OUTCOME_UNKNOWN: ${PENDING_WRITE}; it was attempted and could not be confirmed either way"
+    echo "nothing further was written; the next run reads what is there before it writes"
+  fi
   echo "TOOL_FAILURE: $*"
   exit 70
+}
+
+# Post a comment that ends in a receipt line. An answer that reports a failure
+# does not show the comment is absent, so the comments are read back before
+# anything is said. Present: carry on. Absent: say so and stop for a retry,
+# which looks for the receipt again before it posts.
+post_receipt() {
+  local n="$1" kind="$2" pred="$3" succ="$4" body="$5" what="$6"
+  if gh api -X POST "repos/${REPO}/issues/${n}/comments" -f "body=${body}" >/dev/null; then
+    echo "${what} posted on #${n}"
+    return 0
+  fi
+  PENDING_WRITE="${what} on #${n}"
+  if has_receipt "$n" "$kind" "$pred" "$succ"; then
+    PENDING_WRITE=""
+    echo "${what} is present on #${n} although the post reported a failure"
+    return 0
+  fi
+  PENDING_WRITE=""
+  echo "RETRYABLE: ${what} on #${n} was refused and is not there on read-back"
+  echo "nothing was closed; run again"
+  exit 4
 }
 
 # Is an issue an approved surface? Only an issue the activation file lists,
@@ -476,16 +508,39 @@ $(successor_line "$ISSUE")"
     successor_number=""
     successor_url="(not opened: dry run)"
   else
-    created="$(gh api -X POST "repos/${REPO}/issues" \
-      -f "title=${SUCCESSOR_TITLE}" -f "body=${successor_body}" -f "labels[]=${LABEL}")" \
-      || die "the successor could not be opened"
-    # The answer to the post names the new issue. If it cannot be read, stop:
-    # the next run finds the successor by its body line and carries on from it.
-    created="$(one_json object "$created")" || die "the answer to opening the successor could not be read"
-    successor_number="$(jq -r '.number | if type == "number" then . else error("no number") end' <<<"$created")" \
-      || die "the answer to opening the successor names no issue"
-    successor_url="$(jq -r '.html_url' <<<"$created")"
-    echo "successor opened: ${successor_url}"
+    # The answer to the post names the new issue. A post that reports a
+    # failure, or whose answer cannot be read, may still have opened it; so the
+    # successors are read back, and what is there decides.
+    successor_number=""
+    if created="$(gh api -X POST "repos/${REPO}/issues" \
+          -f "title=${SUCCESSOR_TITLE}" -f "body=${successor_body}" -f "labels[]=${LABEL}")" \
+       && created="$(one_json object "$created")" \
+       && successor_number="$(jq -r '.number | if type == "number" and . > 0 and . == floor then . else error("no number") end' <<<"$created")" \
+       && [[ "$successor_number" =~ ^[0-9]+$ ]]; then
+      successor_url="$(jq -r '.html_url // ""' <<<"$created")"
+      [ -n "$successor_url" ] || successor_url="$(issue_url "$successor_number")"
+      echo "successor opened: ${successor_url}"
+    else
+      successor_number=""
+      PENDING_WRITE="opening the successor to #${ISSUE}"
+      echo "the post that opens the successor was refused, lost, or answered unreadably; reading back"
+      successors="$(successors_of "$ISSUE")" || die "could not list the successors of #${ISSUE} after the post"
+      found="$(jq 'length' <<<"$successors")" || die "could not count the successors of #${ISSUE} after the post"
+      PENDING_WRITE=""
+      if [ "$found" -eq 1 ] && [ "$(jq -r '.[0].state' <<<"$successors")" = "open" ]; then
+        successor_number="$(jq -r '.[0].number' <<<"$successors")"
+        successor_url="$(jq -r '.[0].html_url' <<<"$successors")"
+        echo "successor found on read-back: ${successor_url}"
+      elif [ "$found" -eq 0 ]; then
+        echo "RETRYABLE: no successor to #${ISSUE} is there on read-back after the post reported a failure"
+        echo "nothing else was written; run again (the next run looks for a successor before it opens one)"
+        exit 4
+      else
+        echo "HOLD_SUCCESSOR_IDENTITY: after the post, the issues claiming to succeed #${ISSUE} are: $(jq -r '[.[] | "#\(.number) (\(.state))"] | join(", ")' <<<"$successors")"
+        echo "nothing else was written; exactly one open successor must remain before the rollover can continue"
+        exit 3
+      fi
+    fi
   fi
 fi
 
@@ -500,8 +555,7 @@ $(receipt_line OPENING "$ISSUE" "$successor_number")"
   if [ "$dry_run" = "true" ]; then
     echo "DRY RUN: would post the opening comment on #${successor_number}"
   else
-    gh api -X POST "repos/${REPO}/issues/${successor_number}/comments" -f "body=${opening}" >/dev/null
-    echo "opening comment posted on #${successor_number}"
+    post_receipt "$successor_number" OPENING "$ISSUE" "$successor_number" "$opening" "opening comment"
   fi
 fi
 
@@ -534,8 +588,7 @@ $(receipt_line CAPPED "$ISSUE" "$successor_number")"
   if [ "$dry_run" = "true" ]; then
     echo "DRY RUN: would note on #${successor_number} that the predecessor capped without a final comment"
   else
-    gh api -X POST "repos/${REPO}/issues/${successor_number}/comments" -f "body=${note}" >/dev/null
-    echo "capped note posted on #${successor_number}"
+    post_receipt "$successor_number" CAPPED "$ISSUE" "$successor_number" "$note" "capped note"
   fi
 }
 
