@@ -279,6 +279,32 @@ acknowledged() {
   return 1
 }
 
+# Is an issue, read afresh, still one the automation may close? It must be an
+# issue (not a pull request), open, still carrying the label, and still listed
+# in the activation file. Removing the label or the listing revokes it, on
+# either path to a close. Prints why not.
+eligible_predecessor() {
+  local pred="$1" fresh
+  fresh="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred} before closing it"
+  if [ "$(jq -r 'has("pull_request")' <<<"$fresh")" = "true" ]; then
+    echo "not eligible: #${pred} is a pull request"
+    return 1
+  fi
+  if [ "$(jq -r '.state' <<<"$fresh")" != "open" ]; then
+    echo "not eligible: #${pred} is $(jq -r '.state' <<<"$fresh")"
+    return 1
+  fi
+  if [ "$(jq -r --arg l "$LABEL" '[.labels[].name] | index($l) != null' <<<"$fresh")" != "true" ]; then
+    echo "not eligible: #${pred} no longer carries the ${LABEL} label"
+    return 1
+  fi
+  if ! approved_surface "$pred"; then
+    echo "not eligible: ${ACTIVATION_FILE} does not list #${pred} as a surface with roles"
+    return 1
+  fi
+  return 0
+}
+
 # Close a predecessor, but only on a fresh proof: one open successor, which is
 # the issue expected; its opening comment; and the registrar's acknowledgement.
 close_if_acknowledged() {
@@ -318,6 +344,11 @@ close_if_acknowledged() {
     echo "waiting: #${pred} stays open"
     return 0
   fi
+  # Last, and immediately before the write: the predecessor itself, afresh.
+  if ! eligible_predecessor "$pred"; then
+    echo "waiting: #${pred} is left as it is"
+    return 0
+  fi
   if [ "$dry_run" = "true" ]; then
     echo "DRY RUN: would close #${pred}"
   else
@@ -347,10 +378,12 @@ if [[ "$own_line" =~ ^ROLLOVER-SUCCESSOR-OF:\ (.+)#([0-9]+)[[:space:]]*$ ]] && [
     echo "#${ISSUE} names #${pred} as its predecessor, but ${ACTIVATION_FILE} does not list #${pred} as a surface; nothing is done for it"
   else
     pred_json="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred}"
-    if [ "$(jq -r '.state' <<<"$pred_json")" = "open" ]; then
-      if [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_receipt "$pred" FINAL "$pred" "$ISSUE"; then
-        close_if_acknowledged "$pred" "$ISSUE"
-      fi
+    if [ "$(jq -r '.state' <<<"$pred_json")" != "open" ]; then
+      :
+    elif ! eligible_predecessor "$pred"; then
+      echo "nothing is done for #${pred}"
+    elif [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_receipt "$pred" FINAL "$pred" "$ISSUE"; then
+      close_if_acknowledged "$pred" "$ISSUE"
     fi
   fi
 fi

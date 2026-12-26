@@ -728,6 +728,81 @@ def test_a_prepared_successor_is_not_itself_rolled_until_it_is_listed(tmp_path):
     assert writes(state) == []
 
 
+# ---- revocation: the predecessor is checked afresh on both paths to a close -------
+
+
+def capped_with_note() -> tuple[dict, dict]:
+    """A surface at the cap with no final notice, and its successor carrying the capped note."""
+    old = surface(2500)
+    new = successor(comments=[OPENING, by_bot("The predecessor capped.\n\n" + receipt("CAPPED")), ACK])
+    return old, new
+
+
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_removing_the_label_after_the_final_notice_stops_the_close(tmp_path, on):
+    # Everything a close needs is in place. Then the label is taken off the
+    # predecessor, which is the documented way to stop the automation.
+    old = notified()
+    old["labels"] = []
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, ACK])}, env={"ISSUE_NUMBER": on}
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_removing_the_label_from_a_capped_predecessor_stops_the_close(tmp_path):
+    old, new = capped_with_note()
+    old["labels"] = []
+    result, state = run(tmp_path, {SURFACE: old, "3600": new}, env={"ISSUE_NUMBER": "3600"})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "no longer carries the lane-surface label" in result.stdout
+
+
+def test_a_capped_predecessor_still_labelled_does_close(tmp_path):
+    # The control for the two cases above: same state, label in place.
+    old, new = capped_with_note()
+    result, state = run(tmp_path, {SURFACE: old, "3600": new}, env={"ISSUE_NUMBER": "3600"})
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
+
+
+def test_a_pull_request_named_as_predecessor_is_never_closed(tmp_path):
+    old = notified()
+    old["pull_request"] = True
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, ACK])}, env={"ISSUE_NUMBER": "3600"}
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "is a pull request" in result.stdout
+
+
+def test_the_label_is_checked_again_immediately_before_the_close(tmp_path):
+    # The label is there when the run starts and gone by the time it would
+    # close: the stand-in removes it after the predecessor has been read twice.
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+        drop_label_after_reads={"issue": int(SURFACE), "reads": 2},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_an_unreadable_predecessor_stops_the_run_before_any_close(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+        fail_issue_reads_on={"issue": int(SURFACE), "after": 2},
+    )
+    assert result.returncode == 70
+    assert writes(state) == []
+
+
 # ---- things left alone -------------------------------------------------------------
 
 

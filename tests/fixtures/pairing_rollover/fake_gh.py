@@ -68,6 +68,17 @@ def main() -> int:
     base = f"repos/{repo}/issues"
     match = re.fullmatch(re.escape(base) + r"/(\d+)", target or "")
     if match and method == "GET":
+        number = match.group(1)
+        seen = state.setdefault("issue_reads", {})
+        seen[number] = seen.get(number, 0) + 1
+        failing = state.get("fail_issue_reads_on") or {}
+        if str(failing.get("issue")) == number and seen[number] > failing.get("after", 0):
+            save()
+            print("HTTP 502: Server Error", file=sys.stderr)
+            return 1
+        dropping = state.get("drop_label_after_reads") or {}
+        if str(dropping.get("issue")) == number and seen[number] > dropping.get("reads", 0):
+            issues[number]["labels"] = []
         print(json.dumps(view(match.group(1))))
         save()
         return 0
