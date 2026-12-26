@@ -13,7 +13,6 @@
     "tests/test_active_worker_state_policy.py::test_rejects_blocked_unbound_unresolved_task",
     "tests/test_admissible_source_generation_capability_worker.py::test_activation_requires_proof_and_integration_evidence",
     "tests/test_admissible_source_generation_cosv.py::AdmissibleSourceGenerationCOSVTests::test_bindings_and_global_coverage_remain_structurally_consistent",
-    "tests/test_ae_retrospective_conformance.py::AERetrospectiveConformanceTests::test_exact_effective_denominator",
     "tests/test_component011_portable_initiation.py::test_hosted_and_credential_inputs_fail_before_refresh_or_dispatch[unsafe_env0]",
     "tests/test_component011_portable_initiation.py::test_hosted_and_credential_inputs_fail_before_refresh_or_dispatch[unsafe_env1]",
     "tests/test_ecosystem_ingress_ai_component_projection.py::test_component_projection_preserves_goal_and_runtime_nonclaim",
