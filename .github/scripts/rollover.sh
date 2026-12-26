@@ -117,12 +117,35 @@ successor_line() { echo "ROLLOVER-SUCCESSOR-OF: ${REPO}#$1"; }
 
 # Every comment on an issue, all pages, as one JSON array. Pages are gathered
 # in a file: a long history is too large to hand to jq as an argument.
+# One answer from the provider must be exactly one JSON value of the kind asked
+# for. Nothing at all, two values run together, or a value of another kind is a
+# failed read, not an empty one. Prints the value on one line.
+one_json() {
+  jq -c -s --arg kind "$1" '
+    if length == 1 and (.[0] | type) == $kind then .[0]
+    else error("the provider answer is not exactly one JSON \($kind)") end' <<<"$2"
+}
+read_list()   { local raw; raw="$(gh api "$1")" || return 1; one_json array "$raw"; }
+read_object() { local raw; raw="$(gh api "$1")" || return 1; one_json object "$raw"; }
+
+# The comment count of an issue that has been read. Anything but a whole number
+# is a failed read: a count that cannot be compared is not "below the
+# threshold". Callers stop on a failure; it is not decided in here, because a
+# stop inside $(...) would only end the subshell.
+comment_count() {
+  local n
+  n="$(jq -r '.comments | if type == "number" and . >= 0 and . == floor then . else error("no comment count") end' <<<"$1")" || return 1
+  [[ "$n" =~ ^[0-9]+$ ]] || return 1
+  printf '%s\n' "$n"
+}
+
 all_comments() {
   local n="$1" page=1 body size pages
   pages="$(mktemp)"
   while :; do
-    body="$(gh api "repos/${REPO}/issues/${n}/comments?per_page=100&page=${page}")" || { rm -f "$pages"; return 1; }
-    size="$(jq 'if type == "array" then length else error("a page of comments is not a list") end' <<<"$body")" || { rm -f "$pages"; return 1; }
+    body="$(read_list "repos/${REPO}/issues/${n}/comments?per_page=100&page=${page}")" || { rm -f "$pages"; return 1; }
+    size="$(jq 'length' <<<"$body")" || { rm -f "$pages"; return 1; }
+    [[ "$size" =~ ^[0-9]+$ ]] || { rm -f "$pages"; return 1; }
     [ "$size" -gt 0 ] || break
     printf '%s\n' "$body" >> "$pages"
     [ "$size" -eq 100 ] || break
@@ -177,7 +200,7 @@ has_receipt() {
 # Is the first comment on the successor the opening receipt, with its mention?
 first_comment_is_opening() {
   local pred="$1" succ="$2" page ok
-  page="$(gh api "repos/${REPO}/issues/${succ}/comments?per_page=100&page=1")" || die "could not read the first comments of #${succ}"
+  page="$(read_list "repos/${REPO}/issues/${succ}/comments?per_page=100&page=1")" || die "could not read the first comments of #${succ}"
   ok="$(jq -r --arg line "$(receipt_line OPENING "$pred" "$succ")" --argjson logins "$(automation_logins)" '
     (.[0] // null) as $c
     | if $c == null then "no"
@@ -199,14 +222,15 @@ successors_of() {
   line="$(successor_line "$pred")"
   pages="$(mktemp)"
   while :; do
-    listing="$(gh api "repos/${REPO}/issues?labels=${LABEL}&state=all&per_page=100&page=${page}")" || { rm -f "$pages"; return 1; }
-    size="$(jq 'if type == "array" then length else error("a page of issues is not a list") end' <<<"$listing")" || { rm -f "$pages"; return 1; }
+    listing="$(read_list "repos/${REPO}/issues?labels=${LABEL}&state=all&per_page=100&page=${page}")" || { rm -f "$pages"; return 1; }
+    size="$(jq 'length' <<<"$listing")" || { rm -f "$pages"; return 1; }
+    [[ "$size" =~ ^[0-9]+$ ]] || { rm -f "$pages"; return 1; }
     [ "$size" -gt 0 ] || break
     printf '%s\n' "$listing" >> "$pages"
     [ "$size" -eq 100 ] || break
     page=$(( page + 1 ))
   done
-  listing="$(gh api "repos/${REPO}/issues?state=all&sort=created&direction=desc&per_page=100")" || { rm -f "$pages"; return 1; }
+  listing="$(read_list "repos/${REPO}/issues?state=all&sort=created&direction=desc&per_page=100")" || { rm -f "$pages"; return 1; }
   printf '%s\n' "$listing" >> "$pages"
   local out status=0
   out="$(jq -c -s --arg m "$line" --arg l "$LABEL" --argjson logins "$(automation_logins)" \
@@ -293,7 +317,7 @@ acknowledged() {
 # either path to a close. Prints why not.
 eligible_predecessor() {
   local pred="$1" fresh
-  fresh="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred} before closing it"
+  fresh="$(read_object "repos/${REPO}/issues/${pred}")" || die "could not read #${pred} before closing it"
   if [ "$(jq -r 'has("pull_request")' <<<"$fresh")" = "true" ]; then
     echo "not eligible: #${pred} is a pull request"
     return 1
@@ -365,7 +389,7 @@ close_if_acknowledged() {
   fi
 }
 
-issue_json="$(gh api "repos/${REPO}/issues/${ISSUE}")" || die "could not read #${ISSUE}"
+issue_json="$(read_object "repos/${REPO}/issues/${ISSUE}")" || die "could not read #${ISSUE}"
 
 if [ "$(jq -r 'has("pull_request")' <<<"$issue_json")" = "true" ]; then
   echo "#${ISSUE} is a pull request; no action"
@@ -385,12 +409,13 @@ if [[ "$own_line" =~ ^ROLLOVER-SUCCESSOR-OF:\ (.+)#([0-9]+)[[:space:]]*$ ]] && [
   if ! approved_surface "$pred"; then
     echo "#${ISSUE} names #${pred} as its predecessor, but ${ACTIVATION_FILE} does not list #${pred} as a surface; nothing is done for it"
   else
-    pred_json="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred}"
+    pred_json="$(read_object "repos/${REPO}/issues/${pred}")" || die "could not read #${pred}"
+    pred_count="$(comment_count "$pred_json" "$pred")" || die "the comment count of #${pred} could not be read"
     if [ "$(jq -r '.state' <<<"$pred_json")" != "open" ]; then
       :
     elif ! eligible_predecessor "$pred"; then
       echo "nothing is done for #${pred}"
-    elif [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_receipt "$pred" FINAL "$pred" "$ISSUE"; then
+    elif [ "$pred_count" -ge "$CAP" ] || has_receipt "$pred" FINAL "$pred" "$ISSUE"; then
       close_if_acknowledged "$pred" "$ISSUE"
     fi
   fi
@@ -407,7 +432,7 @@ if [ "$state" != "open" ]; then
   exit 0
 fi
 
-count="$(jq -r '.comments' <<<"$issue_json")"
+count="$(comment_count "$issue_json" "$ISSUE")" || die "the comment count of #${ISSUE} could not be read"
 title="$(jq -r '.title' <<<"$issue_json")"
 echo "#${ISSUE}: ${count} comments (prepare at ${PREPARE_THRESHOLD}, final at ${FINAL_THRESHOLD})"
 if [ "$count" -lt "$PREPARE_THRESHOLD" ]; then
@@ -452,8 +477,13 @@ $(successor_line "$ISSUE")"
     successor_url="(not opened: dry run)"
   else
     created="$(gh api -X POST "repos/${REPO}/issues" \
-      -f "title=${SUCCESSOR_TITLE}" -f "body=${successor_body}" -f "labels[]=${LABEL}")"
-    successor_number="$(jq -r '.number' <<<"$created")"
+      -f "title=${SUCCESSOR_TITLE}" -f "body=${successor_body}" -f "labels[]=${LABEL}")" \
+      || die "the successor could not be opened"
+    # The answer to the post names the new issue. If it cannot be read, stop:
+    # the next run finds the successor by its body line and carries on from it.
+    created="$(one_json object "$created")" || die "the answer to opening the successor could not be read"
+    successor_number="$(jq -r '.number | if type == "number" then . else error("no number") end' <<<"$created")" \
+      || die "the answer to opening the successor names no issue"
     successor_url="$(jq -r '.html_url' <<<"$created")"
     echo "successor opened: ${successor_url}"
   fi
@@ -521,8 +551,8 @@ elif gh api -X POST "repos/${REPO}/issues/${ISSUE}/comments" -f "body=${final_bo
 else
   # The post failed. That is the cap only if a fresh read says so; and the
   # comment may have landed even though the answer was lost.
-  reread="$(gh api "repos/${REPO}/issues/${ISSUE}")" || die "could not re-read #${ISSUE} after the refused post"
-  recount="$(jq -r '.comments' <<<"$reread")"
+  reread="$(read_object "repos/${REPO}/issues/${ISSUE}")" || die "could not re-read #${ISSUE} after the refused post"
+  recount="$(comment_count "$reread" "$ISSUE")" || die "the comment count of #${ISSUE} could not be re-read"
   if has_receipt "$ISSUE" FINAL "$ISSUE" "$successor_number"; then
     echo "final comment is present on #${ISSUE} although the post reported a failure"
   elif [ "$recount" -ge "$CAP" ]; then

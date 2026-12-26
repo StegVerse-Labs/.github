@@ -840,6 +840,90 @@ def test_a_page_that_is_not_a_list_stops_the_run_with_no_write(tmp_path, state_o
     assert writes(state) == []
 
 
+# One answer must be one JSON value. Two lists run together, or nothing at all,
+# is neither an empty page nor the end of the pages.
+BAD_FRAMES = [
+    "[{}]\n[]",          # two lists
+    "[]\n[]",            # two empty lists
+    "[]\n7",             # a list and then a number
+    "[]\n{}",            # a list and then an object
+    "",                  # nothing
+    "   \n\t\n",         # white space only
+]
+
+
+@pytest.mark.parametrize("frame", BAD_FRAMES)
+@pytest.mark.parametrize(
+    "where",
+    [
+        lambda f: {"odd_comment_page": {"issue": int(SURFACE), "page": 1, "body": f}},
+        lambda f: {"odd_comment_page": {"issue": int(SURFACE), "page": 3, "body": f}},
+        lambda f: {"odd_comment_page": {"issue": 3600, "page": 1, "body": f}},
+        lambda f: {"odd_label_listing": f or " "},
+        lambda f: {"odd_newest_listing": f or " "},
+    ],
+    ids=["comments-first-page", "comments-later-page", "successor-comments", "labelled-listing", "newest-listing"],
+)
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_an_answer_that_is_not_one_list_stops_the_run_with_no_write(tmp_path, frame, where, on):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, **where(frame),
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+    assert sorted(state["issues"]) == sorted([SURFACE, "3600"])
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+@pytest.mark.parametrize(
+    "frame",
+    ["", "  \n", "[]", '"closed"', "null", "{}\n{}", '{"number": 1}\n[]', "not json"],
+)
+@pytest.mark.parametrize(
+    "issue,on",
+    # A run on the predecessor does not read the successor as an issue.
+    [(SURFACE, SURFACE), (SURFACE, "3600"), ("3600", "3600")],
+)
+def test_an_answer_that_is_not_one_issue_stops_the_run_with_no_write(tmp_path, frame, issue, on):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, odd_issue_read={"issue": int(issue), "body": frame},
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+@pytest.mark.parametrize("count", ["null", '"2499"', "2499.5", "-1", "[2499]"])
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_comment_count_that_is_not_a_whole_number_stops_the_run(tmp_path, count, on):
+    # The issue reads as one object, but its count cannot be compared. That is
+    # not "below the threshold" and it is not "below the cap".
+    body = '{"number": %s, "state": "open", "labels": [{"name": "lane-surface"}], "body": "", "comments": %s}' % (
+        SURFACE, count)
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, odd_issue_read={"issue": int(SURFACE), "body": body},
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+
+
+@pytest.mark.parametrize("frame", ["[{}]\n[]", "", "[]\n[]"])
+def test_a_run_together_listing_during_prepare_opens_no_successor(tmp_path, frame):
+    # The case that matters most: read as "no successor yet", this opens a second one.
+    for key in ("odd_label_listing", "odd_newest_listing"):
+        (tmp_path / key).mkdir()
+        result, state = run(tmp_path / key, {SURFACE: surface(2410)}, **{key: frame or " "})
+        assert result.returncode == 70, (key, result.returncode, result.stdout[-400:])
+        assert writes(state) == []
+        assert list(state["issues"]) == [SURFACE]
+
+
 def test_a_bad_listing_during_prepare_opens_no_successor(tmp_path):
     result, state = run(tmp_path, {SURFACE: surface(2410)}, odd_label_listing='{"message": "Server Error"}')
     assert result.returncode == 70

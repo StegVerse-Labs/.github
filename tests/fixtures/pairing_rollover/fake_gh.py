@@ -76,6 +76,12 @@ def main() -> int:
             save()
             print("HTTP 502: Server Error", file=sys.stderr)
             return 1
+        odd = state.get("odd_issue_read") or {}
+        if str(odd.get("issue")) == number and seen[number] > odd.get("after", 0):
+            # An answer that is not one issue object.
+            save()
+            print(odd.get("body", ""))
+            return 0
         dropping = state.get("drop_label_after_reads") or {}
         if str(dropping.get("issue")) == number and seen[number] > dropping.get("reads", 0):
             issues[number]["labels"] = []
