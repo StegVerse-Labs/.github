@@ -76,3 +76,4 @@
 {"act":"claim","base_entries":116,"base_head":"1YV3bKbiUQYpe0HDq99d6AB6T05qdYnqx","cycle":"CC-CHAT-R119","seat":"app chat"}
 {"act":"release","bytes":76239,"cycle":"CC-CHAT-R119","entries":117,"head":"15ZM7fhqMg5xkYTy7MpmpIkZTr0Yxuzg4","md5":"156171bd08ab000b1bef6eb6e5647cbe","sha256":"b15f259612106d5b8c3b73c2e95e4a676b6053e46559246c830c1af17976da85","note":"These pins are the write-through; no #3507 comment was posted, to save its slots.","terminal":"1d462dae605664c3cbef0924b0c51fd25ec7fb4e2838919cdb55b7c71139d579","wrote_through":["CC-CHAT-R119"],"owed":[]}
 {"act":"claim","base_entries":117,"base_head":"15ZM7fhqMg5xkYTy7MpmpIkZTr0Yxuzg4","cycle":"CC-CHAT-R120","seat":"app chat"}
+{"act":"number","cycle":"CC-CHAT-R121","seat":"app chat","waits_on":"CC-CHAT-R120"}
