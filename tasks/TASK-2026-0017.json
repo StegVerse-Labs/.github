@@ -1,0 +1,61 @@
+{
+  "schema": "stegverse.org-task/v0.2",
+  "task_id": "TASK-2026-0017",
+  "organization": "StegVerse-Labs",
+  "goal": "Allocator projection of SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001 (COSV 10100000110000). Restore the static Site social-presence manifest/validator contract exposed by Bootstrap after the separately evidenced native COSV denominator repair. Reconcile the four principal-recorded networks and existing Site landing pages; distinguish owner-recorded destination observations from independently verified destination identity. Preserve all observed URLs/IDs, fail closed on unverified canonical links without inventing or repurposing external identities, validate exact-head Site Bootstrap and independent dispatcher, merge under authorized source claim and verify current-main. No external social posting, account mutation, credential, identity authority, new runtime or release authority. Keep proposed until independent admission readback. No grant, branch reservation or administrative rights.",
+  "status": "proposed",
+  "requested_at": "2026-12-25T22:55:35Z",
+  "priority_class": "normal",
+  "requirements": {
+    "mandatory": [
+      {
+        "repository": {
+          "host": "github.com",
+          "owner": "StegVerse-Labs",
+          "name": "Site",
+          "full_name": "StegVerse-Labs/Site",
+          "default_branch": "main"
+        },
+        "mode": "scoped_exclusive",
+        "preemptible": true,
+        "scope": {
+          "paths": [
+            "README.md",
+            "assets/social-presence.js",
+            "data/social-presence.json",
+            "docs/SOCIAL_PRESENCE_MIRROR_HANDOFF.md",
+            "scripts/check_social_presence.py",
+            "tests/test_social_presence.py"
+          ],
+          "contracts": [],
+          "release_surfaces": [],
+          "capabilities": [
+            "site-social-directory-four-network-scope",
+            "site-social-destination-observed-versus-verified-projection",
+            "site-social-presence-fail-closed-static-validation"
+          ],
+          "workflows": [],
+          "dependency_surfaces": [
+            "site:social-presence"
+          ]
+        }
+      }
+    ],
+    "optional": []
+  },
+  "dependencies": [],
+  "workspace": {
+    "branch": "claim-release/domain-node-connection-1713-live-census",
+    "merge_target": "main",
+    "direct_push_allowed": false,
+    "pull_request_required": true
+  },
+  "canonical_task_record": "data/canonical-task-records/SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001.json",
+  "authority": {
+    "heartbeat_grants_claim_authority": false,
+    "workercoordinator_authority_owner": "StegVerse-Labs/.github WorkerCoordinator",
+    "credential_authority": "TV/TVC",
+    "github_token_runtime_authority": "NONE",
+    "runtime_execution_inferred": false
+  }
+}

@@ -1,3 +1,7 @@
+## Site allocator review for #3632 and #3638
+
+[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue.
+
 ## KV Assistant Version 3
 
 [Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)

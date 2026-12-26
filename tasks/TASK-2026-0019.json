@@ -1,0 +1,57 @@
+{
+  "schema": "stegverse.org-task/v0.2",
+  "task_id": "TASK-2026-0019",
+  "organization": "StegVerse-Labs",
+  "goal": "Provisional allocator projection of SITE-RECHECK-CLAIM-COSV-REMEDIATION-001 (COSV 10100000110000). Reconcile the historical, already-merged Site PR #1759 claim-provenance failure (workflow 51698575765) without retrospective authorization or relaxed admission, and restore exact Site-local COSV denominator accounting for the still-live SITE-DOMAIN-NODE-CONNECTION-001 claim observed unindexed in Bootstrap run 51698575157. Preserve original evidence and claim semantics; either project the live claim faithfully or terminalize only on full owner-verified release evidence, recompute and validate all relevant current-head checks, protected merge and verify current-main. No chain mutation, new runtime, credentials, release or publication authority. Review only; two exclusive parent maintenance paths. README is shared with child scope and its actual authority must be ratified independently; new claim fragment and COSV projection bookkeeping must be independently covered before combined integration. No execution grant, branch reservation, fresh ingress request, or activation.",
+  "status": "proposed",
+  "requested_at": "2026-12-25T23:11:17Z",
+  "priority_class": "normal",
+  "requirements": {
+    "mandatory": [
+      {
+        "repository": {
+          "host": "github.com",
+          "owner": "StegVerse-Labs",
+          "name": "Site",
+          "full_name": "StegVerse-Labs/Site",
+          "default_branch": "main"
+        },
+        "mode": "scoped_exclusive",
+        "preemptible": true,
+        "scope": {
+          "paths": [
+            "data/session-work-claims.d/SITE-DOMAIN-NODE-CONNECTION-20261119.json",
+            "docs/COSV_SITE_ADOPTION_MIRROR_HANDOFF.md"
+          ],
+          "contracts": [],
+          "release_surfaces": [],
+          "capabilities": [
+            "site-recheck-publication-claim-provenance-reconciliation",
+            "site-cosv-active-domain-node-claim-projection",
+            "site-cosv-effective-denominator-validation"
+          ],
+          "workflows": [],
+          "dependency_surfaces": [
+            "site:domain-node-claim-cosv-maintenance"
+          ]
+        }
+      }
+    ],
+    "optional": []
+  },
+  "dependencies": [],
+  "workspace": {
+    "branch": "claim-release/domain-node-connection-1713-live-census",
+    "merge_target": "main",
+    "direct_push_allowed": false,
+    "pull_request_required": true
+  },
+  "canonical_task_record": "data/canonical-task-records/SITE-RECHECK-CLAIM-COSV-REMEDIATION-001.json",
+  "authority": {
+    "heartbeat_grants_claim_authority": false,
+    "workercoordinator_authority_owner": "StegVerse-Labs/.github WorkerCoordinator",
+    "credential_authority": "TV/TVC",
+    "github_token_runtime_authority": "NONE",
+    "runtime_execution_inferred": false
+  }
+}

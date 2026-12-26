@@ -16,3 +16,9 @@ Proposed Goal Task `SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001`, vector `101
 2. Existing Site claim/registry lane independently ratifies a fresh scoped Site-local pre-work claim, following the #1649/P4 precedent. Do not self-admit, reuse released #975 claim or alter the parent task's PROPOSED state. Apply review candidate only after actual admission; recheck current source and active collisions. Reconcile active COSV vector/index denominator for any new legitimate claim, preserving original #1760 release evidence.
 3. Maintain Site README and `docs/SOCIAL_PRESENCE_MIRROR_HANDOFF.md`, source regression tests, exact current-head Site Bootstrap/dispatcher/claim/orchestration and protected merge. Preserve distinction between source identity projection and external authority. Reconcile #1760 to current main and merge only green; independently verify post-merge current-main Bootstrap and release the bounded new source claim with evidence. Parent #3632 records the original claim release/discharge.
 4. Canonical owner records actual disposition of both tasks against exact production evidence; no registry state advancement inferred from proposal, local tests or historic green runs.
+
+## Proposed allocator binding for G435
+
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
+
+Review [the inert projection](../tasks/TASK-2026-0017.json) and [catalog preflight](evidence/site-allocator/README.md). Keep this task proposed. Existing custody reference INTR-MAT-3c244a8672c45815167048b1 must resolve through its original owner. Require independent admission readback, allocator decision and receipt projection before any implementation. No authority or registry transition in this change.

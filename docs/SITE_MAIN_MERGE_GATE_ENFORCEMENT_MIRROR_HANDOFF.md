@@ -21,3 +21,9 @@ Proposed task `SITE-MAIN-MERGE-GATE-ENFORCEMENT-001`, derived COSV `101000001100
 4. Hand provider promotion evidence and the above controls to existing SPPA owner; no production setting, promotion or custody change under this goal. Preserve provenance of the historic failures. Update Site README/handoff and record rule/merge/promotion-boundary evidence, then release bounded claim by authentic owner.
 
 This task is not a live claim. Scope excludes new providers, credentials, chain edits, social source repair, authority-plane changes and runtime activation. Main at derivation Labs `ccaab8401d581680a61d242faedb0ac0bd67c25a`, 5336/5336 Git archive blob hashes matched; local canonical plan/apply/verify and collision check-in ALLOW for one proposed registry row (not admission).
+
+## Proposed allocator binding for G435
+
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
+
+Review [the inert projection](../tasks/TASK-2026-0018.json) and [catalog preflight](evidence/site-allocator/README.md). Keep this task proposed. Existing custody reference INTR-MAT-e4859152588201a8a312f2fa must resolve through its original owner. Require independent admission readback, allocator decision and receipt projection before any implementation. No authority or registry transition in this change.
