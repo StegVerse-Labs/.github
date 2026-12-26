@@ -2489,7 +2489,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 ### Heartbeat response collector
 
-[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. [Version 2](docs/evidence/site-heartbeat-refresh-2284/Site_Heartbeat_2284_v2.patch) addresses permanent HTTP errors and interrupted downloads. Site admission and a matching worker claim and fence remain pending.
+[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. [Version 3](docs/evidence/site-heartbeat-refresh-2284/Site_Heartbeat_2284_v3.patch) retries first-contact 404s per node and stops on missing verified receipts. Site admission and a matching worker claim and fence remain pending.
 
 ### KV Gallery G435 evidence continuation (2026-12-25)
 [Mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) records Vibe S173 independent 24/24 fixture pass on immutable 15/15 hash-verified package, and [exact unsigned native owner preparation](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8077500684). G435 target remains PROPOSED, claim/fence null; source compatibility remains intact; native origin/claim and admitted Site CI/final review outstanding. No payments, live writes or deployment.
