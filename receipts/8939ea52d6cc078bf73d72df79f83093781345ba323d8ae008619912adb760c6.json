@@ -1,0 +1,39 @@
+{
+  "authority_effect": "NONE",
+  "boundary_evidence": {
+    "operation": "sealed_test_receipt",
+    "producer_head_sha": "3d6502160255f0d2f37ffae54f264021b142aa46",
+    "producer_repository": "StegVerse-Labs/TVC",
+    "producer_run_id": 52003415750,
+    "receipt_kind": "TVC_LABS_CONFORMANCE_TEST_RECEIPT",
+    "request_path": ".stegverse/organization-ledger-ingest/request.json"
+  },
+  "canonical_state_transition_receipt_sha256": null,
+  "custody_authority_basis": "PRE_EXISTING_MATERIALIZATION_UNAUTHENTICATED; LOCATION_CHECK_IS_ANOMALY_DETECTION_ONLY",
+  "custody_generation": 0,
+  "hb_reference": {
+    "authority_effect": "NONE",
+    "derived_from_clock": false,
+    "epoch": 574296107,
+    "frequency_hz": 100,
+    "generation": 574296107,
+    "heartbeat_id": "HB:574296107",
+    "phase_offset_ns": 0,
+    "progression_dependency": "OSCILLATOR_ONLY"
+  },
+  "observed_at": "HB:574296107",
+  "org_transition_class": "ORGANIZATION_SEALED_TEST_RECEIPT_INGEST",
+  "organization": "StegVerse-Labs",
+  "predecessor_org_state_sha256": "sha256:428128e7594726378d3b1df00ab44eafb648f5b028ec21d9becc7e61bca69cb8",
+  "previous_receipt_sha256": "sha256:428128e7594726378d3b1df00ab44eafb648f5b028ec21d9becc7e61bca69cb8",
+  "receipt_sha256": "sha256:8939ea52d6cc078bf73d72df79f83093781345ba323d8ae008619912adb760c6",
+  "repo_receipt_sha256": null,
+  "repo_transition_id": null,
+  "schema": "stegverse.organization-transition-receipt/v1",
+  "source_receipt_schema": "stegverse.test-suite-skip-receipt/v1",
+  "source_repository": null,
+  "source_transition_id": "TVC_LABS_CONFORMANCE_TEST_RECEIPT@StegVerse-Labs/TVC@3d6502160255f0d2f37ffae54f264021b142aa46",
+  "source_transition_sha256": "sha256:7c66b5f4780c9f9d121223620710aa3d03ff8c2e0fe60ef5579bbbb09dec5448",
+  "subject_or_correlation_id": null,
+  "successor_org_state_sha256": "sha256:7c66b5f4780c9f9d121223620710aa3d03ff8c2e0fe60ef5579bbbb09dec5448"
+}
