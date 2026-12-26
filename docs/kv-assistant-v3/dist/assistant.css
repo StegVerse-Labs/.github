@@ -1,0 +1,27 @@
+.namecut{min-width:0;max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.phoneLabel{display:none}
+.chatpage main{background:radial-gradient(ellipse 54% 48% at 50% 34%,#efebff8c,transparent),#fbfbfe}
+.chatpage .wrap{padding:0 3.4%;height:calc(100dvh - 72px)}
+.chatContainer{height:100%;display:flex;flex-direction:column;position:relative;align-items:center;overflow:auto}
+.chatTop{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin:20px 0;gap:8px}
+.assistantTitle{font-size:17px;letter-spacing:-.3px;padding-left:0;min-width:0}.assistantTitle svg:first-child{color:#6e49e7;width:23px;height:23px;fill:#ede5ff}.assistantTitle svg:last-child{color:#747690;width:16px}.chatTop .soft,.newChat{white-space:nowrap}
+.intro{text-align:center;margin:auto 0 28px}.orb{width:142px;height:142px;filter:drop-shadow(0 8px 14px #7151ff27);margin-bottom:20px}.intro h1{font-size:clamp(30px,3.1vw,45px);letter-spacing:-1.65px;line-height:1.14;font-weight:650;color:#1d1b34}
+.intro p{color:#66677e;font-size:17px;line-height:1.5;margin:13px 0 0}
+.composerDock,.thread{width:min(100%,744px);flex-shrink:0}.welcome .composerDock{margin-bottom:auto;padding-bottom:9vh}
+.composer{padding:18px 16px 13px 20px;border-radius:23px;border:1px solid #dbd8ea;background:white;box-shadow:0 12px 32px #4330840d,0 2px 6px #493c8d08}.composer:focus-within{border-color:#a690f5;box-shadow:0 0 0 3px #eee9ff}
+.composer textarea{margin:0;border:0;outline:none;padding:0;resize:none;font-size:17px;min-height:50px;line-height:1.5;display:block}
+.composer textarea::placeholder{color:#89899e}
+.composer .browse{font-size:14px;background:#f4f3fa;color:#51486e;border-radius:14px;padding:9px 13px}.composer .browse:hover{background:#e9e6fc}.composer .send{border-radius:50%;width:43px;height:43px;padding:0}.send svg{transform:rotate(-35deg);width:22px;height:22px}
+.suggest{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.suggestion{background:#ffffffbf;border:1px solid #e4e3ef;text-align:left;gap:13px;border-radius:16px;justify-content:flex-start;padding:15px 18px;font-size:15px}.suggestion small{margin-top:3px}.suggestion .tile{width:42px;height:42px}.suggestion .tile svg{width:22px;height:22px}.suggestion:hover{background:#f6f4ff;border-color:#c6b8f6}
+.disclosure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#75768c;margin:18px 0 14px}.disclosure svg{width:14px;height:14px}
+.thread{overflow:auto;flex:1;padding:10px 14px 24px;scrollbar-width:thin}
+.question{max-width:84%;width:fit-content;margin:12px 0 24px auto;white-space:pre-wrap;background:#ebe6ff;color:#31265c;overflow-wrap:anywhere;padding:12px 18px;border-radius:22px 22px 4px 22px}
+.answer{margin:0 auto 20px 0;line-height:1.6}.answer p{white-space:pre-wrap}.answer>.actions{margin:5px 0}.answer>.actions .compact{color:#75778c}
+.byline{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;color:#6944df;margin-bottom:8px}
+.capcard{border:1px solid #e0dfed;border-radius:16px;background:white;padding:17px;margin:14px 0 0}.capcard p{font-size:15px;color:#555972;margin:9px 0;line-height:1.45}.capcard h3 svg{margin-right:4px;color:#6745d7}.topspace{margin-top:17px}
+.engaged .composerDock{padding-top:9px}.chatpage .bottom{display:none}
+@media(max-width:1010px){.chatpage .wrap{height:calc(100dvh - 62px);padding-inline:18px}}
+@media(max-width:790px){.chatpage .bottom{display:flex}.chatContainer.hasTools{padding-bottom:calc(62px + env(safe-area-inset-bottom))}.chatContainer:not(.hasTools){padding-bottom:env(safe-area-inset-bottom)}.chatTop{margin:12px 0}.chatTop .soft,.newChat{font-size:13px;padding:10px}.chatpage .wrap{padding-inline:15px}.assistantTitle{font-size:16px}.intro{margin-bottom:22px}.intro h1{font-size:32px;max-width:340px;letter-spacing:-1.2px;margin:auto}.intro p{font-size:15px;margin-top:10px}.orb{height:110px;width:110px;margin-bottom:12px}.welcome .composerDock{padding-bottom:3vh}.suggest{gap:9px;margin-top:14px}.suggestion{align-items:flex-start;flex-direction:column;padding:13px;gap:7px;line-height:1.3}.suggestion small{font-size:13px}.suggestion .tile{width:32px;height:32px;border-radius:9px}.suggestion .tile svg{width:18px;height:18px}.composer{padding:13px 13px 11px 16px;border-radius:19px}.composer textarea{min-height:44px;font-size:16px}.thread{padding:4px 1px 15px}.disclosure{font-size:12px;margin:10px 0}.chatpage header b{max-width:34vw}.chatpage header .flex{gap:5px}.chatpage header button{min-height:40px}.capcard{padding:13px}.capcard h3{font-size:15px}.chatTop .namecut{max-width:38vw}.engaged .composer textarea{min-height:32px}.engaged .composer{padding-top:11px}.engaged .disclosure{margin:6px auto}.engaged .chatTop{margin:5px 0}.chatpage header .outline{padding:8px 10px}.bottom button{font-size:12px;padding-inline:3px}.intro{flex-shrink:0}}
+@media(max-width:560px){.phoneLabel{display:inline}}
+@media(max-height:740px) and (max-width:790px){.orb{height:75px;width:75px;margin-bottom:6px}.intro h1{font-size:26px}.intro p{font-size:14px}.intro{margin-bottom:14px}.welcome .composerDock{padding-bottom:0}.suggestion{padding:10px}.chatTop{margin:6px 0}}
+@media(max-width:790px){.bottom button{max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bottom button:first-child{display:block;text-overflow:ellipsis}.bottom button:first-child svg{display:block;margin:0 auto 4px}}

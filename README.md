@@ -1,3 +1,11 @@
+## KV Assistant Version 3
+
+[Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
+
+[Public V3 review](https://kv-review-v3.stegverse.org/) · [Runtime evidence](docs/kv-assistant-v3-runtime/README.md)
+
+[Muse package verdict](https://drive.google.com/file/d/15k4C4z5-GqhOsO573YLlpVn-jJg9O6wC/view) · [Hosted replay request](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8082715384)
+
 ## KV Avatar Projection and ArtKV creator economy — registration intake
 
 [Owner intake #3641](https://github.com/StegVerse-Labs/.github/issues/3641) and [mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) propose a bounded source-only Personal Projection Gallery and interchangeable presets, rights-aware ArtKV/media-escrow licensing fixtures and provider-independent fallback. Registration is coordination only; require authentic admission/claim before implementation, no live payments, listings or deployment.
