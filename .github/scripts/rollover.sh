@@ -142,7 +142,10 @@ first_comment_is_opening() {
 }
 
 # Every labelled issue, all pages, whose body carries the successor line for a
-# predecessor. Pull requests are not surfaces.
+# predecessor. Pull requests are not surfaces. GitHub's by-label listing can
+# trail a new issue by some seconds, and a second run in that gap would open a
+# second successor; so the newest 100 issues are read as well, by creation
+# time, and the two readings are merged.
 successors_of() {
   local pred="$1" line page=1 listing size pages
   line="$(successor_line "$pred")"
@@ -155,9 +158,13 @@ successors_of() {
     [ "$size" -eq 100 ] || break
     page=$(( page + 1 ))
   done
-  jq -c -s --arg m "$line" \
+  listing="$(gh api "repos/${REPO}/issues?state=all&sort=created&direction=desc&per_page=100")" || return 1
+  printf '%s\n' "$listing" >> "$pages"
+  jq -c -s --arg m "$line" --arg l "$LABEL" \
     '(add // []) | [.[] | select(has("pull_request") | not)
-                       | select((.body // "") | split("\n") | map(sub("\\s+$"; "")) | index($m) != null)]' "$pages"
+                       | select([.labels[].name] | index($l) != null)
+                       | select((.body // "") | split("\n") | map(sub("\\s+$"; "")) | index($m) != null)]
+                 | unique_by(.number)' "$pages"
   rm -f "$pages"
 }
 
@@ -325,6 +332,11 @@ if [ "$(jq 'length' <<<"$successors")" -eq 1 ]; then
   successor_url="$(jq -r '.[0].html_url' <<<"$successors")"
   echo "successor already exists: ${successor_url}"
 else
+  # A title given for this run wins; then the title the activation file records
+  # for the surface; then one derived from the predecessor's own title.
+  if [ -z "$SUCCESSOR_TITLE" ]; then
+    SUCCESSOR_TITLE="$(jq -r --arg p "$ISSUE" '.surfaces[$p].successor_title // ""' <<<"$activation")"
+  fi
   if [ -z "$SUCCESSOR_TITLE" ]; then
     if [[ "$title" =~ ^(.*CONTINUATION\ )([0-9]+) ]]; then
       next="$(printf '%02d' "$(( 10#${BASH_REMATCH[2]} + 1 ))")"

@@ -125,8 +125,18 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"\?labels=([^&]+)&state=all&per_page=(\d+)&page=(\d+)", target or "")
     if match and method == "GET":
         label, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
-        labelled = [view(n) for n, issue in issues.items() if label in issue.get("labels", [])]
+        # label_index_lag: issues the by-label listing has not caught up with.
+        lagging = [str(n) for n in state.get("label_index_lag", [])]
+        labelled = [
+            view(n) for n, issue in issues.items()
+            if label in issue.get("labels", []) and n not in lagging
+        ]
         print(json.dumps(labelled[(page - 1) * per_page: page * per_page]))
+        save()
+        return 0
+    if target == base + "?state=all&sort=created&direction=desc&per_page=100" and method == "GET":
+        newest = sorted(issues, key=int, reverse=True)[:100]
+        print(json.dumps([view(n) for n in newest]))
         save()
         return 0
     if target == base and method == "POST":

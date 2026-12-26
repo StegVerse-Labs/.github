@@ -235,6 +235,30 @@ def test_successor_on_the_second_page_of_labelled_issues_is_found(tmp_path):
     assert writes(state) == []
 
 
+def test_a_successor_the_label_listing_has_not_caught_up_with_is_still_found(tmp_path):
+    # GitHub's by-label listing can trail a new issue. A run in that gap must
+    # not open a second successor.
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410), "3600": successor(comments=[OPENING])},
+        label_index_lag=[3600],
+    )
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == ["3600"]
+    assert writes(state) == []
+
+
+def test_two_runs_in_a_row_during_listing_lag_open_one_successor(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2400)})
+    (number,) = successors_of(state)
+    state["label_index_lag"] = [int(number)]
+    state["calls"] = []
+    (tmp_path / "state.json").write_text(json.dumps(state), encoding="utf-8")
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == [number]
+    assert writes(state) == []
+
+
 def test_issue_35070s_successor_is_not_taken_for_3507s(tmp_path):
     # Exact identity: a successor of #35070 names "...#35070", which contains
     # "...#3507" as text. It must not count as #3507's successor.
@@ -600,8 +624,43 @@ def test_dry_run_flag_means_no_write_even_when_enabled(tmp_path):
     assert "DRY RUN: would post the final comment on #3507" in result.stdout
 
 
-def test_the_repository_ships_with_the_hold_on():
-    assert json.loads(ACTIVATION.read_text(encoding="utf-8"))["enabled"] is False
+def test_the_activation_file_on_record_is_well_formed():
+    # Whether the automation is enabled is a reviewed decision, so this does not
+    # pin the flag. It pins what an enabled file must still carry: a boolean
+    # flag, an allowed login, and roles for every listed surface. A digest is
+    # either absent (no close is possible yet) or 64 hex characters.
+    data = json.loads(ACTIVATION.read_text(encoding="utf-8"))
+    assert isinstance(data["enabled"], bool)
+    assert data["acknowledgement"]["author_logins"]
+    assert data["surfaces"]
+    for number, entry in data["surfaces"].items():
+        assert number.isdigit()
+        assert entry["roles"]
+        digest = entry.get("registry_sha256")
+        assert digest is None or (len(digest) == 64 and set(digest) <= set("0123456789abcdef"))
+
+
+def test_successor_title_comes_from_the_activation_file_when_none_is_given(tmp_path):
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2400)},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "successor_title": "TITLE ON FILE"}}},
+    )
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][number]["title"] == "TITLE ON FILE"
+
+
+def test_a_title_given_for_the_run_wins_over_the_one_on_file(tmp_path):
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2400)},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "successor_title": "TITLE ON FILE"}}},
+        env={"ROLLOVER_SUCCESSOR_TITLE": "TITLE FOR THIS RUN"},
+    )
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][number]["title"] == "TITLE FOR THIS RUN"
 
 
 def test_workflow_can_check_out_and_passes_untrusted_text_by_environment():
