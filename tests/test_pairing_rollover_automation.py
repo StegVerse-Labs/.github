@@ -35,8 +35,24 @@ SUCCESSOR_LINE = f"ROLLOVER-SUCCESSOR-OF: {REPO}#{SURFACE}"
 DIGEST = "1d91fb7a19b0c7bdf5a14d343e060039f2eb23522fd82b111f98d7d08f6aad14"
 ROLES = ["CLAUDE_HOME", "PAIR"]
 
-OPENING = "@StegVerse opening\n\nPAIRING-ROLLOVER-AUTOMATION ROLLOVER-OPENING"
-FINAL = "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments. No further comment can be posted here."
+BOT = "github-actions[bot]"
+
+
+def receipt(kind: str, pred: str = SURFACE, succ: str = "3600") -> str:
+    return f"PAIRING-ROLLOVER-AUTOMATION {kind} predecessor={REPO}#{pred} successor={REPO}#{succ}"
+
+
+def by_bot(body: str, **over) -> dict:
+    record = {"body": body, "login": BOT}
+    record.update(over)
+    return record
+
+
+OPENING = by_bot("@StegVerse this is the prepared successor.\n\n" + receipt("OPENING"))
+FINAL = by_bot(
+    "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments. "
+    "No further comment can be posted here.\n\n" + receipt("FINAL")
+)
 
 pytestmark = pytest.mark.skipif(
     shutil.which("bash") is None or shutil.which("jq") is None,
@@ -86,6 +102,7 @@ def successor(**over) -> dict:
         "body": f"Successor surface.\n\n{SUCCESSOR_LINE}",
         "labels": ["lane-surface"],
         "comments": [],
+        "login": BOT,
     }
     issue.update(over)
     return issue
@@ -117,6 +134,10 @@ def run(tmp_path: Path, issues: dict, *, enabled: bool = True, env: dict | None 
         "ISSUE_NUMBER": SURFACE,
         "FAKE_GH_STATE": str(state_file),
         "ROLLOVER_ACTIVATION_FILE": str(activation_file),
+        # What a comment-triggered run on the default branch looks like.
+        "GITHUB_EVENT_NAME": "issue_comment",
+        "GITHUB_REF": "refs/heads/main",
+        "ROLLOVER_DEFAULT_BRANCH": "main",
     }
     run_env.update(env or {})
     result = subprocess.run(
@@ -235,6 +256,30 @@ def test_successor_on_the_second_page_of_labelled_issues_is_found(tmp_path):
     assert writes(state) == []
 
 
+def test_a_successor_the_label_listing_has_not_caught_up_with_is_still_found(tmp_path):
+    # GitHub's by-label listing can trail a new issue. A run in that gap must
+    # not open a second successor.
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410), "3600": successor(comments=[OPENING])},
+        label_index_lag=[3600],
+    )
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == ["3600"]
+    assert writes(state) == []
+
+
+def test_two_runs_in_a_row_during_listing_lag_open_one_successor(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2400)})
+    (number,) = successors_of(state)
+    state["label_index_lag"] = [int(number)]
+    state["calls"] = []
+    (tmp_path / "state.json").write_text(json.dumps(state), encoding="utf-8")
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == [number]
+    assert writes(state) == []
+
+
 def test_issue_35070s_successor_is_not_taken_for_3507s(tmp_path):
     # Exact identity: a successor of #35070 names "...#35070", which contains
     # "...#3507" as text. It must not count as #3507's successor.
@@ -279,11 +324,11 @@ def test_surface_already_at_cap_gets_a_note_and_waits_for_ack(tmp_path):
     (number,) = successors_of(state)
     assert state["issues"][SURFACE]["state"] == "open"
     assert len(state["issues"][SURFACE]["comments"]) == 2500
-    assert len([b for b in bodies(state, number) if "ROLLOVER-PREDECESSOR-CAPPED" in b]) == 1
+    assert len([b for b in bodies(state, number) if " CAPPED predecessor=" in b]) == 1
     assert ["POST", f"repos/{REPO}/issues/{SURFACE}/comments"] not in state["calls"]
     # Run again: still one note, still open.
     result, state = run(tmp_path, {})
-    assert len([b for b in bodies(state, number) if "ROLLOVER-PREDECESSOR-CAPPED" in b]) == 1
+    assert len([b for b in bodies(state, number) if " CAPPED predecessor=" in b]) == 1
     assert patches(state) == []
 
 
@@ -296,7 +341,7 @@ def test_final_refused_because_the_cap_was_reached_first(tmp_path):
                               "stderr": "HTTP 403: Commenting is disabled on issues with more than 2500 comments"},
     )
     assert result.returncode == 0, result.stderr
-    assert any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    assert any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
     # The acknowledgement on file is later than the capped note, so it counts.
     assert state["issues"][SURFACE]["state"] == "closed"
 
@@ -322,7 +367,7 @@ def test_final_refused_for_another_reason_closes_nothing(tmp_path, stderr):
     assert patches(state) == []
     assert state["issues"][SURFACE]["state"] == "open"
     assert len(state["issues"][SURFACE]["comments"]) == 2499
-    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    assert not any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
 
 
 def test_final_posted_but_the_answer_was_lost(tmp_path):
@@ -334,7 +379,7 @@ def test_final_posted_but_the_answer_was_lost(tmp_path):
     assert result.returncode == 0, result.stderr
     finals = [b for b in bodies(state, SURFACE) if b.startswith("PAIRING-ROLLOVER-AUTOMATION: this surface")]
     assert len(finals) == 1
-    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    assert not any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
     assert state["issues"][SURFACE]["state"] == "closed"
 
 
@@ -348,6 +393,98 @@ def test_marker_on_a_middle_page_is_found(tmp_path):
     # Neither marker is posted a second time.
     assert writes(state) == []
     assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+
+
+# ---- receipts: the automation's own comments, not words that look like them -------
+
+
+FALSE_OPENINGS = {
+    "a lane quoting the opening line": "Review note: the opening ends with\n\n" + receipt("OPENING"),
+    "a lane posting the exact opening text": "@StegVerse this is the prepared successor.\n\n" + receipt("OPENING"),
+    "a lane mention that carries the token": "@StegVerse see ROLLOVER-OPENING and OPENING predecessor= above",
+}
+
+
+@pytest.mark.parametrize("name", sorted(FALSE_OPENINGS))
+def test_words_that_look_like_an_opening_do_not_stand_in_for_one(tmp_path, name):
+    # Posted by a lane (the shared account), first on the successor. The
+    # automation must still post its own opening comment.
+    result, state = run(tmp_path, {SURFACE: surface(2410), "3600": successor(comments=[FALSE_OPENINGS[name]])})
+    assert result.returncode == 0, result.stderr
+    posted = [c for c in state["issues"]["3600"]["comments"] if isinstance(c, dict) and c.get("login") == BOT]
+    assert len(posted) == 1 and posted[0]["body"].endswith(receipt("OPENING"))
+
+
+@pytest.mark.parametrize(
+    "fake",
+    [
+        "Quoting the notice: PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments.",
+        "The final receipt will read\n\n" + receipt("FINAL"),
+        receipt("FINAL"),
+    ],
+)
+def test_words_that_look_like_a_final_notice_do_not_suppress_the_real_one(tmp_path, fake):
+    old = surface(2499)
+    old["comments"][2000] = fake  # a lane's comment, by the shared account
+    result, state = run(tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING])})
+    assert result.returncode == 0, result.stderr
+    last = state["issues"][SURFACE]["comments"][-1]
+    assert isinstance(last, dict) and last["login"] == BOT
+    assert last["body"].endswith(receipt("FINAL"))
+    assert len(state["issues"][SURFACE]["comments"]) == 2500
+
+
+@pytest.mark.parametrize(
+    "fake",
+    [
+        "Quoting the notice: PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments.",
+        receipt("FINAL"),
+        by_bot(receipt("FINAL", succ="3601")),
+        by_bot(receipt("FINAL", pred="35070")),
+        by_bot(receipt("OPENING")),
+        by_bot("text after the line\n\n" + receipt("FINAL") + "\n\ntrailing words"),
+    ],
+)
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_false_final_marker_with_a_valid_acknowledgement_closes_nothing(tmp_path, fake, on):
+    # 2,480 comments: no real final notice exists and the surface is not at the
+    # cap. A false marker must not make the close think the notice was given.
+    old = surface(2480)
+    old["comments"][1000] = fake
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, ACK])}, env={"ISSUE_NUMBER": on}
+    )
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_an_issue_a_lane_opened_is_not_a_successor_whatever_its_body_says(tmp_path):
+    hand_made = successor(login="StegVerse", comments=[OPENING])
+    result, state = run(tmp_path, {SURFACE: surface(2410), "3600": hand_made})
+    assert result.returncode == 0, result.stderr
+    made = [n for n in successors_of(state) if state["issues"][n].get("login") == BOT]
+    assert len(made) == 1 and made[0] != "3600"
+
+
+def test_an_acknowledgement_on_a_hand_made_successor_closes_nothing(tmp_path):
+    hand_made = successor(login="StegVerse", comments=[OPENING, ACK])
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": hand_made}, env={"ISSUE_NUMBER": "3600"})
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == []
+
+
+def test_the_automation_login_can_be_set_in_the_activation_file(tmp_path):
+    other = "stegverse-rollover[bot]"
+    comments = [by_bot(OPENING["body"], login=other), ACK]
+    old = surface(2499)
+    old["comments"].append(by_bot(FINAL["body"], login=other))
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(login=other, comments=comments)},
+        activation={"automation": {"author_logins": [other]}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
 
 
 # ---- close: only on one valid acknowledgement ------------------------------------
@@ -396,6 +533,43 @@ def test_a_run_on_the_successor_checks_successor_identity_afresh(tmp_path):
     )
     assert result.returncode == 3
     assert patches(state) == []
+
+
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_late_opening_comment_stops_the_close_even_with_a_valid_acknowledgement(tmp_path, on):
+    # Lane traffic reached the successor before its opening comment did, so the
+    # principal was not a participant from comment 1. Everything else is in
+    # order. The close does not happen.
+    late = successor(comments=["lane traffic", OPENING, ACK])
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": late}, env={"ISSUE_NUMBER": on})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+    assert "stays open" in result.stdout
+
+
+def test_a_recorded_exception_lets_the_close_proceed_and_keeps_the_failure_on_record(tmp_path):
+    late = successor(comments=["lane traffic", OPENING, ACK])
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": late},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": DIGEST, "accept_late_opening": True}}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+    assert "CONTINUITY_ONLY_EXCEPTION" in result.stdout
+
+
+@pytest.mark.parametrize("value", [False, "true", 1, None])
+def test_only_a_literal_true_counts_as_the_recorded_exception(tmp_path, value):
+    late = successor(comments=["lane traffic", OPENING, ACK])
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": late},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": DIGEST, "accept_late_opening": value}}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
 
 
 def test_no_close_before_the_successor_has_its_opening_comment(tmp_path):
@@ -554,6 +728,424 @@ def test_a_prepared_successor_is_not_itself_rolled_until_it_is_listed(tmp_path):
     assert writes(state) == []
 
 
+# ---- revocation: the predecessor is checked afresh on both paths to a close -------
+
+
+def capped_with_note() -> tuple[dict, dict]:
+    """A surface at the cap with no final notice, and its successor carrying the capped note."""
+    old = surface(2500)
+    new = successor(comments=[OPENING, by_bot("The predecessor capped.\n\n" + receipt("CAPPED")), ACK])
+    return old, new
+
+
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_removing_the_label_after_the_final_notice_stops_the_close(tmp_path, on):
+    # Everything a close needs is in place. Then the label is taken off the
+    # predecessor, which is the documented way to stop the automation.
+    old = notified()
+    old["labels"] = []
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, ACK])}, env={"ISSUE_NUMBER": on}
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_removing_the_label_from_a_capped_predecessor_stops_the_close(tmp_path):
+    old, new = capped_with_note()
+    old["labels"] = []
+    result, state = run(tmp_path, {SURFACE: old, "3600": new}, env={"ISSUE_NUMBER": "3600"})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "no longer carries the lane-surface label" in result.stdout
+
+
+def test_a_capped_predecessor_still_labelled_does_close(tmp_path):
+    # The control for the two cases above: same state, label in place.
+    old, new = capped_with_note()
+    result, state = run(tmp_path, {SURFACE: old, "3600": new}, env={"ISSUE_NUMBER": "3600"})
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
+
+
+def test_a_pull_request_named_as_predecessor_is_never_closed(tmp_path):
+    old = notified()
+    old["pull_request"] = True
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING, ACK])}, env={"ISSUE_NUMBER": "3600"}
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "is a pull request" in result.stdout
+
+
+def test_the_label_is_checked_again_immediately_before_the_close(tmp_path):
+    # The label is there when the run starts and gone by the time it would
+    # close: the stand-in removes it after the predecessor has been read twice.
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+        drop_label_after_reads={"issue": int(SURFACE), "reads": 2},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_an_unreadable_predecessor_stops_the_run_before_any_close(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+        fail_issue_reads_on={"issue": int(SURFACE), "after": 2},
+    )
+    assert result.returncode == 70
+    assert writes(state) == []
+
+
+# ---- a read that comes back wrong stops the run -------------------------------------
+
+
+@pytest.mark.parametrize(
+    "state_over",
+    [
+        # An error object where a page of comments should be, on the first page...
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 1}},
+        # ...and on a later one, after real pages have been gathered.
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 3}},
+        {"odd_comment_page": {"issue": 3600, "page": 1}},
+        # Not JSON at all.
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 2, "body": "<html>502 Bad Gateway</html>"}},
+        # A string, a number and null are JSON, and are not pages either.
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 2, "body": '"rate limited"'}},
+        {"odd_comment_page": {"issue": int(SURFACE), "page": 2, "body": "null"}},
+        # The two listings successors are found through.
+        {"odd_label_listing": '{"message": "Server Error"}'},
+        {"odd_label_listing": "not json"},
+        {"odd_newest_listing": '{"message": "Server Error"}'},
+        {"odd_newest_listing": "null"},
+    ],
+)
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_page_that_is_not_a_list_stops_the_run_with_no_write(tmp_path, state_over, on):
+    # Everything a close needs is in place, so only the bad read can stop it.
+    # Taking the bad page for "no comments" or "no successor" would post a
+    # second notice, open a second successor, or skip a check.
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, **state_over,
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+
+
+# One answer must be one JSON value. Two lists run together, or nothing at all,
+# is neither an empty page nor the end of the pages.
+BAD_FRAMES = [
+    "[{}]\n[]",          # two lists
+    "[]\n[]",            # two empty lists
+    "[]\n7",             # a list and then a number
+    "[]\n{}",            # a list and then an object
+    "",                  # nothing
+    "   \n\t\n",         # white space only
+]
+
+
+@pytest.mark.parametrize("frame", BAD_FRAMES)
+@pytest.mark.parametrize(
+    "where",
+    [
+        lambda f: {"odd_comment_page": {"issue": int(SURFACE), "page": 1, "body": f}},
+        lambda f: {"odd_comment_page": {"issue": int(SURFACE), "page": 3, "body": f}},
+        lambda f: {"odd_comment_page": {"issue": 3600, "page": 1, "body": f}},
+        lambda f: {"odd_label_listing": f or " "},
+        lambda f: {"odd_newest_listing": f or " "},
+    ],
+    ids=["comments-first-page", "comments-later-page", "successor-comments", "labelled-listing", "newest-listing"],
+)
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_an_answer_that_is_not_one_list_stops_the_run_with_no_write(tmp_path, frame, where, on):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, **where(frame),
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+    assert sorted(state["issues"]) == sorted([SURFACE, "3600"])
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+@pytest.mark.parametrize(
+    "frame",
+    ["", "  \n", "[]", '"closed"', "null", "{}\n{}", '{"number": 1}\n[]', "not json"],
+)
+@pytest.mark.parametrize(
+    "issue,on",
+    # A run on the predecessor does not read the successor as an issue.
+    [(SURFACE, SURFACE), (SURFACE, "3600"), ("3600", "3600")],
+)
+def test_an_answer_that_is_not_one_issue_stops_the_run_with_no_write(tmp_path, frame, issue, on):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, odd_issue_read={"issue": int(issue), "body": frame},
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+@pytest.mark.parametrize("count", ["null", '"2499"', "2499.5", "-1", "[2499]"])
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_comment_count_that_is_not_a_whole_number_stops_the_run(tmp_path, count, on):
+    # The issue reads as one object, but its count cannot be compared. That is
+    # not "below the threshold" and it is not "below the cap".
+    body = '{"number": %s, "state": "open", "labels": [{"name": "lane-surface"}], "body": "", "comments": %s}' % (
+        SURFACE, count)
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": on}, odd_issue_read={"issue": int(SURFACE), "body": body},
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-400:])
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+
+
+@pytest.mark.parametrize("frame", ["[{}]\n[]", "", "[]\n[]"])
+def test_a_run_together_listing_during_prepare_opens_no_successor(tmp_path, frame):
+    # The case that matters most: read as "no successor yet", this opens a second one.
+    for key in ("odd_label_listing", "odd_newest_listing"):
+        (tmp_path / key).mkdir()
+        result, state = run(tmp_path / key, {SURFACE: surface(2410)}, **{key: frame or " "})
+        assert result.returncode == 70, (key, result.returncode, result.stdout[-400:])
+        assert writes(state) == []
+        assert list(state["issues"]) == [SURFACE]
+
+
+def test_a_bad_listing_during_prepare_opens_no_successor(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, odd_label_listing='{"message": "Server Error"}')
+    assert result.returncode == 70
+    assert writes(state) == []
+    assert list(state["issues"]) == [SURFACE]
+
+
+# ---- a write whose outcome is not known ---------------------------------------------
+#
+# A failed read before any write leaves nothing changed. A post that reports a
+# failure, or answers unreadably, is different: it may have landed. The script
+# reads back, and what is there decides. A retry runs against the same state.
+
+NEW = str(int(SURFACE) + 1)  # the number the stand-in gives the first issue opened
+
+
+def creates(state: dict) -> list:
+    return [c for c in state["calls"] if c[0] == "POST" and c[1].endswith("/issues")]
+
+
+def openings(state: dict, number: str = NEW) -> list:
+    return [b for b in bodies(state, number) if b.endswith(receipt("OPENING", succ=number))]
+
+
+def edit_state(tmp_path: Path, **changes) -> None:
+    path = tmp_path / "state.json"
+    state = json.loads(path.read_text(encoding="utf-8"))
+    for key, value in changes.items():
+        if value is None:
+            state.pop(key, None)
+        else:
+            state[key] = value
+    path.write_text(json.dumps(state), encoding="utf-8")
+
+
+@pytest.mark.parametrize("mode", ["lost", "garbled", "empty", "nameless"])
+def test_a_successor_that_opened_with_an_unreadable_answer_is_found_not_reopened(tmp_path, mode):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, issue_create_failure={"mode": mode})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert "reading back" in result.stdout and "successor found on read-back" in result.stdout
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert bodies(state, NEW)[0].startswith("@StegVerse ")
+
+    # The retry: same state, nothing to do, nothing written.
+    before = len(writes(state))
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert len(writes(state)) == before
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+
+
+def test_a_refused_open_is_retryable_and_the_retry_opens_exactly_one(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, issue_create_failure={"mode": "refuse"})
+    assert result.returncode == 4, (result.returncode, result.stdout[-600:])
+    assert "RETRYABLE" in result.stdout
+    assert "WRITE_OUTCOME_UNKNOWN" not in result.stdout and "TOOL_FAILURE" not in result.stdout
+    assert successors_of(state) == []
+    assert [c for c in writes(state) if c not in creates(state)] == []
+
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 2  # the refused one and the one that opened it
+    assert len(openings(state)) == 1
+
+
+@pytest.mark.parametrize("mode", ["lost", "garbled", "empty"])
+@pytest.mark.parametrize("readback", ['{"message": "Server Error"}', "[]\n[]", " ", "not json"])
+def test_an_open_that_cannot_be_read_back_is_labelled_unknown_and_recovers(tmp_path, mode, readback):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        issue_create_failure={"mode": mode}, odd_listing_after_create=readback,
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-600:])
+    assert "WRITE_OUTCOME_UNKNOWN: opening the successor to #" + SURFACE in result.stdout
+    assert "TOOL_FAILURE" in result.stdout
+    # One write was attempted and nothing after it.
+    assert writes(state) == creates(state) and len(creates(state)) == 1
+    assert successors_of(state) == [NEW]
+    assert bodies(state, NEW) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+    # The provider recovers. The retry finds the successor; it does not open another.
+    edit_state(tmp_path, odd_listing_after_create=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert "successor already exists" in result.stdout
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+
+
+def test_a_read_that_fails_before_any_write_is_not_labelled_unknown(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2410)}, odd_label_listing="[]\n[]")
+    assert result.returncode == 70
+    assert "TOOL_FAILURE" in result.stdout
+    assert "WRITE_OUTCOME_UNKNOWN" not in result.stdout
+    assert writes(state) == []
+
+
+def test_a_lost_open_is_found_even_while_the_label_listing_trails(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        issue_create_failure={"mode": "lost"}, label_index_lag=[int(NEW)],
+    )
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW]
+    assert len(creates(state)) == 1
+    assert len(openings(state)) == 1
+
+
+def test_an_opening_comment_that_landed_with_a_lost_answer_is_not_posted_twice(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        comment_post_failure={"issue": int(NEW), "mode": "lost"},
+    )
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert "is present on #" + NEW + " although the post reported a failure" in result.stdout
+    assert len(openings(state)) == 1
+
+    edit_state(tmp_path, comment_post_failure=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0
+    assert len(openings(state)) == 1 and len(bodies(state, NEW)) == 1
+
+
+def test_a_refused_opening_comment_is_retryable_and_the_retry_posts_exactly_one(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2410)},
+        comment_post_failure={"issue": int(NEW), "mode": "refuse"},
+    )
+    assert result.returncode == 4, (result.returncode, result.stdout[-600:])
+    assert "RETRYABLE: opening comment on #" + NEW in result.stdout
+    assert openings(state) == []
+    assert successors_of(state) == [NEW]
+
+    edit_state(tmp_path, comment_post_failure=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW] and len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert bodies(state, NEW)[0].startswith("@StegVerse ")
+
+
+@pytest.mark.parametrize("mode", ["lost", "garbled", "empty", "nameless"])
+def test_recovery_from_an_unknown_open_never_closes_without_the_acknowledgement(tmp_path, mode):
+    # At the final threshold, with the open answering unreadably. The successor
+    # is found, the opening and the final notice are posted once each, and the
+    # predecessor stays open: nothing on the successor acknowledges the registry.
+    result, state = run(tmp_path, {SURFACE: surface(2499)}, issue_create_failure={"mode": mode})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW] and len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert len([b for b in bodies(state, SURFACE) if b.endswith(receipt("FINAL", succ=NEW))]) == 1
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+    for _ in range(2):
+        result, state = run(tmp_path, {})
+        assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert successors_of(state) == [NEW] and len(creates(state)) == 1
+    assert len(openings(state)) == 1
+    assert len([b for b in bodies(state, SURFACE) if b.endswith(receipt("FINAL", succ=NEW))]) == 1
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def finals(state: dict, succ: str = "3600") -> list:
+    return [b for b in bodies(state, SURFACE) if b.endswith(receipt("FINAL", succ=succ))]
+
+
+@pytest.mark.parametrize("mode", ["lost", "refuse"])
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"fail_issue_reads_on": {"issue": int(SURFACE), "after_post": True}},
+        {"odd_issue_read": {"issue": int(SURFACE), "after_post": True, "body": "{}\n{}"}},
+        {"odd_issue_read": {"issue": int(SURFACE), "after_post": True,
+                            "body": '{"number": %s, "state": "open", "comments": null}' % SURFACE}},
+        {"fail_comment_reads_after_post": int(SURFACE)},
+    ],
+    ids=["issue-read-fails", "issue-read-unreadable", "count-unreadable", "receipt-read-fails"],
+)
+def test_a_final_notice_that_cannot_be_read_back_is_labelled_unknown_and_recovers(tmp_path, mode, broken):
+    # The acknowledgement is already in place, so a close is one step away.
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": mode}, **broken,
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-600:])
+    assert "WRITE_OUTCOME_UNKNOWN: final comment on #" + SURFACE in result.stdout
+    assert "TOOL_FAILURE" in result.stdout
+    assert len(writes(state)) == 1 and patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+    landed = 1 if mode == "lost" else 0
+    assert len(finals(state)) == landed
+
+    # Reads recover and posts work again. One final notice in all, then the close.
+    edit_state(tmp_path, comment_post_failure=None, fail_issue_reads_on=None,
+               odd_issue_read=None, fail_comment_reads_after_post=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert len(finals(state)) == 1
+    assert not any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert len(patches(state)) == 1
+
+
+def test_a_refused_final_notice_with_good_reads_is_retryable_not_unknown(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "refuse"},
+    )
+    assert result.returncode == 4, (result.returncode, result.stdout[-600:])
+    assert "RETRYABLE" in result.stdout and "WRITE_OUTCOME_UNKNOWN" not in result.stdout
+    assert finals(state) == [] and patches(state) == []
+
+
 # ---- things left alone -------------------------------------------------------------
 
 
@@ -601,7 +1193,55 @@ def test_dry_run_flag_means_no_write_even_when_enabled(tmp_path):
 
 
 def test_the_repository_ships_with_the_hold_on():
-    assert json.loads(ACTIVATION.read_text(encoding="utf-8"))["enabled"] is False
+    # The hold is on unless the file itself records what it was turned on
+    # against: the reviewed pull request, the surface, and what the dry run said
+    # the automation would do. A bare "enabled": true fails here.
+    data = json.loads(ACTIVATION.read_text(encoding="utf-8"))
+    if data["enabled"] is False:
+        return
+    record = data.get("enabled_record") or {}
+    assert record.get("pull_request"), "enabled without naming the reviewed change"
+    assert record.get("surface") in data["surfaces"], "enabled for a surface the file does not list"
+    assert record.get("dry_run_at") and record.get("dry_run_would"), "enabled without a dry run on record"
+
+
+def test_the_activation_file_on_record_is_well_formed():
+    # Whether the automation is enabled is a reviewed decision, so this does not
+    # pin the flag. It pins what an enabled file must still carry: a boolean
+    # flag, an allowed login, and roles for every listed surface. A digest is
+    # either absent (no close is possible yet) or 64 hex characters.
+    data = json.loads(ACTIVATION.read_text(encoding="utf-8"))
+    assert isinstance(data["enabled"], bool)
+    assert data["acknowledgement"]["author_logins"]
+    assert data["surfaces"]
+    for number, entry in data["surfaces"].items():
+        assert number.isdigit()
+        assert entry["roles"]
+        digest = entry.get("registry_sha256")
+        assert digest is None or (len(digest) == 64 and set(digest) <= set("0123456789abcdef"))
+
+
+def test_successor_title_comes_from_the_activation_file_when_none_is_given(tmp_path):
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2400)},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "successor_title": "TITLE ON FILE"}}},
+    )
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][number]["title"] == "TITLE ON FILE"
+
+
+def test_a_title_given_for_the_run_wins_over_the_one_on_file(tmp_path):
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2400)},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "successor_title": "TITLE ON FILE"}}},
+        env={"ROLLOVER_SUCCESSOR_TITLE": "TITLE FOR THIS RUN"},
+    )
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][number]["title"] == "TITLE FOR THIS RUN"
 
 
 def test_workflow_can_check_out_and_passes_untrusted_text_by_environment():
@@ -610,4 +1250,81 @@ def test_workflow_can_check_out_and_passes_untrusted_text_by_environment():
     # The successor title is typed by a person; it must reach the script as an
     # environment value, never be spliced into the command line.
     run_lines = [line for line in text.splitlines() if line.strip().startswith("run:")]
-    assert run_lines == ["        run: bash .github/scripts/rollover.sh"]
+    assert run_lines == ["        run: bash .github/scripts/rollover.sh"] * 2
+
+
+# ---- only merged configuration can write ------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "env",
+    [
+        {"GITHUB_EVENT_NAME": "workflow_dispatch"},
+        {"GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF": "refs/heads/claudechat/some-branch"},
+        {"GITHUB_REF": "refs/heads/claudechat/some-branch"},
+        {"GITHUB_REF": "refs/tags/v1"},
+        {"GITHUB_REF": "refs/pull/3654/merge"},
+        {"GITHUB_EVENT_NAME": "pull_request"},
+        {"GITHUB_EVENT_NAME": "", "GITHUB_REF": ""},
+        {"ROLLOVER_DEFAULT_BRANCH": "trunk"},
+    ],
+)
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+def test_an_enabled_file_writes_nothing_off_a_comment_event_on_the_default_branch(tmp_path, env, count):
+    # The file says enabled, as an unmerged branch could. A manual dispatch, a
+    # branch, a tag or a pull request ref gets a dry run all the same.
+    result, state = run(tmp_path, {SURFACE: surface(count)}, env=env)
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "dry run only: writes need a comment event on refs/heads/" in result.stdout
+
+
+def test_a_dispatch_cannot_close_even_with_everything_else_in_order(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"GITHUB_EVENT_NAME": "workflow_dispatch"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "DRY RUN: would close #3507" in result.stdout
+
+
+def test_the_default_branch_name_is_respected(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2400)},
+        env={"ROLLOVER_DEFAULT_BRANCH": "trunk", "GITHUB_REF": "refs/heads/trunk"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert len(successors_of(state)) == 1
+
+
+def _job_block(text: str, name: str) -> str:
+    """The text of one job, read without a YAML library (CI installs none)."""
+    lines = text.splitlines()
+    start = lines.index(f"  {name}:")
+    end = next(
+        (i for i in range(start + 1, len(lines))
+         if lines[i].startswith("  ") and not lines[i].startswith("   ") and lines[i].rstrip().endswith(":")),
+        len(lines),
+    )
+    return "\n".join(lines[start:end])
+
+
+def test_only_the_comment_job_holds_a_write_token():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "\npermissions: {}\n" in text
+    rollover, dry = _job_block(text, "rollover"), _job_block(text, "dry-run")
+    # Exactly one write permission in the whole file, and it is the comment job's.
+    code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+    assert code.count(": write") == 1 and "issues: write" in rollover
+    # The writing job runs on a comment only and reads the default branch by name.
+    assert "github.event_name == 'issue_comment'" in rollover
+    assert "workflow_dispatch" not in rollover
+    assert "ref: ${{ github.event.repository.default_branch }}" in rollover
+    assert "ROLLOVER_DRY_RUN" not in rollover
+    # The dispatch job cannot write and is always a dry run.
+    assert "if: github.event_name == 'workflow_dispatch'" in dry
+    assert "contents: read" in dry and "issues: read" in dry and ": write" not in dry
+    assert 'ROLLOVER_DRY_RUN: "true"' in dry
+    # No input chooses whether to write.
+    assert "dry_run:" not in text
