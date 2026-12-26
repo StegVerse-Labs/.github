@@ -59,6 +59,19 @@ for label, tid, goal in [
         p = Path(tmp) / path
         p.parent.mkdir(parents=True)
         p.write_text(json.dumps(req))
-        result = consumer["consume"](root, Path(tmp))
-        assert result["state"] == "NO_REQUEST" and not result["runtime_execution_attempted"]
-    print(tid, "catalog matches, changed scope rejected, TARGET_TASK_NOT_QUEUED, unlisted file NO_REQUEST")
+        if path in consumer.get("SITE_ROUTES", {}):
+            # A recognized request must fail before allocation while still proposed.
+            assert consumer["SITE_ROUTES"][path] == (tid, goal, req["request_id"])
+            try:
+                consumer["request_paths"](root, Path(tmp))
+            except RuntimeError as exc:
+                if str(exc) != "TARGET_TASK_NOT_QUEUED":
+                    raise
+            else:
+                raise AssertionError("proposed task was selectable")
+            outcome = "recognized route refused proposed task"
+        else:
+            result = consumer["consume"](root, Path(tmp))
+            assert result["state"] == "NO_REQUEST" and not result["runtime_execution_attempted"]
+            outcome = "unlisted file NO_REQUEST"
+    print(tid, "catalog matches, changed scope rejected, TARGET_TASK_NOT_QUEUED,", outcome)
