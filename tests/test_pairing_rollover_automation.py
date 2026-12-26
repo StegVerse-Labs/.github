@@ -422,6 +422,43 @@ def test_a_run_on_the_successor_checks_successor_identity_afresh(tmp_path):
     assert patches(state) == []
 
 
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_a_late_opening_comment_stops_the_close_even_with_a_valid_acknowledgement(tmp_path, on):
+    # Lane traffic reached the successor before its opening comment did, so the
+    # principal was not a participant from comment 1. Everything else is in
+    # order. The close does not happen.
+    late = successor(comments=["lane traffic", OPENING, ACK])
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": late}, env={"ISSUE_NUMBER": on})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+    assert "stays open" in result.stdout
+
+
+def test_a_recorded_exception_lets_the_close_proceed_and_keeps_the_failure_on_record(tmp_path):
+    late = successor(comments=["lane traffic", OPENING, ACK])
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": late},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": DIGEST, "accept_late_opening": True}}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+    assert "CONTINUITY_ONLY_EXCEPTION" in result.stdout
+
+
+@pytest.mark.parametrize("value", [False, "true", 1, None])
+def test_only_a_literal_true_counts_as_the_recorded_exception(tmp_path, value):
+    late = successor(comments=["lane traffic", OPENING, ACK])
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": late},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": DIGEST, "accept_late_opening": value}}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
 def test_no_close_before_the_successor_has_its_opening_comment(tmp_path):
     result, state = run(
         tmp_path, {SURFACE: notified(), "3600": successor(comments=[ACK])},

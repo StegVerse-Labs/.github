@@ -33,6 +33,10 @@
 #     it (put there by a reviewed change once the registry is amended), and be
 #     posted by a login the activation file allows. Anything else leaves the
 #     predecessor open. A run on the successor finishes the close.
+#     If the successor's opening comment is not its first comment, the
+#     principal was not a participant from comment 1; that also leaves the
+#     predecessor open, unless a reviewed change records accept_late_opening
+#     for the surface. The failure is reported either way.
 #
 # Scope: only an issue that carries the label AND is listed, with its roles, in
 # control/pairing-rollover-activation.json is ever acted on. A labelled issue
@@ -254,6 +258,14 @@ close_if_acknowledged() {
   fi
   if ! first_comment_is_opening "$succ"; then
     echo "NOTIFICATION_PREDICATE_FAILED: the opening comment on #${succ} is not its first comment; the principal was not a participant from comment 1"
+    # The order of comments cannot be repaired afterwards. So this stops the
+    # close, unless a reviewed change has recorded, for this surface, that the
+    # close may go ahead for continuity with the notification failure standing.
+    if [ "$(jq -r --arg p "$pred" '.surfaces[$p].accept_late_opening == true' <<<"$activation")" != "true" ]; then
+      echo "waiting: #${pred} stays open; a reviewed change may record accept_late_opening for it in ${ACTIVATION_FILE}"
+      return 0
+    fi
+    echo "CONTINUITY_ONLY_EXCEPTION: ${ACTIVATION_FILE} records accept_late_opening for #${pred}; the close may proceed, and the notification predicate remains failed"
   fi
   marker_time "$pred" "$FINAL_MARKER"
   after="$MARKER_TIME"
