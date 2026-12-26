@@ -1,0 +1,169 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "site-main-merge-gate-enforcement-001",
+  "task_id": "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+  "observed_registry_generation": 432,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3638",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; no admission, claim or fence; #3638 intake only",
+      "unassigned_work": "One bounded GitHub main merge-gate control repair with separate historical provenance",
+      "canonical_owner_installed": "Site claim/orchestration and canonical Registry / WorkerCoordinator boundary exist; no actual admission claimed",
+      "thread_required": "Open registry owner intake #3638"
+    },
+    "evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3638",
+      "https://github.com/StegVerse-Labs/Site/pull/1766#issuecomment-8056448251",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/51726877110/job/159906489227",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/51726877159/job/159906488765",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/51727122608/job/159907278659",
+      "https://api.github.com/repos/StegVerse-Labs/Site/branches/main",
+      "https://api.github.com/repos/StegVerse-Labs/Site/rules/branches/main",
+      "https://api.github.com/repos/StegVerse-Labs/Site/rulesets?includes_parents=true",
+      "https://github.com/StegVerse-Labs/.github/blob/ccaab8401d581680a61d242faedb0ac0bd67c25a/data/organization-role-exemption-register.json"
+    ],
+    "observed_at": "2026-12-25T05:11:19+00:00"
+  },
+  "collision_analysis": [
+    "G432 aggregate 229 rows at ccaab8401d581680a61d242faedb0ac0bd67c25a and 5336 archive blobs individually matched exact Git tree. Proposed id absent from aggregate, canonical shard, vector, index shard and scope seal. Canonical collision check-in required.",
+    "Parent #3632 reconciles #1759 historical claim and #1713 COSV denominator; #1761 owns the separate social-presence Bootstrap repair. Do not change their sealed scope, state or implementation.",
+    "Existing STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001 expressly owns SPPA (organization-role-exemption-register.json); ORGANIZATION-BATCH-CUSTODY-REPLAY-001 owns authenticating custody basis Q74-01. No new promotion authority, provider settings or custody work in this scope.",
+    "Existing SITE-SESSION-ORCHESTRATION-FAILURE-REMEDIATION-20260920-001 covers StegHealth cross-repository orchestration failure, not prospective Site main branch protection."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+    "correlation_id": "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+    "root_correlation_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+    "parent_task_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+    "goal": "Prevent recurrence of unprotected StegVerse-Labs/Site main merges after failed pre-work reconciliation, as observed at Site PR #1766 after #1759. Reconcile historical #1766 provenance without retrospective admission; with actual scoped owner admission, install or restore effective prospective protected-main enforcement of exact-head required check contexts and no unauthorized bypass, test red or missing checks cannot merge, and verify one legitimate admitted exact-head protected merge with current-main validation. Record authenticated control evidence and route the separately owned production promotion boundary to the existing SPPA owner; no SPPA, custody, source claim, chain, publication, credential or social-source mutation in this scope.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-Labs/.github#3638",
+      "docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md",
+      "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md",
+      "StegVerse-Labs/.github:docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md",
+      "data/canonical-task-registry.json G432"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "site-main-effective-protected-branch-rule",
+        "site-main-required-exact-head-check-and-bypass-enforcement",
+        "site-1766-historical-merge-provenance-observation",
+        "site-main-merge-negative-control"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [],
+    "expected_evidence_predicates": [
+      "SITE_MAIN_MERGE_CONTROL_HISTORICAL_PR1766_RECONCILED_WITHOUT_RETROACTIVE_ADMISSION",
+      "SITE_MAIN_EFFECTIVE_REQUIRED_CHECKS_WITH_TRUSTED_ISSUERS_AND_NO_UNAUTHORIZED_BYPASS",
+      "SITE_MAIN_MISSING_STALE_FAILED_OR_SKIPPED_REQUIRED_CHECKS_DENY_MERGE",
+      "SITE_MAIN_LEGITIMATE_ADMITTED_EXACT_HEAD_PROTECTED_MERGE_AND_CURRENT_MAIN_CI_PASS",
+      "SITE_MAIN_PRODUCTION_PROMOTION_HANDOFF_EXISTING_SPPA_OWNER_WITHOUT_AUTHORITY_CLAIM",
+      "SITE_MAIN_GATE_SCOPE_CLAIM_README_HANDOFF_AND_RECEIPTS_RECONCILED"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "existing_evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3638",
+      "https://github.com/StegVerse-Labs/Site/pull/1766#issuecomment-8056448251",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/51726877110/job/159906489227",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/51726877159/job/159906488765",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/51727122608/job/159907278659",
+      "https://api.github.com/repos/StegVerse-Labs/Site/branches/main",
+      "https://api.github.com/repos/StegVerse-Labs/Site/rules/branches/main",
+      "https://api.github.com/repos/StegVerse-Labs/Site/rulesets?includes_parents=true",
+      "https://github.com/StegVerse-Labs/.github/blob/ccaab8401d581680a61d242faedb0ac0bd67c25a/data/organization-role-exemption-register.json"
+    ],
+    "handoff_projection_refs": [
+      "docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md",
+      "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md"
+    ]
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Prevent recurrence of unprotected StegVerse-Labs/Site main merges after failed pre-work reconciliation, as observed at Site PR #1766 after #1759. Reconcile historical #1766 provenance without retrospective admission; with actual scoped owner admission, install or restore effective prospective protected-main enforcement of exact-head required check contexts and no unauthorized bypass, test red or missing checks cannot merge, and verify one legitimate admitted exact-head protected merge with current-main validation. Record authenticated control evidence and route the separately owned production promotion boundary to the existing SPPA owner; no SPPA, custody, source claim, chain, publication, credential or social-source mutation in this scope.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-main-effective-protected-branch-rule",
+          "site-main-required-exact-head-check-and-bypass-enforcement",
+          "site-1766-historical-merge-provenance-observation",
+          "site-main-merge-negative-control"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SITE_MAIN_MERGE_CONTROL_HISTORICAL_PR1766_RECONCILED_WITHOUT_RETROACTIVE_ADMISSION",
+        "SITE_MAIN_EFFECTIVE_REQUIRED_CHECKS_WITH_TRUSTED_ISSUERS_AND_NO_UNAUTHORIZED_BYPASS",
+        "SITE_MAIN_MISSING_STALE_FAILED_OR_SKIPPED_REQUIRED_CHECKS_DENY_MERGE",
+        "SITE_MAIN_LEGITIMATE_ADMITTED_EXACT_HEAD_PROTECTED_MERGE_AND_CURRENT_MAIN_CI_PASS",
+        "SITE_MAIN_PRODUCTION_PROMOTION_HANDOFF_EXISTING_SPPA_OWNER_WITHOUT_AUTHORITY_CLAIM",
+        "SITE_MAIN_GATE_SCOPE_CLAIM_README_HANDOFF_AND_RECEIPTS_RECONCILED"
+      ],
+      "finish_point": {
+        "acceptance_test": "Read authentic exact main rule and bypass evidence; demonstrate failed/missing/stale/skipped required check denial and legitimate admitted exact-head protected merge with required CI green. Independently validate current-main Bootstrap and record merge + rule evidence. Preserve #1766 failed history and route SPPA separately without promotion. README and handoff current; bounded original-owner claim release only on real evidence.",
+        "predicate": "SITE_MAIN_MERGE_GATE_ENFORCEMENT_VERIFIED",
+        "verifier_entrypoint": "StegVerse-Labs/Site:scripts/site_handoff_orchestrator.py; .github/workflows/ecosystem-heartbeat-orchestration.yml; GitHub effective main branch protection/rules and exact-head checks; current-main Site Bootstrap",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:c51c4a7c6e91586ebcb680c5ed23c137988335f2dcd266b5c05770febbc8fae2",
+    "supersedes_scope_digest": null
+  }
+}

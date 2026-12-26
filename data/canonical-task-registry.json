@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 430,
+  "generation": 435,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30968,6 +30968,408 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/STEGAPP-SUBDOMAIN-BINDING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+      "correlation_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+      "root_correlation_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+      "parent_task_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+      "goal": "Reconcile the historical, already-merged Site PR #1759 claim-provenance failure (workflow 51698575765) without retrospective authorization or relaxed admission, and restore exact Site-local COSV denominator accounting for the still-live SITE-DOMAIN-NODE-CONNECTION-001 claim observed unindexed in Bootstrap run 51698575157. Preserve original evidence and claim semantics; either project the live claim faithfully or terminalize only on full owner-verified release evidence, recompute and validate all relevant current-head checks, protected merge and verify current-main. No chain mutation, new runtime, credentials, release or publication authority.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/.github#3632",
+        "docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/COSV_SITE_ADOPTION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/DOMAIN_NODE_CONNECTION_MIRROR_HANDOFF.md",
+        "data/canonical-task-registry.json G430"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-recheck-publication-claim-provenance-reconciliation",
+          "site-cosv-active-domain-node-claim-projection",
+          "site-cosv-effective-denominator-validation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "PR1759_HISTORICAL_FAILURE_PROVENANCE_RECONCILED_WITHOUT_RETROACTIVE_ADMISSION",
+        "DOMAIN_NODE_CONNECTION_OWNER_CLAIM_PRESERVED_OR_EVIDENCE_TERMINALIZED",
+        "SITE_COSV_EFFECTIVE_CLAIM_DENOMINATOR_RECOMPUTES_ZERO_UNINDEXED",
+        "SITE_EXACT_HEAD_AND_CURRENT_MAIN_REQUIRED_CHECKS_PASS",
+        "README_AND_CANONICAL_HANDOFF_CURRENT_WITH_EVIDENCE"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "existing_evidence_refs": [
+        "https://github.com/StegVerse-Labs/Site/pull/1759#issuecomment-8051813314",
+        "https://github.com/StegVerse-Labs/Site/pull/1713#issuecomment-8051813050",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51698575765",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51698575157",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/44536125375"
+      ],
+      "handoff_projection_refs": [
+        "docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md"
+      ],
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SITE-RECHECK-CLAIM-COSV-REMEDIATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001",
+      "correlation_id": "SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001",
+      "root_correlation_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+      "parent_task_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+      "goal": "Restore the static Site social-presence manifest/validator contract exposed by Bootstrap after the separately evidenced native COSV denominator repair. Reconcile the four principal-recorded networks and existing Site landing pages; distinguish owner-recorded destination observations from independently verified destination identity. Preserve all observed URLs/IDs, fail closed on unverified canonical links without inventing or repurposing external identities, validate exact-head Site Bootstrap and independent dispatcher, merge under authorized source claim and verify current-main. No external social posting, account mutation, credential, identity authority, new runtime or release authority.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/Site#1761",
+        "docs/SITE_SOCIAL_PRESENCE_BOOTSTRAP_REMEDIATION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SOCIAL_PRESENCE_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/.github#3632",
+        "data/canonical-task-registry.json G431"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-social-directory-four-network-scope",
+          "site-social-destination-observed-versus-verified-projection",
+          "site-social-presence-fail-closed-static-validation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "SITE_SOCIAL_FOUR_NETWORKS_UNIQUE_EXACT_LANDING_AND_HOST_VALIDATED",
+        "SITE_SOCIAL_OWNER_RECORDED_DESTINATIONS_PRESERVED_WITH_VERIFICATION_DISTINCTIONS",
+        "SITE_SOCIAL_PENDING_CANONICAL_URL_AND_PLATFORM_ID_NULL_AND_OUTBOUND_WITHHELD",
+        "SITE_SOCIAL_VERIFIED_DISCORD_BINDING_EXACT_OR_REFAIL_CLOSED",
+        "SITE_SOCIAL_NEGATIVE_MUTATIONS_AND_FULL_SITE_APPLICATION_VALIDATION_PASS",
+        "SITE_SOCIAL_EXACT_HEAD_AND_CURRENT_MAIN_BOOTSTRAP_PASS",
+        "SITE_SOCIAL_SCOPE_CLAIM_AND_HANDOFF_RECONCILED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "existing_evidence_refs": [
+        "https://github.com/StegVerse-Labs/Site/issues/1761",
+        "https://github.com/StegVerse-Labs/Site/pull/1760",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51706355096/job/159839585660",
+        "https://github.com/StegVerse-Labs/Site/commit/cd0bff85630a74e741b808eb0607a6efa8a0a771",
+        "https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8053023533"
+      ],
+      "handoff_projection_refs": [
+        "docs/SITE_SOCIAL_PRESENCE_BOOTSTRAP_REMEDIATION_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SOCIAL_PRESENCE_MIRROR_HANDOFF.md"
+      ],
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+      "correlation_id": "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+      "root_correlation_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+      "parent_task_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+      "goal": "Prevent recurrence of unprotected StegVerse-Labs/Site main merges after failed pre-work reconciliation, as observed at Site PR #1766 after #1759. Reconcile historical #1766 provenance without retrospective admission; with actual scoped owner admission, install or restore effective prospective protected-main enforcement of exact-head required check contexts and no unauthorized bypass, test red or missing checks cannot merge, and verify one legitimate admitted exact-head protected merge with current-main validation. Record authenticated control evidence and route the separately owned production promotion boundary to the existing SPPA owner; no SPPA, custody, source claim, chain, publication, credential or social-source mutation in this scope.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/.github#3638",
+        "docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/.github:docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md",
+        "data/canonical-task-registry.json G432"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-main-effective-protected-branch-rule",
+          "site-main-required-exact-head-check-and-bypass-enforcement",
+          "site-1766-historical-merge-provenance-observation",
+          "site-main-merge-negative-control"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "SITE_MAIN_MERGE_CONTROL_HISTORICAL_PR1766_RECONCILED_WITHOUT_RETROACTIVE_ADMISSION",
+        "SITE_MAIN_EFFECTIVE_REQUIRED_CHECKS_WITH_TRUSTED_ISSUERS_AND_NO_UNAUTHORIZED_BYPASS",
+        "SITE_MAIN_MISSING_STALE_FAILED_OR_SKIPPED_REQUIRED_CHECKS_DENY_MERGE",
+        "SITE_MAIN_LEGITIMATE_ADMITTED_EXACT_HEAD_PROTECTED_MERGE_AND_CURRENT_MAIN_CI_PASS",
+        "SITE_MAIN_PRODUCTION_PROMOTION_HANDOFF_EXISTING_SPPA_OWNER_WITHOUT_AUTHORITY_CLAIM",
+        "SITE_MAIN_GATE_SCOPE_CLAIM_README_HANDOFF_AND_RECEIPTS_RECONCILED"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "existing_evidence_refs": [
+        "https://github.com/StegVerse-Labs/.github/issues/3638",
+        "https://github.com/StegVerse-Labs/Site/pull/1766#issuecomment-8056448251",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51726877110/job/159906489227",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51726877159/job/159906488765",
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51727122608/job/159907278659",
+        "https://api.github.com/repos/StegVerse-Labs/Site/branches/main",
+        "https://api.github.com/repos/StegVerse-Labs/Site/rules/branches/main",
+        "https://api.github.com/repos/StegVerse-Labs/Site/rulesets?includes_parents=true",
+        "https://github.com/StegVerse-Labs/.github/blob/ccaab8401d581680a61d242faedb0ac0bd67c25a/data/organization-role-exemption-register.json"
+      ],
+      "handoff_projection_refs": [
+        "docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/SITE_MIRROR_HANDOFF.md"
+      ],
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SITE-MAIN-MERGE-GATE-ENFORCEMENT-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
+      "correlation_id": "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
+      "root_correlation_id": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001",
+      "parent_task_id": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001",
+      "goal": "Deliver a source-only, provider-independent KV Avatar Projection and ArtKV creator economy integration candidate for existing Site KV Projection: every verified NodeID has a personal gallery of owned/licensed artwork and versioned interchangeable saved presets with independently selectable avatar, background/environment, accessories, animation, theme and separately permitted voice reference; repeat activation of an already valid entitlement does not charge or alter identity, contacts, messages, KV or capabilities. Add rights-aware ArtKV custody and media escrow listing/license fixtures, simulated generation and settlement/split/refund/idempotency; validate asset hash, ownership, scope, expiry, revocation, stale activation, prior-state preservation, readback reconstruction and static fallback through isolated fixtures and tests. Preserve existing KV/SKAP user verifier, Interlock/InTr transition, TV/TVC credentials, WorkerCoordinator claim/fence, existing admitted writer, ArtKV custody and media escrow distribution. Exact upstream and existing live contracts to be recovered before runtime binding. No actual payment, listing, provider generation, deployment, release, live write, or extra resident/external device: real commerce and production implementation require separate explicitly governed scope/admission.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "StegVerse-Labs/.github#3641",
+        "docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md",
+        "data/canonical-task-registry.json G433",
+        "docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md",
+        "control/canonical-task-registration-requests/lane-artwork-background-and-avatar-001-gen02.json",
+        "control/canonical-task-registration-requests/m12-demonstration-001.json",
+        "assessment revision 1 sha256:f7333a646434bb76150cd0b64c040e9743dc8c4c415757a35dbe4b5a96c5d7f4",
+        "StegVerse-Labs/Site:assets/my-kv-set-projection-admission-bridge.js"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "kv-avatar-gallery-source-fixture",
+          "kv-avatar-preset-entitlement-source-fixture",
+          "artkv-media-escrow-license-split-simulation-fixture",
+          "kv-avatar-provider-independent-render-fallback-fixture"
+        ]
+      },
+      "dependencies": [
+        {
+          "dependency_id": "PARENT_WORKSPACE_PROJECTION_BOUNDARY",
+          "kind": "TASK",
+          "state": "RESOLVED",
+          "ref": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001"
+        },
+        {
+          "dependency_id": "ARTKV_ESCROW_RUNTIME_CONTRACT_BINDING",
+          "kind": "EVIDENCE",
+          "state": "UNRESOLVED",
+          "ref": "GEN02 Artwork and M12 requests; required only before live binding, not fixture construction"
+        }
+      ],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001"
+      ],
+      "expected_evidence_predicates": [
+        "PERSONAL_GALLERY_ADMITTED_READBACK_FIXTURE_PER_NODEID",
+        "PRESET_VERSIONED_INDEPENDENT_SLOTS_WITH_IDENTITY_UNCHANGED",
+        "PRESET_REACTIVATION_NO_PAYMENT_OR_DUPLICATE_GRANT",
+        "WRONG_OWNER_EXPIRED_TAMPERED_OR_STALE_ACTIVATION_REFUSED",
+        "PRESET_LAST_VALID_STATE_AND_STATIC_FALLBACK_PRESERVED",
+        "ARTKV_CUSTODY_ESCROW_LICENSE_FIXTURE_PROVENANCE_REPLAY",
+        "SIMULATED_GENERATION_AND_SETTLEMENT_SPLITS_REFUND_IDEMPOTENCY",
+        "NO_EXTERNAL_PROVIDER_PRIVATE_KV_OR_LIVE_PAYMENT",
+        "EXACT_HEAD_SOURCE_TESTS_INDEPENDENT_REPLAY_AND_CURRENT_README_HANDOFF"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "existing_evidence_refs": [
+        "StegVerse-Labs/.github#3641",
+        "control/canonical-task-registration-requests/lane-artwork-background-and-avatar-001-gen02.json",
+        "docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md"
+      ],
+      "handoff_projection_refs": [
+        "docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md"
+      ],
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+      "correlation_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+      "root_correlation_id": "SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+      "parent_task_id": null,
+      "goal": "Repair Site heartbeat response collector coverage drift on public fetch failure. Revalidate complete local receipt chains against the outbox, expose pending refresh separately, and reject invalid evidence. Preserve the independent validator, historical receipts, transport authority limits and workflow schedule.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51850965188/job/160303455914",
+        "StegVerse-Labs/Site:docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md",
+        "docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-heartbeat-response-public-refresh-reconciliation"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "expected_evidence_predicates": [
+        "SITE_HB_REFRESH_OUTAGE_REPLAY_PASS",
+        "SITE_HB_INVALID_RECEIPT_REJECTED",
+        "SITE_HB_COLLECTOR_CURRENT_MAIN_PASS"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "existing_evidence_refs": [
+        "https://github.com/StegVerse-Labs/Site/actions/runs/51850965188/job/160303455914",
+        "StegVerse-Labs/Site:docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md",
+        "docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md"
+      ],
+      "handoff_projection_refs": [
+        "docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md",
+        "StegVerse-Labs/Site:docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md"
+      ],
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SITE-HEARTBEAT-RECEIPT-REFRESH-001.json"
     }
   ],
   "human_actions": [],

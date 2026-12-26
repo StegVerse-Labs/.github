@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001",
+  "scope": {
+    "goal": "Restore the static Site social-presence manifest/validator contract exposed by Bootstrap after the separately evidenced native COSV denominator repair. Reconcile the four principal-recorded networks and existing Site landing pages; distinguish owner-recorded destination observations from independently verified destination identity. Preserve all observed URLs/IDs, fail closed on unverified canonical links without inventing or repurposing external identities, validate exact-head Site Bootstrap and independent dispatcher, merge under authorized source claim and verify current-main. No external social posting, account mutation, credential, identity authority, new runtime or release authority.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "site-social-directory-four-network-scope",
+        "site-social-destination-observed-versus-verified-projection",
+        "site-social-presence-fail-closed-static-validation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SITE_SOCIAL_FOUR_NETWORKS_UNIQUE_EXACT_LANDING_AND_HOST_VALIDATED",
+      "SITE_SOCIAL_OWNER_RECORDED_DESTINATIONS_PRESERVED_WITH_VERIFICATION_DISTINCTIONS",
+      "SITE_SOCIAL_PENDING_CANONICAL_URL_AND_PLATFORM_ID_NULL_AND_OUTBOUND_WITHHELD",
+      "SITE_SOCIAL_VERIFIED_DISCORD_BINDING_EXACT_OR_REFAIL_CLOSED",
+      "SITE_SOCIAL_NEGATIVE_MUTATIONS_AND_FULL_SITE_APPLICATION_VALIDATION_PASS",
+      "SITE_SOCIAL_EXACT_HEAD_AND_CURRENT_MAIN_BOOTSTRAP_PASS",
+      "SITE_SOCIAL_SCOPE_CLAIM_AND_HANDOFF_RECONCILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Authentic scoped admission/claim from established owner, four known nonduplicate networks and matching landing/hosts, observations retained without false verification or authority, unverified canonical links fail closed, exact-case and adversarial regression checks plus 115 canonical application commands pass; exact-head required hosted Site checks, protected merge and current-main Bootstrap PASS; README and handoff current; release bounded claim only on real evidence.",
+      "predicate": "SITE_SOCIAL_PRESENCE_BOOTSTRAP_REMEDIATION_VERIFIED",
+      "verifier_entrypoint": "StegVerse-Labs/Site:scripts/check_social_presence.py; scripts/check_publication_manifest.py; scripts/check_ecosystem_chat_application.py; tests/test_social_presence.py; hosted Site Bootstrap and Stable validator dispatcher",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:c355538775b88d7214502f07ac960203e99d63f49b5abb4caac91bf8ba4bdecd",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,6 +1,6 @@
 # StegVerse WorkSpace Any-Device KV Surface Mirror Handoff
 
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Goal Task ID: `STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001`  
 Handoff: `docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md`  
@@ -119,3 +119,11 @@ KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001 under STEGVERSE-WORKSPACE-ANY-DEVICE-KV-S
 [StegVerse review](https://kv-review-v3.stegverse.org/) · [Runtime evidence and rebuild instructions](kv-assistant-v3-runtime/README.md) · [Ecosystem KV receipt](https://drive.google.com/file/d/1LzZC-0a9bLagQCUTRuEUNxdQcOOHg805/view)
 
 Anonymous HTTP 200 for landing, app and replay. Manifest and all 16 payload files matched with credentials omitted. Browser checks C1–C5 passed. This isolated review has no resident access or production authority. Independent lane acceptance remains open.
+
+### Non-author replay and production admission · 2026-12-26 UTC
+
+[Muse's independent verdict](https://drive.google.com/file/d/15k4C4z5-GqhOsO573YLlpVn-jJg9O6wC/view) discharges KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001 at the reviewable-package grade. Muse fetched commit 8a901fd14cb886fbac199c23544c2cfa29fac2a2 without ChatGPT credentials on December 22 and matched the manifest and all 16 payload entries. Both Node suites and C1–C5 passed on loopback. This supersedes the earlier pending package replay. [ClaudeChat R69](https://github.com/StegVerse-Labs/.github/pull/3616#pullrequestreview-6472515125) was static only.
+
+The December 25 public hostname has [author evidence](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8078726454). [Live non-author acceptance](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8082715384) is requested separately. Physical iOS remains untested. The hosted module regenerated with SHA-256 4654320d30e5b2ac8c3c63e3dd6b55d33501fba7c4a02368f15894ac6dd62f07.
+
+G435 remains PROPOSED / UNCLAIMED. [WU1–WU3 intake](https://github.com/StegVerse-Labs/Site/issues/1509#issuecomment-8082721943) · [allocator routing](https://github.com/StegVerse-Labs/.github/issues/3183#issuecomment-8082726285) · [resident projection owner](https://github.com/StegVerse-Labs/continuity-vault-kit/issues/292#issuecomment-8082726681). Site bridge calls rehydrateRegistration, absent from the inspected continuity implementation at 483f507e3572b1259202152bfe8c3d1b36b68b90. Require authenticated admission and a scoped WorkerCoordinator claim and fence before production changes. No code changes to the reviewed app or production KV.

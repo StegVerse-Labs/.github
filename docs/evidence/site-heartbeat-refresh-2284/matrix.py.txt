@@ -1,0 +1,44 @@
+"""Run only in a disposable Site checkout with the candidate applied."""
+from contextlib import redirect_stdout
+from io import StringIO
+from itertools import product
+from unittest.mock import patch
+from urllib.error import HTTPError
+import json
+from scripts import collect_heartbeat_response_receipts as c
+from scripts import check_heartbeat_response_network as validator
+
+def receipts():
+    return {p.name: p.read_bytes() for p in c.RECEIPTS.glob("*.json")}
+
+original = receipts()
+public = [t["exchange_id"] for t in c.load_json(c.TARGETS)["targets"]
+          if t.get("receipt_mode") == "PUBLIC_RAW"]
+assert len(public) == 7 and len(original) == 30
+outputs = (c.NETWORK, c.IMPORT_REPORT, c.CLASSIFICATION)
+before = {p:p.read_bytes() for p in outputs}
+def fetch(url):
+    name = url.rsplit("/",1)[1]
+    if name in failed:
+        raise HTTPError(url,503,"Backend.max_conn reached",None,None)
+    return json.loads(original[name])
+
+count = 0
+try:
+    with patch.object(c, "fetch_json", fetch):
+        for stage in ("received", "responded"):
+            for mask in product((True,False),repeat=len(public)):
+                failed = {f"{ex}.{stage}.json" for ex,down in zip(public,mask) if down}
+                report = c.collect()
+                assert report["verified_recovered"] == 10
+                assert report.get("pending_public_refreshes",0) == len(failed)
+                assert report["state"] == ("COMPLETE_WITH_BLOCKERS" if failed else "COMPLETE")
+                assert sum(row.get("refresh_state") == "RETRY" for row in report["rows"]) == len(failed)
+                with redirect_stdout(StringIO()):
+                    validator.main()
+                assert original == receipts()
+                count += 1
+    print(f"PASS {count} outage scenarios. All 30 receipt files unchanged.")
+finally:
+    for path,raw in before.items():
+        path.write_bytes(raw)

@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+  "scope": {
+    "goal": "Prevent recurrence of unprotected StegVerse-Labs/Site main merges after failed pre-work reconciliation, as observed at Site PR #1766 after #1759. Reconcile historical #1766 provenance without retrospective admission; with actual scoped owner admission, install or restore effective prospective protected-main enforcement of exact-head required check contexts and no unauthorized bypass, test red or missing checks cannot merge, and verify one legitimate admitted exact-head protected merge with current-main validation. Record authenticated control evidence and route the separately owned production promotion boundary to the existing SPPA owner; no SPPA, custody, source claim, chain, publication, credential or social-source mutation in this scope.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "site-main-effective-protected-branch-rule",
+        "site-main-required-exact-head-check-and-bypass-enforcement",
+        "site-1766-historical-merge-provenance-observation",
+        "site-main-merge-negative-control"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SITE_MAIN_MERGE_CONTROL_HISTORICAL_PR1766_RECONCILED_WITHOUT_RETROACTIVE_ADMISSION",
+      "SITE_MAIN_EFFECTIVE_REQUIRED_CHECKS_WITH_TRUSTED_ISSUERS_AND_NO_UNAUTHORIZED_BYPASS",
+      "SITE_MAIN_MISSING_STALE_FAILED_OR_SKIPPED_REQUIRED_CHECKS_DENY_MERGE",
+      "SITE_MAIN_LEGITIMATE_ADMITTED_EXACT_HEAD_PROTECTED_MERGE_AND_CURRENT_MAIN_CI_PASS",
+      "SITE_MAIN_PRODUCTION_PROMOTION_HANDOFF_EXISTING_SPPA_OWNER_WITHOUT_AUTHORITY_CLAIM",
+      "SITE_MAIN_GATE_SCOPE_CLAIM_README_HANDOFF_AND_RECEIPTS_RECONCILED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Read authentic exact main rule and bypass evidence; demonstrate failed/missing/stale/skipped required check denial and legitimate admitted exact-head protected merge with required CI green. Independently validate current-main Bootstrap and record merge + rule evidence. Preserve #1766 failed history and route SPPA separately without promotion. README and handoff current; bounded original-owner claim release only on real evidence.",
+      "predicate": "SITE_MAIN_MERGE_GATE_ENFORCEMENT_VERIFIED",
+      "verifier_entrypoint": "StegVerse-Labs/Site:scripts/site_handoff_orchestrator.py; .github/workflows/ecosystem-heartbeat-orchestration.yml; GitHub effective main branch protection/rules and exact-head checks; current-main Site Bootstrap",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:c51c4a7c6e91586ebcb680c5ed23c137988335f2dcd266b5c05770febbc8fae2",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

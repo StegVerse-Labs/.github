@@ -1,3 +1,19 @@
+## KV Assistant Version 3
+
+[Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
+
+[Public V3 review](https://kv-review-v3.stegverse.org/) · [Runtime evidence](docs/kv-assistant-v3-runtime/README.md)
+
+[Muse package verdict](https://drive.google.com/file/d/15k4C4z5-GqhOsO573YLlpVn-jJg9O6wC/view) · [Hosted replay request](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8082715384)
+
+## KV Avatar Projection and ArtKV creator economy — registration intake
+
+[Owner intake #3641](https://github.com/StegVerse-Labs/.github/issues/3641) and [mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) propose a bounded source-only Personal Projection Gallery and interchangeable presets, rights-aware ArtKV/media-escrow licensing fixtures and provider-independent fallback. Registration is coordination only; require authentic admission/claim before implementation, no live payments, listings or deployment.
+
+## Site main merge-gate enforcement remediation
+
+[Owner intake #3638](https://github.com/StegVerse-Labs/.github/issues/3638) and [mirror handoff](docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md) preserve exact-head PR #1766 rejection and the publicly observed absence of effective main protection. Registration is proposal only; prospective branch enforcement requires authentic owner admission and authorized administrator action. Existing SPPA retains production-promotion and custody authority; no chain or provider mutation.
+
 ## Stage conformance diagnostic — evidence continuity
 
 `STAGE-CONFORM-DIAGNOSTIC-001` tracks the offline GEN02 diagnostic census, successor cure generations, independent replay, and authorized SDK landing. [Mirror handoff](docs/STAGE_CONFORM_DIAGNOSTIC_MIRROR_HANDOFF.md) retains bounded VM, CLOUD and DNS review receipts and remaining landing/registration predicates. This documentation neither admits the proposed Registry task nor grants native or live-stage authority.
@@ -2450,6 +2466,8 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 ## Registry derivation
 
+[Site social-presence Bootstrap remediation handoff](docs/SITE_SOCIAL_PRESENCE_BOOTSTRAP_REMEDIATION_MIRROR_HANDOFF.md): separate source repair proposal for Site #1761, independently exposed after the original COSV denominator passed on Site #1760. Registration is not admission.
+
 [Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
 
 ### EVM rail domain bindings
@@ -2460,8 +2478,21 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 [Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
 
-## KV Assistant Version 3
+### Site claim/COSV standing-red remediation (2026-12-24)
 
-[Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
+[Canonical handoff](docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md) records G431 registration, the evidenced native release proposal [Site #1760](https://github.com/StegVerse-Labs/Site/pull/1760), exact-head COSV 67/67/0 and the subsequent separately owned [social Bootstrap predicate #1761](https://github.com/StegVerse-Labs/Site/issues/1761). No admission, merge, current-main green, or registry discharge inferred.
 
-[Public V3 review](https://kv-review-v3.stegverse.org/) · [Runtime evidence](docs/kv-assistant-v3-runtime/README.md)
+
+### KV Avatar / Personal Projection Gallery registration reconciliation (2026-12-25)
+
+[Canonical handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md): PR [#3642](https://github.com/StegVerse-Labs/.github/pull/3642) merged, Registry G434, goal KV-AVATAR-ARTKV-CREATOR-ECONOMY-001 / COSV 10100000110000 registered PROPOSED, claim/fence null. Original authority request on [#3641](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8061053372). Byte-pinned offline Site source candidate (locked MyKV panel, synthetic demo and 24 passing local tests) is not admitted Site mutation, native KV readback, browser verification or commercial launch. No real payments or listings.
+
+### Heartbeat response collector
+
+[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. [Version 2](docs/evidence/site-heartbeat-refresh-2284/Site_Heartbeat_2284_v2.patch) addresses permanent HTTP errors and interrupted downloads. Site admission and a matching worker claim and fence remain pending.
+
+### KV Gallery G435 evidence continuation (2026-12-25)
+[Mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) records Vibe S173 independent 24/24 fixture pass on immutable 15/15 hash-verified package, and [exact unsigned native owner preparation](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8077500684). G435 target remains PROPOSED, claim/fence null; source compatibility remains intact; native origin/claim and admitted Site CI/final review outstanding. No payments, live writes or deployment.
+
+### KV Gallery native allocator interface reconciliation (2026-12-25)
+[Canonical handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md), [owner cure #3183](https://github.com/StegVerse-Labs/.github/issues/3183#issuecomment-8078701030) and [Gallery disposition #3641](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8078706068): 535/535 designated Organization ledger receipt digests recomputed; no Gallery or grant match, no Gallery allocator identity in 16 source catalog entries. Four-file B-P8 epoch-wiring source candidate passed bounded owner-preflight only. G435 PROPOSED, no authentic admission/claim, no native workflow invoked, no Site mutation/payment/deployment or discharge. Existing owner must reconcile original ingress and exact Gallery claim scope before admitted Site integration.
