@@ -880,26 +880,32 @@ def test_the_default_branch_name_is_respected(tmp_path):
     assert len(successors_of(state)) == 1
 
 
-def test_only_the_comment_job_holds_a_write_token():
-    import yaml
+def _job_block(text: str, name: str) -> str:
+    """The text of one job, read without a YAML library (CI installs none)."""
+    lines = text.splitlines()
+    start = lines.index(f"  {name}:")
+    end = next(
+        (i for i in range(start + 1, len(lines))
+         if lines[i].startswith("  ") and not lines[i].startswith("   ") and lines[i].rstrip().endswith(":")),
+        len(lines),
+    )
+    return "\n".join(lines[start:end])
 
-    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    assert workflow["permissions"] == {}
-    jobs = workflow["jobs"]
-    writers = [name for name, job in jobs.items() if "write" in job.get("permissions", {}).values()]
-    assert writers == ["rollover"]
-    rollover, dry = jobs["rollover"], jobs["dry-run"]
+
+def test_only_the_comment_job_holds_a_write_token():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "\npermissions: {}\n" in text
+    rollover, dry = _job_block(text, "rollover"), _job_block(text, "dry-run")
+    # Exactly one write permission in the whole file, and it is the comment job's.
+    assert text.count(": write") == 1 and "issues: write" in rollover
     # The writing job runs on a comment only and reads the default branch by name.
-    assert "github.event_name == 'issue_comment'" in rollover["if"]
-    assert "workflow_dispatch" not in rollover["if"]
-    checkout = rollover["steps"][0]
-    assert checkout["uses"].startswith("actions/checkout@")
-    assert checkout["with"]["ref"] == "${{ github.event.repository.default_branch }}"
-    assert "ROLLOVER_DRY_RUN" not in rollover["steps"][1]["env"]
+    assert "github.event_name == 'issue_comment'" in rollover
+    assert "workflow_dispatch" not in rollover
+    assert "ref: ${{ github.event.repository.default_branch }}" in rollover
+    assert "ROLLOVER_DRY_RUN" not in rollover
     # The dispatch job cannot write and is always a dry run.
-    assert dry["if"] == "github.event_name == 'workflow_dispatch'"
-    assert dry["permissions"] == {"contents": "read", "issues": "read"}
-    assert dry["steps"][1]["env"]["ROLLOVER_DRY_RUN"] == "true"
+    assert "if: github.event_name == 'workflow_dispatch'" in dry
+    assert "contents: read" in dry and "issues: read" in dry and "write" not in dry
+    assert 'ROLLOVER_DRY_RUN: "true"' in dry
     # No input chooses whether to write.
-    inputs = workflow[True]["workflow_dispatch"]["inputs"]
-    assert "dry_run" not in inputs
+    assert "dry_run:" not in text
