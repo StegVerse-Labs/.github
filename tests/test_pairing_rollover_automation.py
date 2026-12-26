@@ -1095,6 +1095,57 @@ def test_recovery_from_an_unknown_open_never_closes_without_the_acknowledgement(
     assert state["issues"][SURFACE]["state"] == "open"
 
 
+def finals(state: dict, succ: str = "3600") -> list:
+    return [b for b in bodies(state, SURFACE) if b.endswith(receipt("FINAL", succ=succ))]
+
+
+@pytest.mark.parametrize("mode", ["lost", "refuse"])
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"fail_issue_reads_on": {"issue": int(SURFACE), "after_post": True}},
+        {"odd_issue_read": {"issue": int(SURFACE), "after_post": True, "body": "{}\n{}"}},
+        {"odd_issue_read": {"issue": int(SURFACE), "after_post": True,
+                            "body": '{"number": %s, "state": "open", "comments": null}' % SURFACE}},
+        {"fail_comment_reads_after_post": int(SURFACE)},
+    ],
+    ids=["issue-read-fails", "issue-read-unreadable", "count-unreadable", "receipt-read-fails"],
+)
+def test_a_final_notice_that_cannot_be_read_back_is_labelled_unknown_and_recovers(tmp_path, mode, broken):
+    # The acknowledgement is already in place, so a close is one step away.
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": mode}, **broken,
+    )
+    assert result.returncode == 70, (result.returncode, result.stdout[-600:])
+    assert "WRITE_OUTCOME_UNKNOWN: final comment on #" + SURFACE in result.stdout
+    assert "TOOL_FAILURE" in result.stdout
+    assert len(writes(state)) == 1 and patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+    landed = 1 if mode == "lost" else 0
+    assert len(finals(state)) == landed
+
+    # Reads recover and posts work again. One final notice in all, then the close.
+    edit_state(tmp_path, comment_post_failure=None, fail_issue_reads_on=None,
+               odd_issue_read=None, fail_comment_reads_after_post=None)
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, (result.returncode, result.stdout[-600:])
+    assert len(finals(state)) == 1
+    assert not any(" CAPPED predecessor=" in b for b in bodies(state, "3600"))
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert len(patches(state)) == 1
+
+
+def test_a_refused_final_notice_with_good_reads_is_retryable_not_unknown(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "refuse"},
+    )
+    assert result.returncode == 4, (result.returncode, result.stdout[-600:])
+    assert "RETRYABLE" in result.stdout and "WRITE_OUTCOME_UNKNOWN" not in result.stdout
+    assert finals(state) == [] and patches(state) == []
+
+
 # ---- things left alone -------------------------------------------------------------
 
 

@@ -72,12 +72,15 @@ def main() -> int:
         seen = state.setdefault("issue_reads", {})
         seen[number] = seen.get(number, 0) + 1
         failing = state.get("fail_issue_reads_on") or {}
-        if str(failing.get("issue")) == number and seen[number] > failing.get("after", 0):
+        posted = number in state.get("posts_attempted", [])
+        if str(failing.get("issue")) == number and seen[number] > failing.get("after", 0) \
+                and (posted or not failing.get("after_post")):
             save()
             print("HTTP 502: Server Error", file=sys.stderr)
             return 1
         odd = state.get("odd_issue_read") or {}
-        if str(odd.get("issue")) == number and seen[number] > odd.get("after", 0):
+        if str(odd.get("issue")) == number and seen[number] > odd.get("after", 0) \
+                and (posted or not odd.get("after_post")):
             # An answer that is not one issue object.
             save()
             print(odd.get("body", ""))
@@ -113,6 +116,11 @@ def main() -> int:
             save()
             print(odd.get("body", '{"message": "Server Error"}'))
             return 0
+        after = state.get("fail_comment_reads_after_post")
+        if after is not None and int(after) == int(number) and number in state.get("posts_attempted", []):
+            save()
+            print("HTTP 502: Server Error", file=sys.stderr)
+            return 1
         if state.get("fail_comment_reads_on") == int(number):
             save()
             print("HTTP 502: Server Error", file=sys.stderr)
@@ -125,6 +133,7 @@ def main() -> int:
     match = re.fullmatch(re.escape(base) + r"/(\d+)/comments", target or "")
     if match and method == "POST":
         number = match.group(1)
+        state.setdefault("posts_attempted", []).append(number)
         failure = state.get("comment_post_failure") or {}
         if str(failure.get("issue")) == number:
             mode = failure["mode"]

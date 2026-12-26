@@ -603,15 +603,21 @@ elif gh api -X POST "repos/${REPO}/issues/${ISSUE}/comments" -f "body=${final_bo
   echo "final comment posted on #${ISSUE}"
 else
   # The post failed. That is the cap only if a fresh read says so; and the
-  # comment may have landed even though the answer was lost.
+  # comment may have landed even though the answer was lost. Until the reads
+  # below settle which, the final comment is a write of unknown outcome.
+  PENDING_WRITE="final comment on #${ISSUE}"
   reread="$(read_object "repos/${REPO}/issues/${ISSUE}")" || die "could not re-read #${ISSUE} after the refused post"
   recount="$(comment_count "$reread" "$ISSUE")" || die "the comment count of #${ISSUE} could not be re-read"
   if has_receipt "$ISSUE" FINAL "$ISSUE" "$successor_number"; then
+    PENDING_WRITE=""
     echo "final comment is present on #${ISSUE} although the post reported a failure"
   elif [ "$recount" -ge "$CAP" ]; then
+    # Known: it did not land. The capped note is its own write, tracked on its own.
+    PENDING_WRITE=""
     echo "final comment refused and #${ISSUE} now stands at ${recount} comments: the cap"
     post_capped_note
   else
+    PENDING_WRITE=""
     echo "RETRYABLE: the final comment on #${ISSUE} was refused and the issue is not at the cap (${recount} comments)"
     echo "nothing was closed; run again"
     exit 4
