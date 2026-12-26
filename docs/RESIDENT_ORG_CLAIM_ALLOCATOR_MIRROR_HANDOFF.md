@@ -318,3 +318,9 @@ A PR or main push changing a single recognized Site request stages only that req
 ### Retained grant original-request binding (review candidate)
 
 A prior grant must match the exact original canonical request digest and task before projection or fresh readback. Missing or mismatched binding refuses without reissuing a fence. See tests/test_allocator_grant_request_binding.py. Source validation is not authority.
+
+### Test discovery and epoch regression coverage
+
+The hosted event still provides no epoch of its own. The PR dry run and writer read their respective pinned ledgers. Both must stop before the consumer if the read fails. Preserve the historical test identities so baseline comparisons continue to track these checks.
+
+Regenerate with `python scripts/test_set_selection.py generate --spec .stegverse/test-set-spec.json --out .stegverse/test-sets.json`. The new wrapper test requires the same real TVC fixture and bilateral reader as the other relay conformance tests. Its test ID is listed in the TVC input group. A missing authenticated conformance receipt remains a verification failure. No baseline, receipt consumer or execution grant changes here.

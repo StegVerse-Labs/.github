@@ -156,6 +156,17 @@ class WriterWorkflowsNeverTriggerOnPullRequest(unittest.TestCase):
 
 
 class DryRunScope(unittest.TestCase):
+    def test_allocator_dry_run_runs_the_same_consumer_without_an_epoch(self):
+        # Preserve the historical test identity and check the absent-epoch branch.
+        transition = jobs(read(ALLOCATOR_PR))["transition"]
+        check = transition.index('if ! hb_epoch="$(python scripts/organization_ledger_head_epoch.py')
+        invoke = transition.index("python scripts/consume_org_claim_allocator_request.py", check)
+        refusal = transition[check:invoke].split("then", 1)[1].split("\n          fi", 1)[0]
+        self.assertIn("epoch-refusal.json", refusal)
+        self.assertIn("exit 1", refusal)
+        self.assertNotIn("--hb-epoch", refusal)
+        self.assertNotIn("scripts/consume_org_claim_allocator_request.py", refusal)
+
     def test_allocator_dry_run_runs_the_same_consumer_with_the_verified_ledger_head_epoch(self):
         transition = jobs(read(ALLOCATOR_PR))["transition"]
         self.assertIn("scripts/consume_org_claim_allocator_request.py", transition)

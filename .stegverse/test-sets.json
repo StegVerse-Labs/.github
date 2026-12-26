@@ -3,7 +3,7 @@
  "generated_from": {
   "generator": "scripts/test_set_selection.py (StegVerse-Labs/.github)",
   "spec": ".stegverse/test-set-spec.json",
-  "spec_sha256": "98fa1b468eebc6f2057a87b82acbb2e708e78b8c1c1902a3115415c5b0d0f31a"
+  "spec_sha256": "5622faa74e8dd5d8afac5803ec5ab6e362c8449b05ce7cc8e084f5e0d646205a"
  },
  "inputs": {
   "labs-ledger-ref": {
@@ -236,6 +236,18 @@
    ],
    "tests": [
     "tests/test_aex_stcm_chf_native_capability_review.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
+   "id": "tests/test_allocator_grant_request_binding.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_allocator_grant_request_binding.py"
+   ],
+   "tests": [
+    "tests/test_allocator_grant_request_binding.py"
    ]
   },
   {
@@ -823,6 +835,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_canonical_work_exact_resume.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_canonical_work_exact_resume.py"
+   ],
+   "tests": [
+    "tests/test_canonical_work_exact_resume.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_canonical_work_goal_context_dispatch.py",
    "inputs": [],
    "surfaces": [
@@ -835,6 +859,7 @@
   {
    "always": false,
    "exclude": [
+    "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_owner_wrapper_reaches_real_ingress_with_tvc_fixture_and_bilateral_reader",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_attested_statement_admits_only_exact_request",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_origin_positive_case_admits_on_tvc_conformance_receipt",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_signature_valid_without_bilateral_emission_receipt_fails_closed",
@@ -860,6 +885,7 @@
     "tests/test_canonical_work_in_process_admission.py"
    ],
    "tests": [
+    "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_owner_wrapper_reaches_real_ingress_with_tvc_fixture_and_bilateral_reader",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_attested_statement_admits_only_exact_request",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_origin_positive_case_admits_on_tvc_conformance_receipt",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_signature_valid_without_bilateral_emission_receipt_fails_closed",
@@ -7545,6 +7571,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_site_request_selection.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_site_request_selection.py"
+   ],
+   "tests": [
+    "tests/test_site_request_selection.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_source_receipt_on_ledger.py",
    "inputs": [],
    "surfaces": [
@@ -11617,6 +11655,7 @@
    "control/resident-execution-request.d/org-claim-allocator-sdk-manifest-001.json",
    "control/resident-execution-request.d/org-claim-allocator-sdk-structural-validator-001.json",
    "control/resident-execution-request.d/org-claim-allocator-workspace-kv-site-001.json",
+   "data/canonical-task-records/**",
    "org-kernel/kernel.py",
    "resident-runtime/aggregate_repo_transition.py",
    "resident-runtime/organization_batch_custody.py",
@@ -11957,7 +11996,8 @@
    "scripts/install_canonical_work_universal_intr_route.py",
    "scripts/run_canonical_work_event_bootstrap.py",
    "scripts/run_global_runtime_evidence_convergence.py",
-   "scripts/run_global_runtime_node_profile_convergence.py"
+   "scripts/run_global_runtime_node_profile_convergence.py",
+   "workers/universal_intr_profiled_ingress.py"
   ],
   "scripts/install_canonical_work_universal_intr_route.py": [
    "workers/universal_intr_profiled_ingress.py"
@@ -13253,6 +13293,10 @@
    "data/aex-native-math-processing-census.json",
    "data/aex-stcm-chf-native-math-capability-review.json"
   ],
+  "tests/test_allocator_grant_request_binding.py": [
+   "control/resident-execution-request.d/org-claim-allocator-workspace-kv-site-001.json",
+   "scripts/consume_org_claim_allocator_request.py"
+  ],
   "tests/test_apply_task_record_data.py": [
    "data/canonical-task-records/**",
    "data/canonical-task-registry.json",
@@ -13539,14 +13583,23 @@
   "tests/test_canonical_work_ephemeral_invocation_surface.py": [
    ".github/workflows/**"
   ],
+  "tests/test_canonical_work_exact_resume.py": [
+   "scripts/install_and_run_canonical_work_event_bootstrap.py",
+   "scripts/run_canonical_work_event_bootstrap.py",
+   "tests/fixtures/canonical_work_exact_resume/payloads/**",
+   "tests/fixtures/canonical_work_exact_resume/request.json"
+  ],
   "tests/test_canonical_work_in_process_admission.py": [
    "data/canonical-task-records/**",
    "data/canonical-task-registry.json",
    "org-boundary/runtime/origin_attestation.py",
    "resident-runtime/organization_egress_boundary.py",
+   "scripts/install_and_run_canonical_work_event_bootstrap.py",
+   "scripts/install_canonical_work_universal_intr_route.py",
    "scripts/run_canonical_work_event_bootstrap.py",
    "tests/test_origin_attestation_tvc_conformance.py",
-   "workers/canonical_work_intr_ingress.py"
+   "workers/canonical_work_intr_ingress.py",
+   "workers/universal_intr_profiled_ingress.py"
   ],
   "tests/test_canonical_work_ingress_persistence.py": [
    "scripts/run_canonical_work_event_bootstrap.py"
@@ -13593,10 +13646,11 @@
    "tests/test_heartbeat_runtime.py"
   ],
   "tests/test_carrier_hb_epoch_forwarder.py": [
-   ".github/workflows/organization-claim-allocator-transition.yml",
+   ".github/workflows/**",
    "control/heartbeat-carrier-runtime-state.json",
    "scripts/consume_org_claim_allocator_request.py",
-   "scripts/dispatch_resident_execution_requests.py"
+   "scripts/dispatch_resident_execution_requests.py",
+   "scripts/organization_ledger_head_epoch.py"
   ],
   "tests/test_carrier_selfheal_source_root_continuity.py": [
    "scripts/install_sovereign_heartbeat_service.py",
@@ -16298,6 +16352,7 @@
    "scripts/consume_org_claim_allocator_request.py",
    "scripts/dispatch_resident_execution_requests.py",
    "scripts/install_sovereign_heartbeat_service.py",
+   "scripts/organization_ledger_head_epoch.py",
    "scripts/refresh_sovereign_worker_runtime_source.py",
    "tasks/TASK-2026-0006.json",
    "tasks/TASK-2026-0007.json",
@@ -16841,6 +16896,10 @@
    "data/reusable-sovereign-source-refresh-component-contract.json",
    "data/reusable-task-component-model.json",
    "scripts/refresh_sovereign_worker_runtime_source.py"
+  ],
+  "tests/test_site_request_selection.py": [
+   "data/canonical-task-records/**",
+   "scripts/consume_org_claim_allocator_request.py"
   ],
   "tests/test_source_receipt_on_ledger.py": [
    "org-kernel/kernel.py",
@@ -18110,7 +18169,8 @@
   "tests/test_transition_job_runs_on_pull_request.py": [
    ".github/workflows/**",
    "control/workflow-surface-registry.json",
-   "scripts/consume_org_claim_allocator_request.py"
+   "scripts/consume_org_claim_allocator_request.py",
+   "scripts/organization_ledger_head_epoch.py"
   ],
   "tests/test_transition_receipt_journey.py": [
    ".stegverse/transition-ledger/emit.py",

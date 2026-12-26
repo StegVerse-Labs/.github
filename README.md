@@ -2504,3 +2504,7 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ### Site allocator request isolation
 
 The transition workflows select a single changed Site request per event. A proposed catalog entry cannot run. See [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md) for scope and receipt checks.
+
+### Site allocator verification
+
+[The allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md) covers the verified ledger epoch and the original Site request. Regenerate the test manifest after test changes. The wrapper integration test belongs to the receipt-backed TVC conformance set.

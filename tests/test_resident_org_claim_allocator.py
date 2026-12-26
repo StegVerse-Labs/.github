@@ -722,7 +722,7 @@ class EventEphemeralClaimMaterializationTests(unittest.TestCase):
             self.assertEqual(receipt["hb_reference"]["epoch"], CARRIER_HB_EPOCH)
             self.assertIs(receipt["hb_reference"]["derived_from_clock"], False)
 
-    def test_hosted_workflow_uses_only_verified_ledger_head_epoch(self):
+    def test_hosted_workflow_synthesizes_no_heartbeat_epoch(self):
         # Keep the no-clock invariant; permit only the incumbent read-only helper.
         for rel in (".github/workflows/organization-claim-allocator-transition.yml",
                     ".github/workflows/organization-claim-allocator-transition-writer.yml"):
