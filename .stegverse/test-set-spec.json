@@ -140,6 +140,7 @@
     "tvc"
    ],
    "tests": [
+    "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_owner_wrapper_reaches_real_ingress_with_tvc_fixture_and_bilateral_reader",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_attested_statement_admits_only_exact_request",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_origin_positive_case_admits_on_tvc_conformance_receipt",
     "tests/test_canonical_work_in_process_admission.py::CanonicalWorkInProcessAdmissionTests::test_relay_signature_valid_without_bilateral_emission_receipt_fails_closed",

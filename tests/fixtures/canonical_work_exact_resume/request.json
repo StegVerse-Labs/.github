@@ -1,0 +1,36 @@
+{
+  "always_on_receiver_required": false,
+  "authority_effect": "NONE_REQUEST_ONLY",
+  "authority_transfer": false,
+  "blind_consequence_retry_allowed": false,
+  "boundary_path": [
+    "DEVICE_SYSTEM",
+    "STEGOS_ECOSYSTEM"
+  ],
+  "claim_or_fence_minted": false,
+  "credential_authority": "TV/TVC",
+  "destination": {
+    "boundary": "STEGOS_ECOSYSTEM",
+    "subsystem": "CanonicalWork:Ingress"
+  },
+  "downstream_owner_ref": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+  "event_triggered": true,
+  "exact_packet_transport_retry_allowed": true,
+  "github_token_runtime_authority": "NONE",
+  "interlock_required": true,
+  "materialization_id": "INTR-MAT-3c244a8672c45815167048b1",
+  "operation_id": "TASK_INGRESS",
+  "packet_id": "CW-a1e7c488d6eeaddead3edd00",
+  "payload_hash": "sha256:65880da1c9b17b7103ec466ebe3d418c620a820d6d3854852e19ecec33201cee",
+  "payload_ref": "runtime://intr-payloads/canonical-work/INTR-MAT-3c244a8672c45815167048b1.json",
+  "receiver_unavailable_disposition": "DURABLE_QUEUE_OR_EVENT_EPHEMERAL_MATERIALIZATION",
+  "request_grants_execution_authority": false,
+  "request_hash": "sha256:930b785c811c54e93df148d46b05b407bbe488b59cbab4b464d24be7f1f3045f",
+  "schema": "stegverse.universal-intr-materialization-request/v1",
+  "second_user_device_required": false,
+  "state": "QUEUED_FOR_EVENT_EPHEMERAL_MATERIALIZATION",
+  "transport_grants_execution_authority": false,
+  "transport_intent_hash": "sha256:46662d8762ead9ae6b39683365ae4c16963c36418d51a8cc9d9161c3ff3acd8b",
+  "transport_protocol": "InTr",
+  "transport_schema": "stegverse.universal-intr-transport/v1"
+}

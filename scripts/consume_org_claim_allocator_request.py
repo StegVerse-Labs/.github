@@ -238,6 +238,108 @@ def validate_source_catalog_floor(source: Path, request: dict[str, Any]) -> dict
         "authority_effect": "NONE_FRESHNESS_ONLY",
     }
 
+# This map declares routing only. Neither a filename nor an epoch grants a claim.
+SITE_ROUTES = {
+    REQUEST_REL.with_name("org-claim-allocator-site-social-001.json"):
+        ("TASK-2026-0017", "SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001",
+         "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-SOCIAL-001"),
+    REQUEST_REL.with_name("org-claim-allocator-site-enforcement-001.json"):
+        ("TASK-2026-0018", "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+         "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-ENFORCEMENT-001"),
+}
+
+
+SITE_DEPENDENCY_SURFACES = {
+    "TASK-2026-0017": "site:social-presence",
+    "TASK-2026-0018": "site:main-merge-enforcement",
+}
+
+
+def single_site_request(source: Path, root: Path, rel: Path):
+    path = root / rel
+    if path.is_symlink() or not path.is_file() or path.resolve() != root.resolve() / rel:
+        raise RuntimeError("SITE_REQUEST_PATH_INVALID")
+    request = load_json(path)
+    validate_request(request)
+    target, goal, request_id = SITE_ROUTES[rel]
+    floor = request.get("source_catalog_floor") or {}
+    if (request.get("target_task_id") != target or request.get("request_id") != request_id
+            or floor.get("required_dependency_surface") != SITE_DEPENDENCY_SURFACES[target]
+            or floor.get("task_id") != target or floor.get("repository_full_name") != "StegVerse-Labs/Site"):
+        raise RuntimeError("SITE_REQUEST_BINDING_MISMATCH")
+    observed = validate_source_catalog_floor(source, request)
+    catalog = load_json(source / "tasks" / (target + ".json"))
+    if catalog.get("canonical_task_record") != "data/canonical-task-records/" + goal + ".json":
+        raise RuntimeError("SITE_CATALOG_GOAL_MISMATCH")
+    if observed.get("task_status_observed") != "queued":
+        raise RuntimeError("TARGET_TASK_NOT_QUEUED")
+    return request
+
+
+def request_paths(source: Path, root: Path):
+    """Keep legacy dispatch unchanged unless a single Site request is selected."""
+    matches = list((root / REQUEST_REL.parent).glob("org-claim-allocator-site-*.json"))
+    if not matches:
+        return tuple(rel for rel in REQUEST_RELS if (root / rel).is_file())
+    if len(matches) != 1 or matches[0].relative_to(root) not in SITE_ROUTES:
+        raise RuntimeError("SITE_REQUEST_AMBIGUOUS_OR_UNKNOWN")
+    rel = matches[0].relative_to(root)
+    if any((root / old).exists() for old in REQUEST_RELS):
+        raise RuntimeError("MIXED_ALLOCATOR_RUNTIME")
+    single_site_request(source, root, rel)
+    return (rel,)
+
+
+def verify_site_attempt(source: Path, root: Path, result: Mapping[str, Any]):
+    paths = request_paths(source, root)
+    if not any(rel in SITE_ROUTES for rel in paths):
+        return
+    rel, = paths
+    req = single_site_request(source, root, rel)
+    target = req["target_task_id"]
+    if ("attempts" in result or result.get("request_ref") != rel.as_posix()
+            or result.get("target_task_id") != target or result.get("request_id") != req["request_id"]
+            or result.get("request_sha256") != stable_hash(req)
+            or result.get("transition_class") not in DISPOSITION
+            or result.get("disposition") != DISPOSITION[result["transition_class"]]):
+        raise RuntimeError("SITE_DISPOSITION_MISMATCH")
+    if result["transition_class"] == GRANTED:
+        fence = result.get("fencing_token")
+        if (result.get("selected_task_id") != target or result.get("claim_task_id") != target
+                or result.get("claim_grant_occurred") is not True or result.get("fence_issued") is not True
+                or type(fence) is not int or fence < 1 or not result.get("organization_receipt_sha256")
+                or result.get("organization_disposition_retained") is not True):
+            raise RuntimeError("SITE_GRANT_MISMATCH")
+    elif result.get("claim_grant_occurred") is not False or result.get("fencing_token") is not None:
+        raise RuntimeError("SITE_REFUSAL_INCONSISTENT")
+
+
+def workflow_request_paths(source: Path, event: str, payload: Mapping[str, Any]):
+    """Select a single changed Site request, never queue every resident target beside it."""
+    if event == "workflow_dispatch":
+        return tuple(rel for rel in REQUEST_RELS if (source / rel).is_file())
+    if event == "push":
+        base = payload["before"]
+    elif event == "pull_request":
+        base = payload["pull_request"]["base"]["sha"]
+    else:
+        raise RuntimeError("UNEXPECTED_ALLOCATOR_EVENT")
+    if len(base) != 40 or any(c not in "0123456789abcdef" for c in base):
+        raise RuntimeError("INVALID_ALLOCATOR_BASE")
+    delta = subprocess.check_output(
+        ["git", "diff", "--no-renames", "--name-only", "-z", base, "HEAD", "--",
+         str(REQUEST_REL.parent)], cwd=source)
+    changed = {Path(os.fsdecode(p)) for p in delta.split(b"\0") if p}
+    relevant = {p for p in changed if p.name.startswith("org-claim-allocator-")}
+    if not any(p.name.startswith("org-claim-allocator-site-") for p in relevant):
+        return tuple(rel for rel in REQUEST_RELS if (source / rel).is_file())
+    if len(relevant) != 1 or not relevant.issubset(SITE_ROUTES):
+        raise RuntimeError("SITE_REQUEST_AMBIGUOUS_OR_UNKNOWN")
+    rel, = relevant
+    single_site_request(source, source, rel)
+    return (rel,)
+
+
 def materialize_org_control_inputs(source: Path, runtime: Path) -> dict[str, Any]:
     """Append missing organization task definitions without overwriting runtime task state."""
     source_tasks = source / "tasks"
@@ -321,6 +423,28 @@ class ClaimFailClosed(Exception):
         self.predicate = predicate
         self.detail = detail
         self.repair = repair
+
+
+def require_grant_request_binding(evidence: Mapping[str, Any], request_sha256: str,
+                                  claim_task: str, target: str | None) -> None:
+    """Refuse a retained grant unless its consumed request is this exact request.
+
+    The Organization boundary carries request_sha256 (canonical request JSON,
+    which binds request_id and target_task_id). Task identity alone is not
+    intake identity. A mismatched prior grant remains in fence history and
+    must be reconciled; this guard never allocates a replacement fence.
+    """
+    if (not isinstance(request_sha256, str) or len(request_sha256) != 64
+            or any(char not in "0123456789abcdef" for char in request_sha256)
+            or not isinstance(claim_task, str) or not claim_task.startswith("TASK-")
+            or evidence.get("request_sha256") != request_sha256
+            or evidence.get("task_id") != claim_task
+            or (target is not None and target != claim_task)):
+        raise ClaimFailClosed(
+            "PRIOR_GRANT_REQUEST_BINDING_MISMATCH",
+            "retained Organization grant does not bind the current request digest and task",
+            "reconcile the original intake and retained grant with the existing owner; "
+            "do not reissue or project a different request's grant")
 
 
 # The repair each allocator refusal names, so a refused claim always carries
@@ -1017,6 +1141,32 @@ def run_allocator(runner, runtime: Path, env: Mapping[str, str], *args: str) -> 
     return result
 
 
+def verify_exact_grant_scope(source: Path, runtime: Path, task_id: str,
+                             expected_scope: str | None) -> dict[str, Any]:
+    """Compare the complete source and runtime mandatory lists before issuing
+    or projecting a fence. One repository's catalog floor is insufficient.
+    """
+    values = []
+    for root in (source, runtime):
+        try:
+            task = load_json(root / "tasks" / f"{task_id}.json")
+            mandatory = task["requirements"]["mandatory"]
+            exact = (task.get("task_id") == task_id and isinstance(mandatory, list)
+                     and bool(mandatory) and stable_hash(mandatory) == expected_scope)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError):
+            exact = False
+        if not exact:
+            raise ClaimFailClosed("PRIOR_GRANT_SCOPE_MISMATCH",
+                                  "current source or runtime mandatory scope differs from the planned or recorded grant",
+                                  "reconcile exact scope with the native owner; do not issue or reproject a mismatched fence")
+        values.append(task)
+    if values[0].get("canonical_task_record") != values[1].get("canonical_task_record"):
+        raise ClaimFailClosed("GRANT_CANONICAL_BINDING_MISMATCH",
+                              "source and runtime canonical task binding differ",
+                              "reconcile canonical task binding before granting or reprojecting")
+    return values[0]
+
+
 def runtime_claim_projection(runtime: Path, task_id: str) -> tuple[int, list[dict[str, Any]], str | None]:
     claims_state = load_json(runtime / "control/claims-active.json")
     generation = claims_state.get("generation", 0)
@@ -1242,6 +1392,7 @@ def consume_request(source: Path, runtime: Path, request_rel: Path, *, custody: 
               *, replayed: bool) -> dict[str, Any]:
         """Project a recorded grant (committing it only if absent) and retain its record."""
         evidence = grant_row["boundary_evidence"]
+        require_grant_request_binding(evidence, request_hash, claim_task, target)
         fence = evidence["fencing_token"]
         transition_id = grant_row["source_transition_id"]
         # Nothing is projected and claims-active never advances unless the grant reads back.
@@ -1251,7 +1402,29 @@ def consume_request(source: Path, runtime: Path, request_rel: Path, *, custody: 
                                        else retained_repository_receipt_sha256(custody, grant_row)),
             transition_id=transition_id)
         generation, claims, status = runtime_claim_projection(runtime, claim_task)
-        projected = any((c.get("lease") or {}).get("fencing_token") == fence for c in claims)
+        # A source-catalog floor covers one requirement, not the full grant.
+        # Bind both the current source catalog and the preserved runtime task to
+        # the entire historical grant BEFORE projecting a prior fence. A scope
+        # change requires an independent new owner disposition, not a replay.
+        expected_scope = evidence.get("claim_scope_sha256")
+        task = verify_exact_grant_scope(source, runtime, claim_task, expected_scope)
+        if task_cosv(source, task) != evidence.get("cosv_task_vector"):
+            raise ClaimFailClosed("PRIOR_GRANT_CANONICAL_VECTOR_MISMATCH",
+                                  "current canonical task vector differs from the recorded grant",
+                                  "reconcile the canonical task identity and original grant with the native owner")
+        same_fence = [c for c in claims if (c.get("lease") or {}).get("fencing_token") == fence]
+        projected = bool(same_fence)
+        if claims:
+            observed_scope = [{k: v for k, v in c.items() if k not in {"task_id", "lease"}} for c in same_fence]
+            if (len(claims) != len(same_fence) or stable_hash(observed_scope) != expected_scope
+                    or status not in {"active", "checkin_pending"}):
+                raise ClaimFailClosed("PRIOR_GRANT_PROJECTION_SCOPE_MISMATCH",
+                                      "retained claim projection does not match the complete recorded scope and fence",
+                                      "reconcile all native claims against the original grant; do not widen or renew it")
+        elif status != "queued":
+            raise ClaimFailClosed("PRIOR_GRANT_PROJECTION_NOT_ELIGIBLE",
+                                  "historical grant has neither a valid active projection nor an eligible queued task",
+                                  "reconcile the live owner disposition before any re-projection")
         if not projected and status == "queued":
             if generation >= fence:
                 raise ClaimFailClosed("PRIOR_GRANT_PROJECTION_UNRECONCILABLE",
@@ -1374,10 +1547,13 @@ def consume_request(source: Path, runtime: Path, request_rel: Path, *, custody: 
                 fence = issued + 1
                 task = load_json(runtime / "tasks" / f"{selected}.json")
                 requested = plan.get("requested_claims") or task["requirements"]["mandatory"]
+                # Do not append a new grant from stale preserved runtime scope
+                # even when the source-catalog minimum floor still matches.
+                source_task = verify_exact_grant_scope(source, runtime, selected, stable_hash(requested))
                 evidence = {
                     "disposition": "ALLOW",
                     "task_id": selected,
-                    "cosv_task_vector": task_cosv(source, task),
+                    "cosv_task_vector": task_cosv(source, source_task),
                     "claim_scope_sha256": stable_hash(requested),
                     "claimed_repositories": sorted({(r.get("repository") or {}).get("full_name") for r in requested}),
                     "fencing_token": fence,
@@ -1437,7 +1613,7 @@ def consume(
     """
     source = source_root.expanduser().resolve()
     runtime = runtime_root.expanduser().resolve()
-    present = [rel for rel in REQUEST_RELS if (runtime / rel).is_file()]
+    present = request_paths(source, runtime)
     if not present:
         return {
             "schema": "stegverse.resident-execution-request-consumption/v1",
@@ -1487,6 +1663,7 @@ def consume(
                                 hb_epoch=hb_epoch)
                 for rel in present]
     if len(attempts) == 1:
+        verify_site_attempt(source, runtime, attempts[0])
         return attempts[0]
     state = "FAIL_CLOSED" if any(a["state"] == "FAIL_CLOSED" for a in attempts) else "ATTEMPT_RECORDED"
     return {
@@ -1531,10 +1708,23 @@ def readback(source_root: Path, repo_ledger_root: str, result: Mapping[str, Any]
                     custody["organization_ledger"].ledger_store.receipt_key(digest)) or {}
                 repository = retained_repository_receipt_sha256(custody, grant)
             try:
+                if attempt.get("transition_class") == GRANTED:
+                    retained_grant = custody["organization_store"].get(
+                        custody["organization_ledger"].ledger_store.receipt_key(digest)) or {}
+                    require_grant_request_binding(
+                        retained_grant.get("boundary_evidence") or {},
+                        attempt.get("request_sha256"), attempt.get("claim_task_id"),
+                        attempt.get("target_task_id"))
                 row["organization_readback_custody_basis"] = organization_readback(
                     custody, digest, repository_receipt_sha256=repository,
                     transition_id=attempt.get("transition_id"))
                 row["organization_readback"] = "VERIFIED"
+            except ClaimFailClosed as exc:
+                row["organization_readback"] = "REFUSED:" + exc.predicate
+                row["organization_readback_refusal"] = {
+                    "failed_predicate": exc.predicate, "detail": exc.detail,
+                    "required_evidence_or_repair": exc.repair,
+                    "authority_effect": "NONE_REFUSAL_ONLY"}
             except OrganizationReadbackRefused as exc:
                 row["organization_readback"] = readback_state(exc.refusal)
                 row["organization_readback_refusal"] = exc.refusal

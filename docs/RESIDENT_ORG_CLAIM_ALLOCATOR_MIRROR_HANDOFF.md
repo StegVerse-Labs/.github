@@ -310,3 +310,26 @@ not a wait. Its repair is to rematerialize the runtime claim registry at or
 beyond the issued fences. PR #3211 does not touch the claim registry (fence
 authority), and no machine is awaited. Until a run is observed and read back,
 none of this is runtime evidence.
+
+### Site request selection — pending incumbent review
+
+A PR or main push changing a single recognized Site request stages only that request. Social maps to TASK-2026-0017 and enforcement to TASK-2026-0018. Manual dispatch retains legacy behavior. Mixed changes, unqueued catalog entries and mismatched results fail closed. Run tests/test_site_request_selection.py before adoption. This change installs no request and conveys no authority. Verify the live ledger receipt, current fence, scope and independent P4 separately before any Site write. Neither administrative enforcement nor social paths cover the parent's maintenance, claim or projection changes.
+
+### Retained grant original-request binding (review candidate)
+
+A prior grant must match the exact original canonical request digest and task before projection or fresh readback. Missing or mismatched binding refuses without reissuing a fence. See tests/test_allocator_grant_request_binding.py. Source validation is not authority.
+
+### Test discovery and epoch regression coverage
+
+The hosted event still provides no epoch of its own. The PR dry run and writer read their respective pinned ledgers. Both must stop before the consumer if the read fails. Preserve the historical test identities so baseline comparisons continue to track these checks.
+
+Regenerate with `python scripts/test_set_selection.py generate --spec .stegverse/test-set-spec.json --out .stegverse/test-sets.json`. The new wrapper test requires the same real TVC fixture and bilateral reader as the other relay conformance tests. Its test ID is listed in the TVC input group. A missing authenticated conformance receipt remains a verification failure. No baseline, receipt consumer or execution grant changes here.
+
+## Site allocator route binding
+The single-event selector requires 0017 to use `site:social-presence` and 0018 to use `site:main-merge-enforcement` even if the request and catalog both change together. Run `python -m pytest -q tests/test_site_request_selection.py`. Keep both out of the legacy request list. No owner decision, P4 coverage, live claim or authorization follows from this test.
+
+### Grant scope and replay
+
+Check every mandatory repository and path against the source and runtime task before issuing a grant. For a replay, compare the original scope digest, canonical task vector, fence and retained projection. A mismatch requires owner reconciliation. A historical grant cannot authorize a wider scope.
+
+Run `python -m pytest -q tests/test_org_claim_custody.py tests/test_allocator_grant_request_binding.py tests/test_site_request_selection.py` to exercise these checks. Source review leaves the Site requests, ledger and worker registry unchanged.
