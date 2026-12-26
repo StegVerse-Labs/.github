@@ -2513,3 +2513,8 @@ The transition workflows select a single changed Site request per event. A propo
 The single-event selector requires 0017 to use `site:social-presence` and 0018 to use `site:main-merge-enforcement` even if the request and catalog both change together. Run `python -m pytest -q tests/test_site_request_selection.py`. Keep both out of the legacy request list. No owner decision, P4 coverage, live claim or authorization follows from this test.
 
 The [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md#grant-scope-and-replay) describes how the consumer checks the full claim scope before issuing or replaying a fence.
+
+
+### KV Gallery native allocator binding (source-only)
+
+The proposed [Gallery task](tasks/TASK-2026-0020.json) and [request specimen](docs/evidence/kv-gallery-allocator/gallery.request.json.txt) bind the registered Gallery goal to its distinct six-path Site scope. The request is deliberately not in a live request directory. No claim, payment, deployment or activation is conveyed. The existing verified allocator owns actual eligibility and a scoped grant; see the [Gallery handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md).

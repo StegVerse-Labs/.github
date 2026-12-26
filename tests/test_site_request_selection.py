@@ -39,7 +39,7 @@ class Selection(unittest.TestCase):
         target, goal, reqid = c.SITE_ROUTES[self.rel]
         req = c.load_json(ROOT / c.REQUEST_REL)
         req.update(target_task_id=target, request_id=reqid)
-        surface = ("site:social-presence", "site:main-merge-enforcement")[idx]
+        surface = c.SITE_DEPENDENCY_SURFACES[target]
         scope = {"dependency_surfaces":[surface]}
         req["source_catalog_floor"].update(task_id=target, requested_at="fixture",
             required_dependency_surface=surface, scope_sha256=c.stable_hash(scope))
@@ -53,7 +53,7 @@ class Selection(unittest.TestCase):
         return c.workflow_request_paths(self.src,"push",{"before":self.base})
 
     def test_targets(self):
-        for idx in (0,1):
+        for idx in range(len(c.SITE_ROUTES)):
             self.stage(idx)
             self.commit()
             self.assertEqual(self.select(),(self.rel,))
@@ -62,12 +62,12 @@ class Selection(unittest.TestCase):
             self.base=self.git("rev-parse","HEAD")
 
     def test_consistent_but_wrong_site_surface(self):
-        for idx in (0, 1):
+        for idx in range(len(c.SITE_ROUTES)):
             with self.subTest(index=idx):
                 self.stage(idx)
                 task_path = Path("tasks") / (self.req["target_task_id"] + ".json")
                 task = c.load_json(self.src / task_path)
-                other = ("site:main-merge-enforcement", "site:social-presence")[idx]
+                other = next(value for value in c.SITE_DEPENDENCY_SURFACES.values() if value != c.SITE_DEPENDENCY_SURFACES[self.req["target_task_id"]])
                 scope = task["requirements"]["mandatory"][0]["scope"]
                 scope["dependency_surfaces"] = [other]
                 self.req["source_catalog_floor"].update(
@@ -105,6 +105,33 @@ class Selection(unittest.TestCase):
     def test_mixed_runtime(self):
         self.stage()
         with self.assertRaisesRegex(RuntimeError,"MIXED"): c.request_paths(self.src,self.src)
+
+    def test_gallery_exact_catalog_and_proposed_refusal(self):
+        # This is the real source-only proposed catalog record and a non-dispatchable
+        # documentation specimen. The native routing function is called in a temp repo.
+        task = c.load_json(ROOT / "tasks/TASK-2026-0020.json")
+        req = c.load_json(ROOT / "docs/evidence/kv-gallery-allocator/gallery.request.json.txt")
+        rel = c.REQUEST_REL.with_name("org-claim-allocator-site-gallery-001.json")
+        self.assertEqual(task["status"], "proposed")
+        self.assertEqual(task["canonical_task_record"],
+            "data/canonical-task-records/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json")
+        self.assertEqual(len(task["requirements"]["mandatory"][0]["scope"]["paths"]), 6)
+        self.assertFalse((ROOT / rel).exists())
+        self.write(Path("tasks") / "TASK-2026-0020.json", task)
+        self.write(rel, req)
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "TARGET_TASK_NOT_QUEUED"):
+            self.select()
+        # The hypothetical queued copy is never written to the source catalog.
+        task["status"] = "queued"
+        self.write(Path("tasks") / "TASK-2026-0020.json", task)
+        self.commit()
+        self.assertEqual(self.select(), (rel,))
+        task["canonical_task_record"] = "data/canonical-task-records/OTHER-001.json"
+        self.write(Path("tasks") / "TASK-2026-0020.json", task)
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "SITE_CATALOG_GOAL_MISMATCH"):
+            self.select()
 
     def test_receipt_binding(self):
         self.stage()

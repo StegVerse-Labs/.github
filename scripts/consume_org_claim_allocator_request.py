@@ -246,12 +246,16 @@ SITE_ROUTES = {
     REQUEST_REL.with_name("org-claim-allocator-site-enforcement-001.json"):
         ("TASK-2026-0018", "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
          "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-ENFORCEMENT-001"),
+    REQUEST_REL.with_name("org-claim-allocator-site-gallery-001.json"):
+        ("TASK-2026-0020", "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
+         "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-GALLERY-001"),
 }
 
 
 SITE_DEPENDENCY_SURFACES = {
     "TASK-2026-0017": "site:social-presence",
     "TASK-2026-0018": "site:main-merge-enforcement",
+    "TASK-2026-0020": "site:workspace-device-kv",
 }
 
 
