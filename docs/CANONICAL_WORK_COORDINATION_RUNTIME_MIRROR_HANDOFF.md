@@ -228,3 +228,10 @@ The existing reusable-task `invocation_id` is now carried unchanged as `executio
 When no reusable invocation/attempt identifier is supplied, historical idempotent request consumption is unchanged. When an independently authorized reusable attempt does supply `execution_attempt_id`, a prior `COMPLETED` consumption receipt may return `ALREADY_CONSUMED` only for that same attempt. A prior receipt from another attempt is stale evidence and cannot satisfy the new dispatch. The bridge likewise requires the current dispatch outcome and task-specific receipt to carry the exact current attempt identifier before retaining ALLOW, DENY, or FAIL_CLOSED.
 
 This repair creates no runtime, scheduler, dispatcher, credential path, device prerequisite, request identity, WorkerCoordinator authority, Interlock/InTr authority, or retry path. Historical receipts remain valid historical evidence; run `36942710854` remains `NO_STANDARDIZED_GOVERNED_DISPOSITION_RETAINED_FOR_ATTEMPT`. No Canonical Work manifest was invoked or retried by this repair.
+
+
+## Authenticated owner invocation carriage
+
+The install/bootstrap wrapper's in-process `run_with_materializer` callable is the bounded existing-owner continuation of the registered-task bootstrap. It accepts existing TV/TVC relay evidence and the two established owner-bound verifier callables, preserves collision and route checks, and passes those same callables to `run_canonical_work_event_bootstrap.run` with explicit argument values. The CLI has no authority bindings and fails closed before local mutation. The retry pointer directs to the callable, not the unauthenticated CLI.
+
+This source change is not evidence of an authenticated invocation. The existing custody owner must bind the actual TV/TVC verification operation and the existing claimed-origin ledger reader to the exact signed request. No test identity, synthetic signature or emission, source/CI, provider, new scheduler, or extra machine can substitute for that event. Native ingress, consumption, registry projection, WorkerCoordinator disposition and Site source-owner ratification remain mandatory and independent.

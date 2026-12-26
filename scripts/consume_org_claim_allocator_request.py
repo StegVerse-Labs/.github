@@ -238,6 +238,101 @@ def validate_source_catalog_floor(source: Path, request: dict[str, Any]) -> dict
         "authority_effect": "NONE_FRESHNESS_ONLY",
     }
 
+# This map declares routing only. Neither a filename nor an epoch grants a claim.
+SITE_ROUTES = {
+    REQUEST_REL.with_name("org-claim-allocator-site-social-001.json"):
+        ("TASK-2026-0017", "SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001",
+         "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-SOCIAL-001"),
+    REQUEST_REL.with_name("org-claim-allocator-site-enforcement-001.json"):
+        ("TASK-2026-0018", "SITE-MAIN-MERGE-GATE-ENFORCEMENT-001",
+         "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-ENFORCEMENT-001"),
+}
+
+
+def single_site_request(source: Path, root: Path, rel: Path):
+    path = root / rel
+    if path.is_symlink() or not path.is_file() or path.resolve() != root.resolve() / rel:
+        raise RuntimeError("SITE_REQUEST_PATH_INVALID")
+    request = load_json(path)
+    validate_request(request)
+    target, goal, request_id = SITE_ROUTES[rel]
+    floor = request.get("source_catalog_floor") or {}
+    if (request.get("target_task_id") != target or request.get("request_id") != request_id
+            or floor.get("task_id") != target or floor.get("repository_full_name") != "StegVerse-Labs/Site"):
+        raise RuntimeError("SITE_REQUEST_BINDING_MISMATCH")
+    observed = validate_source_catalog_floor(source, request)
+    catalog = load_json(source / "tasks" / (target + ".json"))
+    if catalog.get("canonical_task_record") != "data/canonical-task-records/" + goal + ".json":
+        raise RuntimeError("SITE_CATALOG_GOAL_MISMATCH")
+    if observed.get("task_status_observed") != "queued":
+        raise RuntimeError("TARGET_TASK_NOT_QUEUED")
+    return request
+
+
+def request_paths(source: Path, root: Path):
+    """Keep legacy dispatch unchanged unless a single Site request is selected."""
+    matches = list((root / REQUEST_REL.parent).glob("org-claim-allocator-site-*.json"))
+    if not matches:
+        return tuple(rel for rel in REQUEST_RELS if (root / rel).is_file())
+    if len(matches) != 1 or matches[0].relative_to(root) not in SITE_ROUTES:
+        raise RuntimeError("SITE_REQUEST_AMBIGUOUS_OR_UNKNOWN")
+    rel = matches[0].relative_to(root)
+    if any((root / old).exists() for old in REQUEST_RELS):
+        raise RuntimeError("MIXED_ALLOCATOR_RUNTIME")
+    single_site_request(source, root, rel)
+    return (rel,)
+
+
+def verify_site_attempt(source: Path, root: Path, result: Mapping[str, Any]):
+    paths = request_paths(source, root)
+    if not any(rel in SITE_ROUTES for rel in paths):
+        return
+    rel, = paths
+    req = single_site_request(source, root, rel)
+    target = req["target_task_id"]
+    if ("attempts" in result or result.get("request_ref") != rel.as_posix()
+            or result.get("target_task_id") != target or result.get("request_id") != req["request_id"]
+            or result.get("request_sha256") != stable_hash(req)
+            or result.get("transition_class") not in DISPOSITION
+            or result.get("disposition") != DISPOSITION[result["transition_class"]]):
+        raise RuntimeError("SITE_DISPOSITION_MISMATCH")
+    if result["transition_class"] == GRANTED:
+        fence = result.get("fencing_token")
+        if (result.get("selected_task_id") != target or result.get("claim_task_id") != target
+                or result.get("claim_grant_occurred") is not True or result.get("fence_issued") is not True
+                or type(fence) is not int or fence < 1 or not result.get("organization_receipt_sha256")
+                or result.get("organization_disposition_retained") is not True):
+            raise RuntimeError("SITE_GRANT_MISMATCH")
+    elif result.get("claim_grant_occurred") is not False or result.get("fencing_token") is not None:
+        raise RuntimeError("SITE_REFUSAL_INCONSISTENT")
+
+
+def workflow_request_paths(source: Path, event: str, payload: Mapping[str, Any]):
+    """Select a single changed Site request, never queue every resident target beside it."""
+    if event == "workflow_dispatch":
+        return tuple(rel for rel in REQUEST_RELS if (source / rel).is_file())
+    if event == "push":
+        base = payload["before"]
+    elif event == "pull_request":
+        base = payload["pull_request"]["base"]["sha"]
+    else:
+        raise RuntimeError("UNEXPECTED_ALLOCATOR_EVENT")
+    if len(base) != 40 or any(c not in "0123456789abcdef" for c in base):
+        raise RuntimeError("INVALID_ALLOCATOR_BASE")
+    delta = subprocess.check_output(
+        ["git", "diff", "--no-renames", "--name-only", "-z", base, "HEAD", "--",
+         str(REQUEST_REL.parent)], cwd=source)
+    changed = {Path(os.fsdecode(p)) for p in delta.split(b"\0") if p}
+    relevant = {p for p in changed if p.name.startswith("org-claim-allocator-")}
+    if not any(p.name.startswith("org-claim-allocator-site-") for p in relevant):
+        return tuple(rel for rel in REQUEST_RELS if (source / rel).is_file())
+    if len(relevant) != 1 or not relevant.issubset(SITE_ROUTES):
+        raise RuntimeError("SITE_REQUEST_AMBIGUOUS_OR_UNKNOWN")
+    rel, = relevant
+    single_site_request(source, source, rel)
+    return (rel,)
+
+
 def materialize_org_control_inputs(source: Path, runtime: Path) -> dict[str, Any]:
     """Append missing organization task definitions without overwriting runtime task state."""
     source_tasks = source / "tasks"
@@ -1437,7 +1532,7 @@ def consume(
     """
     source = source_root.expanduser().resolve()
     runtime = runtime_root.expanduser().resolve()
-    present = [rel for rel in REQUEST_RELS if (runtime / rel).is_file()]
+    present = request_paths(source, runtime)
     if not present:
         return {
             "schema": "stegverse.resident-execution-request-consumption/v1",
@@ -1487,6 +1582,7 @@ def consume(
                                 hb_epoch=hb_epoch)
                 for rel in present]
     if len(attempts) == 1:
+        verify_site_attempt(source, runtime, attempts[0])
         return attempts[0]
     state = "FAIL_CLOSED" if any(a["state"] == "FAIL_CLOSED" for a in attempts) else "ATTEMPT_RECORDED"
     return {

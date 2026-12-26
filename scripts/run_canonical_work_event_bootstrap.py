@@ -34,7 +34,7 @@ CONSUMPTION_SCHEMA = "stegverse.canonical-work-intr-materialization-consumption/
 # No transport origin is declared here. An origin exists only when authentic
 # provenance for it is supplied as explicit evidence (F50-01, F52-01, F52-02).
 ORIGIN_PROVENANCE_PREDICATE = "CANONICAL_WORK_TRANSPORT_ORIGIN_AUTHENTICALLY_BOUND"
-RETRY_ENTRYPOINT = "scripts/run_canonical_work_event_bootstrap.py::main"
+RETRY_ENTRYPOINT = "scripts/run_canonical_work_event_bootstrap.py::run"
 FAIL_CLOSED_SCHEMA = "stegverse.canonical-work-event-bootstrap-fail-closed/v1"
 # TVC_RELAY_EGRESS binds only through org-boundary/runtime/origin_attestation.py
 # and a TV_EXPORT_HMAC_VERIFY surface the caller or materializer injects.
@@ -136,12 +136,12 @@ def resolve_relay_provenance(evidence_path: Path, origin_verifier: Callable[...,
     receipt and on the claimed origin's own emission receipt for the packet.
     Without either verifier nothing is built, queued or receipted.
     """
-    if origin_verifier is None:
+    if not callable(origin_verifier):
         return origin_fail_closed(
             "--tvc-relay-authorization supplied but no TV_EXPORT_HMAC_VERIFY surface was injected; "
             "the relay origin is verified only through org-boundary/runtime/origin_attestation.py::verify",
             failed_predicate=A4_VERIFIER_PREDICATE, transport_origin=transport_boundary.ORIGIN_RELAY)
-    if emission_verifier is None:
+    if not callable(emission_verifier):
         return origin_fail_closed(
             "--tvc-relay-authorization supplied but no bilateral verifier was injected; a verified signature is "
             "not sender authentication without the claimed origin's emission receipt (" + relay_ingress.BILATERAL_SOURCE + ")",
@@ -344,7 +344,8 @@ def main() -> int:
 
 
 def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
-        emission_verifier: Callable[[str], Mapping[str, Any] | None] | None = None) -> int:
+        emission_verifier: Callable[[str], Mapping[str, Any] | None] | None = None,
+        argv: list[str] | None = None) -> int:
     """One cycle. `origin_verifier` is the custody owner's TV/TVC surface and
     `emission_verifier` the existing recorded_emission over the claimed origin's
     chain, both injected by the materializer; there is no default and no
@@ -358,7 +359,7 @@ def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
     parser.add_argument("--without-carrier-binding", action="store_true")
     parser.add_argument("--node-outbox-envelope", type=Path, help="existing validated node-trigger/outbox envelope evidence file")
     parser.add_argument("--tvc-relay-authorization", type=Path, help="existing TVC relay authorization evidence file")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     provenance = resolve_transport_provenance(node_outbox_envelope=args.node_outbox_envelope, tvc_relay_authorization=args.tvc_relay_authorization,
                                               origin_verifier=origin_verifier, emission_verifier=emission_verifier)

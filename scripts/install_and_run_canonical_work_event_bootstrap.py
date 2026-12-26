@@ -16,12 +16,15 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
+import importlib.util
 import json
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any, Callable, Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TASK_ID = "STEGVERSE-CANONICAL-WORK-COORDINATION-001"
@@ -180,14 +183,52 @@ def run_global_convergence_if_applicable(task_id: str) -> None:
     run([sys.executable, str(helper), "--source-root", str(source_root), "--runtime-root", str(ROOT)])
 
 
+def load_bootstrap():
+    """Load only the existing, repository-owned bootstrap; no dynamic caller import."""
+    spec = importlib.util.spec_from_file_location(
+        "canonical_work_owner_bootstrap", ROOT / "scripts/run_canonical_work_event_bootstrap.py"
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("canonical bootstrap source not materialized")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> int:
+    # No CLI or environment argument can bind either verifier.
+    return run_with_materializer(origin_verifier=None, emission_verifier=None)
+
+
+def run_with_materializer(
+    *,
+    origin_verifier: Callable[..., Mapping[str, Any]] | None,
+    emission_verifier: Callable[[str], Mapping[str, Any] | None] | None,
+    argv: list[str] | None = None,
+) -> int:
+    """The existing custody owner supplies both established verifier callables.
+
+    Keep these bindings in process. The exact request is still verified by the
+    existing shared ingress, never by this wrapper. A CLI caller supplies no
+    authority; no credential is loaded, exported, or inferred here.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument("--runtime-root", required=True)
     parser.add_argument("--task-id", default=DEFAULT_TASK_ID)
     parser.add_argument("--registry", default=str(ROOT / "data" / "canonical-task-registry.json"))
     parser.add_argument("--consumer-timeout-seconds", type=float, default=5.0)
     parser.add_argument("--without-carrier-binding", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument("--tvc-relay-authorization", type=Path, help="existing TVC relay evidence")
+    args = parser.parse_args(argv)
+
+    bootstrap = load_bootstrap()
+    provenance = bootstrap.resolve_transport_provenance(
+        node_outbox_envelope=None, tvc_relay_authorization=args.tvc_relay_authorization,
+        origin_verifier=origin_verifier, emission_verifier=emission_verifier,
+    )
+    if provenance.get("state") != "BOUND":
+        print(json.dumps(provenance, indent=2, sort_keys=True))
+        return 2
 
     registry_path = Path(args.registry).expanduser().resolve()
     refresh = refresh_registry_projection_from_shard(args.task_id, registry_path)
@@ -196,21 +237,31 @@ def main() -> int:
     print("TASK_REGISTRY_CHECKIN:" + json.dumps(checkin, sort_keys=True, separators=(",", ":")))
 
     installer = str(ROOT / "scripts" / "install_canonical_work_universal_intr_route.py")
-    bootstrap = str(ROOT / "scripts" / "run_canonical_work_event_bootstrap.py")
+    router_source = ROOT / "workers/universal_intr_profiled_ingress.py"
+    router_before = sha256(router_source)
     run([sys.executable, installer])
     run([sys.executable, installer, "--check"])
+    if sha256(router_source) != router_before:
+        # The preflight imported the router before source installation.
+        importlib.invalidate_caches()
+        importlib.reload(bootstrap.shared_ingress)
 
+    # Do not launch the bootstrap CLI: that path explicitly has no verifiers.
+    # The installer/check and collision preflight above remain unchanged.
     command = [
-        sys.executable,
-        bootstrap,
         "--task-id", args.task_id,
         "--runtime-root", str(Path(args.runtime_root).expanduser().resolve()),
         "--registry", str(registry_path),
         "--consumer-timeout-seconds", str(args.consumer_timeout_seconds),
+        "--tvc-relay-authorization", str(args.tvc_relay_authorization.resolve()),
     ]
     if args.without_carrier_binding:
         command.append("--without-carrier-binding")
-    run(command)
+    result = bootstrap.run(
+        argv=command, origin_verifier=origin_verifier, emission_verifier=emission_verifier,
+    )
+    if result != 0:
+        return result
     run_global_convergence_if_applicable(args.task_id)
 
     print(f"PASS: route installation/check completed and bounded CanonicalWork bootstrap returned success for {args.task_id}")

@@ -156,12 +156,14 @@ class WriterWorkflowsNeverTriggerOnPullRequest(unittest.TestCase):
 
 
 class DryRunScope(unittest.TestCase):
-    def test_allocator_dry_run_runs_the_same_consumer_without_an_epoch(self):
+    def test_allocator_dry_run_runs_the_same_consumer_with_the_verified_ledger_head_epoch(self):
         transition = jobs(read(ALLOCATOR_PR))["transition"]
         self.assertIn("scripts/consume_org_claim_allocator_request.py", transition)
         self.assertIn('--repo-ledger-root "git+$DRY_RUN_LEDGER#$LEDGER_REF:$REPO_LEDGER_NAMESPACE"', transition)
         self.assertIn("--readback-result", transition)
-        self.assertNotIn("--hb-epoch", transition)
+        self.assertIn("scripts/organization_ledger_head_epoch.py", transition)
+        self.assertIn('--hb-epoch "$hb_epoch"', transition)
+        self.assertIn("epoch-refusal.json", transition)
         self.assertNotIn("--org-ledger-root", transition)
 
 

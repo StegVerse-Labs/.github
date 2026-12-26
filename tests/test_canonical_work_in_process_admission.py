@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -144,6 +145,92 @@ class _ConformanceAuthority:
 
 
 class CanonicalWorkInProcessAdmissionTests(unittest.TestCase):
+    def test_owner_wrapper_cli_cannot_admit_even_with_evidence_file(self):
+        wrapper = load_module("owner_wrapper_cli", ROOT / "scripts/install_and_run_canonical_work_event_bootstrap.py")
+        with tempfile.TemporaryDirectory() as td:
+            runtime = Path(td) / "runtime"
+            evidence = Path(td) / "relay.json"
+            evidence.write_text(json.dumps({"authorization_id": "FIXTURE", "origin_organization": RELAY_ORIGIN,
+                                            "origin_attestation": {"fixture": True}}))
+            argv = ["wrapper", "--runtime-root", str(runtime), "--tvc-relay-authorization", str(evidence)]
+            with patch.object(sys, "argv", argv), patch.object(wrapper, "refresh_registry_projection_from_shard") as refresh, \
+                    patch.object(wrapper, "run") as subproc, patch("builtins.print") as printed:
+                self.assertEqual(wrapper.main(), 2)
+            refresh.assert_not_called()
+            subproc.assert_not_called()
+            self.assertFalse(runtime.exists())
+            self.assertEqual(json.loads(printed.call_args.args[0])["failed_predicate"], bootstrap.A4_VERIFIER_PREDICATE)
+
+    def test_owner_wrapper_preserves_exact_callable_bindings_and_refusal(self):
+        wrapper = load_module("owner_wrapper_binding", ROOT / "scripts/install_and_run_canonical_work_event_bootstrap.py")
+        with tempfile.TemporaryDirectory() as td:
+            runtime = Path(td) / "runtime"
+            evidence = Path(td) / "relay.json"
+            evidence.write_text(json.dumps({"authorization_id": "FIXTURE", "origin_organization": RELAY_ORIGIN,
+                                            "origin_attestation": {"fixture": True}}))
+            origin = lambda **_: None
+            emission = lambda _: None
+            argv = ["--task-id", TASK_ID, "--runtime-root", str(runtime), "--registry", str(REGISTRY),
+                    "--without-carrier-binding", "--tvc-relay-authorization", str(evidence)]
+            with patch.object(wrapper, "load_bootstrap", return_value=bootstrap), \
+                    patch.object(wrapper, "refresh_registry_projection_from_shard", return_value={}), \
+                    patch.object(wrapper, "collision_preflight", return_value={}) as checkin, \
+                    patch.object(wrapper, "run") as subproc, patch.object(bootstrap, "run", return_value=2) as call, \
+                    patch.object(wrapper, "run_global_convergence_if_applicable") as successor:
+                self.assertEqual(wrapper.run_with_materializer(argv=argv, origin_verifier=origin, emission_verifier=emission), 2)
+            checkin.assert_called_once_with(TASK_ID, REGISTRY)
+            self.assertEqual(subproc.call_count, 2)  # route installer and check only
+            self.assertIs(call.call_args.kwargs["origin_verifier"], origin)
+            self.assertIs(call.call_args.kwargs["emission_verifier"], emission)
+            forwarded = call.call_args.kwargs["argv"]
+            self.assertEqual(forwarded[forwarded.index("--task-id") + 1], TASK_ID)
+            self.assertEqual(forwarded[forwarded.index("--tvc-relay-authorization") + 1], str(evidence))
+            self.assertIn("--without-carrier-binding", forwarded)
+            successor.assert_not_called()
+            self.assertFalse(runtime.exists())
+
+    @unittest.skipUnless(conformance.TVC, conformance.REASON)
+    def test_owner_wrapper_reaches_real_ingress_with_tvc_fixture_and_bilateral_reader(self):
+        # Local conformance only. Stop after real ingress, before consumption or
+        # WorkerCoordinator; no production signing key, registry or ledger.
+        wrapper = load_module("owner_wrapper_conformance", ROOT / "scripts/install_and_run_canonical_work_event_bootstrap.py")
+        authority = _ConformanceAuthority()
+        # Exercise the actual installer transformation on an in-memory copy,
+        # so the test never writes into the checked-out shared router.
+        installer = load_module("owner_wrapper_installer", ROOT / "scripts/install_canonical_work_universal_intr_route.py")
+        router_path = ROOT / "workers/universal_intr_profiled_ingress.py"
+        installed_router = types.ModuleType("owner_wrapper_installed_router")
+        installed_router.__file__ = str(router_path)
+        exec(compile(installer.transform(router_path.read_text()), str(router_path), "exec"), installed_router.__dict__)
+        with tempfile.TemporaryDirectory() as td:
+            runtime = Path(td) / "runtime"
+            request = self._request(runtime)
+            request_path = runtime / "outbound/canonical-work-request.json"
+            raw = request_path.read_bytes()
+            chain = _ClaimedOriginChain(Path(td) / "origin-fixture")
+            chain.emit(request["materialization_id"])
+            evidence = Path(td) / "relay.json"
+            evidence.write_text(json.dumps({"authorization_id": "FIXTURE", "origin_organization": RELAY_ORIGIN,
+                                            "origin_attestation": authority.sign(request, raw)}))
+            argv = ["--task-id", TASK_ID, "--runtime-root", str(runtime), "--registry", str(REGISTRY),
+                    "--without-carrier-binding", "--tvc-relay-authorization", str(evidence)]
+            with patch.object(wrapper, "load_bootstrap", return_value=bootstrap), \
+                    patch.object(wrapper, "refresh_registry_projection_from_shard", return_value={}), \
+                    patch.object(wrapper, "collision_preflight", return_value={}), \
+                    patch.object(wrapper, "run"), patch.object(bootstrap, "shared_ingress", installed_router), \
+                    patch.object(bootstrap, "run_builder", return_value=request_path), \
+                    patch.object(bootstrap, "wait_for_consumption", side_effect=RuntimeError("fixture stop after ingress")), \
+                    patch.object(ingress.subprocess, "Popen", return_value=_NoProcess()), \
+                    patch.object(bootstrap, "invoke_immediate_successor") as successor:
+                with self.assertRaisesRegex(RuntimeError, "fixture stop after ingress"):
+                    wrapper.run_with_materializer(argv=argv, origin_verifier=authority.verify, emission_verifier=chain.verifier())
+            receipt = json.loads((runtime / "receipts/sovereign-network/canonical-work-intr-ingress" /
+                                  (request["materialization_id"] + ".json")).read_text())
+            self.assertEqual(receipt["state"], "INGRESS_ADMITTED")
+            self.assertEqual(receipt["request_hash"], request["request_hash"])
+            self.assertFalse(receipt["claim_or_fence_minted"])
+            successor.assert_not_called()
+
     def _request(self, runtime: Path, *, carrier: bool = False) -> dict:
         # The builder subprocess resolves repository packages the way its workflow does.
         with patch.dict(os.environ, {"PYTHONPATH": str(ROOT)}):
@@ -261,7 +348,7 @@ class CanonicalWorkInProcessAdmissionTests(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertEqual(result["state"], "FAIL_CLOSED")
             self.assertEqual(result["failed_predicate"], "CANONICAL_WORK_TRANSPORT_ORIGIN_AUTHENTICALLY_BOUND")
-            self.assertEqual(result["retry_entrypoint"], "scripts/run_canonical_work_event_bootstrap.py::main")
+            self.assertEqual(result["retry_entrypoint"], "scripts/run_canonical_work_event_bootstrap.py::run")
             self.assertIn("--node-outbox-envelope not supplied", result["detail"])
             self.assertIn("--tvc-relay-authorization not supplied", result["detail"])
             self.assertIsNone(result["transport_origin"])
@@ -316,7 +403,7 @@ class CanonicalWorkInProcessAdmissionTests(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertEqual(result["state"], "FAIL_CLOSED")
             self.assertEqual(result["failed_predicate"], "A4_TV_TVC_ORIGIN_VERIFIER_PRESENT_AT_CUSTODY_OWNER")
-            self.assertEqual(result["retry_entrypoint"], "scripts/run_canonical_work_event_bootstrap.py::main")
+            self.assertEqual(result["retry_entrypoint"], "scripts/run_canonical_work_event_bootstrap.py::run")
             self.assertIn("org-boundary/runtime/origin_attestation.py", result["detail"])
             self.assertFalse(result["admission_attempted"] or result["queue_written"] or result["receipt_written"])
             self.assertFalse((runtime / "bootstrap-runtime").exists())
@@ -417,7 +504,7 @@ class CanonicalWorkInProcessAdmissionTests(unittest.TestCase):
                                                               origin_verifier=lambda **_: {})
             self.assertEqual(resolved["state"], "FAIL_CLOSED")
             self.assertEqual(resolved["failed_predicate"], "BILATERAL_ORIGIN_EMISSION_RECEIPT_VERIFIED")
-            self.assertEqual(resolved["retry_entrypoint"], "scripts/run_canonical_work_event_bootstrap.py::main")
+            self.assertEqual(resolved["retry_entrypoint"], "scripts/run_canonical_work_event_bootstrap.py::run")
             self.assertFalse(resolved["admission_attempted"] or resolved["queue_written"] or resolved["receipt_written"])
             self.assertIn("organization_egress_boundary.py::recorded_emission", resolved["detail"])
 

@@ -722,14 +722,17 @@ class EventEphemeralClaimMaterializationTests(unittest.TestCase):
             self.assertEqual(receipt["hb_reference"]["epoch"], CARRIER_HB_EPOCH)
             self.assertIs(receipt["hb_reference"]["derived_from_clock"], False)
 
-    def test_hosted_workflow_synthesizes_no_heartbeat_epoch(self):
-        # The hosted path has no carrier, so it supplies no epoch and derives none;
-        # its grants are FAIL_CLOSED GRANT_EPOCH_NOT_CARRIER_SUPPLIED until a carrier does.
-        text = "".join((ROOT / rel).read_text(encoding="utf-8") for rel in (
-            ".github/workflows/organization-claim-allocator-transition.yml",
-            ".github/workflows/organization-claim-allocator-transition-writer.yml"))
-        for forbidden in ("--hb-epoch", "date +%s", "hb_reference(", "time.time", "datetime.now"):
-            self.assertNotIn(forbidden, text)
+    def test_hosted_workflow_uses_only_verified_ledger_head_epoch(self):
+        # Keep the no-clock invariant; permit only the incumbent read-only helper.
+        for rel in (".github/workflows/organization-claim-allocator-transition.yml",
+                    ".github/workflows/organization-claim-allocator-transition-writer.yml"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertEqual(text.count('--hb-epoch "$hb_epoch"'), 1)
+            self.assertEqual(text.count('organization_ledger_head_epoch.py'), 1)
+            self.assertIn('if ! hb_epoch="$(python scripts/organization_ledger_head_epoch.py', text)
+            self.assertIn('epoch-refusal.json', text)
+            for forbidden in ("date +%s", "hb_reference(", "time.time", "datetime.now", "EPOCHSECONDS", "github.event.head_commit.timestamp"):
+                self.assertNotIn(forbidden, text)
 
     def test_workflow_refusals_carry_the_six_fields(self):
         text = "".join((ROOT / rel).read_text(encoding="utf-8") for rel in (

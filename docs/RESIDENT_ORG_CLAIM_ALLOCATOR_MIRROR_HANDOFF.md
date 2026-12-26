@@ -310,3 +310,7 @@ not a wait. Its repair is to rematerialize the runtime claim registry at or
 beyond the issued fences. PR #3211 does not touch the claim registry (fence
 authority), and no machine is awaited. Until a run is observed and read back,
 none of this is runtime evidence.
+
+### Site request selection — pending incumbent review
+
+A PR or main push changing a single recognized Site request stages only that request. Social maps to TASK-2026-0017 and enforcement to TASK-2026-0018. Manual dispatch retains legacy behavior. Mixed changes, unqueued catalog entries and mismatched results fail closed. Run tests/test_site_request_selection.py before adoption. This change installs no request and conveys no authority. Verify the live ledger receipt, current fence, scope and independent P4 separately before any Site write. Neither administrative enforcement nor social paths cover the parent's maintenance, claim or projection changes.
