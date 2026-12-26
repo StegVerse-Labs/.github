@@ -1,0 +1,613 @@
+"""Pairing-surface rollover automation: .github/scripts/rollover.sh.
+
+The script is run against a stand-in `gh` (tests/fixtures/pairing_rollover/
+fake_gh.py) that serves issue state from a file and refuses a comment on an
+issue holding 2,500, as GitHub does. No network is used.
+
+The cases are the ones the standing findings name
+(ROLLOVER_SHELL_PARSE_AND_RECOVERY_FAILURE, ROLLOVER_HOLD_NOT_ENFORCED_BY_TRIGGER,
+ACK_PROVENANCE_AND_ROLE_READBACK_UNVERIFIED): the script parses; a partial run
+resumes without a second successor; a marker anywhere in the comment list is
+found; a surface already at the cap is still handled; a refused final comment
+counts as the cap only when a fresh read shows the cap; the predecessor closes
+only on one valid registrar acknowledgement naming the exact predecessor,
+successor and roles; and nothing is written while the hold stands.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import stat
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / ".github" / "scripts" / "rollover.sh"
+WORKFLOW = ROOT / ".github" / "workflows" / "pairing-rollover.yml"
+ACTIVATION = ROOT / "control" / "pairing-rollover-activation.json"
+FAKE_GH = ROOT / "tests" / "fixtures" / "pairing_rollover" / "fake_gh.py"
+REPO = "StegVerse-Labs/.github"
+SURFACE = "3507"
+SUCCESSOR_LINE = f"ROLLOVER-SUCCESSOR-OF: {REPO}#{SURFACE}"
+DIGEST = "1d91fb7a19b0c7bdf5a14d343e060039f2eb23522fd82b111f98d7d08f6aad14"
+ROLES = ["CLAUDE_HOME", "PAIR"]
+
+OPENING = "@StegVerse opening\n\nPAIRING-ROLLOVER-AUTOMATION ROLLOVER-OPENING"
+FINAL = "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments. No further comment can be posted here."
+
+pytestmark = pytest.mark.skipif(
+    shutil.which("bash") is None or shutil.which("jq") is None,
+    reason="the rollover script needs bash and jq",
+)
+
+
+def ack_line(pred=SURFACE, succ="3600", digest=DIGEST, roles="CLAUDE_HOME,PAIR") -> str:
+    return (
+        f"ROLLOVER-REGISTRY-ACK predecessor={REPO}#{pred} successor={REPO}#{succ} "
+        f"registry_sha256={digest} roles={roles}"
+    )
+
+
+def ack(body: str | None = None, **over) -> dict:
+    """An acknowledgement comment, posted after every seeded and scripted comment."""
+    record = {"body": body if body is not None else ack_line(), "at": "2026-12-26T00:00:00Z"}
+    record.update(over)
+    return record
+
+
+ACK = ack()
+
+
+def surface(count: int, **over) -> dict:
+    issue = {
+        "state": "open",
+        "title": "PAIRING SURFACE — CONTINUATION 03 · successor to #3472 (rollover at the 2,500-comment cap)",
+        "labels": ["lane-surface"],
+        "comments": [f"comment {i}" for i in range(1, count + 1)],
+    }
+    issue.update(over)
+    return issue
+
+
+def notified(count: int = 2499) -> dict:
+    """A surface that has already had its final notice as comment 2,500."""
+    issue = surface(count)
+    issue["comments"].append(FINAL)
+    return issue
+
+
+def successor(**over) -> dict:
+    issue = {
+        "state": "open",
+        "title": "prepared successor",
+        "body": f"Successor surface.\n\n{SUCCESSOR_LINE}",
+        "labels": ["lane-surface"],
+        "comments": [],
+    }
+    issue.update(over)
+    return issue
+
+
+def run(tmp_path: Path, issues: dict, *, enabled: bool = True, env: dict | None = None,
+        activation: dict | None = None, **state_over):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir(exist_ok=True)
+    gh = bin_dir / "gh"
+    gh.write_text(f"#!/bin/sh\nexec python3 {FAKE_GH} \"$@\"\n", encoding="utf-8")
+    gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
+    state_file = tmp_path / "state.json"
+    if not state_file.exists():
+        state = {"repo": REPO, "issues": issues, "calls": []}
+        state.update(state_over)
+        state_file.write_text(json.dumps(state), encoding="utf-8")
+    activation_file = tmp_path / "activation.json"
+    content = {
+        "enabled": enabled,
+        "acknowledgement": {"author_logins": ["StegVerse"]},
+        "surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": DIGEST}},
+    }
+    content.update(activation or {})
+    activation_file.write_text(json.dumps(content), encoding="utf-8")
+    run_env = {
+        "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+        "GITHUB_REPOSITORY": REPO,
+        "ISSUE_NUMBER": SURFACE,
+        "FAKE_GH_STATE": str(state_file),
+        "ROLLOVER_ACTIVATION_FILE": str(activation_file),
+    }
+    run_env.update(env or {})
+    result = subprocess.run(
+        ["bash", str(SCRIPT)], env=run_env, capture_output=True, text=True, timeout=120
+    )
+    return result, json.loads(state_file.read_text(encoding="utf-8"))
+
+
+def writes(state: dict) -> list:
+    return [call for call in state["calls"] if call[0] != "GET"]
+
+
+def patches(state: dict) -> list:
+    return [call for call in state["calls"] if call[0] == "PATCH"]
+
+
+def bodies(state: dict, number: str) -> list:
+    return [c["body"] if isinstance(c, dict) else c for c in state["issues"][number]["comments"]]
+
+
+def successors_of(state: dict) -> list:
+    return [
+        n for n, issue in state["issues"].items()
+        if SUCCESSOR_LINE in issue.get("body", "").splitlines()
+    ]
+
+
+# ---- parse, thresholds, prepare ---------------------------------------------
+
+
+def test_script_parses():
+    result = subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+
+
+def test_below_prepare_threshold_does_nothing(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2399)})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "below the prepare threshold" in result.stdout
+
+
+def test_prepare_opens_one_successor_with_opening_mention(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2400)})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    new = state["issues"][number]
+    assert new["labels"] == ["lane-surface"]
+    assert new["title"].startswith("PAIRING SURFACE — CONTINUATION 04 · successor to #3507")
+    # The mention is a comment, not only the issue body: a body alone does not
+    # make the principal a participant in the comment stream.
+    (first,) = bodies(state, number)
+    assert first.startswith("@StegVerse ")
+    # Nothing moves yet, and the texts do not claim it has.
+    assert "not yet a route" in new["body"] and "not yet a route" in first
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert len(state["issues"][SURFACE]["comments"]) == 2400
+
+
+def test_prepare_twice_keeps_one_successor_and_one_opening(tmp_path):
+    run(tmp_path, {SURFACE: surface(2400)})
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert len(state["issues"][number]["comments"]) == 1
+
+
+def test_resume_after_successor_opened_but_no_opening_comment(tmp_path):
+    # A run that died between opening the successor and its first comment.
+    result, state = run(tmp_path, {SURFACE: surface(2410), "3600": successor()})
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == ["3600"]
+    (first,) = bodies(state, "3600")
+    assert first.startswith("@StegVerse ")
+
+
+def test_successor_title_can_be_given(tmp_path):
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2400, title="[QUEUE] Claude — CONTINUATION 01 · successor to #3443")},
+        env={"ROLLOVER_SUCCESSOR_TITLE": "PAIRING SURFACE — CONTINUATION 04 · successor to #3507"},
+    )
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][number]["title"] == "PAIRING SURFACE — CONTINUATION 04 · successor to #3507"
+
+
+# ---- successor identity -------------------------------------------------------
+
+
+def test_two_successors_stop_the_run_without_a_write(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499), "3600": successor(), "3601": successor()}
+    )
+    assert result.returncode == 3
+    assert "HOLD_SUCCESSOR_IDENTITY" in result.stdout
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_a_closed_successor_stops_the_run_without_a_write(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2499), "3600": successor(state="closed")})
+    assert result.returncode == 3
+    assert "HOLD_SUCCESSOR_IDENTITY" in result.stdout
+    assert writes(state) == []
+
+
+def test_successor_on_the_second_page_of_labelled_issues_is_found(tmp_path):
+    issues = {SURFACE: surface(2400)}
+    for n in range(1000, 1100):
+        issues[str(n)] = {"state": "closed", "title": "old surface", "labels": ["lane-surface"], "comments": []}
+    issues["3600"] = successor(comments=[OPENING])
+    result, state = run(tmp_path, issues)
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == ["3600"]
+    assert writes(state) == []
+
+
+def test_issue_35070s_successor_is_not_taken_for_3507s(tmp_path):
+    # Exact identity: a successor of #35070 names "...#35070", which contains
+    # "...#3507" as text. It must not count as #3507's successor.
+    other = successor(body=f"Successor surface.\n\nROLLOVER-SUCCESSOR-OF: {REPO}#35070", comments=[OPENING])
+    result, state = run(tmp_path, {SURFACE: surface(2400), "3600": other})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert number != "3600"
+
+
+def test_a_successor_line_quoted_inside_other_text_does_not_count(tmp_path):
+    quoting = successor(body=f"See the body of the real one: `{SUCCESSOR_LINE}` is the line.", comments=[OPENING])
+    result, state = run(tmp_path, {SURFACE: surface(2400), "3600": quoting})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert number != "3600"
+
+
+# ---- final notice ---------------------------------------------------------------
+
+
+def test_final_notice_is_comment_2500_and_the_surface_stays_open_without_ack(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2499)})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    old = bodies(state, SURFACE)
+    assert len(old) == 2500
+    assert old[-1].startswith("PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499")
+    assert f"Prepared successor: https://github.com/{REPO}/issues/{number}" in old[-1]
+    # The notice is not the route change, and says so.
+    assert "does not move any route" in old[-1]
+    assert "has moved" not in old[-1]
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert patches(state) == []
+    assert "stays open" in result.stdout
+
+
+def test_surface_already_at_cap_gets_a_note_and_waits_for_ack(tmp_path):
+    # The state #3477 was left in: 2,500 comments, open, no final comment.
+    result, state = run(tmp_path, {SURFACE: surface(2500)})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert len(state["issues"][SURFACE]["comments"]) == 2500
+    assert len([b for b in bodies(state, number) if "ROLLOVER-PREDECESSOR-CAPPED" in b]) == 1
+    assert ["POST", f"repos/{REPO}/issues/{SURFACE}/comments"] not in state["calls"]
+    # Run again: still one note, still open.
+    result, state = run(tmp_path, {})
+    assert len([b for b in bodies(state, number) if "ROLLOVER-PREDECESSOR-CAPPED" in b]) == 1
+    assert patches(state) == []
+
+
+def test_final_refused_because_the_cap_was_reached_first(tmp_path):
+    # Read at 2,499, but another comment lands first. A fresh read shows 2,500.
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "race",
+                              "stderr": "HTTP 403: Commenting is disabled on issues with more than 2500 comments"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    # The acknowledgement on file is later than the capped note, so it counts.
+    assert state["issues"][SURFACE]["state"] == "closed"
+
+
+@pytest.mark.parametrize(
+    "stderr",
+    [
+        "HTTP 403: Resource not accessible by integration",
+        "HTTP 429: You have exceeded a secondary rate limit",
+        "HTTP 502: Server Error",
+        "context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+    ],
+)
+def test_final_refused_for_another_reason_closes_nothing(tmp_path, stderr):
+    # An acknowledged successor stands ready, so only the refusal stops a close.
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "refuse", "stderr": stderr},
+    )
+    assert result.returncode == 4
+    assert "RETRYABLE" in result.stdout
+    assert patches(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert len(state["issues"][SURFACE]["comments"]) == 2499
+    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+
+
+def test_final_posted_but_the_answer_was_lost(tmp_path):
+    result, state = run(
+        tmp_path,
+        {SURFACE: surface(2499), "3600": successor(comments=[OPENING, ACK])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "lost"},
+    )
+    assert result.returncode == 0, result.stderr
+    finals = [b for b in bodies(state, SURFACE) if b.startswith("PAIRING-ROLLOVER-AUTOMATION: this surface")]
+    assert len(finals) == 1
+    assert not any("ROLLOVER-PREDECESSOR-CAPPED" in b for b in bodies(state, "3600"))
+    assert state["issues"][SURFACE]["state"] == "closed"
+
+
+def test_marker_on_a_middle_page_is_found(tmp_path):
+    # A final notice posted under a lower threshold, with traffic after it.
+    old = surface(2499)
+    old["comments"][1234] = FINAL
+    new = successor(comments=["lane traffic"] * 150 + [OPENING] + ["lane traffic"] * 150)
+    result, state = run(tmp_path, {SURFACE: old, "3600": new})
+    assert result.returncode == 0, result.stderr
+    # Neither marker is posted a second time.
+    assert writes(state) == []
+    assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+
+
+# ---- close: only on one valid acknowledgement ------------------------------------
+
+
+def test_acknowledged_successor_lets_the_predecessor_close(tmp_path):
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert len(state["issues"][SURFACE]["comments"]) == 2500
+
+
+def test_a_run_on_the_successor_finishes_the_predecessors_close(tmp_path):
+    # The predecessor is at the cap with its final notice, so comments can only
+    # arrive on the successor. The registrar's acknowledgement is one of them.
+    result, state = run(
+        tmp_path,
+        {SURFACE: notified(), "3600": successor(comments=[OPENING, "lane traffic", ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert state["issues"]["3600"]["state"] == "open"
+
+
+def test_a_run_on_the_successor_leaves_a_predecessor_still_in_traffic(tmp_path):
+    # Prepared at 2,400 and acknowledged early by mistake: the predecessor has
+    # had no final notice and is not at the cap, so it is not closed.
+    result, state = run(
+        tmp_path, {SURFACE: surface(2450), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+def test_a_run_on_the_successor_checks_successor_identity_afresh(tmp_path):
+    # A second issue also claims to succeed #3507. The body line on #3600 is
+    # not enough: the fresh lookup finds two and stops.
+    result, state = run(
+        tmp_path,
+        {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK]), "3601": successor()},
+        env={"ISSUE_NUMBER": "3600"},
+    )
+    assert result.returncode == 3
+    assert patches(state) == []
+
+
+def test_no_close_before_the_successor_has_its_opening_comment(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+    )
+    assert result.returncode == 0, result.stderr
+    assert patches(state) == []
+    assert "no opening comment" in result.stdout
+
+
+REJECTED_ACKS = {
+    "absent": [],
+    "bare marker, as an advisory might quote it": [ack("Please post ROLLOVER-REGISTRY-ACK when done.")],
+    "marker alone": [ack("ROLLOVER-REGISTRY-ACK")],
+    "quoted": [ack("> " + ack_line())],
+    "inside a backtick fence": [ack("```\n" + ack_line() + "\n```")],
+    "inside a tilde fence": [ack("~~~text\n" + ack_line() + "\n~~~")],
+    "inside an indented backtick fence": [ack("  ```\n" + ack_line() + "\n  ```")],
+    "inside a four-space code block": [ack("    " + ack_line())],
+    "a line of a longer comment": [ack("The form is:\n\n" + ack_line())],
+    "followed by other text": [ack(ack_line() + "\n\nPosted as an example only.")],
+    "led by a space": [ack(" " + ack_line())],
+    "inline code": [ack("`" + ack_line() + "`")],
+    "wrong predecessor": [ack(ack_line(pred="3477"))],
+    "predecessor 35070": [ack(ack_line(pred="35070"))],
+    "wrong successor": [ack(ack_line(succ="3601"))],
+    "successor 36000": [ack(ack_line(succ="36000"))],
+    "one role missing": [ack(ack_line(roles="PAIR"))],
+    "digest not 64 hex": [ack(ack_line(digest="1d91fb7a"))],
+    "digest well formed but not the one on file": [ack(ack_line(digest="0" * 64))],
+    "no digest": [ack(ack_line().replace(f" registry_sha256={DIGEST}", ""))],
+    "wrong login": [ack(login="someone-else")],
+    "login without write access": [ack(association="NONE")],
+    "stale: posted before the final notice": [ack(at="2026-11-30T00:00:00Z")],
+    "duplicate": [ack(), ack(at="2026-12-26T00:00:01Z")],
+}
+
+
+@pytest.mark.parametrize("name", sorted(REJECTED_ACKS))
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_an_invalid_acknowledgement_closes_nothing(tmp_path, name, on):
+    result, state = run(
+        tmp_path,
+        {SURFACE: notified(), "3600": successor(comments=[OPENING] + REJECTED_ACKS[name])},
+        env={"ISSUE_NUMBER": on},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == [], name
+    assert state["issues"][SURFACE]["state"] == "open"
+    assert "not acknowledged" in result.stdout
+
+
+def test_one_valid_acknowledgement_among_invalid_ones_is_enough(tmp_path):
+    comments = [OPENING, ack("~~~text\n" + ack_line() + "\n~~~"), ack(ack_line(pred="35070")), ACK]
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+
+
+@pytest.mark.parametrize(
+    "activation",
+    [
+        {"surfaces": {}},
+        {"surfaces": {"35070": {"roles": ROLES, "registry_sha256": DIGEST}}},
+        {"surfaces": {SURFACE: {"roles": ROLES}}},
+        {"surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": "0" * 64}}},
+        {"acknowledgement": {"author_logins": []}},
+    ],
+)
+def test_no_close_without_roles_a_digest_on_file_and_an_allowed_login(tmp_path, activation):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        activation=activation,
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "not acknowledged" in result.stdout or "does not list" in result.stdout
+
+
+def test_a_trailing_newline_or_carriage_returns_do_not_spoil_a_valid_acknowledgement(tmp_path):
+    comments = [OPENING, ack(ack_line() + "\r\n")]
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+
+
+def test_an_extra_role_in_the_acknowledgement_is_accepted(tmp_path):
+    comments = [OPENING, ack(ack_line(roles="PAIR,CLAUDE_HOME,ARCHIVE"))]
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+
+
+@pytest.mark.parametrize("failing", [int(SURFACE), 3600])
+def test_a_failed_read_stops_the_run_instead_of_counting_as_no(tmp_path, failing):
+    # If the comments cannot be read, "is the final notice there?" has no
+    # answer. Taking that for "no" would post a second notice or skip a check.
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        fail_comment_reads_on=failing,
+    )
+    assert result.returncode == 70
+    assert "TOOL_FAILURE" in result.stdout
+    assert writes(state) == []
+
+
+# ---- scope: only a listed surface is ever written to -----------------------------
+
+
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+def test_a_labelled_issue_the_activation_file_does_not_list_gets_no_write(tmp_path, count):
+    # #999999 carries the label, by mistake or from an old set, and is past
+    # every threshold. It is not an approved surface, so nothing happens to it.
+    result, state = run(tmp_path, {"999999": surface(count)}, env={"ISSUE_NUMBER": "999999"})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "does not list it as a surface" in result.stdout
+    assert list(state["issues"]) == ["999999"]
+
+
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+@pytest.mark.parametrize(
+    "surfaces",
+    [{}, {"35070": {"roles": ROLES}}, {SURFACE: {"roles": []}}, {SURFACE: {"registry_sha256": DIGEST}}],
+)
+def test_the_surface_itself_gets_no_write_when_it_is_not_listed_with_roles(tmp_path, count, surfaces):
+    result, state = run(tmp_path, {SURFACE: surface(count)}, activation={"surfaces": surfaces})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_a_successor_of_an_unlisted_predecessor_closes_nothing(tmp_path):
+    # The successor's body names #3507, the acknowledgement is perfect, but the
+    # activation file does not approve #3507: the successor-event path stops.
+    result, state = run(
+        tmp_path,
+        {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])},
+        env={"ISSUE_NUMBER": "3600"},
+        activation={"surfaces": {"35070": {"roles": ROLES, "registry_sha256": DIGEST}}},
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+def test_a_prepared_successor_is_not_itself_rolled_until_it_is_listed(tmp_path):
+    # The successor is labelled, and one day it will fill up. Until a reviewed
+    # change lists it, the automation prepares nothing for it.
+    busy = successor(comments=[OPENING] + ["lane traffic"] * 2498)
+    result, state = run(
+        tmp_path, {SURFACE: surface(2500, state="closed"), "3600": busy}, env={"ISSUE_NUMBER": "3600"}
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+# ---- things left alone -------------------------------------------------------------
+
+
+def test_closed_surface_is_left_alone(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2500, state="closed")})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+def test_unlabelled_issue_and_pull_request_are_ignored(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2499, labels=[])})
+    assert result.returncode == 0 and writes(state) == []
+    other = tmp_path / "pr"
+    other.mkdir()
+    result, state = run(other, {SURFACE: surface(2499, pull_request=True)})
+    assert result.returncode == 0 and writes(state) == []
+
+
+# ---- the hold -----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+def test_hold_means_no_write_at_any_count(tmp_path, count):
+    result, state = run(tmp_path, {SURFACE: surface(count)}, enabled=False)
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "dry run only" in result.stdout
+    assert state["issues"][SURFACE]["state"] == "open"
+
+
+def test_hold_means_no_close_even_with_a_valid_acknowledgement(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING, ACK])}, enabled=False
+    )
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "DRY RUN: would close #3507" in result.stdout
+
+
+def test_dry_run_flag_means_no_write_even_when_enabled(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2499)}, env={"ROLLOVER_DRY_RUN": "true"})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+    assert "DRY RUN: would post the final comment on #3507" in result.stdout
+
+
+def test_the_repository_ships_with_the_hold_on():
+    assert json.loads(ACTIVATION.read_text(encoding="utf-8"))["enabled"] is False
+
+
+def test_workflow_can_check_out_and_passes_untrusted_text_by_environment():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "contents: read" in text and "issues: write" in text
+    # The successor title is typed by a person; it must reach the script as an
+    # environment value, never be spliced into the command line.
+    run_lines = [line for line in text.splitlines() if line.strip().startswith("run:")]
+    assert run_lines == ["        run: bash .github/scripts/rollover.sh"]

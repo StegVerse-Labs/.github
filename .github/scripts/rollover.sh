@@ -1,76 +1,430 @@
 #!/usr/bin/env bash
 # Pairing-surface rollover automation (principal's spec, 2026-12-03):
-# an issue of the Build Lane surface class (label: lane-surface) that reaches
-# 2499 comments is rolled over by this automation, never by a lane's hand:
-#   1. open the successor issue (same class label), its opening body naming the
-#      predecessor and the predecessor's final comment count, and @mentioning
-#      @StegVerse so the principal is a participant from comment #1 and comment
-#      notifications flow for the new surface from its start;
-#   2. post the final comment on the predecessor naming the successor's address
-#      and directing every lane to update its comment location to it;
-#   3. close the predecessor.
-# Idempotent: a predecessor already carrying the automation's rollover marker
-# is never rolled twice. Runs on issue_comment events and on manual dispatch.
+# an issue of the Build Lane surface class (label: lane-surface) is rolled
+# over by this automation, never by a lane's hand.
+#
+# Three steps, each safe to run again at any point:
+#
+#   PREPARE (comment count >= ROLLOVER_PREPARE_THRESHOLD, default 2400)
+#     Make sure exactly one open successor issue exists for the surface, and
+#     that it carries an opening comment that @mentions @StegVerse so the
+#     principal is a participant there. No traffic moves yet.
+#
+#   FINAL NOTICE (comment count >= ROLLOVER_THRESHOLD, default 2499)
+#     Post the final comment on the predecessor naming the prepared successor.
+#     Posted at 2,499 it is comment 2,500, so the last slot is kept for it. It
+#     does not move any route: routes are what the lane registry names. If the
+#     predecessor already stands at GitHub's 2,500-comment cap, no comment can
+#     be posted there and the successor gets a note saying so. A refused
+#     comment counts as the cap only when a fresh read shows the cap; any
+#     other refusal stops the run with exit 4 and closes nothing.
+#
+#   CLOSE (after the registrar's acknowledgement)
+#     The predecessor is closed only when the successor carries exactly one
+#     valid acknowledgement comment, posted after the final notice. The whole
+#     comment must be this one line and nothing else:
+#
+#       ROLLOVER-REGISTRY-ACK predecessor=<repo>#<n> successor=<repo>#<m> registry_sha256=<64 hex> roles=<ROLE,ROLE>
+#
+#     No Markdown is read, so a quoted, fenced, indented or pasted copy inside
+#     a longer comment never counts. The line must name this exact predecessor
+#     and successor, list every role the activation file records for the
+#     predecessor, carry the registry digest the activation file records for
+#     it (put there by a reviewed change once the registry is amended), and be
+#     posted by a login the activation file allows. Anything else leaves the
+#     predecessor open. A run on the successor finishes the close.
+#
+# Scope: only an issue that carries the label AND is listed, with its roles, in
+# control/pairing-rollover-activation.json is ever acted on. A labelled issue
+# the file does not list gets no successor, no comment and no close.
+#
+# Hold: nothing is written unless control/pairing-rollover-activation.json
+# says "enabled": true. Until then every run is a dry run that prints what it
+# would do. ROLLOVER_DRY_RUN=true forces a dry run even when enabled.
+#
+# Exit codes: 0 done, waiting, or nothing to do; 3 the successor is ambiguous
+# or closed (no write is made); 4 the final comment was refused for a reason
+# other than the cap (nothing is closed; run again); 70 a read failed and the
+# run stopped where it was; other non-zero values are tool failures.
 set -euo pipefail
 
 REPO="${GITHUB_REPOSITORY:?}"
 ISSUE="${ISSUE_NUMBER:?}"
-THRESHOLD="${ROLLOVER_THRESHOLD:-2499}"
+PREPARE_THRESHOLD="${ROLLOVER_PREPARE_THRESHOLD:-2400}"
+FINAL_THRESHOLD="${ROLLOVER_THRESHOLD:-2499}"
+CAP=2500
+LABEL="lane-surface"
 MARKER="PAIRING-ROLLOVER-AUTOMATION"
+OPENING_MARKER="ROLLOVER-OPENING"
+CAPPED_MARKER="ROLLOVER-PREDECESSOR-CAPPED"
+ACK_MARKER="ROLLOVER-REGISTRY-ACK"
+FINAL_MARKER="${MARKER}: this surface has reached"
+ACTIVATION_FILE="${ROLLOVER_ACTIVATION_FILE:-control/pairing-rollover-activation.json}"
+SUCCESSOR_TITLE="${ROLLOVER_SUCCESSOR_TITLE:-}"
 
-# Comment count from the Link header of a per_page=1 listing (last page = count).
-count_comments() {
-  local n="$1" link last
-  link="$(gh api "repos/${REPO}/issues/${n}/comments?per_page=1" -i | grep -i '^link:' || true)"
-  if [[ "$link" =~ page=([0-9]+)\>; rel=\"last\" ]]; then
-    echo "${BASH_REMATCH[1]}"
-  else
-    gh api "repos/${REPO}/issues/${n}/comments?per_page=100" --jq 'length'
+case "$ISSUE" in
+  ''|*[!0-9]*) echo "ISSUE_NUMBER must be a number, got '${ISSUE}'"; exit 2 ;;
+esac
+
+# The hold. Writes need the activation file to say enabled: true.
+activation='{}'
+if [ -f "$ACTIVATION_FILE" ]; then
+  activation="$(jq -c '.' "$ACTIVATION_FILE")"
+fi
+enabled="$(jq -r 'if .enabled == true then "true" else "false" end' <<<"$activation")"
+dry_run="${ROLLOVER_DRY_RUN:-false}"
+if [ "$enabled" != "true" ]; then
+  dry_run="true"
+  echo "hold: ${ACTIVATION_FILE} does not enable the automation; dry run only"
+fi
+
+issue_url() { echo "https://github.com/${REPO}/issues/$1"; }
+
+# A read that fails must stop the run. Inside an `if`, bash would otherwise
+# carry on as though the answer were "no", and the wrong branch would be taken.
+die() {
+  echo "TOOL_FAILURE: $*"
+  exit 70
+}
+
+# Is an issue an approved surface? Only an issue the activation file lists,
+# with its roles, may be rolled. The label alone is not enough: a stale or
+# mislabelled issue must cause no write.
+approved_surface() {
+  [ "$(jq -r --arg p "$1" '(.surfaces[$p].roles // []) | length' <<<"$activation")" -gt 0 ]
+}
+
+# The line a successor's body carries, on a line of its own. Matching the
+# whole line keeps #3507 from being taken for #35070.
+successor_line() { echo "ROLLOVER-SUCCESSOR-OF: ${REPO}#$1"; }
+
+# Every comment on an issue, all pages, as one JSON array. Pages are gathered
+# in a file: a long history is too large to hand to jq as an argument.
+all_comments() {
+  local n="$1" page=1 body size pages
+  pages="$(mktemp)"
+  while :; do
+    body="$(gh api "repos/${REPO}/issues/${n}/comments?per_page=100&page=${page}")" || return 1
+    size="$(jq 'length' <<<"$body")" || return 1
+    [ "$size" -gt 0 ] || break
+    printf '%s\n' "$body" >> "$pages"
+    [ "$size" -eq 100 ] || break
+    page=$(( page + 1 ))
+  done
+  jq -c -s 'add // []' "$pages"
+  rm -f "$pages"
+}
+
+# Time of the first comment carrying a marker, left in MARKER_TIME (empty if
+# none). It sets a variable rather than printing so that a failed read can stop
+# the run from here.
+marker_time() {
+  local comments
+  comments="$(all_comments "$1")" || die "could not read the comments of #$1"
+  MARKER_TIME="$(jq -r --arg m "$2" '[.[] | select(.body | contains($m))][0].created_at // ""' <<<"$comments")" \
+    || die "could not search the comments of #$1"
+}
+
+has_marker() {
+  marker_time "$1" "$2"
+  [ -n "$MARKER_TIME" ]
+}
+
+# Is the first comment on an issue the opening comment, with its mention?
+first_comment_is_opening() {
+  local page first
+  page="$(gh api "repos/${REPO}/issues/$1/comments?per_page=100&page=1")" || die "could not read the first comments of #$1"
+  first="$(jq -r '.[0].body // ""' <<<"$page")" || die "could not read the first comment of #$1"
+  case "$first" in
+    "@StegVerse "*"${OPENING_MARKER}"*) return 0 ;;
+  esac
+  return 1
+}
+
+# Every labelled issue, all pages, whose body carries the successor line for a
+# predecessor. Pull requests are not surfaces.
+successors_of() {
+  local pred="$1" line page=1 listing size pages
+  line="$(successor_line "$pred")"
+  pages="$(mktemp)"
+  while :; do
+    listing="$(gh api "repos/${REPO}/issues?labels=${LABEL}&state=all&per_page=100&page=${page}")" || return 1
+    size="$(jq 'length' <<<"$listing")" || return 1
+    [ "$size" -gt 0 ] || break
+    printf '%s\n' "$listing" >> "$pages"
+    [ "$size" -eq 100 ] || break
+    page=$(( page + 1 ))
+  done
+  jq -c -s --arg m "$line" \
+    '(add // []) | [.[] | select(has("pull_request") | not)
+                       | select((.body // "") | split("\n") | map(sub("\\s+$"; "")) | index($m) != null)]' "$pages"
+  rm -f "$pages"
+}
+
+# Stop with exit 3 unless a predecessor has no successor or exactly one open one.
+require_unambiguous() {
+  local pred="$1" found="$2" n
+  n="$(jq 'length' <<<"$found")"
+  if [ "$n" -gt 1 ]; then
+    echo "HOLD_SUCCESSOR_IDENTITY: ${n} issues claim to succeed #${pred}: $(jq -r '[.[].number | "#\(.)"] | join(", ")' <<<"$found")"
+    echo "no write made; one of them must be closed and unlabelled before the rollover can continue"
+    exit 3
+  fi
+  if [ "$n" -eq 1 ] && [ "$(jq -r '.[0].state' <<<"$found")" != "open" ]; then
+    echo "HOLD_SUCCESSOR_IDENTITY: the only issue claiming to succeed #${pred} is #$(jq -r '.[0].number' <<<"$found") and it is closed"
+    echo "no write made; reopen it, or remove its ${LABEL} label so a new successor can be opened"
+    exit 3
   fi
 }
 
-# Class check: only issues labeled lane-surface are surface-class issues.
-labels="$(gh api "repos/${REPO}/issues/${ISSUE}/labels" --jq '[.[].name] | join(",")')"
-case ",${labels}," in
-  *",lane-surface,"*) : ;;
-  *) echo "issue #${ISSUE} is not surface class (labels: ${labels}); no action"; exit 0 ;;
-esac
+# Is there exactly one valid acknowledgement of pred -> succ on the successor,
+# posted after a given time? Prints why not.
+acknowledged() {
+  local pred="$1" succ="$2" after="$3" roles logins digest verdict comments
+  roles="$(jq -c --arg p "$pred" '.surfaces[$p].roles // []' <<<"$activation")"
+  logins="$(jq -c '.acknowledgement.author_logins // []' <<<"$activation")"
+  if [ "$(jq 'length' <<<"$roles")" -eq 0 ]; then
+    echo "not acknowledged: ${ACTIVATION_FILE} records no roles for #${pred}, so no acknowledgement can cover them"
+    return 1
+  fi
+  digest="$(jq -r --arg p "$pred" '.surfaces[$p].registry_sha256 // ""' <<<"$activation")"
+  if ! [[ "$digest" =~ ^[0-9a-f]{64}$ ]]; then
+    echo "not acknowledged: ${ACTIVATION_FILE} records no registry digest for #${pred}; the amended registry's SHA-256 is put on file by a reviewed change before a close"
+    return 1
+  fi
+  if [ "$(jq 'length' <<<"$logins")" -eq 0 ]; then
+    echo "not acknowledged: ${ACTIVATION_FILE} names no login allowed to acknowledge"
+    return 1
+  fi
+  comments="$(all_comments "$succ")" || die "could not read the comments of #${succ}"
+  verdict="$(jq -r \
+    --arg marker "$ACK_MARKER" --arg p "${REPO}#${pred}" --arg s "${REPO}#${succ}" \
+    --arg after "$after" --arg digest "$digest" --argjson roles "$roles" --argjson logins "$logins" '
+    [ .[] | select(.body | contains($marker)) as $c
+      # The acknowledgement must be the whole comment: one line and nothing
+      # else. No Markdown is read, so no quote, fence or indent can carry one.
+      | ($c.body | gsub("\r"; "") | sub("\\s+$"; "")) as $text
+      | ($text | capture("^" + $marker + " predecessor=(?<p>[^ \n]+) successor=(?<s>[^ \n]+) registry_sha256=(?<d>[0-9a-f]{64}) roles=(?<r>[^ \n]+)$")? // null) as $m
+      | { why: ( if $m == null then "not a whole-comment acknowledgement of the required form"
+                 elif $m.p != $p then "names another predecessor"
+                 elif $m.s != $s then "names another successor"
+                 elif (($roles - ($m.r | split(","))) | length) > 0 then "does not list every role"
+                 elif $m.d != $digest then "carries a registry digest other than the one on file"
+                 elif (($logins | index($c.user.login)) == null) then "posted by a login that is not allowed"
+                 elif (["OWNER", "MEMBER", "COLLABORATOR"] | index($c.author_association)) == null then "posted by a login without write access"
+                 elif ($after == "" or $c.created_at <= $after) then "posted before the final notice"
+                 else "valid" end ) } ]
+    | ([.[] | select(.why == "valid")] | length) as $ok
+    | if $ok == 1 then "OK"
+      elif $ok > 1 then "REJECT \($ok) valid acknowledgement lines stand; exactly one is required"
+      elif length == 0 then "REJECT no acknowledgement line stands"
+      else "REJECT " + ([.[] | .why] | unique | join("; ")) end' <<<"$comments")" \
+    || die "could not judge the acknowledgement on #${succ}"
+  if [ "$verdict" = "OK" ]; then
+    return 0
+  fi
+  echo "not acknowledged: ${verdict#REJECT }"
+  return 1
+}
 
-state="$(gh api "repos/${REPO}/issues/${ISSUE}" --jq '.state')"
-[ "$state" = "open" ] || { echo "issue #${ISSUE} is ${state}; no action"; exit 0; }
+# Close a predecessor, but only on a fresh proof: one open successor, which is
+# the issue expected; its opening comment; and the registrar's acknowledgement.
+close_if_acknowledged() {
+  local pred="$1" succ="$2" found after
+  if [ -z "$succ" ]; then
+    echo "DRY RUN: would close #${pred} once its successor carries a valid ${ACK_MARKER} line"
+    return 0
+  fi
+  found="$(successors_of "$pred")" || die "could not list the successors of #${pred}"
+  require_unambiguous "$pred" "$found"
+  if [ "$(jq -r '.[0].number // ""' <<<"$found")" != "$succ" ]; then
+    echo "waiting: #${succ} is not the one open successor of #${pred}, so #${pred} stays open"
+    return 0
+  fi
+  if ! has_marker "$succ" "$OPENING_MARKER"; then
+    echo "waiting: #${succ} has no opening comment yet, so #${pred} stays open"
+    return 0
+  fi
+  if ! first_comment_is_opening "$succ"; then
+    echo "NOTIFICATION_PREDICATE_FAILED: the opening comment on #${succ} is not its first comment; the principal was not a participant from comment 1"
+  fi
+  marker_time "$pred" "$FINAL_MARKER"
+  after="$MARKER_TIME"
+  if [ -z "$after" ]; then
+    marker_time "$succ" "$CAPPED_MARKER"
+    after="$MARKER_TIME"
+  fi
+  if ! acknowledged "$pred" "$succ" "$after"; then
+    echo "waiting: #${pred} stays open"
+    return 0
+  fi
+  if [ "$dry_run" = "true" ]; then
+    echo "DRY RUN: would close #${pred}"
+  else
+    gh api -X PATCH "repos/${REPO}/issues/${pred}" -f "state=closed" >/dev/null
+    echo "#${pred} closed; its successor is #${succ}"
+  fi
+}
 
-# Idempotency: a rollover marker comment by the automation ends the matter.
-already="$(gh api "repos/${REPO}/issues/${ISSUE}/comments?per_page=100" \
-  --jq "[.[] | select(.body | contains(\"${MARKER}\"))] | length")"
-[ "$already" = "0" ] || { echo "issue #${ISSUE} already rolled; no action"; exit 0; }
+issue_json="$(gh api "repos/${REPO}/issues/${ISSUE}")" || die "could not read #${ISSUE}"
 
-count="$(count_comments "$ISSUE")"
-echo "issue #${ISSUE}: ${count} comments (threshold ${THRESHOLD})"
-[ "$count" -ge "$THRESHOLD" ] || { echo "below threshold; no action"; exit 0; }
+if [ "$(jq -r 'has("pull_request")' <<<"$issue_json")" = "true" ]; then
+  echo "#${ISSUE} is a pull request; no action"
+  exit 0
+fi
+if [ "$(jq -r --arg l "$LABEL" '[.labels[].name] | index($l) != null' <<<"$issue_json")" != "true" ]; then
+  echo "#${ISSUE} is not surface class (no ${LABEL} label); no action"
+  exit 0
+fi
 
-title="$(gh api "repos/${REPO}/issues/${ISSUE}" --jq '.title')"
-old_url="https://github.com/${REPO}/issues/${ISSUE}"
+# This issue may itself be a successor. If its predecessor has had its final
+# notice (or stands at the cap) and is still open, finish that close here: once
+# a predecessor is at the cap, comments can only arrive on the successor.
+own_line="$(jq -r '.body // ""' <<<"$issue_json" | grep -E "^ROLLOVER-SUCCESSOR-OF: " | head -n 1 || true)"
+if [[ "$own_line" =~ ^ROLLOVER-SUCCESSOR-OF:\ (.+)#([0-9]+)[[:space:]]*$ ]] && [ "${BASH_REMATCH[1]}" = "$REPO" ]; then
+  pred="${BASH_REMATCH[2]}"
+  if ! approved_surface "$pred"; then
+    echo "#${ISSUE} names #${pred} as its predecessor, but ${ACTIVATION_FILE} does not list #${pred} as a surface; nothing is done for it"
+  else
+    pred_json="$(gh api "repos/${REPO}/issues/${pred}")" || die "could not read #${pred}"
+    if [ "$(jq -r '.state' <<<"$pred_json")" = "open" ]; then
+      if [ "$(jq -r '.comments' <<<"$pred_json")" -ge "$CAP" ] || has_marker "$pred" "$FINAL_MARKER"; then
+        close_if_acknowledged "$pred" "$ISSUE"
+      fi
+    fi
+  fi
+fi
 
-# 1. Open the successor. Its body is the opening comment: predecessor named,
-#    final count named, @StegVerse a participant from the first comment.
-new_url="$(gh issue create --repo "$REPO" \
-  --title "${title} (successor)" \
-  --label "lane-surface" \
-  --body "Successor pairing surface, opened by the rollover automation.
+if ! approved_surface "$ISSUE"; then
+  echo "#${ISSUE} carries the ${LABEL} label but ${ACTIVATION_FILE} does not list it as a surface with roles; no action"
+  exit 0
+fi
 
-Predecessor: ${old_url} - closed at ${count} comments.
-@StegVerse is a participant from this first comment so notifications flow for this surface from its start.
+state="$(jq -r '.state' <<<"$issue_json")"
+if [ "$state" != "open" ]; then
+  echo "#${ISSUE} is ${state}; no action"
+  exit 0
+fi
 
-Every lane: this issue is the comment location now. Update your comment location to this issue's address.")"
-echo "successor: ${new_url}"
+count="$(jq -r '.comments' <<<"$issue_json")"
+title="$(jq -r '.title' <<<"$issue_json")"
+echo "#${ISSUE}: ${count} comments (prepare at ${PREPARE_THRESHOLD}, final at ${FINAL_THRESHOLD})"
+if [ "$count" -lt "$PREPARE_THRESHOLD" ]; then
+  echo "below the prepare threshold; no action"
+  exit 0
+fi
 
-# 2. Final comment on the predecessor, naming the successor's address.
-gh issue comment "$ISSUE" --repo "$REPO" --body "${MARKER}: this surface has reached ${count} comments and is closed by automation.
+# ---- PREPARE: exactly one open successor, with its opening comment --------
 
-The comment location has moved to: ${new_url}
+predecessor_url="$(issue_url "$ISSUE")"
+successors="$(successors_of "$ISSUE")" || die "could not list the successors of #${ISSUE}"
+require_unambiguous "$ISSUE" "$successors"
 
-Every lane: update your comment location to the address of the new issue above."
+if [ "$(jq 'length' <<<"$successors")" -eq 1 ]; then
+  successor_number="$(jq -r '.[0].number' <<<"$successors")"
+  successor_url="$(jq -r '.[0].html_url' <<<"$successors")"
+  echo "successor already exists: ${successor_url}"
+else
+  if [ -z "$SUCCESSOR_TITLE" ]; then
+    if [[ "$title" =~ ^(.*CONTINUATION\ )([0-9]+) ]]; then
+      next="$(printf '%02d' "$(( 10#${BASH_REMATCH[2]} + 1 ))")"
+      SUCCESSOR_TITLE="${BASH_REMATCH[1]}${next} · successor to #${ISSUE} (rollover at the 2,500-comment cap)"
+    else
+      SUCCESSOR_TITLE="${title} · successor to #${ISSUE} (rollover at the 2,500-comment cap)"
+    fi
+  fi
+  successor_body="Successor surface, opened by the rollover automation.
 
-# 3. Close the predecessor.
-gh issue close "$ISSUE" --repo "$REPO"
-echo "issue #${ISSUE} rolled over to ${new_url} at ${count} comments"
+Predecessor: ${predecessor_url}
+
+This issue is prepared, not yet a route. Routes are what the lane registry names; this issue becomes one when the registrar amends the registry and acknowledges it here.
+
+$(successor_line "$ISSUE")"
+  if [ "$dry_run" = "true" ]; then
+    echo "DRY RUN: would open successor titled: ${SUCCESSOR_TITLE}"
+    successor_number=""
+    successor_url="(not opened: dry run)"
+  else
+    created="$(gh api -X POST "repos/${REPO}/issues" \
+      -f "title=${SUCCESSOR_TITLE}" -f "body=${successor_body}" -f "labels[]=${LABEL}")"
+    successor_number="$(jq -r '.number' <<<"$created")"
+    successor_url="$(jq -r '.html_url' <<<"$created")"
+    echo "successor opened: ${successor_url}"
+  fi
+fi
+
+if [ -z "$successor_number" ]; then
+  echo "DRY RUN: would post the opening comment on the successor"
+elif ! has_marker "$successor_number" "$OPENING_MARKER"; then
+  opening="@StegVerse this is the prepared successor to ${predecessor_url}. You are a participant from this first comment, so comment notifications reach you for this surface from its start.
+
+Every lane: this issue is prepared, not yet a route. Keep to the routes the lane registry names.
+
+${MARKER} ${OPENING_MARKER}"
+  if [ "$dry_run" = "true" ]; then
+    echo "DRY RUN: would post the opening comment on #${successor_number}"
+  else
+    gh api -X POST "repos/${REPO}/issues/${successor_number}/comments" -f "body=${opening}" >/dev/null
+    echo "opening comment posted on #${successor_number}"
+  fi
+fi
+
+if [ "$count" -lt "$FINAL_THRESHOLD" ]; then
+  echo "prepared; below the final threshold"
+  exit 0
+fi
+
+# ---- FINAL NOTICE on the predecessor, then CLOSE once acknowledged ---------
+
+final_body="${FINAL_MARKER} ${count} comments. No further comment can be posted here.
+
+Prepared successor: ${successor_url}
+
+This notice does not move any route. Routes are what the lane registry names. The move takes effect, and this issue is closed, when the registrar's acknowledgement stands on the prepared successor."
+
+post_capped_note() {
+  if [ -z "$successor_number" ]; then
+    echo "DRY RUN: would note on the successor that the predecessor capped without a final comment"
+    return 0
+  fi
+  if has_marker "$successor_number" "$CAPPED_MARKER"; then
+    return 0
+  fi
+  local note="The predecessor ${predecessor_url} reached GitHub's ${CAP}-comment cap before a final comment could be posted there. This issue is its prepared successor. Routes are what the lane registry names.
+
+${MARKER} ${CAPPED_MARKER}"
+  if [ "$dry_run" = "true" ]; then
+    echo "DRY RUN: would note on #${successor_number} that the predecessor capped without a final comment"
+  else
+    gh api -X POST "repos/${REPO}/issues/${successor_number}/comments" -f "body=${note}" >/dev/null
+    echo "capped note posted on #${successor_number}"
+  fi
+}
+
+if has_marker "$ISSUE" "$FINAL_MARKER"; then
+  echo "final comment already present on #${ISSUE}"
+elif [ "$count" -ge "$CAP" ]; then
+  echo "#${ISSUE} is at the ${CAP}-comment cap; no final comment can be posted there"
+  post_capped_note
+elif [ "$dry_run" = "true" ]; then
+  echo "DRY RUN: would post the final comment on #${ISSUE}"
+elif gh api -X POST "repos/${REPO}/issues/${ISSUE}/comments" -f "body=${final_body}" >/dev/null; then
+  echo "final comment posted on #${ISSUE}"
+else
+  # The post failed. That is the cap only if a fresh read says so; and the
+  # comment may have landed even though the answer was lost.
+  reread="$(gh api "repos/${REPO}/issues/${ISSUE}")" || die "could not re-read #${ISSUE} after the refused post"
+  recount="$(jq -r '.comments' <<<"$reread")"
+  if has_marker "$ISSUE" "$FINAL_MARKER"; then
+    echo "final comment is present on #${ISSUE} although the post reported a failure"
+  elif [ "$recount" -ge "$CAP" ]; then
+    echo "final comment refused and #${ISSUE} now stands at ${recount} comments: the cap"
+    post_capped_note
+  else
+    echo "RETRYABLE: the final comment on #${ISSUE} was refused and the issue is not at the cap (${recount} comments)"
+    echo "nothing was closed; run again"
+    exit 4
+  fi
+fi
+
+close_if_acknowledged "$ISSUE" "$successor_number"

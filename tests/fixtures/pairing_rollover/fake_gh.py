@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""A stand-in for the `gh` CLI, for the pairing-rollover tests only.
+
+It serves the handful of `gh api` calls .github/scripts/rollover.sh makes from
+a JSON state file (FAKE_GH_STATE), records every call, and refuses a comment on
+an issue that already holds 2,500, as GitHub does. A test can also make a
+comment post fail in a chosen way (comment_post_failure). No network.
+"""
+import json
+import os
+import re
+import sys
+
+CAP = 2500
+
+
+def main() -> int:
+    path = os.environ["FAKE_GH_STATE"]
+    with open(path, encoding="utf-8") as handle:
+        state = json.load(handle)
+    args = sys.argv[1:]
+    if not args or args[0] != "api":
+        print("fake gh: only `gh api` is served", file=sys.stderr)
+        return 64
+    args = args[1:]
+    method, target, fields = "GET", None, {}
+    i = 0
+    while i < len(args):
+        if args[i] == "-X":
+            method = args[i + 1]
+            i += 2
+        elif args[i] == "-f":
+            key, _, value = args[i + 1].partition("=")
+            if key.endswith("[]"):
+                fields.setdefault(key[:-2], []).append(value)
+            else:
+                fields[key] = value
+            i += 2
+        else:
+            target = args[i]
+            i += 1
+    state.setdefault("calls", []).append([method, target])
+    repo = state["repo"]
+    issues = state["issues"]
+
+    def save() -> None:
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(state, handle)
+
+    def view(number: str) -> dict:
+        issue = issues[number]
+        out = {
+            "number": int(number),
+            "state": issue["state"],
+            "title": issue["title"],
+            "body": issue.get("body", ""),
+            "comments": len(issue["comments"]),
+            "labels": [{"name": name} for name in issue.get("labels", [])],
+            "html_url": f"https://github.com/{repo}/issues/{number}",
+        }
+        if issue.get("pull_request"):
+            out["pull_request"] = {}
+        return out
+
+    base = f"repos/{repo}/issues"
+    match = re.fullmatch(re.escape(base) + r"/(\d+)", target or "")
+    if match and method == "GET":
+        print(json.dumps(view(match.group(1))))
+        save()
+        return 0
+    if match and method == "PATCH":
+        issues[match.group(1)]["state"] = fields.get("state", issues[match.group(1)]["state"])
+        print(json.dumps(view(match.group(1))))
+        save()
+        return 0
+    def comment_view(entry) -> dict:
+        # A comment is stored as its text, or as a record when a test needs to
+        # set who posted it and when.
+        record = entry if isinstance(entry, dict) else {"body": entry}
+        return {
+            "body": record["body"],
+            "created_at": record.get("at", "2026-12-01T00:00:00Z"),
+            "user": {"login": record.get("login", "StegVerse")},
+            "author_association": record.get("association", "OWNER"),
+        }
+
+    match = re.fullmatch(re.escape(base) + r"/(\d+)/comments\?per_page=(\d+)&page=(\d+)", target or "")
+    if match and method == "GET":
+        number, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        if state.get("fail_comment_reads_on") == int(number):
+            save()
+            print("HTTP 502: Server Error", file=sys.stderr)
+            return 1
+        comments = issues[number]["comments"]
+        chunk = comments[(page - 1) * per_page: page * per_page]
+        print(json.dumps([comment_view(entry) for entry in chunk]))
+        save()
+        return 0
+    match = re.fullmatch(re.escape(base) + r"/(\d+)/comments", target or "")
+    if match and method == "POST":
+        number = match.group(1)
+        failure = state.get("comment_post_failure") or {}
+        if str(failure.get("issue")) == number:
+            mode = failure["mode"]
+            if mode == "lost":
+                # The comment lands but the caller never hears so.
+                issues[number]["comments"].append({"body": fields["body"], "at": "2026-12-25T00:00:00Z"})
+            elif mode == "race":
+                # Someone else takes the last slot first.
+                issues[number]["comments"].append("a comment that landed first")
+            save()
+            print(failure.get("stderr", "HTTP 500: Server Error"), file=sys.stderr)
+            return 1
+        if len(issues[number]["comments"]) >= CAP:
+            save()
+            print("HTTP 403: Commenting is disabled on issues with more than 2500 comments", file=sys.stderr)
+            return 1
+        state["clock"] = state.get("clock", 0) + 1
+        issues[number]["comments"].append(
+            {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"]}
+        )
+        print(json.dumps({"body": fields["body"]}))
+        save()
+        return 0
+    match = re.fullmatch(re.escape(base) + r"\?labels=([^&]+)&state=all&per_page=(\d+)&page=(\d+)", target or "")
+    if match and method == "GET":
+        label, per_page, page = match.group(1), int(match.group(2)), int(match.group(3))
+        labelled = [view(n) for n, issue in issues.items() if label in issue.get("labels", [])]
+        print(json.dumps(labelled[(page - 1) * per_page: page * per_page]))
+        save()
+        return 0
+    if target == base and method == "POST":
+        number = str(max(int(n) for n in issues) + 1)
+        issues[number] = {
+            "state": "open",
+            "title": fields["title"],
+            "body": fields["body"],
+            "labels": fields.get("labels", []),
+            "comments": [],
+        }
+        print(json.dumps(view(number)))
+        save()
+        return 0
+    save()
+    print(f"fake gh: unserved call {method} {target}", file=sys.stderr)
+    return 65
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

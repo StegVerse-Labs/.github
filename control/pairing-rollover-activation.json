@@ -1,0 +1,22 @@
+{
+  "schema": "stegverse.pairing-rollover-activation/v1",
+  "enabled": false,
+  "goal": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+  "note": "The hold. While enabled is false, .github/scripts/rollover.sh writes nothing: every run prints what it would do. Enabling is a reviewed change to this file, made after the script and its tests have had a non-author review.",
+  "acknowledgement": {
+    "author_logins": [
+      "StegVerse"
+    ],
+    "note": "Logins whose acknowledgement comment can close a predecessor. Every lane posts as this one account, so the login check keeps out other accounts but cannot tell the registrar from another lane. What binds an acknowledgement is its exact whole-comment form, its roles, and its registry digest, which must equal the digest a reviewed change has put on file for the surface."
+  },
+  "surfaces": {
+    "3507": {
+      "roles": [
+        "CLAUDE_HOME",
+        "PAIR"
+      ],
+      "note": "LANE_REGISTRY__01 (change note of 2026-12-17) names #3507 as both the Claude lane's home queue and the all-lane pairing surface. An acknowledgement must list both. registry_sha256 is null until the registry has been amended for the move: its new SHA-256 is put here by a reviewed change, and only an acknowledgement carrying that digest can close #3507.",
+      "registry_sha256": null
+    }
+  }
+}
