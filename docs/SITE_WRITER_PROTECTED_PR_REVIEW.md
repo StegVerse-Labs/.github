@@ -56,3 +56,25 @@ The [Site source patch](evidence/site-merge-gate/va-document-evidence-protected-
 Run `python3 docs/evidence/site-merge-gate/replay_va_document_evidence_review.py /path/to/pinned/Site` with PyYAML. The replay applies the source patch, validates the workflow and shell, proves timestamp-only runs produce no patch, and tests a changed passing synthetic result, a mismatched checkout, a corrupt digest, a symlink and a single-path patch round trip with an unchanged ref. The previous candidate was reconciled with the [new VA review return](https://github.com/StegVerse-Labs/.github/issues/3638#issuecomment-8115249235), whose source patch and replay bytes matched their published SHA-256 values. Fresh Site pin `fce0d9361f17d0e8af44899b3a1771ec138916fb`: all nine inputs match the current tree; only the receipt blob advanced (same result and authority flags). This update retains the prior exact event checkout, symlink refusal and before/after digests, explicitly propagates the validator pipeline exit, retains the verified raw receipt if patch preparation fails, rejects non-PASS and non-false authority flags even with a valid digest, and requires the patch preparation and raw artifact upload to succeed before patch upload. The expanded disposable replay runs the failing validator in bash without implicit pipefail, checks raw artifact conditions, rejects each flag and FAIL with a recomputed digest, and exercises a non-main branch push plus stale-base precondition on a temporary bare Git remote. This is source and local replay evidence, not a hosted Site run, verified writer admission or independent P4 decision.
 
 Reconciled patch SHA-256 `a6ccb94cc10f68ee74e1d945d0b0dbe513622c1cf64b51667541c7970095521a`; replay SHA-256 `9b1b8d5d560e1501ae2fc429f1b9a7e769ba86566f778ec066a3507ac8c971e5`. This candidate remains on the existing source review draft, not a second route.
+
+### Pin the executable Actions used by the required checks
+
+The [joint Site candidate](https://github.com/StegVerse-Labs/.github/issues/3638#issuecomment-8119636745) binds checkout to the event SHA. Handoff and Heartbeat still use seven external action references through moving major-version tags. The **same** three Actions were resolved from the official repositories and their commits were read back, so the pin does not change the version selected at review time. Bootstrap has no external Action invocation.
+
+| Action | Observed tag | Review pin |
+| --- | --- | --- |
+| [Checkout](https://github.com/actions/checkout/commit/11d5960a326750d5838078e36cf38b85af677262) | `v4` | `11d5960a326750d5838078e36cf38b85af677262` |
+| [Setup Python](https://github.com/actions/setup-python/commit/a26af69be951a213d495a4c3e4e4022e16d87065) | `v5` | `a26af69be951a213d495a4c3e4e4022e16d87065` |
+| [Upload Artifact](https://github.com/actions/upload-artifact/commit/ea165f8d65b6e75b540449e92b4886f43607fa02) | `v4` | `ea165f8d65b6e75b540449e92b4886f43607fa02` |
+
+With the published joint patch applied in a disposable Site tree, generate and check the source supplement with the [offline replay](evidence/site-merge-gate/replay_required_check_action_pins.py).
+
+```bash
+python3 docs/evidence/site-merge-gate/replay_required_check_action_pins.py /path/to/joint/current > /tmp/site-action-pins.patch
+git -C /path/to/joint/current apply --check /tmp/site-action-pins.patch
+sha256sum /tmp/site-action-pins.patch
+```
+
+The 3-path supplement changes the two workflows and their G17 source hashes. Patch SHA-256 is `91b22c434dc4c14007964eb98449fc82bee5f9954fb0f8bdfc5d3888bee4d16e`. The parsed workflows are identical after normalizing the seven expected references. Five changed-input controls refuse workflow or registry drift. The full joint source replay passed again, including all ten G17 rows, current/stale checkout cases, concurrency isolation and all seven writer cases. Both existing ruleset suites passed all 24 cases. Six source Git blobs were verified on Site `4eae22acd20efc61c66c06c44fe6fa13d5521275`. The three live workflow blobs still match the original joint patch base.
+
+The [GitHub rule-source readback](https://github.com/StegVerse-Labs/.github/issues/3638#issuecomment-8120770009) and these Action pins cover different inputs. Before relying on the combined candidate as a required gate, the existing owner must independently bind repository-local validators and their imported executable dependencies to reviewed source, verify the exact event checkout and both tested parents, and exercise refusal of missing, red, stale, skipped and neutral checks under the effective rules. Public readback on the observed Site tip showed no active main rule and no exact-tip push run. This source review has no Site installation, gate activation, or production authority. [GitHub Action pinning guidance](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions)
