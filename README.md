@@ -17,6 +17,7 @@
 The [protected pull request plan for Site writers](docs/SITE_WRITER_PROTECTED_PR_REVIEW.md) maps seven direct writers to existing review paths and records offline checks for stale bases, scoped outputs and trigger loops.
 - The [VA document evidence writer replay](docs/SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) tests a read-only, single-receipt review artifact against the pinned Site workflow, including failure propagation, verified raw receipt retention, authority flag refusal and a disposable review-branch precondition.
 - The [required check Action replay](docs/SITE_WRITER_PROTECTED_PR_REVIEW.md#pin-the-executable-actions-used-by-the-required-checks) pins seven external Action references in the joint Site fixture and checks that the workflow behavior is preserved.
+- The [tested Site merge readback](docs/SITE_WRITER_PROTECTED_PR_REVIEW.md#verify-the-reviewed-test-tree-and-the-landed-tree) checks the exact reviewed Git tree, ordered merge parents and current-main Bootstrap result.
 
 ## Stage conformance diagnostic — evidence continuity
 
