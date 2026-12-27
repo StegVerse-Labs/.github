@@ -221,6 +221,22 @@ class Selection(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_INGRESS_NOT_PROJECTED"):
             self.dispatch()
 
+    def test_manual_retry_requires_request_in_head(self):
+        self.stage()
+        self.git("add", self.rel.as_posix())
+        with self.assertRaisesRegex(RuntimeError, "SITE_DISPATCH_REQUEST_NOT_COMMITTED"):
+            self.dispatch()
+        self.commit()
+        self.assertEqual(self.dispatch(), (self.rel,))
+
+    def test_manual_retry_rejects_worktree_bytes_even_with_matching_digest(self):
+        self.stage()
+        self.commit()
+        path = self.src / self.rel
+        path.write_bytes(path.read_bytes() + b"\n")
+        with self.assertRaisesRegex(RuntimeError, "SITE_DISPATCH_REQUEST_BYTES_MISMATCH"):
+            self.dispatch()
+
     def test_receipt_binding(self):
         self.stage()
         runtime=self.src/"runtime"

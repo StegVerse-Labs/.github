@@ -398,8 +398,14 @@ def workflow_request_paths(source: Path, event: str, payload: Mapping[str, Any])
         if len(raw_digest) != 64 or any(ch not in "0123456789abcdef" for ch in raw_digest):
             raise RuntimeError("SITE_DISPATCH_DIGEST_INVALID")
         request = single_site_request(source, source, rel)
+        committed = subprocess.run(
+            ["git", "show", f"HEAD:{rel.as_posix()}"], cwd=source, capture_output=True,
+        )
+        if committed.returncode != 0:
+            raise RuntimeError("SITE_DISPATCH_REQUEST_NOT_COMMITTED")
         raw = (source / rel).read_bytes()
-        if hashlib.sha256(raw).hexdigest() != raw_digest or json.loads(raw) != request:
+        if (raw != committed.stdout or hashlib.sha256(committed.stdout).hexdigest() != raw_digest
+                or json.loads(raw) != request):
             raise RuntimeError("SITE_DISPATCH_REQUEST_BYTES_MISMATCH")
         return (rel,)
     if event == "push":
