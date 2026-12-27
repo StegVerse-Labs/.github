@@ -11668,6 +11668,7 @@
    "control/resident-execution-request.d/org-claim-allocator-sdk-structural-validator-001.json",
    "control/resident-execution-request.d/org-claim-allocator-workspace-kv-site-001.json",
    "data/canonical-task-records/**",
+   "data/canonical-task-registry.json",
    "org-kernel/kernel.py",
    "resident-runtime/aggregate_repo_transition.py",
    "resident-runtime/organization_batch_custody.py",
@@ -16923,8 +16924,10 @@
   "tests/test_site_request_selection.py": [
    "data/canonical-task-records/**",
    "data/canonical-task-records/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json",
+   "data/canonical-task-registry.json",
    "docs/evidence/kv-gallery-allocator/gallery.request.json.txt",
    "scripts/consume_org_claim_allocator_request.py",
+   "tasks/TASK-2026-0019.json",
    "tasks/TASK-2026-0020.json"
   ],
   "tests/test_source_receipt_on_ledger.py": [
