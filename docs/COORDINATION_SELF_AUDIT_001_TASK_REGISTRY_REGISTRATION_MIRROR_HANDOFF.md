@@ -1,5 +1,7 @@
 # COORDINATION-SELF-AUDIT-001 — Task Registry Registration Mirror Handoff
 
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
+
 Goal Task ID: COORDINATION-SELF-AUDIT-001
 Registration request: control/canonical-task-registration-requests/coordination-self-audit-001.json
 Observed Registry generation at proposal: G326 (122 tasks; aggregate sha256 f384240f3da7c085c0c70555c38c5fbac5021dc272101291b69b88a51b2dc271)
@@ -29,3 +31,7 @@ non-ALLOW per item. The coordinator verifies each discharge on its record.
 
 INGRESS_ADMITTED, DEFERRED, or SUPERSEDED, under the canonical registration
 transition (contracts/canonical-task-registration-transition.v1.json).
+
+## 2026-12-27 — filing-term repair candidate
+
+Amendment 04 F-3 filing term added without changing task admission or scope. Registry G435: PROPOSED; claim and fence remain null. This documentation candidate grants no authority. Prior source-custody recovery is tracked in HOME #3480 comments 8113871236 and 8114158136; 60/60 observed comment comparisons do not recover six missing original pairing bodies. The next evidence is a custodian return or explicit original-unavailable disposition; no publication retry or replacement receipt.
