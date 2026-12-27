@@ -47,3 +47,7 @@ selector and explicit targeted-dispatch correction. No request is activated,
 no task is queued, and no native receipt, live fence, independent P4 or Site
 source authorization is inferred. Keep the actual eleven-path boundary and
 prior consumption checks; resume only with the actual verified native evidence.
+
+## Review refreshed after the Gallery allocator merge
+
+The merged exact-byte current-main retry interface remains in use, including the Gallery admission check. The Site remediation routes require distinct, matching canonical ingress projections with no existing WorkerCoordinator claim or fence. G435 still records both tasks as proposed. Source review status and hosted checks do not stand in for native custody or independent P4 for the eleven-path Site branch.

@@ -1,4 +1,5 @@
 """No issuer, ledger or worker used. All catalog changes are in temporary fixtures."""
+import hashlib
 import json
 import subprocess
 import sys
@@ -48,21 +49,55 @@ class Selection(unittest.TestCase):
             requirements={"mandatory":[dict(repository={"full_name":"StegVerse-Labs/Site"},scope=scope)]}))
         self.write(self.rel,req)
         self.req=req
-        if target in {"TASK-2026-0017", "TASK-2026-0019"}:
-            # Source-projection fixture only; no native attestation, issuance
-            # or receipt is constructed. Actual intake bytes are never changed.
-            identity = (dict(c.SITE_SOCIAL_INGRESS) if target == "TASK-2026-0017" else
-                        {"materialization_id":"INTR-MAT-fixture-parent",
-                         "request_hash":"sha256:"+"a"*64,"payload_hash":"sha256:"+"b"*64})
-            row={"task_id":goal,"coordination_state":"INGRESS_ADMITTED",
-                 "runtime_refs":{**identity,"ingress_state":"INGRESS_ADMITTED",
-                                 "ingress_receipt_ref":"fixture:ingress-projection",
-                                 "consumption_receipt_ref":"fixture:consumption-projection"}}
-            self.write(Path("data/canonical-task-records")/(goal+".json"),row)
-            registry_path=Path("data/canonical-task-registry.json")
-            registry=c.load_json(self.src/registry_path) if (self.src/registry_path).exists() else {"tasks":[]}
-            registry["tasks"]=[r for r in registry["tasks"] if r.get("task_id")!=goal]+[row]
-            self.write(registry_path,registry)
+        if status == "queued":
+            if target == c.GALLERY_TASK:
+                self.project_gallery_fixture()
+            elif target in c.SITE_ADMISSION_TASKS:
+                self.project_site_fixture(target, goal)
+
+    def project_site_fixture(self, target, goal):
+        identity = dict(c.SITE_SOCIAL_INGRESS)
+        if target == "TASK-2026-0019":
+            identity = {
+                "materialization_id": "INTR-MAT-" + "a" * 24,
+                "request_hash": "sha256:" + "b" * 64,
+                "payload_hash": "sha256:" + "c" * 64,
+            }
+        return self.project_ingress_fixture(goal, identity)
+
+    def project_gallery_fixture(self):
+        return self.project_ingress_fixture(c.GALLERY_GOAL, {})
+
+    def project_ingress_fixture(self, goal, identity):
+        # A deliberately synthetic *source projection*, not an ingress receipt.
+        # It verifies source consistency only; never invokes either authority.
+        rel = Path("data/canonical-task-records") / (goal + ".json")
+        record = c.load_json(ROOT / rel)
+        refs = {
+            "materialization_id": "INTR-MAT-" + "a" * 24,
+            "request_hash": "sha256:" + "b" * 64,
+            "payload_hash": "sha256:" + "c" * 64,
+            "ingress_receipt_ref": "fixture:ingress",
+            "consumption_receipt_ref": "fixture:consumption",
+            "ingress_state": "INGRESS_ADMITTED",
+            **identity,
+        }
+        record.update(coordination_state="INGRESS_ADMITTED", runtime_refs=refs)
+        record["existing_evidence_refs"] += [refs["ingress_receipt_ref"], refs["consumption_receipt_ref"]]
+        self.write(rel, record)
+        self.write(Path("data/canonical-task-registry.json"), {"tasks":[record]})
+        return rel, record
+
+    def dispatch(self, **overrides):
+        inputs = {
+            "request_path": self.rel.as_posix(),
+            "request_sha256": hashlib.sha256((self.src / self.rel).read_bytes()).hexdigest(),
+            "target_task_id": self.req["target_task_id"],
+        }
+        inputs.update(overrides)
+        return c.workflow_request_paths(self.src, "workflow_dispatch", {
+            "ref": "refs/heads/main", "inputs": inputs,
+        })
 
     def select(self):
         return c.workflow_request_paths(self.src,"push",{"before":self.base})
@@ -141,130 +176,120 @@ class Selection(unittest.TestCase):
         task["status"] = "queued"
         self.write(Path("tasks") / "TASK-2026-0020.json", task)
         self.commit()
+        # A source-only queued edit is insufficient, even in a fixture.
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_INGRESS_NOT_PROJECTED"):
+            self.select()
+        record_rel, record = self.project_gallery_fixture()
+        self.commit()
         self.assertEqual(self.select(), (rel,))
+        # Mismatched aggregate/shard and invalid materialization references refuse.
+        record["runtime_refs"]["materialization_id"] = "unbound"
+        self.write(record_rel, record)
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_PROJECTION_MISMATCH"):
+            self.select()
+        self.write(Path("data/canonical-task-registry.json"), {"tasks":[record]})
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID"):
+            self.select()
+        self.project_gallery_fixture()
         task["canonical_task_record"] = "data/canonical-task-records/OTHER-001.json"
         self.write(Path("tasks") / "TASK-2026-0020.json", task)
         self.commit()
         with self.assertRaisesRegex(RuntimeError, "SITE_CATALOG_GOAL_MISMATCH"):
             self.select()
 
-    def test_parent_proposed_catalog_refuses_and_is_not_child(self):
-        # Review-only candidate: use the real two-path parent proposal, but an
-        # isolated allocator-selector fixture; no original ingress is reused.
-        task = c.load_json(ROOT / "tasks/TASK-2026-0019.json")
-        rel = c.REQUEST_REL.with_name("org-claim-allocator-site-recheck-001.json")
-        target, goal, request_id = c.SITE_ROUTES[rel]
-        self.assertEqual(target, "TASK-2026-0019")
-        self.assertEqual(goal, "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001")
-        self.assertEqual(task["status"], "proposed")
-        self.assertEqual(task["canonical_task_record"], "data/canonical-task-records/" + goal + ".json")
-        scope = task["requirements"]["mandatory"][0]["scope"]
-        self.assertEqual(set(scope["paths"]), {
-            "data/session-work-claims.d/SITE-DOMAIN-NODE-CONNECTION-20261119.json",
-            "docs/COSV_SITE_ADOPTION_MIRROR_HANDOFF.md",
-        })
-        self.assertFalse((ROOT / rel).exists())
-        req = c.load_json(ROOT / c.REQUEST_REL)
-        req.update(target_task_id=target, request_id=request_id)
-        req["source_catalog_floor"].update(
-            task_id=target, requested_at=task["requested_at"],
-            required_dependency_surface=c.SITE_DEPENDENCY_SURFACES[target],
-            scope_sha256=c.stable_hash(scope))
-        self.write(Path("tasks") / (target + ".json"), task)
-        self.write(rel, req)
+    def test_site_queued_catalog_requires_matching_unclaimed_admission(self):
+        for index, (_, (target, goal, _)) in enumerate(c.SITE_ROUTES.items()):
+            if target not in c.SITE_ADMISSION_TASKS:
+                continue
+            with self.subTest(target=target):
+                self.stage(index)
+                rel, record = self.project_site_fixture(target, goal)
+                self.commit()
+                self.assertEqual(self.dispatch(), (self.rel,))
+                record["coordination_state"] = "CLAIMED"
+                self.write(rel, record)
+                with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_PROJECTION_MISMATCH"):
+                    self.dispatch()
+                self.write(Path("data/canonical-task-registry.json"), {"tasks": [record]})
+                with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_INGRESS_NOT_PROJECTED"):
+                    self.dispatch()
+                (self.src / rel).unlink()
+                with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_INGRESS_NOT_PROJECTED"):
+                    self.dispatch()
+
+    def test_site_ingress_identities_cannot_be_swapped(self):
+        for index, (_, (target, goal, _)) in enumerate(c.SITE_ROUTES.items()):
+            if target not in c.SITE_ADMISSION_TASKS:
+                continue
+            with self.subTest(target=target):
+                self.stage(index)
+                self.commit()
+                if target == "TASK-2026-0019":
+                    identity = dict(c.SITE_SOCIAL_INGRESS)
+                    error = "SITE_PARENT_CHILD_INGRESS_REUSE"
+                else:
+                    identity = {"materialization_id": "INTR-MAT-" + "a" * 24}
+                    error = "SITE_SOCIAL_ORIGINAL_INGRESS_MISMATCH"
+                self.project_ingress_fixture(goal, identity)
+                with self.assertRaisesRegex(RuntimeError, error):
+                    self.dispatch()
+
+    def test_exact_manual_site_retry_never_fans_out(self):
+        for idx in range(len(c.SITE_ROUTES)):
+            self.stage(idx)
+            self.commit()
+            self.assertEqual(self.dispatch(), (self.rel,))
+        # The old no-input operation is preserved explicitly; partial parameters
+        # must never accidentally trigger it.
+        self.assertEqual(c.workflow_request_paths(self.src, "workflow_dispatch", {}),
+                         (c.REQUEST_REL,))
+        for kwargs, error in (
+            ({"request_path": ""}, "SITE_DISPATCH_INPUTS_INVALID"),
+            ({"request_path": "control/resident-execution-request.d/../other.json"}, "SITE_DISPATCH_PATH_NOT_ALLOWLISTED"),
+            ({"request_path": c.REQUEST_REL.as_posix()}, "SITE_DISPATCH_PATH_NOT_ALLOWLISTED"),
+            ({"target_task_id": "TASK-2026-0015"}, "SITE_DISPATCH_TARGET_MISMATCH"),
+            ({"request_sha256": "A" * 64}, "SITE_DISPATCH_DIGEST_INVALID"),
+            ({"request_sha256": "0" * 64}, "SITE_DISPATCH_REQUEST_BYTES_MISMATCH"),
+            ({"unknown": "explicit"}, "SITE_DISPATCH_INPUTS_INVALID"),
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(RuntimeError,error):
+                self.dispatch(**kwargs)
+        with self.assertRaisesRegex(RuntimeError, "SITE_DISPATCH_MAIN_REQUIRED"):
+            c.workflow_request_paths(self.src, "workflow_dispatch", {"ref":"refs/heads/other",
+                "inputs":{"request_path":self.rel.as_posix(),
+                "request_sha256":hashlib.sha256((self.src/self.rel).read_bytes()).hexdigest(),
+                "target_task_id":self.req["target_task_id"]}})
+
+    def test_manual_gallery_proposal_and_unprojected_queue_refuse(self):
+        self.stage(2, status="proposed")
         self.commit()
         with self.assertRaisesRegex(RuntimeError, "TARGET_TASK_NOT_QUEUED"):
-            self.select()
-        # The child's route identity cannot be substituted for this parent.
-        child_req_id = c.SITE_ROUTES[c.REQUEST_REL.with_name("org-claim-allocator-site-social-001.json")][2]
-        self.write(rel, {**req, "request_id": child_req_id})
+            self.dispatch()
+        path = Path("tasks")/(c.GALLERY_TASK+".json")
+        task = c.load_json(self.src/path)
+        task["status"] = "queued"
+        self.write(path,task)
         self.commit()
-        with self.assertRaisesRegex(RuntimeError, "SITE_REQUEST_BINDING_MISMATCH"):
-            self.select()
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_INGRESS_NOT_PROJECTED"):
+            self.dispatch()
 
-    def dispatch_payload(self, mode="site"):
-        return {"ref":"main", "inputs":{
-            "selection_mode":mode, "site_request_path":self.rel.as_posix(),
-            "site_request_sha256":c.stable_hash(self.req),
-            "site_expected_head":self.git("rev-parse","HEAD")}}
-
-    def test_queued_only_is_not_admission(self):
+    def test_manual_retry_requires_request_in_head(self):
         self.stage()
-        goal=c.SITE_ROUTES[self.rel][1]
-        (self.src/"data/canonical-task-records"/(goal+".json")).unlink()
+        self.git("add", self.rel.as_posix())
+        with self.assertRaisesRegex(RuntimeError, "SITE_DISPATCH_REQUEST_NOT_COMMITTED"):
+            self.dispatch()
         self.commit()
-        with self.assertRaisesRegex(RuntimeError,"SITE_CANONICAL_ADMISSION_PROJECTION_ABSENT"):
-            self.select()
+        self.assertEqual(self.dispatch(), (self.rel,))
 
-    def test_parent_must_not_reuse_child_ingress(self):
-        parent_index=next(i for i, rel in enumerate(c.SITE_ROUTES)
-                          if c.SITE_ROUTES[rel][0]=="TASK-2026-0019")
-        self.stage(parent_index)
-        goal=c.SITE_ROUTES[self.rel][1]
-        rel=Path("data/canonical-task-records")/(goal+".json")
-        registry_path=Path("data/canonical-task-registry.json")
-        original=c.load_json(self.src/rel)
-        reg=c.load_json(self.src/registry_path)
-        row={**original,"runtime_refs":{**original["runtime_refs"],**c.SITE_SOCIAL_INGRESS}}
-        self.write(rel,row)
-        self.write(registry_path,{"tasks":[row if r["task_id"]==goal else r for r in reg["tasks"]]})
-        self.commit()
-        with self.assertRaisesRegex(RuntimeError,"SITE_PARENT_CHILD_INGRESS_REUSE"):
-            self.select()
-
-    def test_social_original_ingress_and_aggregate_shard_binding(self):
-        self.stage()
-        goal=c.SITE_ROUTES[self.rel][1]
-        rel=Path("data/canonical-task-records")/(goal+".json")
-        regpath=Path("data/canonical-task-registry.json")
-        original=c.load_json(self.src/rel)
-        reg=c.load_json(self.src/regpath)
-        row={**original,"runtime_refs":{**original["runtime_refs"],
-                                      "materialization_id":"INTR-MAT-fixture-other"}}
-        self.write(rel,row)
-        self.commit()
-        with self.assertRaisesRegex(RuntimeError,"SITE_CANONICAL_ADMISSION_PROJECTION_MISMATCH"):
-            self.select()
-        self.write(regpath,{"tasks":[row if r["task_id"]==goal else r for r in reg["tasks"]]})
-        self.commit()
-        with self.assertRaisesRegex(RuntimeError,"SITE_SOCIAL_ORIGINAL_INGRESS_MISMATCH"):
-            self.select()
-
-    def test_manual_site_dispatch_pins_exact_single_committed_request(self):
+    def test_manual_retry_rejects_worktree_bytes_even_with_matching_digest(self):
         self.stage()
         self.commit()
-        payload=self.dispatch_payload()
-        self.assertEqual(c.workflow_request_paths(self.src,"workflow_dispatch",payload),(self.rel,))
-        # Existing legacy dispatch remains intentional, never a Site retry.
-        self.assertEqual(c.workflow_request_paths(self.src,"workflow_dispatch",{}),(c.REQUEST_REL,))
-        for key, value, failure in (
-            ("selection_mode","legacy","SITE_DISPATCH_REQUIRES_EXPLICIT_MODE"),
-            ("selection_mode","other","INVALID_ALLOCATOR_DISPATCH_MODE"),
-            ("site_request_path","../../not-a-request","SITE_REQUEST_AMBIGUOUS_OR_UNKNOWN"),
-            ("site_request_sha256","0"*64,"SITE_DISPATCH_REQUEST_HASH_MISMATCH"),
-            ("site_request_sha256","","SITE_DISPATCH_PIN_REQUIRED"),
-            ("site_expected_head","0"*40,"SITE_DISPATCH_HEAD_MISMATCH"),
-            ("site_expected_head","","SITE_DISPATCH_PIN_REQUIRED"),
-        ):
-            with self.subTest(key=key, value=value):
-                bad={**payload,"inputs":{**payload["inputs"],key:value}}
-                with self.assertRaisesRegex(RuntimeError,failure):
-                    c.workflow_request_paths(self.src,"workflow_dispatch",bad)
-        with self.assertRaisesRegex(RuntimeError,"SITE_DISPATCH_MAIN_REQUIRED"):
-            c.workflow_request_paths(self.src,"workflow_dispatch",{**payload,"ref":"draft"})
-        # Editing a request in the worktree does not change the pinned commit.
-        self.write(self.rel,{**self.req,"review_only_mutation":"not committed"})
-        with self.assertRaisesRegex(RuntimeError,"SITE_DISPATCH_REQUEST_HASH_MISMATCH"):
-            c.workflow_request_paths(self.src,"workflow_dispatch",payload)
-
-    def test_manual_site_dispatch_refuses_uncommitted_and_proposed(self):
-        self.stage()
-        with self.assertRaisesRegex(RuntimeError,"SITE_DISPATCH_REQUEST_NOT_COMMITTED"):
-            c.workflow_request_paths(self.src,"workflow_dispatch",self.dispatch_payload())
-        self.stage(status="proposed")
-        self.commit()
-        with self.assertRaisesRegex(RuntimeError,"TARGET_TASK_NOT_QUEUED"):
-            c.workflow_request_paths(self.src,"workflow_dispatch",self.dispatch_payload())
+        path = self.src / self.rel
+        path.write_bytes(path.read_bytes() + b"\n")
+        with self.assertRaisesRegex(RuntimeError, "SITE_DISPATCH_REQUEST_BYTES_MISMATCH"):
+            self.dispatch()
 
     def test_receipt_binding(self):
         self.stage()

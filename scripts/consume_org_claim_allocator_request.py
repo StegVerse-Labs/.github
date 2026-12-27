@@ -265,6 +265,14 @@ SITE_DEPENDENCY_SURFACES = {
 }
 
 
+GALLERY_TASK = "TASK-2026-0020"
+GALLERY_GOAL = "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001"
+GALLERY_COSV = "10100000110000"
+
+
+SITE_ADMISSION_TASKS = {"TASK-2026-0017", "TASK-2026-0019"}
+
+
 # Pin the original social ingress identity. This is ONLY a source consistency
 # gate on the canonical projection; it does not authenticate a TV/TVC receipt,
 # mint admission, or replace the actual native prior-consumption verification.
@@ -275,42 +283,58 @@ SITE_SOCIAL_INGRESS = {
 }
 
 
-def require_site_admission_projection(source: Path, target: str, goal: str):
-    """Require the two remediation goals' exact, already-admitted projections.
+def require_site_ingress_projection(
+        source: Path, catalog: Mapping[str, Any], target: str, goal: str) -> None:
+    """Check the existing admission projection before a scoped request is selected.
 
-    No source-local value establishes authenticity. The actual native ingress
-    and consumption verifiers must have run before the catalog is queued.
-    This guard prevents a queued-only or child-reused parent projection.
+    The actual ingress, consumption and claim/fence receipts must still
+    originate in their existing native authorities. This gate neither verifies
+    a signature from source metadata nor creates an authorization.
     """
-    if target not in {"TASK-2026-0017", "TASK-2026-0019"}:
-        return
-    shard_path = source / "data/canonical-task-records" / (goal + ".json")
-    registry_path = source / "data/canonical-task-registry.json"
-    if not shard_path.is_file() or not registry_path.is_file():
-        raise RuntimeError("SITE_CANONICAL_ADMISSION_PROJECTION_ABSENT")
-    shard = load_json(shard_path)
-    rows = [row for row in load_json(registry_path).get("tasks", [])
-            if row.get("task_id") == goal]
-    if shard.get("task_id") != goal or rows != [shard]:
-        raise RuntimeError("SITE_CANONICAL_ADMISSION_PROJECTION_MISMATCH")
-    refs = shard.get("runtime_refs") or {}
-    if (shard.get("coordination_state") not in {"INGRESS_ADMITTED", "CLAIMABLE", "CLAIMED", "IN_PROGRESS"}
-            or not isinstance(refs, dict) or refs.get("ingress_state") != "INGRESS_ADMITTED"
-            or any(not isinstance(refs.get(k), str) or not refs[k] for k in (
-                "materialization_id", "request_hash", "payload_hash",
-                "ingress_receipt_ref", "consumption_receipt_ref"))):
-        raise RuntimeError("SITE_CANONICAL_ADMISSION_PROJECTION_ABSENT")
-    for key in ("request_hash", "payload_hash"):
-        value = refs[key]
-        if (not value.startswith("sha256:") or len(value) != 71
-                or any(ch not in "0123456789abcdef" for ch in value[7:])):
-            raise RuntimeError("SITE_CANONICAL_ADMISSION_PROJECTION_INVALID")
-    if not refs["materialization_id"].startswith("INTR-MAT-"):
-        raise RuntimeError("SITE_CANONICAL_ADMISSION_PROJECTION_INVALID")
-    if target == "TASK-2026-0017":
-        if any(refs.get(key) != value for key, value in SITE_SOCIAL_INGRESS.items()):
-            raise RuntimeError("SITE_SOCIAL_ORIGINAL_INGRESS_MISMATCH")
-    elif any(refs.get(key) == value for key, value in SITE_SOCIAL_INGRESS.items()):
+    prefix = "GALLERY" if target == GALLERY_TASK else "SITE"
+    ref = catalog.get("canonical_task_record")
+    try:
+        record = load_json(source / str(ref))
+        registry = load_json(source / "data/canonical-task-registry.json")
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_NOT_PROJECTED") from exc
+    rows = [row for row in registry.get("tasks", []) if isinstance(row, dict)
+            and row.get("task_id") == goal]
+    if len(rows) != 1 or rows[0] != record:
+        raise RuntimeError(f"{prefix}_CANONICAL_PROJECTION_MISMATCH")
+    runtime = record.get("runtime_refs")
+    claim = record.get("worker_claim")
+    completion = record.get("completion")
+    evidence = record.get("existing_evidence_refs")
+    if (record.get("task_id") != goal
+            or record.get("correlation_id") != goal
+            or (target == GALLERY_TASK and record.get("cosv_task_vector") != GALLERY_COSV)
+            or record.get("coordination_state") not in {"INGRESS_ADMITTED", "CLAIMABLE"}
+            or not isinstance(runtime, dict) or runtime.get("ingress_state") != "INGRESS_ADMITTED"
+            or not isinstance(claim, dict) or claim.get("authority") != "WORKERCOORDINATOR"
+            or claim.get("claim_ref") is not None or claim.get("fence_ref") is not None
+            or not isinstance(completion, dict) or completion.get("claimed") is not False
+            or completion.get("validated") is not False or not isinstance(evidence, list)):
+        raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_NOT_PROJECTED")
+    mid = runtime.get("materialization_id")
+    if (not isinstance(mid, str) or not mid.startswith("INTR-MAT-")
+            or len(mid) != 33 or any(ch not in "0123456789abcdef" for ch in mid[9:])):
+        raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_REFERENCE_INVALID")
+    for field in ("request_hash", "payload_hash"):
+        digest = runtime.get(field)
+        if (not isinstance(digest, str) or not digest.startswith("sha256:")
+                or len(digest) != 71 or any(ch not in "0123456789abcdef" for ch in digest[7:])):
+            raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_REFERENCE_INVALID")
+    for field in ("ingress_receipt_ref", "consumption_receipt_ref"):
+        value = runtime.get(field)
+        if not isinstance(value, str) or not value.strip() or value not in evidence:
+            raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_REFERENCE_INVALID")
+
+    if target == "TASK-2026-0017" and any(
+            runtime[key] != value for key, value in SITE_SOCIAL_INGRESS.items()):
+        raise RuntimeError("SITE_SOCIAL_ORIGINAL_INGRESS_MISMATCH")
+    if target == "TASK-2026-0019" and any(
+            runtime[key] == value for key, value in SITE_SOCIAL_INGRESS.items()):
         raise RuntimeError("SITE_PARENT_CHILD_INGRESS_REUSE")
 
 
@@ -332,7 +356,8 @@ def single_site_request(source: Path, root: Path, rel: Path):
         raise RuntimeError("SITE_CATALOG_GOAL_MISMATCH")
     if observed.get("task_status_observed") != "queued":
         raise RuntimeError("TARGET_TASK_NOT_QUEUED")
-    require_site_admission_projection(source, target, goal)
+    if target == GALLERY_TASK or target in SITE_ADMISSION_TASKS:
+        require_site_ingress_projection(source, catalog, target, goal)
     return request
 
 
@@ -377,48 +402,39 @@ def verify_site_attempt(source: Path, root: Path, result: Mapping[str, Any]):
 def workflow_request_paths(source: Path, event: str, payload: Mapping[str, Any]):
     """Select a single changed Site request, never queue every resident target beside it."""
     if event == "workflow_dispatch":
-        # Manual Site replay must select exactly one already committed request.
-        # Empty/legacy dispatch retains the historical legacy route, never Site.
-        # The caller must reconcile native prior consumption independently;
-        # the selector is not admission and existing grant replay rules remain.
-        inputs = payload.get("inputs") or {}
-        if not isinstance(inputs, Mapping):
-            raise RuntimeError("INVALID_ALLOCATOR_DISPATCH_INPUTS")
-        mode = inputs.get("selection_mode") or "legacy"
-        path = inputs.get("site_request_path") or ""
-        expected_request = inputs.get("site_request_sha256") or ""
-        expected_head = inputs.get("site_expected_head") or ""
-        if mode == "legacy":
-            if path or expected_request or expected_head:
-                raise RuntimeError("SITE_DISPATCH_REQUIRES_EXPLICIT_MODE")
+        inputs = payload.get("inputs")
+        if inputs is None:
+            inputs = {}
+        fields = ("request_path", "request_sha256", "target_task_id")
+        if not isinstance(inputs, Mapping) or set(inputs) - set(fields):
+            raise RuntimeError("SITE_DISPATCH_INPUTS_INVALID")
+        values = tuple(inputs.get(field, "") for field in fields)
+        # Preserve the incumbent's legacy no-input operation, but an explicit
+        # Site retry can never fall back to that operation.
+        if all(value in ("", None) for value in values):
             return tuple(rel for rel in REQUEST_RELS if (source / rel).is_file())
-        if mode != "site":
-            raise RuntimeError("INVALID_ALLOCATOR_DISPATCH_MODE")
-        if (not isinstance(path, str) or not isinstance(expected_request, str)
-                or not isinstance(expected_head, str)
-                or len(expected_request) != 64 or any(c not in "0123456789abcdef" for c in expected_request)
-                or len(expected_head) != 40 or any(c not in "0123456789abcdef" for c in expected_head)):
-            raise RuntimeError("SITE_DISPATCH_PIN_REQUIRED")
+        if not all(isinstance(value, str) and value for value in values):
+            raise RuntimeError("SITE_DISPATCH_INPUTS_INVALID")
         if payload.get("ref") not in ("main", "refs/heads/main"):
             raise RuntimeError("SITE_DISPATCH_MAIN_REQUIRED")
+        path, raw_digest, target = values
         rel = Path(path)
-        if rel.as_posix() != path or rel not in SITE_ROUTES:
-            raise RuntimeError("SITE_REQUEST_AMBIGUOUS_OR_UNKNOWN")
-        actual_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
-        if actual_head != expected_head:
-            raise RuntimeError("SITE_DISPATCH_HEAD_MISMATCH")
-        # Check the file in the pinned commit itself as well as the checkout.
-        # The request path must have been committed, not merely staged locally.
-        try:
-            committed = json.loads(subprocess.check_output(
-                ["git", "show", expected_head + ":" + rel.as_posix()], cwd=source))
-        except (subprocess.CalledProcessError, ValueError) as exc:
-            raise RuntimeError("SITE_DISPATCH_REQUEST_NOT_COMMITTED") from exc
-        if not isinstance(committed, dict) or stable_hash(committed) != expected_request:
-            raise RuntimeError("SITE_DISPATCH_REQUEST_HASH_MISMATCH")
+        if path != rel.as_posix() or rel not in SITE_ROUTES:
+            raise RuntimeError("SITE_DISPATCH_PATH_NOT_ALLOWLISTED")
+        if target != SITE_ROUTES[rel][0]:
+            raise RuntimeError("SITE_DISPATCH_TARGET_MISMATCH")
+        if len(raw_digest) != 64 or any(ch not in "0123456789abcdef" for ch in raw_digest):
+            raise RuntimeError("SITE_DISPATCH_DIGEST_INVALID")
         request = single_site_request(source, source, rel)
-        if stable_hash(request) != expected_request:
-            raise RuntimeError("SITE_DISPATCH_REQUEST_HASH_MISMATCH")
+        committed = subprocess.run(
+            ["git", "show", f"HEAD:{rel.as_posix()}"], cwd=source, capture_output=True,
+        )
+        if committed.returncode != 0:
+            raise RuntimeError("SITE_DISPATCH_REQUEST_NOT_COMMITTED")
+        raw = (source / rel).read_bytes()
+        if (raw != committed.stdout or hashlib.sha256(committed.stdout).hexdigest() != raw_digest
+                or json.loads(raw) != request):
+            raise RuntimeError("SITE_DISPATCH_REQUEST_BYTES_MISMATCH")
         return (rel,)
     if event == "push":
         base = payload["before"]

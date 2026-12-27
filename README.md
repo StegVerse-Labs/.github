@@ -1,6 +1,6 @@
 ## Site allocator review for #3632 and #3638
 
-[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue. The draft selector correction adds a separate provisional parent route, canonical ingress projection gates for the two remediation tasks, and explicit pinned Site retry selection; no live request, admission, or queue activation is included.
+[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue. The two remediation routes require matching, unclaimed canonical ingress projections and separate identities. They use the existing exact-byte, current-main retry interface, which also serves the independently scoped Gallery route. No live request or admission is included.
 
 ## KV Assistant Version 3
 
@@ -2522,3 +2522,7 @@ The [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md#gran
 ### KV Gallery native allocator binding (source-only)
 
 The proposed [Gallery task](tasks/TASK-2026-0020.json) and [request specimen](docs/evidence/kv-gallery-allocator/gallery.request.json.txt) bind the registered Gallery goal to its distinct six-path Site scope. The request is deliberately not in a live request directory. No claim, payment, deployment or activation is conveyed. The existing verified allocator owns actual eligibility and a scoped grant; see the [Gallery handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md).
+
+The existing organization allocator writer supports an explicit, exact-main Site retry with all three workflow-dispatch inputs: `request_path` (the committed allowlisted request), `request_sha256` (its raw bytes' lowercase SHA-256), and `target_task_id` (the native task). Incomplete, stale, cross-target or wrong-byte retries refuse instead of falling back to legacy allocation. A Gallery queue entry additionally requires matching admitted canonical source projections, with the existing ingress and consumption receipt references. Those checks are source consistency, not authentication or execution authority. Actual native admission and WorkerCoordinator allocation remain necessary; no live Gallery request is present.
+
+The retry compares the request with the Git blob at the checked-out commit before it accepts the supplied digest. Staged-only requests and changed worktree bytes fail closed.

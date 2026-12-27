@@ -51,14 +51,14 @@ current WorkerCoordinator lease/fence, and independent P4 ratification are
 separate and remain required. Do not construct an admission projection from
 this document or a test fixture.
 
-The existing writer supports explicit `site` manual selection only when the
-request is already committed on main, the exact canonical request SHA-256
-and exact current main head are supplied, the selected route is valid, and
-the catalog/admission projection check passes. Legacy mode retains its
-previous selection; never dispatch it for Site. The writer refuses non-main
-refs and a delayed targeted retry after main moves. Before any actual retry,
-reconcile native prior consumption and concurrent scope/lease activity;
-the existing prior-grant and scope replay guards remain unchanged.
+The existing writer's targeted retry accepts `request_path`, the SHA-256 of
+the exact committed raw bytes in `request_sha256`, and the exact
+`target_task_id`. All three are required for a targeted retry. The writer
+checks the live main head before selecting and again before consuming.
+A dispatch with all three inputs blank retains the legacy selection.
+Reconcile native prior consumption and concurrent scope and lease activity
+before any actual retry. The existing prior-grant and scope replay checks
+still apply.
 
 Review tests: `python -m unittest discover -s tests -p test_site_request_selection.py -v`.
 Existing reviewed archive, actual eleven-path P4 coverage, and Site #1760

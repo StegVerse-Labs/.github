@@ -28,23 +28,18 @@ on:
       - 'control/resident-execution-request.d/org-claim-allocator-*.json'
   workflow_dispatch:
     inputs:
-      selection_mode:
-        description: Legacy dispatch or explicitly pinned single Site request
-        type: choice
-        options: [legacy, site]
-        default: legacy
-      site_request_path:
-        description: Exact committed Site allocator request path (site mode only)
-        type: string
+      request_path:
+        description: "Exact allowlisted Site request path (leave all three blank for legacy operation)"
         required: false
-      site_request_sha256:
-        description: Canonical JSON SHA-256 of the committed request (site mode only)
         type: string
+      request_sha256:
+        description: "SHA-256 of the exact committed request bytes, lowercase hex"
         required: false
-      site_expected_head:
-        description: Exact main commit SHA (site mode only)
         type: string
+      target_task_id:
+        description: "Exact native Site allocator task ID"
         required: false
+        type: string
 
 permissions:
   contents: read
@@ -59,6 +54,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -77,9 +73,6 @@ jobs:
       - name: Bind the declared organization ledger ref and repository subtree
         run: |
           set -euo pipefail
-          # A manual dispatch of a draft/feature branch must never write the
-          # designated Organization ledger. Push events already target main.
-          test "$GITHUB_REF" = "refs/heads/main"
           python -m py_compile scripts/consume_org_claim_allocator_request.py scripts/allocate_claims.py
           namespace=$(python - <<'PY'
           import json
@@ -106,6 +99,13 @@ jobs:
       - name: Materialize the ephemeral runtime from the queued requests
         run: |
           set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            # A manual retry is tied to the current committed main, never a
+            # branch or an older run for which eligibility may have moved.
+            current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+            test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+            test "$GITHUB_SHA" = "$current"
+          fi
           python - <<'PY'
           import importlib.util, os, shutil
           from pathlib import Path
@@ -114,17 +114,8 @@ jobs:
           runtime = Path(os.environ["RUNNER_TEMP"]) / "runtime"
           (runtime / consumer.ALLOCATOR_REL).parent.mkdir(parents=True)
           shutil.copy(consumer.ALLOCATOR_REL, runtime / consumer.ALLOCATOR_REL)
-          import json, subprocess
+          import json
           event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" and (event.get("inputs") or {}).get("selection_mode") == "site":
-              # A delayed dispatch may have checked out an older main even
-              # if its input matches that checkout. Never retry that source.
-              remote = subprocess.check_output(
-                  ["git", "ls-remote", "--exit-code", "origin", "refs/heads/main"], text=True
-              ).strip().split()
-              head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-              if remote != [head, "refs/heads/main"]:
-                  raise SystemExit("SITE_DISPATCH_MAIN_MOVED")
           selected = consumer.workflow_request_paths(Path.cwd(), os.environ["GITHUB_EVENT_NAME"], event)
           for rel in selected:
               if not rel.is_file():
@@ -138,6 +129,11 @@ jobs:
       - name: Consume the requests through the existing consumer and allocator
         run: |
           set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+            test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+            test "$GITHUB_SHA" = "$current"
+          fi
           export STEGVERSE_ORG_LEDGER_GIT_DIR="$GITHUB_WORKSPACE/.git"
           mkdir -p "$RUNNER_TEMP/results"
           # No explicit Organization root: the Organization ledger is the declared store.

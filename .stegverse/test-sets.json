@@ -16927,7 +16927,6 @@
    "data/canonical-task-registry.json",
    "docs/evidence/kv-gallery-allocator/gallery.request.json.txt",
    "scripts/consume_org_claim_allocator_request.py",
-   "tasks/TASK-2026-0019.json",
    "tasks/TASK-2026-0020.json"
   ],
   "tests/test_source_receipt_on_ledger.py": [
