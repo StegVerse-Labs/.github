@@ -71,6 +71,13 @@ def replay(source, workspace):
         if "run" in step:
             run(repo, "bash", "-n", input=step["run"])
     scripts = {step["name"]: step["run"] for step in steps if "run" in step}
+    artifact_steps = {step["name"]: step for step in steps if "uses" in step and "name" in step}
+    raw_artifact = artifact_steps["Upload document evidence"]
+    patch_artifact = artifact_steps["Upload VA receipt change for protected review"]
+    assert raw_artifact["if"] == "success() || steps.receipt_review.outcome == 'failure'"
+    assert raw_artifact["with"]["path"] == str(RECEIPT)
+    assert patch_artifact["if"] == "success() && steps.receipt_review.outputs.changed == 'true'"
+    assert steps.index(raw_artifact) < steps.index(patch_artifact)
     env = {**os.environ, "GITHUB_SHA": baseline, "GITHUB_RUN_ID": "42",
            "GITHUB_RUN_ATTEMPT": "2", "RUNNER_TEMP": str(workspace),
            "GITHUB_OUTPUT": str(workspace / "output")}
@@ -91,6 +98,16 @@ def replay(source, workspace):
             run(repo, "bash", "-eo", "pipefail", "-c", script, env=env)
 
     review = scripts["Prepare validation receipt change for protected review"]
+    validator = repo / "scripts/check_va_document_evidence.py"
+    original_validator = validator.read_bytes()
+    validator.write_text('print("{}")\nraise SystemExit(9)\n')
+    pipeline = scripts["Validate deterministic document evidence fixture"].replace(
+        "/tmp/va-document-evidence-result.json", str(workspace / "validation-result.json")
+    )
+    refused = run(repo, "bash", "-ec", pipeline, env=env, check=False)
+    assert refused.returncode == 9
+    assert not review_dir.exists()
+    validator.write_bytes(original_validator)
 
     build_receipt("2026-12-27T06:44:00+00:00")
     assert (repo / RECEIPT).read_bytes() != before
@@ -112,6 +129,20 @@ def replay(source, workspace):
     (repo / RECEIPT).write_bytes(valid.replace(b'"facts": 3', b'"facts": 4'))
     refused = run(repo, "bash", "-ec", review, env=env, check=False)
     assert refused.returncode and "digest mismatch" in refused.stderr and not review_dir.exists()
+
+    for field in ("public_upload_enabled", "authority_effect", "activation_effect"):
+        invalid = json.loads(valid)
+        invalid[field] = True
+        (repo / RECEIPT).write_text(signed_json(invalid, "receipt_sha256"))
+        refused = run(repo, "bash", "-ec", review, env=env, check=False)
+        assert refused.returncode and "authority flags must be false" in refused.stderr
+        assert not review_dir.exists()
+    invalid = json.loads(valid)
+    invalid["result"]["result"] = "FAIL"
+    (repo / RECEIPT).write_text(signed_json(invalid, "receipt_sha256"))
+    refused = run(repo, "bash", "-ec", review, env=env, check=False)
+    assert refused.returncode and "did not pass validation" in refused.stderr
+    assert not review_dir.exists()
 
     receipt_path = repo / RECEIPT
     receipt_path.unlink()
@@ -139,9 +170,34 @@ def replay(source, workspace):
     run(repo, "git", "apply", str(patch))
     assert receipt_path.read_bytes() == valid
     assert run(repo, "git", "rev-parse", "HEAD").stdout.strip() == baseline
+    # Exercise the proposed consumer base precondition and the existing branch-only
+    # transport shape on a disposable remote. No actual authorization is simulated.
+    remote = workspace / "review.git"
+    run(repo, "git", "init", "--bare", str(remote))
+    run(repo, "git", "push", str(remote), baseline + ":refs/heads/main")
+    consumer = workspace / "consumer"
+    run(repo, "git", "clone", "-b", "main", str(remote), str(consumer))
+    remote_main = run(consumer, "git", "rev-parse", "origin/main").stdout.strip()
+    assert remote_main == manifest["base_sha"]
+    run(consumer, "git", "apply", "--check", str(patch))
+    run(consumer, "git", "apply", "--index", str(patch))
+    run(consumer, "git", "-c", "user.name=Review fixture", "-c",
+        "user.email=fixture@example.invalid", "commit", "-qm", "Review fixture receipt")
+    candidate = run(consumer, "git", "rev-parse", "HEAD").stdout.strip()
+    run(consumer, "git", "push", str(remote), "HEAD:refs/heads/review/va-fixture")
+    refs = run(consumer, "git", "ls-remote", str(remote)).stdout
+    assert baseline + "\trefs/heads/main" in refs
+    assert candidate + "\trefs/heads/review/va-fixture" in refs
+    # Another disposable commit advances main; the stale manifest is not eligible.
+    run(consumer, "git", "push", str(remote), "HEAD:refs/heads/main")
+    run(consumer, "git", "fetch", "origin", "main")
+    actual = run(consumer, "git", "rev-parse", "origin/main").stdout.strip()
+    assert actual != manifest["base_sha"]
     print("PASS: exact source patch, read-only workflow, shell syntax, timestamp-only no-op, "
           "validated result change, wrong checkout, bad digest, symlink refusal, "
-          "single-path patch with digest readback and no ref mutation")
+          "single-path patch with digest readback and no ref mutation, validator failure "
+          "propagation, raw artifact retention condition, authority flag and FAIL rejection, "
+          "disposable branch-only transport and stale-base detection")
 
 
 if __name__ == "__main__":

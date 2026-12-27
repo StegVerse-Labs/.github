@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/va-document-evidence.yml b/.github/workflows/va-document-evidence.yml
-index 1e47188d06d8c47ce41cf58ccaab3ec33e40fe7e..8260db64252ae45c6673bac5b0100324f1a86bdf 100644
+index 1e47188d06d8c47ce41cf58ccaab3ec33e40fe7e..f054b1efdc88996b5518df02bbb662b84f10e142 100644
 --- a/.github/workflows/va-document-evidence.yml
 +++ b/.github/workflows/va-document-evidence.yml
 @@ -14,7 +14,7 @@ on:
@@ -11,7 +11,7 @@ index 1e47188d06d8c47ce41cf58ccaab3ec33e40fe7e..8260db64252ae45c6673bac5b0100324
  
  concurrency:
    group: va-document-evidence-${{ github.ref }}
-@@ -26,6 +26,9 @@ jobs:
+@@ -26,11 +26,16 @@ jobs:
      timeout-minutes: 10
      steps:
        - uses: actions/checkout@v4
@@ -21,7 +21,15 @@ index 1e47188d06d8c47ce41cf58ccaab3ec33e40fe7e..8260db64252ae45c6673bac5b0100324
        - uses: actions/setup-python@v5
          with:
            python-version: '3.12'
-@@ -69,19 +72,80 @@ jobs:
+       - name: Validate deterministic document evidence fixture
+-        run: python scripts/check_va_document_evidence.py | tee /tmp/va-document-evidence-result.json
++        run: |
++          set -o pipefail
++          python scripts/check_va_document_evidence.py | tee /tmp/va-document-evidence-result.json
+       - name: Build validation receipt
+         run: |
+           python - <<'PY'
+@@ -69,23 +74,91 @@ jobs:
            assert r['activation_effect'] is False
            print('VA document evidence receipt: PASS')
            PY
@@ -59,6 +67,12 @@ index 1e47188d06d8c47ce41cf58ccaab3ec33e40fe7e..8260db64252ae45c6673bac5b0100324
 +              canonical = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
 +              if expected != digest(canonical):
 +                  raise SystemExit("VA receipt digest mismatch")
++              if receipt.get("state") != "VERIFIED" or receipt.get("result", {}).get("result") != "PASS":
++                  raise SystemExit("VA receipt did not pass validation")
++              if any(receipt.get(flag) is not False for flag in (
++                  "public_upload_enabled", "authority_effect", "activation_effect",
++              )):
++                  raise SystemExit("VA receipt authority flags must be false")
 +              receipt.pop("observed_at")
 +              return receipt
 +
@@ -102,19 +116,24 @@ index 1e47188d06d8c47ce41cf58ccaab3ec33e40fe7e..8260db64252ae45c6673bac5b0100324
 +          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
 +              print("changed=true", file=output)
 +          PY
+       - name: Upload document evidence
++        if: success() || steps.receipt_review.outcome == 'failure'
+         uses: actions/upload-artifact@v4
+         with:
+           name: va-document-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+           path: data/va-claim-assistant/document-evidence-validation-receipt.json
+           if-no-files-found: error
+           retention-days: 30
 +      - name: Upload VA receipt change for protected review
-+        if: steps.receipt_review.outputs.changed == 'true'
++        if: success() && steps.receipt_review.outputs.changed == 'true'
 +        uses: actions/upload-artifact@v4
 +        with:
 +          name: va-document-evidence-review-${{ github.run_id }}-${{ github.run_attempt }}
 +          path: ${{ runner.temp }}/va-document-evidence-review/
 +          if-no-files-found: error
 +          retention-days: 30
-       - name: Upload document evidence
-         uses: actions/upload-artifact@v4
-         with:
 diff --git a/README.md b/README.md
-index b0ba3b6caa6ec0196666e5d4fdf0e7036731e5fa..c77501e4eaa952aeaac4e1cdecb77e52b4777ef1 100644
+index b0ba3b6caa6ec0196666e5d4fdf0e7036731e5fa..9e1a8464ef4e599ba64bceed3def81ac67412ea9 100644
 --- a/README.md
 +++ b/README.md
 @@ -829,3 +829,7 @@ implementation claim is released through the separate registry-only follow-up;
@@ -124,9 +143,9 @@ index b0ba3b6caa6ec0196666e5d4fdf0e7036731e5fa..c77501e4eaa952aeaac4e1cdecb77e52
 +
 +### VA document evidence receipt review
 +
-+The VA document evidence workflow publishes its synthetic validation receipt as an artifact. A change in the validated result also produces a single-file patch and a manifest tied to the original run and checkout. The authorized Site review transport stages that patch on a scoped branch after checking current main, the original artifact and the claim. See the [VA Claim Assistant handoff](docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md#va-document-evidence-receipt-review).
++The VA document evidence workflow publishes its verified synthetic validation receipt as an artifact, including when review patch preparation fails. Validator failures fail the job. A change in the validated result also produces a single-file patch and a manifest tied to the original run and checkout. The authorized Site review transport stages that patch on a scoped branch after checking current main, the original artifact and the claim. See the [VA Claim Assistant handoff](docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md#va-document-evidence-receipt-review).
 diff --git a/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md b/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md
-index 7452355daf728620e92b4707a9be92bd4d21c820..4d36d306225443777bcfa5cbaa163d3809bade74 100644
+index 7452355daf728620e92b4707a9be92bd4d21c820..7e3cbbbc0e1fa7e7b7ba31f0ebf3f3564f48720d 100644
 --- a/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md
 +++ b/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md
 @@ -132,3 +132,7 @@ Goal 3 secure-document public activation: INCOMPLETE
@@ -136,4 +155,4 @@ index 7452355daf728620e92b4707a9be92bd4d21c820..4d36d306225443777bcfa5cbaa163d38
 +
 +## VA document evidence receipt review
 +
-+The writer validates the existing public synthetic fixture and retains its full run receipt. A timestamp-only change creates no review patch. For a changed result, the manifest names the original workflow run and attempt, exact base, single receipt path, before and after digests, and patch digest. The reviewing seat verifies the original run and its artifact, current main and all digests, then uses the existing protected-PR transport under a live claim for that exact receipt path. If main moved, regenerate from current source. Keep the synthetic fixture and VA private-document processing outside the receipt patch. Require the ordinary trusted Site checks and independent acceptance for the proposed head.
++The writer validates the existing public synthetic fixture and retains its full verified run receipt even on review patch preparation failure. Validator failure propagates through the output pipe; invalid results and non-false authority flags do not produce a review patch. A timestamp-only change creates no review patch. For a changed result, the manifest names the original workflow run and attempt, exact base, single receipt path, before and after digests, and patch digest. The reviewing seat verifies the original run and its artifact, current main and all digests, then uses the existing protected-PR transport under a live claim for that exact receipt path. If main moved, regenerate from current source. Keep the synthetic fixture and VA private-document processing outside the receipt patch. Require the ordinary trusted Site checks and independent acceptance for the proposed head.

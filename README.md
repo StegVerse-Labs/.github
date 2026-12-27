@@ -15,7 +15,7 @@
 [Owner intake #3638](https://github.com/StegVerse-Labs/.github/issues/3638) and [mirror handoff](docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md) preserve exact-head PR #1766 rejection and the publicly observed absence of effective main protection. Registration is proposal only; prospective branch enforcement requires authentic owner admission and authorized administrator action. Existing SPPA retains production-promotion and custody authority; no chain or provider mutation.
 
 The [protected pull request plan for Site writers](docs/SITE_WRITER_PROTECTED_PR_REVIEW.md) maps seven direct writers to existing review paths and records offline checks for stale bases, scoped outputs and trigger loops.
-- The [VA document evidence writer replay](docs/SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) tests a read-only, single-receipt review artifact against the pinned Site workflow.
+- The [VA document evidence writer replay](docs/SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) tests a read-only, single-receipt review artifact against the pinned Site workflow, including failure propagation, verified raw receipt retention, authority flag refusal and a disposable review-branch precondition.
 
 ## Stage conformance diagnostic — evidence continuity
 

@@ -35,3 +35,8 @@ The [direct-writer transition plan](SITE_WRITER_PROTECTED_PR_REVIEW.md) pins sev
 ### VA document evidence writer review
 
 The VA producer still issued hourly direct-main commits when only the receipt timestamp and its derived digest changed. The [tested VA candidate](SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) replaces that persistence step with a read-only, exact-base, single-receipt review artifact for changes in the validation result. The source patch and replay are on the existing owner-review draft. Site producer adoption requires the VA document owner and the existing scoped review transport. Registry G435 still holds the merge gate, Bootstrap remediation and Gallery as PROPOSED; the writer candidate carries no receipt-chain or rules transition.
+
+
+### VA writer review reconciliation (2026-12-27)
+
+[Original review return #3638](https://github.com/StegVerse-Labs/.github/issues/3638#issuecomment-8115249235) adds explicit pipeline failure propagation and raw receipt retention on review failure. The existing #3658 candidate now incorporates these concrete corrections with its stronger exact event and digest bindings; the nine fresh Site source blobs match `fce0d9361f17d0e8af44899b3a1771ec138916fb`. The replay validates the failing pipeline, three authority flag rejections, FAIL rejection, artifact gates, one exact-path review branch and stale base in disposable Git. See the [reconciled plan](SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) for digests. No Site installation, dispatch, claim or governance transition. G435 remains PROPOSED; Site source adoption, authentic native receipt/claim-fence and independent P4 are still distinct conditions.
