@@ -1,0 +1,139 @@
+diff --git a/.github/workflows/va-document-evidence.yml b/.github/workflows/va-document-evidence.yml
+index 1e47188d06d8c47ce41cf58ccaab3ec33e40fe7e..8260db64252ae45c6673bac5b0100324f1a86bdf 100644
+--- a/.github/workflows/va-document-evidence.yml
++++ b/.github/workflows/va-document-evidence.yml
+@@ -14,7 +14,7 @@ on:
+     - cron: '41 * * * *'
+ 
+ permissions:
+-  contents: write
++  contents: read
+ 
+ concurrency:
+   group: va-document-evidence-${{ github.ref }}
+@@ -26,6 +26,9 @@ jobs:
+     timeout-minutes: 10
+     steps:
+       - uses: actions/checkout@v4
++        with:
++          ref: ${{ github.sha }}
++          persist-credentials: false
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.12'
+@@ -69,19 +72,80 @@ jobs:
+           assert r['activation_effect'] is False
+           print('VA document evidence receipt: PASS')
+           PY
+-      - name: Persist validation receipt
++      - name: Prepare validation receipt change for protected review
++        id: receipt_review
+         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+         run: |
+-          if git diff --quiet -- data/va-claim-assistant/document-evidence-validation-receipt.json; then
+-            echo 'Validation receipt unchanged.'
+-            exit 0
+-          fi
+-          git config user.name 'va-document-evidence[bot]'
+-          git config user.email 'va-document-evidence[bot]@users.noreply.github.com'
+-          git add data/va-claim-assistant/document-evidence-validation-receipt.json
+-          git commit -m 'receipt: validate VA document evidence layer [skip ci]'
+-          git pull --rebase
+-          git push
++          python - <<'PY'
++          import hashlib
++          import json
++          import os
++          from pathlib import Path
++          import subprocess
++
++          def git(*args):
++              return subprocess.check_output(["git", *args])
++
++          def digest(content):
++              return hashlib.sha256(content).hexdigest()
++
++          def verified_state(content):
++              receipt = json.loads(content)
++              expected = receipt.pop("receipt_sha256")
++              canonical = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
++              if expected != digest(canonical):
++                  raise SystemExit("VA receipt digest mismatch")
++              receipt.pop("observed_at")
++              return receipt
++
++          base = os.environ["GITHUB_SHA"]
++          if git("rev-parse", "HEAD").decode().strip() != base:
++              raise SystemExit("Checked-out SHA differs from the VA evidence event")
++
++          receipt_path = Path("data/va-claim-assistant/document-evidence-validation-receipt.json")
++          if receipt_path.is_symlink() or not receipt_path.is_file():
++              raise SystemExit("Expected a regular VA evidence receipt")
++          previous = git("show", f"{base}:{receipt_path}")
++          current = receipt_path.read_bytes()
++          if verified_state(previous) == verified_state(current):
++              print("VA document evidence result unchanged")
++              raise SystemExit(0)
++
++          changed_paths = git("diff", "--name-only", "-z", base, "--", str(receipt_path))
++          if changed_paths != os.fsencode(receipt_path) + b"\0":
++              raise SystemExit("Expected one tracked VA receipt change")
++          patch = git(
++              "diff", "--no-ext-diff", "--no-textconv", "--full-index",
++              base, "--", str(receipt_path),
++          )
++          if not patch:
++              raise SystemExit("VA receipt changes did not produce a patch")
++
++          review_dir = Path(os.environ["RUNNER_TEMP"]) / "va-document-evidence-review"
++          review_dir.mkdir()
++          (review_dir / "receipt.patch").write_bytes(patch)
++          manifest = {
++              "workflow": ".github/workflows/va-document-evidence.yml",
++              "run_id": os.environ["GITHUB_RUN_ID"],
++              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
++              "base_sha": base,
++              "path": str(receipt_path),
++              "before_sha256": digest(previous),
++              "after_sha256": digest(current),
++              "patch_sha256": digest(patch),
++          }
++          (review_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
++          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
++              print("changed=true", file=output)
++          PY
++      - name: Upload VA receipt change for protected review
++        if: steps.receipt_review.outputs.changed == 'true'
++        uses: actions/upload-artifact@v4
++        with:
++          name: va-document-evidence-review-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/va-document-evidence-review/
++          if-no-files-found: error
++          retention-days: 30
+       - name: Upload document evidence
+         uses: actions/upload-artifact@v4
+         with:
+diff --git a/README.md b/README.md
+index b0ba3b6caa6ec0196666e5d4fdf0e7036731e5fa..c77501e4eaa952aeaac4e1cdecb77e52b4777ef1 100644
+--- a/README.md
++++ b/README.md
+@@ -829,3 +829,7 @@ implementation claim is released through the separate registry-only follow-up;
+ its Site-local projection is historical and does not establish native Goal/COSV
+ admission. Final central settlement and native-binding disposition are recorded
+ on `StegVerse-Labs/.github#3471` (paired #3472).
++
++### VA document evidence receipt review
++
++The VA document evidence workflow publishes its synthetic validation receipt as an artifact. A change in the validated result also produces a single-file patch and a manifest tied to the original run and checkout. The authorized Site review transport stages that patch on a scoped branch after checking current main, the original artifact and the claim. See the [VA Claim Assistant handoff](docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md#va-document-evidence-receipt-review).
+diff --git a/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md b/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md
+index 7452355daf728620e92b4707a9be92bd4d21c820..4d36d306225443777bcfa5cbaa163d3809bade74 100644
+--- a/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md
++++ b/docs/VA_CLAIM_ASSISTANT_MIRROR_HANDOFF.md
+@@ -132,3 +132,7 @@ Goal 3 secure-document public activation: INCOMPLETE
+ Goal 4 VA.gov submission fallback: COMPLETE
+ Product-level VACC completion: INCOMPLETE
+ ```
++
++## VA document evidence receipt review
++
++The writer validates the existing public synthetic fixture and retains its full run receipt. A timestamp-only change creates no review patch. For a changed result, the manifest names the original workflow run and attempt, exact base, single receipt path, before and after digests, and patch digest. The reviewing seat verifies the original run and its artifact, current main and all digests, then uses the existing protected-PR transport under a live claim for that exact receipt path. If main moved, regenerate from current source. Keep the synthetic fixture and VA private-document processing outside the receipt patch. Require the ordinary trusted Site checks and independent acceptance for the proposed head.

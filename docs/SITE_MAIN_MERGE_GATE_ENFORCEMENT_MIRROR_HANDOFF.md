@@ -1,5 +1,7 @@
 # Site main merge-gate enforcement — mirror handoff
 
+Discharge is a filed receipt in the coordination folder. An in-chat summary does not discharge the task.
+
 Proposed task `SITE-MAIN-MERGE-GATE-ENFORCEMENT-001`, derived COSV `10100000110000`, proposed G432 → G433. Parent `SITE-RECHECK-CLAIM-COSV-REMEDIATION-001`; intake [Labs #3638](https://github.com/StegVerse-Labs/.github/issues/3638). Scope seal `sha256:c51c4a7c6e91586ebcb680c5ed23c137988335f2dcd266b5c05770febbc8fae2`. Registration-only: no admission, claim/fence, merge-control mutation, deployment, new runtime or provider credential issued.
 
 ## Verified findings
@@ -29,3 +31,7 @@ The [direct-writer transition plan](SITE_WRITER_PROTECTED_PR_REVIEW.md) pins sev
 ### Direct-writer trigger replay
 
 [Owner-review draft #3658](https://github.com/StegVerse-Labs/.github/pull/3658) now includes the [event path replay](SITE_WRITER_PROTECTED_PR_REVIEW.md#replay-generated-output-events-before-migrating-the-writers). It reproduces a Conectrr selection change under a reviewed merge subject, two safe-to-evaluate exact exclusion candidates, and the two-way TIDC queue and plan trigger. Require authenticated Conectrr producer lineage, publication and coordinator owner approval for exact exceptions, and TIDC cross-producer ordering before enabling no-bypass. The existing protected-PR transport and Site Bootstrap automation retain their respective scopes. Candidate validation covers 21 path and review-event cases and six executions of the unchanged Conectrr selector.
+
+### VA document evidence writer review
+
+The VA producer still issued hourly direct-main commits when only the receipt timestamp and its derived digest changed. The [tested VA candidate](SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) replaces that persistence step with a read-only, exact-base, single-receipt review artifact for changes in the validation result. The source patch and replay are on the existing owner-review draft. Site producer adoption requires the VA document owner and the existing scoped review transport. Registry G435 still holds the merge gate, Bootstrap remediation and Gallery as PROPOSED; the writer candidate carries no receipt-chain or rules transition.
