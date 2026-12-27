@@ -40,3 +40,7 @@ six-field non-ALLOW per work item. Any lane with the service
 surface is eligible; first claim owns it. Registration
 proposes only — the owner-side transition derives the registry
 row, the next generation, and the COSV.
+
+## 2026-12-24 remediation candidate (not a canonical state transition)
+
+Base is exact F08 #3609 draft head `5888b3b5c8adbbfd7af51b8832d5be65b6e8ef12`. The machine-economy canonical row remains PROPOSED at G431; F08 registration #3625 was staged, not admitted. No issue closure or operative checkout claimed. Candidate branch `chatgpt/f08-x402-remediation-20261224` carries the checkpoint/CAS receipt primitive, pure discovery/price/recipient projections, fixture and 28 passing offline tests. The isolated actual GitHub Contents API probe rejected a stale expected blob with HTTP 409 and readback preserved the first successor. Details: `machine_economy_8374/evidence/remediation.json` and component README. Live unpaid probes still showed divergent manifests, an alternate recipient not bound in the published offer, and fixed OpenAPI price inconsistent with live totals. Current live source custody, independently authorized recipient proof, realized-cost and facilitator evidence, admission, CI and holder-controlled absence operation remain gating conditions. No payments, purchases, listing submissions, or live-config changes were made.
