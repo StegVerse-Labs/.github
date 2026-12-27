@@ -142,6 +142,14 @@ class WriterWorkflowsNeverTriggerOnPullRequest(unittest.TestCase):
             self.assertNotIn("secrets.", text, writer.name)
             self.assertNotIn("pull_request", text.split("\njobs:\n", 1)[1], writer.name)
 
+    def test_manual_writer_retry_is_main_only_and_head_pinned(self):
+        text = read(ALLOCATOR_WRITER)
+        self.assertIn("if: github.ref == 'refs/heads/main'", text)
+        for field in ("request_path", "request_sha256", "target_task_id"):
+            self.assertIn("\n      " + field + ":\n", text)
+        self.assertEqual(text.count("git ls-remote --exit-code origin refs/heads/main"), 2)
+        self.assertEqual(text.count('test "$GITHUB_SHA" = "$current"'), 2)
+
     def test_split_files_are_registered(self):
         registry = json.loads(read(ROOT / "control" / "workflow-surface-registry.json"))
         entries = {entry["path"]: entry for entry in registry["surfaces"]}

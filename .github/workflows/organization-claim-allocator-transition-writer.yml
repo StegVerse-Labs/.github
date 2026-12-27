@@ -27,6 +27,19 @@ on:
     paths:
       - 'control/resident-execution-request.d/org-claim-allocator-*.json'
   workflow_dispatch:
+    inputs:
+      request_path:
+        description: "Exact allowlisted Site request path (leave all three blank for legacy operation)"
+        required: false
+        type: string
+      request_sha256:
+        description: "SHA-256 of the exact committed request bytes, lowercase hex"
+        required: false
+        type: string
+      target_task_id:
+        description: "Exact native Site allocator task ID"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -41,6 +54,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -85,6 +99,13 @@ jobs:
       - name: Materialize the ephemeral runtime from the queued requests
         run: |
           set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            # A manual retry is tied to the current committed main, never a
+            # branch or an older run for which eligibility may have moved.
+            current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+            test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+            test "$GITHUB_SHA" = "$current"
+          fi
           python - <<'PY'
           import importlib.util, os, shutil
           from pathlib import Path
@@ -108,6 +129,11 @@ jobs:
       - name: Consume the requests through the existing consumer and allocator
         run: |
           set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+            test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+            test "$GITHUB_SHA" = "$current"
+          fi
           export STEGVERSE_ORG_LEDGER_GIT_DIR="$GITHUB_WORKSPACE/.git"
           mkdir -p "$RUNNER_TEMP/results"
           # No explicit Organization root: the Organization ledger is the declared store.

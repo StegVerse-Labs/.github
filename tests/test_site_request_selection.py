@@ -1,4 +1,5 @@
 """No issuer, ledger or worker used. All catalog changes are in temporary fixtures."""
+import hashlib
 import json
 import subprocess
 import sys
@@ -48,6 +49,38 @@ class Selection(unittest.TestCase):
             requirements={"mandatory":[dict(repository={"full_name":"StegVerse-Labs/Site"},scope=scope)]}))
         self.write(self.rel,req)
         self.req=req
+        if target == c.GALLERY_TASK and status == "queued":
+            self.project_gallery_fixture()
+
+    def project_gallery_fixture(self):
+        # A deliberately synthetic *source projection*, not an ingress receipt.
+        # It verifies source consistency only; never invokes either authority.
+        rel = Path("data/canonical-task-records") / (c.GALLERY_GOAL + ".json")
+        record = c.load_json(ROOT / rel)
+        refs = {
+            "materialization_id": "INTR-MAT-" + "a" * 24,
+            "request_hash": "sha256:" + "b" * 64,
+            "payload_hash": "sha256:" + "c" * 64,
+            "ingress_receipt_ref": "fixture:ingress",
+            "consumption_receipt_ref": "fixture:consumption",
+            "ingress_state": "INGRESS_ADMITTED",
+        }
+        record.update(coordination_state="INGRESS_ADMITTED", runtime_refs=refs)
+        record["existing_evidence_refs"] += [refs["ingress_receipt_ref"], refs["consumption_receipt_ref"]]
+        self.write(rel, record)
+        self.write(Path("data/canonical-task-registry.json"), {"tasks":[record]})
+        return rel, record
+
+    def dispatch(self, **overrides):
+        inputs = {
+            "request_path": self.rel.as_posix(),
+            "request_sha256": hashlib.sha256((self.src / self.rel).read_bytes()).hexdigest(),
+            "target_task_id": self.req["target_task_id"],
+        }
+        inputs.update(overrides)
+        return c.workflow_request_paths(self.src, "workflow_dispatch", {
+            "ref": "refs/heads/main", "inputs": inputs,
+        })
 
     def select(self):
         return c.workflow_request_paths(self.src,"push",{"before":self.base})
@@ -126,12 +159,67 @@ class Selection(unittest.TestCase):
         task["status"] = "queued"
         self.write(Path("tasks") / "TASK-2026-0020.json", task)
         self.commit()
+        # A source-only queued edit is insufficient, even in a fixture.
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_INGRESS_NOT_PROJECTED"):
+            self.select()
+        record_rel, record = self.project_gallery_fixture()
+        self.commit()
         self.assertEqual(self.select(), (rel,))
+        # Mismatched aggregate/shard and invalid materialization references refuse.
+        record["runtime_refs"]["materialization_id"] = "unbound"
+        self.write(record_rel, record)
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_PROJECTION_MISMATCH"):
+            self.select()
+        self.write(Path("data/canonical-task-registry.json"), {"tasks":[record]})
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID"):
+            self.select()
+        self.project_gallery_fixture()
         task["canonical_task_record"] = "data/canonical-task-records/OTHER-001.json"
         self.write(Path("tasks") / "TASK-2026-0020.json", task)
         self.commit()
         with self.assertRaisesRegex(RuntimeError, "SITE_CATALOG_GOAL_MISMATCH"):
             self.select()
+
+    def test_exact_manual_site_retry_never_fans_out(self):
+        for idx in range(len(c.SITE_ROUTES)):
+            self.stage(idx)
+            self.commit()
+            self.assertEqual(self.dispatch(), (self.rel,))
+        # The old no-input operation is preserved explicitly; partial parameters
+        # must never accidentally trigger it.
+        self.assertEqual(c.workflow_request_paths(self.src, "workflow_dispatch", {}),
+                         (c.REQUEST_REL,))
+        for kwargs, error in (
+            ({"request_path": ""}, "SITE_DISPATCH_INPUTS_INVALID"),
+            ({"request_path": "control/resident-execution-request.d/../other.json"}, "SITE_DISPATCH_PATH_NOT_ALLOWLISTED"),
+            ({"request_path": c.REQUEST_REL.as_posix()}, "SITE_DISPATCH_PATH_NOT_ALLOWLISTED"),
+            ({"target_task_id": "TASK-2026-0015"}, "SITE_DISPATCH_TARGET_MISMATCH"),
+            ({"request_sha256": "A" * 64}, "SITE_DISPATCH_DIGEST_INVALID"),
+            ({"request_sha256": "0" * 64}, "SITE_DISPATCH_REQUEST_BYTES_MISMATCH"),
+            ({"unknown": "explicit"}, "SITE_DISPATCH_INPUTS_INVALID"),
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(RuntimeError,error):
+                self.dispatch(**kwargs)
+        with self.assertRaisesRegex(RuntimeError, "SITE_DISPATCH_MAIN_REQUIRED"):
+            c.workflow_request_paths(self.src, "workflow_dispatch", {"ref":"refs/heads/other",
+                "inputs":{"request_path":self.rel.as_posix(),
+                "request_sha256":hashlib.sha256((self.src/self.rel).read_bytes()).hexdigest(),
+                "target_task_id":self.req["target_task_id"]}})
+
+    def test_manual_gallery_proposal_and_unprojected_queue_refuse(self):
+        self.stage(2, status="proposed")
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "TARGET_TASK_NOT_QUEUED"):
+            self.dispatch()
+        path = Path("tasks")/(c.GALLERY_TASK+".json")
+        task = c.load_json(self.src/path)
+        task["status"] = "queued"
+        self.write(path,task)
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, "GALLERY_CANONICAL_INGRESS_NOT_PROJECTED"):
+            self.dispatch()
 
     def test_receipt_binding(self):
         self.stage()

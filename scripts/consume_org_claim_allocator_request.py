@@ -259,6 +259,57 @@ SITE_DEPENDENCY_SURFACES = {
 }
 
 
+GALLERY_TASK = "TASK-2026-0020"
+GALLERY_GOAL = "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001"
+GALLERY_COSV = "10100000110000"
+
+
+def require_gallery_ingress_projection(source: Path, catalog: Mapping[str, Any]) -> None:
+    """Reject unprojected Gallery queue entries; this checks source consistency only.
+
+    The actual ingress, consumption and WorkerCoordinator receipts must still
+    originate in their existing native authorities. This gate neither verifies
+    a signature from source metadata nor creates an authorization.
+    """
+    ref = catalog.get("canonical_task_record")
+    try:
+        record = load_json(source / str(ref))
+        registry = load_json(source / "data/canonical-task-registry.json")
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise RuntimeError("GALLERY_CANONICAL_INGRESS_NOT_PROJECTED") from exc
+    rows = [row for row in registry.get("tasks", []) if isinstance(row, dict)
+            and row.get("task_id") == GALLERY_GOAL]
+    if len(rows) != 1 or rows[0] != record:
+        raise RuntimeError("GALLERY_CANONICAL_PROJECTION_MISMATCH")
+    runtime = record.get("runtime_refs")
+    claim = record.get("worker_claim")
+    completion = record.get("completion")
+    evidence = record.get("existing_evidence_refs")
+    if (record.get("task_id") != GALLERY_GOAL
+            or record.get("correlation_id") != GALLERY_GOAL
+            or record.get("cosv_task_vector") != GALLERY_COSV
+            or record.get("coordination_state") not in {"INGRESS_ADMITTED", "CLAIMABLE"}
+            or not isinstance(runtime, dict) or runtime.get("ingress_state") != "INGRESS_ADMITTED"
+            or not isinstance(claim, dict) or claim.get("authority") != "WORKERCOORDINATOR"
+            or claim.get("claim_ref") is not None or claim.get("fence_ref") is not None
+            or not isinstance(completion, dict) or completion.get("claimed") is not False
+            or completion.get("validated") is not False or not isinstance(evidence, list)):
+        raise RuntimeError("GALLERY_CANONICAL_INGRESS_NOT_PROJECTED")
+    mid = runtime.get("materialization_id")
+    if (not isinstance(mid, str) or not mid.startswith("INTR-MAT-")
+            or len(mid) != 33 or any(ch not in "0123456789abcdef" for ch in mid[9:])):
+        raise RuntimeError("GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID")
+    for field in ("request_hash", "payload_hash"):
+        digest = runtime.get(field)
+        if (not isinstance(digest, str) or not digest.startswith("sha256:")
+                or len(digest) != 71 or any(ch not in "0123456789abcdef" for ch in digest[7:])):
+            raise RuntimeError("GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID")
+    for field in ("ingress_receipt_ref", "consumption_receipt_ref"):
+        value = runtime.get(field)
+        if not isinstance(value, str) or not value.strip() or value not in evidence:
+            raise RuntimeError("GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID")
+
+
 def single_site_request(source: Path, root: Path, rel: Path):
     path = root / rel
     if path.is_symlink() or not path.is_file() or path.resolve() != root.resolve() / rel:
@@ -277,6 +328,8 @@ def single_site_request(source: Path, root: Path, rel: Path):
         raise RuntimeError("SITE_CATALOG_GOAL_MISMATCH")
     if observed.get("task_status_observed") != "queued":
         raise RuntimeError("TARGET_TASK_NOT_QUEUED")
+    if target == GALLERY_TASK:
+        require_gallery_ingress_projection(source, catalog)
     return request
 
 
@@ -321,7 +374,34 @@ def verify_site_attempt(source: Path, root: Path, result: Mapping[str, Any]):
 def workflow_request_paths(source: Path, event: str, payload: Mapping[str, Any]):
     """Select a single changed Site request, never queue every resident target beside it."""
     if event == "workflow_dispatch":
-        return tuple(rel for rel in REQUEST_RELS if (source / rel).is_file())
+        inputs = payload.get("inputs")
+        if inputs is None:
+            inputs = {}
+        fields = ("request_path", "request_sha256", "target_task_id")
+        if not isinstance(inputs, Mapping) or set(inputs) - set(fields):
+            raise RuntimeError("SITE_DISPATCH_INPUTS_INVALID")
+        values = tuple(inputs.get(field, "") for field in fields)
+        # Preserve the incumbent's legacy no-input operation, but an explicit
+        # Site retry can never fall back to that operation.
+        if all(value in ("", None) for value in values):
+            return tuple(rel for rel in REQUEST_RELS if (source / rel).is_file())
+        if not all(isinstance(value, str) and value for value in values):
+            raise RuntimeError("SITE_DISPATCH_INPUTS_INVALID")
+        if payload.get("ref") not in ("main", "refs/heads/main"):
+            raise RuntimeError("SITE_DISPATCH_MAIN_REQUIRED")
+        path, raw_digest, target = values
+        rel = Path(path)
+        if path != rel.as_posix() or rel not in SITE_ROUTES:
+            raise RuntimeError("SITE_DISPATCH_PATH_NOT_ALLOWLISTED")
+        if target != SITE_ROUTES[rel][0]:
+            raise RuntimeError("SITE_DISPATCH_TARGET_MISMATCH")
+        if len(raw_digest) != 64 or any(ch not in "0123456789abcdef" for ch in raw_digest):
+            raise RuntimeError("SITE_DISPATCH_DIGEST_INVALID")
+        request = single_site_request(source, source, rel)
+        raw = (source / rel).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != raw_digest or json.loads(raw) != request:
+            raise RuntimeError("SITE_DISPATCH_REQUEST_BYTES_MISMATCH")
+        return (rel,)
     if event == "push":
         base = payload["before"]
     elif event == "pull_request":
