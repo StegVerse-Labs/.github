@@ -6259,6 +6259,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_reconstruction_case.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_reconstruction_case.py"
+   ],
+   "tests": [
+    "tests/test_reconstruction_case.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_reference_snapshot_reacquisition.py",
    "inputs": [],
    "surfaces": [
@@ -16258,6 +16270,12 @@
   "tests/test_reconcile_hil_esrl_acceptance.py": [
    "scripts/reconcile_hil_esrl_acceptance.py"
   ],
+  "tests/test_reconstruction_case.py": [
+   "tests/fixtures/**",
+   "tools/reconstruction_case/**",
+   "tools/reconstruction_case/TERMS.md",
+   "tools/reconstruction_case/case.py"
+  ],
   "tests/test_reference_snapshot_reacquisition.py": [
    "heartbeat_runtime/reference_snapshot.py"
   ],
@@ -18436,6 +18454,9 @@
    ".stegverse/transition-ledger/emit.py",
    "resident-runtime/aggregate_repo_transition.py",
    "resident-runtime/organization_batch_custody.py"
+  ],
+  "tools/reconstruction_case/case.py": [
+   "tools/reconstruction_case/TERMS.md"
   ],
   "tools/validate_active_worker_states.py": [
    "control/active-worker-state-policy.json",
