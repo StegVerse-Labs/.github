@@ -22,3 +22,13 @@ Proposed Goal Task `SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001`, vector `101
 Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
 
 Review [the inert projection](../tasks/TASK-2026-0017.json) and [catalog preflight](evidence/site-allocator/README.md). Keep this task proposed. Existing custody reference INTR-MAT-3c244a8672c45815167048b1 must resolve through its original owner. Require independent admission readback, allocator decision and receipt projection before any implementation. No authority or registry transition in this change.
+
+
+## Native selector review correction — 2026-12-26 CST
+
+The existing child route now requires the original materialization and canonical request/payload hashes in its matching ingress projection; do not reissue the child or use it for the parent. [Existing allocator review #3649](https://github.com/StegVerse-Labs/.github/pull/3649)
+and [review evidence](evidence/site-allocator/README.md) carry the source-only
+selector and explicit targeted-dispatch correction. No request is activated,
+no task is queued, and no native receipt, live fence, independent P4 or Site
+source authorization is inferred. Keep the actual eleven-path boundary and
+prior consumption checks; resume only with the actual verified native evidence.

@@ -29,3 +29,38 @@ Run `python3 -I docs/evidence/site-allocator/parent_preflight.py` for bounded pa
 ## Combined branch review
 
 The [independent review request](https://github.com/StegVerse-org/.github/issues/166#issuecomment-8078527705) covers eleven paths. The parent preflight checks the common branch and lists the three paths that neither proposed scope covers. The filename of the new claim is provisional. Recompute this comparison against the ratified claim before use. The scope check also rejects a changed branch, a duplicate path or a request for direct push. The administrative row cannot substitute for either Site task.
+
+
+## Source-only targeted allocator correction — 2026-12-26 CST
+
+The proposed parent catalog route is now represented in the selector as
+`org-claim-allocator-site-recheck-001.json` / candidate routing label
+`RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-RECHECK-001`, for provisional TASK-2026-0019.
+The label and path are source declarations, not an actual owner-issued request,
+origin, admission, or authorized claim filename. No request file is added;
+both TASK-2026-0017 and TASK-2026-0019 remain proposed. The separate
+TASK-2026-0018 record remains untouched.
+
+Before either remediation route can be selected, the existing allocator must
+observe a queued source catalog and the actual canonical task's matching
+aggregate/shard ingress projection. The child must bind the original
+INTR-MAT-3c244a8672c45815167048b1 and canonical request/payload hashes; the
+parent must not reuse those. These source checks are consistency gates only;
+native TV/TVC origin/emission, admission and consumption authentication,
+current WorkerCoordinator lease/fence, and independent P4 ratification are
+separate and remain required. Do not construct an admission projection from
+this document or a test fixture.
+
+The existing writer supports explicit `site` manual selection only when the
+request is already committed on main, the exact canonical request SHA-256
+and exact current main head are supplied, the selected route is valid, and
+the catalog/admission projection check passes. Legacy mode retains its
+previous selection; never dispatch it for Site. The writer refuses non-main
+refs and a delayed targeted retry after main moves. Before any actual retry,
+reconcile native prior consumption and concurrent scope/lease activity;
+the existing prior-grant and scope replay guards remain unchanged.
+
+Review tests: `python -m unittest discover -s tests -p test_site_request_selection.py -v`.
+Existing reviewed archive, actual eleven-path P4 coverage, and Site #1760
+execution gates remain unchanged. No application changes, registry transition,
+new intake or production invocation.

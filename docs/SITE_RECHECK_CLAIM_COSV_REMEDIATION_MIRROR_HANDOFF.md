@@ -37,3 +37,13 @@ All original `SITE-DOMAIN-NODE-CONNECTION-20261119` release predicates are now o
 The provisional `TASK-2026-0019` references the existing sealed `SITE-RECHECK-CLAIM-COSV-REMEDIATION-001` record at G435. This is a proposed source identity, not a reservation, request, claim or grant. Its two exclusive paths are the existing domain claim fragment and COSV adoption handoff. The README is an intentionally shared implementation/maintenance surface already present in TASK-2026-0017; a second exclusive README scope conflicts. Do not infer shared-path coverage or approve a combined branch from non-overlapping catalog paths. The three new claim/projection paths still require explicit owner coverage based on the real claim, never the specimen filename.
 
 Run `python3 -I docs/evidence/site-allocator/parent_preflight.py` for bounded parent/child scope and collision checks. Do not queue this row, add a request, resurrect the superseded parent request-only draft, or reuse the child's materialization. The existing owner must determine whether the already-evidenced native terminalization-only route suffices for parent maintenance or whether separate real parent admission/grant is required for the combined PR; return the native disposition using the existing #3632/#3451 intake. Independently ratify the actual single Site branch claim and all eleven paths on P4. Recheck candidate number, source floor, scope, and current generation before any adoption. No scope extension to TASK-2026-0018, RTG or merge controls.
+
+
+## Native selector review correction — 2026-12-26 CST
+
+The parent route is a source-only provisional TASK-2026-0019 selector declaration, not a new materialization or adopted task. [Existing allocator review #3649](https://github.com/StegVerse-Labs/.github/pull/3649)
+and [review evidence](evidence/site-allocator/README.md) carry the source-only
+selector and explicit targeted-dispatch correction. No request is activated,
+no task is queued, and no native receipt, live fence, independent P4 or Site
+source authorization is inferred. Keep the actual eleven-path boundary and
+prior consumption checks; resume only with the actual verified native evidence.

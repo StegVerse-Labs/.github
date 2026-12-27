@@ -1,6 +1,6 @@
 ## Site allocator review for #3632 and #3638
 
-[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue.
+[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue. The draft selector correction adds a separate provisional parent route, canonical ingress projection gates for the two remediation tasks, and explicit pinned Site retry selection; no live request, admission, or queue activation is included.
 
 ## KV Assistant Version 3
 
@@ -423,9 +423,13 @@ HeartBeat and HB-derived carriers remain timing/reference/freshness/correlation/
 
 ### Canonical Work task ingress
 
+For an original filed materialization, the existing authenticated custody owner may supply an in-process exact-resume object to the bootstrap runner. The held request bytes, existing runtime payload bytes, filed raw SHA-256 hashes, materialization ID and selected canonical task must agree; the builder is not invoked for that original intake. Any local queue or ingress/consumption receipt for that identity halts replay for owner reconciliation. The owner must also independently reconcile the live custody ledger, prior consumption and competing lane activity under the existing single-writer boundary. This preflight grants no origin, ingress, consumption, claim, fence, P4, or merge authority. The existing shared router still verifies owner-origin and bilateral emission evidence.
+
 Canonical Work task ingress applies to tasks that already exist in the canonical Task Registry. The existing resident Canonical Work consumer may visit multiple explicit task request specifications without creating a second dispatcher, WorkerCoordinator, scheduler, heartbeat, or oscillator. Each request binds the existing `task_id + task.v1 vector` to its registered source state before execution eligibility is evaluated.
 
 The ingress mechanism does not create task identity, mint a WorkerCoordinator claim or fence, grant credentials, authorize an Interlock/InTr transition, or prove runtime execution. The Task Registry remains work-intent/coordination truth, WorkerCoordinator remains claim/fence authority, TV/TVC remains credential authority, Interlock/InTr remains governed transition authority, and Organization owns runtime/observed reality; Master Records is limited to organization records and reconstruction. Multiple explicit task request specifications therefore reuse the same resident ingress mechanism while preserving each task's exact identity and evidence predicates.
+
+The existing Canonical Work install/bootstrap wrapper exposes an in-process `run_with_materializer` invocation for the authenticated custody owner. Relay evidence, the TV/TVC origin verifier, and the claimed organization's existing bilateral emission reader must be bound together by that owner; a command line, environment variable, hosted workflow, source declaration, or receipt file alone cannot supply either verifier. Missing bindings fail closed before registry projection refresh or route installation. The wrapper retains collision and route checks and delegates the exact request to the existing authenticated ingress without subprocess loss of the authority bindings. No new credential path or authority is created, and only the retained native ingress and WorkerCoordinator evidence can establish admission or claim.
 
 A newly registered canonical task may be present as an exact `data/canonical-task-records/<task_id>.json` shard before a preserved sovereign resident's monolithic `data/canonical-task-registry.json` has been refreshed. The generic Canonical Work resident consumer may self-materialize that exact source shard into the resident task-shard directory while preserving the existing monolithic registry. This is stale-registry recovery only: the shard must resolve the requested task identity exactly, and materialization does not create task identity or grant execution authority.
 
@@ -2493,10 +2497,28 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 ### Heartbeat response collector
 
-[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. [Version 2](docs/evidence/site-heartbeat-refresh-2284/Site_Heartbeat_2284_v2.patch) addresses permanent HTTP errors and interrupted downloads. Site admission and a matching worker claim and fence remain pending.
+[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. [Version 3](docs/evidence/site-heartbeat-refresh-2284/Site_Heartbeat_2284_v3.patch) retries first-contact 404s per node and stops on missing verified receipts. Site admission and a matching worker claim and fence remain pending.
 
 ### KV Gallery G435 evidence continuation (2026-12-25)
 [Mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) records Vibe S173 independent 24/24 fixture pass on immutable 15/15 hash-verified package, and [exact unsigned native owner preparation](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8077500684). G435 target remains PROPOSED, claim/fence null; source compatibility remains intact; native origin/claim and admitted Site CI/final review outstanding. No payments, live writes or deployment.
 
 ### KV Gallery native allocator interface reconciliation (2026-12-25)
 [Canonical handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md), [owner cure #3183](https://github.com/StegVerse-Labs/.github/issues/3183#issuecomment-8078701030) and [Gallery disposition #3641](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8078706068): 535/535 designated Organization ledger receipt digests recomputed; no Gallery or grant match, no Gallery allocator identity in 16 source catalog entries. Four-file B-P8 epoch-wiring source candidate passed bounded owner-preflight only. G435 PROPOSED, no authentic admission/claim, no native workflow invoked, no Site mutation/payment/deployment or discharge. Existing owner must reconcile original ingress and exact Gallery claim scope before admitted Site integration.
+
+### Site allocator request isolation
+
+The transition workflows select a single changed Site request per event. A proposed catalog entry cannot run. See [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md) for scope and receipt checks.
+
+### Site allocator verification
+
+[The allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md) covers the verified ledger epoch and the original Site request. Regenerate the test manifest after test changes. The wrapper integration test belongs to the receipt-backed TVC conformance set.
+
+## Site allocator route binding
+The single-event selector requires 0017 to use `site:social-presence` and 0018 to use `site:main-merge-enforcement` even if the request and catalog both change together. Run `python -m pytest -q tests/test_site_request_selection.py`. Keep both out of the legacy request list. No owner decision, P4 coverage, live claim or authorization follows from this test.
+
+The [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md#grant-scope-and-replay) describes how the consumer checks the full claim scope before issuing or replaying a fence.
+
+
+### KV Gallery native allocator binding (source-only)
+
+The proposed [Gallery task](tasks/TASK-2026-0020.json) and [request specimen](docs/evidence/kv-gallery-allocator/gallery.request.json.txt) bind the registered Gallery goal to its distinct six-path Site scope. The request is deliberately not in a live request directory. No claim, payment, deployment or activation is conveyed. The existing verified allocator owns actual eligibility and a scoped grant; see the [Gallery handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md).
