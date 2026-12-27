@@ -1,0 +1,474 @@
+diff --git a/README.md b/README.md
+index b0ba3b6..7a57f2b 100644
+--- a/README.md
++++ b/README.md
+@@ -829,3 +829,7 @@ implementation claim is released through the separate registry-only follow-up;
+ its Site-local projection is historical and does not establish native Goal/COSV
+ admission. Final central settlement and native-binding disposition are recorded
+ on `StegVerse-Labs/.github#3471` (paired #3472).
++
++### Heartbeat receipt refresh
++
++The [response network](docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md) tracks verified exchanges separately from public reachability. A recovered row with `refresh_state=RETRY` uses an independently revalidated local chain. Check `pending_public_refreshes` and the row's `refresh_error` before treating an import as current. A first-contact HTTP 404 marks only that exchange for retry on the next scheduled run. A missing verified receipt, HTTP 403 or HTTP 410 stops the import.
+diff --git a/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md b/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md
+index ccabe7b..3637afa 100644
+--- a/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md
++++ b/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md
+@@ -429,3 +429,17 @@ resulting migration-required count: 98
+ ```
+ 
+ Preserved surfaces include `scripts/check_heartbeat_public_visibility.py`, `data/heartbeat-public-visibility.json`, the public Home/Version/heartbeat-status pages, and the historical HB29→HB30 capsule. The active response-network workflows remain unchanged. This retirement creates no response-network `REPEAT`, execution, runtime, activation, publication, custody, release, or credential authority; TV/TVC remains credential authority and GitHub token runtime authority remains NONE.
++
++## Public receipt refresh • 2026-12-25
++
++[Run 2284](https://github.com/StegVerse-Labs/Site/actions/runs/51850965188/job/160303455914) returned five HTTP 503 errors. The collector counted five recovered exchanges while the validator found ten. See [registration 3645](https://github.com/StegVerse-Labs/.github/pull/3645) for SITE-HEARTBEAT-RECEIPT-REFRESH-001.
++
++On timeouts, interrupted reads, connection failures, non-TLS URL errors or HTTP 408, 429, 500, 502, 503 and 504, revalidate the complete local exchange against the outbox. Keep the recovery and mark the public refresh RETRY until the next successful observation. Never construct missing recovery evidence during fallback. Except for the first-contact rule below, other HTTP errors, TLS failures, malformed JSON and a conflicting first receipt followed by a failed second read stop the run. A successful fallback can update the import report on outage and recovery. No new transition or authority is implied.
++
++### First contact and verified history (KV__1841)
++
++A public 404 for an exchange with no stored receipt and no prior verification for that exchange records RETRY and allows other nodes to finish. No partial pair is persisted. The next scheduled collection retries it. A prior exchange may still count toward historical coverage after checking its receipt hashes and links. The current import report counts only completed exchanges and retains the previous evidence under `last_verified` while waiting.
++
++HTTP 404 after verification, partial local evidence on a 404, or loss of a previously recorded chain stops the import. A prior verified network state without a supporting report must be reconciled before import. No new activation or REPEAT is inferred.
++
++Run collector and network tests, then replay the five unavailable sources in an isolated checkout. Expect 10 recovered, 5 pending refreshes and unchanged receipts. Require exact-head CI and a successful current-main run before closure.
+diff --git a/scripts/collect_heartbeat_response_receipts.py b/scripts/collect_heartbeat_response_receipts.py
+index 9de1051..c453317 100644
+--- a/scripts/collect_heartbeat_response_receipts.py
++++ b/scripts/collect_heartbeat_response_receipts.py
+@@ -3,7 +3,9 @@ import argparse
+ import hashlib
+ import json
+ from datetime import datetime, timezone
++from http.client import IncompleteRead
+ from pathlib import Path
++from ssl import SSLError
+ from urllib.error import HTTPError, URLError
+ from urllib.request import Request, urlopen
+ 
+@@ -41,23 +43,27 @@ def fetch_json(url):
+         return json.load(response)
+ 
+ 
+-def validate_pair(org, exchange_id, message, received, responded):
++def validate_stage(org, exchange_id, message, receipt, stage):
+     expected_message_hash = canonical_sha256(message)
+-    for receipt, stage in ((received, "RECEIVED"), (responded, "RESPONDED")):
+-        if receipt.get("stage") != stage:
+-            raise ValueError(f"{org} {stage} receipt has wrong stage")
+-        if receipt.get("exchange_id") != exchange_id:
+-            raise ValueError(f"{org} receipt exchange mismatch")
+-        if receipt.get("node_org") != org or receipt.get("destination_org") != org:
+-            raise ValueError(f"{org} receipt destination mismatch")
+-        if receipt.get("source_org") != message.get("source_org"):
+-            raise ValueError(f"{org} receipt source mismatch")
+-        if receipt.get("observed_message_sha256") != expected_message_hash:
+-            raise ValueError(f"{org} receipt observed-message hash mismatch")
+-        if receipt.get("detail_class") not in DETAIL_CLASSES:
+-            raise ValueError(f"{org} receipt detail class invalid")
+-        if not authority_false(receipt.get("authority", {})):
+-            raise ValueError(f"{org} receipt attempts authority escalation")
++    if receipt.get("stage") != stage:
++        raise ValueError(f"{org} {stage} receipt has wrong stage")
++    if receipt.get("exchange_id") != exchange_id:
++        raise ValueError(f"{org} receipt exchange mismatch")
++    if receipt.get("node_org") != org or receipt.get("destination_org") != org:
++        raise ValueError(f"{org} receipt destination mismatch")
++    if receipt.get("source_org") != message.get("source_org"):
++        raise ValueError(f"{org} receipt source mismatch")
++    if receipt.get("observed_message_sha256") != expected_message_hash:
++        raise ValueError(f"{org} receipt observed-message hash mismatch")
++    if receipt.get("detail_class") not in DETAIL_CLASSES:
++        raise ValueError(f"{org} receipt detail class invalid")
++    if not authority_false(receipt.get("authority", {})):
++        raise ValueError(f"{org} receipt attempts authority escalation")
++
++
++def validate_pair(org, exchange_id, message, received, responded):
++    validate_stage(org, exchange_id, message, received, "RECEIVED")
++    validate_stage(org, exchange_id, message, responded, "RESPONDED")
+     if responded.get("parent_receipt_sha256") != canonical_sha256(received):
+         raise ValueError(f"{org} response parent receipt hash mismatch")
+ 
+@@ -100,6 +106,35 @@ def pct(n, d):
+     return round(100.0 * n / d, 2) if d else 0.0
+ 
+ 
++def checked_history(org, previous, node):
++    """Recheck the last confirmed exchange even when its successor is pending."""
++    history = previous if previous.get("state") == "RECOVERED" else previous.get("last_verified")
++    if not history:
++        if any(node.get(k) == "VERIFIED" for k in ("receive_state", "respond_state", "recovery_state")):
++            raise ValueError(f"{org} verified history missing")
++        return None
++    name = Path(history["received_path"]).name
++    exchange = name.removesuffix(".received.json")
++    paths = receipt_paths(exchange)
++    stages = ("received", "responded", "recovered")
++    for path, stage in zip(paths, stages):
++        if history[stage + "_path"] != str(path.relative_to(ROOT)) or not path.is_file():
++            raise ValueError(f"{org} missing previously verified {stage} receipt")
++    received, responded, recovered = chain = [load_json(p) for p in paths]
++    for receipt, stage in zip(chain, stages):
++        if (receipt.get("node_org") != org or receipt.get("destination_org") != org
++                or receipt.get("stage") != stage.upper() or receipt.get("exchange_id") != exchange
++                or not authority_false(receipt.get("authority", {}))):
++            raise ValueError(f"{org} invalid previously verified {stage} receipt")
++    if (canonical_sha256(recovered) != history["recovered_sha256"]
++            or canonical_sha256(responded) != history["response_sha256"]
++            or recovered.get("parent_receipt_sha256") != history["response_sha256"]
++            or responded.get("parent_receipt_sha256") != canonical_sha256(received)):
++        raise ValueError(f"{org} previously verified chain changed")
++    return {key: history[key] for key in ("received_path", "responded_path", "recovered_path",
++                                         "response_sha256", "recovered_sha256")}
++
++
+ def collect(apply_changes=True):
+     targets_doc = load_json(TARGETS)
+     outbox = load_json(OUTBOX)
+@@ -113,6 +148,10 @@ def collect(apply_changes=True):
+     report_rows = []
+     classification_rows = []
+     verified = {}
++    previous = load_json(IMPORT_REPORT)["rows"] if IMPORT_REPORT.exists() else []
++    prior_rows = {r["organization"]: r for r in previous}
++    prior_nodes = {n["organization"]: n for n in network["organizations"]}
++    historical = set()
+ 
+     for target in targets_doc["targets"]:
+         org = target["organization"]
+@@ -137,15 +176,40 @@ def collect(apply_changes=True):
+         if not exchange_id:
+             raise ValueError(f"installed target {org} lacks exchange_id")
+         received_path, responded_path, recovered_path = receipt_paths(exchange_id)
++        history = None
++        if mode == "PUBLIC_RAW":
++            if messages[org].get("exchange_id") != exchange_id:
++                raise ValueError(f"{org} target and outbox exchange differ")
++            history = checked_history(org, prior_rows.get(org, {}), prior_nodes[org])
+         try:
+             if mode == "PUBLIC_RAW":
+                 base = target["receipt_base"].rstrip("/")
+-                received = fetch_json(f"{base}/{exchange_id}.received.json")
+-                responded = fetch_json(f"{base}/{exchange_id}.responded.json")
++                live_received = None
++                try:
++                    received = fetch_json(f"{base}/{exchange_id}.received.json")
++                    validate_stage(org, exchange_id, messages[org], received, "RECEIVED")
++                    live_received = canonical_sha256(received)
++                    responded = fetch_json(f"{base}/{exchange_id}.responded.json")
++                except (URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
++                    if isinstance(exc, HTTPError) and exc.code == 404:
++                        # No local evidence for this exchange. Retry only this node.
++                        if not any(p.exists() for p in (received_path, responded_path, recovered_path)):
++                            raise
++                    if isinstance(exc, HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504):
++                        raise ValueError(f"{org} public refresh refused: HTTP {exc.code}") from exc
++                    if isinstance(getattr(exc, "reason", None), SSLError):
++                        raise ValueError(f"{org} public refresh TLS failure") from exc
++                    # A failed refresh cannot establish a new recovery.
++                    if not all(p.is_file() for p in (received_path, responded_path, recovered_path)):
++                        raise
++                    received = load_json(received_path)
++                    responded = load_json(responded_path)
++                    if live_received is not None and live_received != canonical_sha256(received):
++                        raise ValueError(f"{org} partial refresh conflicts with recorded receipt")
++                    reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
++                    row.update(refresh_state="RETRY", refresh_error=reason, evidence_source="LOCAL_VERIFIED_CHAIN",
++                               next_action="retry public refresh on the repository-native schedule")
+                 validate_pair(org, exchange_id, messages[org], received, responded)
+-                if apply_changes:
+-                    dump_json(received_path, received)
+-                    dump_json(responded_path, responded)
+             elif mode == "LOCAL":
+                 if not received_path.exists() or not responded_path.exists():
+                     raise FileNotFoundError("local response receipts not yet present")
+@@ -175,6 +239,15 @@ def collect(apply_changes=True):
+ 
+             if recovered_path.exists():
+                 recovered = load_json(recovered_path)
++                if (recovered.get("exchange_id") != exchange_id
++                        or messages[org].get("exchange_id") != exchange_id
++                        or recovered.get("node_org") != org
++                        or recovered.get("destination_org") != org
++                        or recovered.get("source_org") != messages[org]["source_org"]
++                        or recovered.get("observed_message_sha256") != canonical_sha256(messages[org])
++                        or recovered.get("detail_class") != "EVIDENCE"
++                        or recovered.get("classification", {}).get("action_admitted") is not False):
++                    raise ValueError(f"{org} recovered receipt identity or classification mismatch")
+                 if recovered.get("stage") != "RECOVERED" or recovered.get("parent_receipt_sha256") != canonical_sha256(responded):
+                     raise ValueError(f"{org} recovered receipt continuity mismatch")
+                 if not authority_false(recovered.get("authority", {})):
+@@ -184,6 +257,10 @@ def collect(apply_changes=True):
+                 if apply_changes:
+                     dump_json(recovered_path, recovered)
+ 
++            if apply_changes and mode == "PUBLIC_RAW" and "refresh_state" not in row:
++                dump_json(received_path, received)
++                dump_json(responded_path, responded)
++
+             verified[org] = {"received": True, "responded": True, "recovered": True}
+             row.update({
+                 "state": "RECOVERED",
+@@ -204,7 +281,11 @@ def collect(apply_changes=True):
+                 "detail_classes_observed": sorted({received.get("detail_class"), responded.get("detail_class"), "EVIDENCE"}),
+                 "evidence": [row["received_path"], row["responded_path"], row["recovered_path"]],
+             })
+-        except (HTTPError, URLError, TimeoutError, FileNotFoundError) as exc:
++        except (URLError, TimeoutError, ConnectionError, IncompleteRead, FileNotFoundError) as exc:
++            if history:
++                # Network coverage includes past exchanges. This report counts current ones.
++                historical.add(org)
++                row["last_verified"] = history
+             row["state"] = "RETRY"
+             row["error"] = str(exc)
+             row["next_action"] = "retry receipt acquisition on the repository-native schedule"
+@@ -223,9 +304,9 @@ def collect(apply_changes=True):
+     for org, item in org_state.items():
+         target = target_state[org]
+         item["protocol_state"] = "ADAPTER_INSTALLED" if target["state"] == "ADAPTER_INSTALLED" else target["state"]
+-        item["receive_state"] = "VERIFIED" if verified.get(org, {}).get("received") else "UNVERIFIED"
+-        item["respond_state"] = "VERIFIED" if verified.get(org, {}).get("responded") else "UNVERIFIED"
+-        item["recovery_state"] = "VERIFIED" if verified.get(org, {}).get("recovered") else "UNVERIFIED"
++        item["receive_state"] = "VERIFIED" if org in historical or verified.get(org, {}).get("received") else "UNVERIFIED"
++        item["respond_state"] = "VERIFIED" if org in historical or verified.get(org, {}).get("responded") else "UNVERIFIED"
++        item["recovery_state"] = "VERIFIED" if org in historical or verified.get(org, {}).get("recovered") else "UNVERIFIED"
+         item["evidence_repository"] = target.get("repository")
+         if target.get("release_condition"):
+             item["release_condition"] = target["release_condition"]
+@@ -256,10 +337,12 @@ def collect(apply_changes=True):
+         "action_authority_rule": "ACTION remains candidate work until destination-owned authority and collision checks admit it",
+         "organizations": classification_rows,
+     }
++    retries = sum(row.get("refresh_state") == "RETRY" for row in report_rows)
+     report = {
+         "schema_version": "1.0.0",
+         "owner": "StegVerse-Labs/Site issue #234",
+-        "state": "COMPLETE_WITH_BLOCKERS" if len(verified) < installed else "COMPLETE",
++        "state": "COMPLETE_WITH_BLOCKERS" if retries or len(verified) < installed else "COMPLETE",
++        **({"pending_public_refreshes": retries} if retries else {}),
+         "verified_recovered": len(verified),
+         "installed_nodes": installed,
+         "rows": report_rows,
+diff --git a/tests/test_collect_heartbeat_response_receipts.py b/tests/test_collect_heartbeat_response_receipts.py
+index 951fe77..a72848f 100644
+--- a/tests/test_collect_heartbeat_response_receipts.py
++++ b/tests/test_collect_heartbeat_response_receipts.py
+@@ -1,5 +1,16 @@
+ import copy
++import json
++import shutil
+ import unittest
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++from http.client import IncompleteRead, RemoteDisconnected
++from ssl import SSLCertVerificationError
++from urllib.error import HTTPError, URLError
++
++from scripts import check_heartbeat_response_network as checker
++from scripts import collect_heartbeat_response_receipts as c
+ 
+ from scripts.collect_heartbeat_response_receipts import authority_false, canonical_sha256, make_recovered, validate_pair
+ 
+@@ -73,5 +84,200 @@ class HeartbeatResponseCollectorTests(unittest.TestCase):
+         self.assertFalse(recovered["classification"]["action_admitted"])
+ 
+ 
++class PublicRefreshTests(unittest.TestCase):
++    def setUp(self):
++        temp = TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        root = Path(temp.name)
++        paths = {"ROOT": root}
++        for key in ("TARGETS", "OUTBOX", "NETWORK", "RECEIPTS", "CLASSIFICATION", "IMPORT_REPORT"):
++            original = getattr(c, key)
++            dest = root / original.relative_to(c.ROOT)
++            dest.parent.mkdir(parents=True, exist_ok=True)
++            if key == "RECEIPTS":
++                shutil.copytree(original, dest)
++            else:
++                shutil.copyfile(original, dest)
++            paths[key] = dest
++        binding = patch.multiple(c, **paths)
++        binding.start()
++        self.addCleanup(binding.stop)
++        self.public = [t["exchange_id"] for t in c.load_json(c.TARGETS)["targets"]
++                       if t.get("receipt_mode") == "PUBLIC_RAW"]
++        self.files = {p.name: p.read_bytes() for p in c.RECEIPTS.glob("*.json")}
++        self.paths = c.receipt_paths(self.public[0])
++
++    def fetch(self, url):
++        return json.loads(self.files[url.split("/")[-1]])
++
++    def check_network(self):
++        with patch.multiple(checker, STATE=c.NETWORK, TARGETS=c.TARGETS, OUTBOX=c.OUTBOX,
++                            RECEIPTS=c.RECEIPTS, CLASSIFICATION=c.CLASSIFICATION,
++                            IMPORT_REPORT=c.IMPORT_REPORT):
++            checker.main()
++
++    def first_contact(self):
++        org = c.load_json(self.paths[0])["node_org"]
++        for path in self.paths:
++            path.unlink()
++        report = c.load_json(c.IMPORT_REPORT)
++        report["rows"] = [r for r in report["rows"] if r["organization"] != org]
++        c.dump_json(c.IMPORT_REPORT, report)
++        network = c.load_json(c.NETWORK)
++        node = next(n for n in network["organizations"] if n["organization"] == org)
++        for key in ("receive_state", "respond_state", "recovery_state"):
++            node[key] = "UNVERIFIED"
++        c.dump_json(c.NETWORK, network)
++        return org
++
++    def missing(self, stage, code=404):
++        def fetch(url):
++            if url.endswith("/" + self.public[0] + "." + stage + ".json"):
++                raise HTTPError(url, code, "missing", None, None)
++            return self.fetch(url)
++        return fetch
++
++    def test_first_contact_at_either_stage_retries_then_recovers(self):
++        org = self.first_contact()
++        for stage in ("received", "responded"):
++            with self.subTest(stage=stage), patch.object(c, "fetch_json", self.missing(stage)):
++                report = c.collect()
++                self.assertEqual(report["state"], "COMPLETE_WITH_BLOCKERS")
++                self.assertEqual(report["verified_recovered"], report["installed_nodes"] - 1)
++                self.assertEqual([r["organization"] for r in report["rows"] if r["state"] == "RETRY"], [org])
++                self.assertFalse(any(p.exists() for p in self.paths))
++                self.check_network()
++        with patch.object(c, "fetch_json", self.fetch):
++            self.assertEqual(c.collect()["state"], "COMPLETE")
++            self.check_network()
++        with patch.object(c, "fetch_json", self.missing("received")):
++            with self.assertRaisesRegex(ValueError, "404"):
++                c.collect()
++
++    def test_missing_verified_remote_at_either_stage_aborts(self):
++        for stage in ("received", "responded"):
++            with patch.object(c, "fetch_json", self.missing(stage)), self.assertRaisesRegex(ValueError, "404"):
++                c.collect()
++
++    def test_partial_local_evidence_does_not_qualify_as_first_contact(self):
++        self.first_contact()
++        self.paths[0].write_bytes(self.files[self.paths[0].name])
++        with patch.object(c, "fetch_json", self.missing("responded")), self.assertRaisesRegex(ValueError, "404"):
++            c.collect()
++
++    def test_lost_local_chain_is_not_first_contact(self):
++        for path in self.paths:
++            path.unlink()
++        with patch.object(c, "fetch_json", self.missing("received")), self.assertRaises(ValueError):
++            c.collect()
++
++    def test_first_contact_other_denials_abort(self):
++        self.first_contact()
++        for code in (403, 410):
++            with patch.object(c, "fetch_json", self.missing("received", code)), self.assertRaises(ValueError):
++                c.collect()
++
++    def test_first_contact_never_masks_invalid_first_half(self):
++        self.first_contact()
++        bad = {**json.loads(self.files[self.paths[0].name]), "node_org": "wrong"}
++        with patch.object(c, "fetch_json", side_effect=[bad, HTTPError("url", 404, "missing", None, None)]):
++            with self.assertRaises(ValueError):
++                c.collect()
++
++    def test_new_exchange_has_separate_retry_and_history(self):
++        targets = c.load_json(c.TARGETS)
++        target = next(t for t in targets["targets"] if t.get("exchange_id") == self.public[0])
++        outbox = c.load_json(c.OUTBOX)
++        message = next(m for m in outbox["messages"] if m["destination_org"] == target["organization"])
++        target["exchange_id"] = message["exchange_id"] = "new-exchange"
++        c.dump_json(c.TARGETS, targets)
++        c.dump_json(c.OUTBOX, outbox)
++        before = c.load_json(c.NETWORK)["coverage"]
++        self.public[0] = "new-exchange"
++        for _ in range(2):
++            with patch.object(c, "fetch_json", self.missing("received")):
++                report = c.collect()
++            self.check_network()
++            self.assertEqual(c.load_json(c.NETWORK)["coverage"], before)
++            self.assertEqual(report["verified_recovered"], report["installed_nodes"] - 1)
++            self.assertEqual(self.files, {p.name: p.read_bytes() for p in c.RECEIPTS.glob("*.json")})
++        self.paths[1].unlink()
++        with patch.object(c, "fetch_json", self.missing("received")), self.assertRaises(ValueError):
++            c.collect()
++
++    def test_five_refresh_failures_and_reconnect(self):
++        def outage(url):
++            if any(url.endswith("/" + ex + ".responded.json") for ex in self.public[:5]):
++                raise URLError("offline")
++            return self.fetch(url)
++
++        before = c.load_json(c.NETWORK)["coverage"]
++        with patch.object(c, "fetch_json", outage):
++            report = c.collect()
++        self.assertEqual(report["pending_public_refreshes"], 5)
++        self.assertEqual(report["state"], "COMPLETE_WITH_BLOCKERS")
++        self.assertEqual(c.load_json(c.NETWORK)["coverage"], before)
++        self.assertEqual(report["verified_recovered"], before["organizations_recovery_verified"])
++        self.assertEqual(self.files, {p.name: p.read_bytes() for p in c.RECEIPTS.glob("*.json")})
++        with patch.object(c, "fetch_json", self.fetch):
++            self.assertNotIn("pending_public_refreshes", c.collect())
++
++    def test_missing_recovery_is_not_created_offline(self):
++        self.paths[2].unlink()
++        with patch.object(c, "fetch_json", side_effect=TimeoutError()):
++            with self.assertRaisesRegex(ValueError, "missing previously verified"):
++                c.collect()
++        self.assertFalse(self.paths[2].exists())
++
++    def test_tampered_chain_fails_closed_offline(self):
++        with patch.object(c, "fetch_json", side_effect=URLError("offline")):
++            for path, field in zip(self.paths, ("observed_message_sha256", "parent_receipt_sha256", "node_org")):
++                with self.subTest(field=field):
++                    c.dump_json(path, {**c.load_json(path), field: "invalid"})
++                    with self.assertRaises(ValueError):
++                        c.collect()
++                    path.write_bytes(self.files[path.name])
++
++    def test_permanent_http_and_certificate_errors_abort(self):
++        errors = [HTTPError("url", code, "refused", None, None)
++                  for code in (400, 401, 403, 404, 410, 501)]
++        errors.append(URLError(SSLCertVerificationError("invalid")))
++        for error in errors:
++            with self.subTest(error=error), patch.object(c, "fetch_json", side_effect=error):
++                with self.assertRaises(ValueError):
++                    c.collect()
++
++    def test_interrupted_download_and_transient_http_revalidate(self):
++        errors = [ConnectionResetError(), RemoteDisconnected(), IncompleteRead(b"x")]
++        errors.extend(HTTPError("url", code, "retry", None, None)
++                      for code in (408, 429, 500, 502, 503, 504))
++        for error in errors:
++            with self.subTest(error=error), patch.object(c, "fetch_json", side_effect=error):
++                report = c.collect()
++                self.assertEqual(report["pending_public_refreshes"], len(self.public))
++                self.assertEqual(report["state"], "COMPLETE_WITH_BLOCKERS")
++                self.assertEqual(self.files, {p.name: p.read_bytes() for p in c.RECEIPTS.glob("*.json")})
++
++    def test_partial_conflict_refuses_cached_pair(self):
++        changed = {**c.load_json(self.paths[0]), "node_org": "wrong"}
++        with patch.object(c, "fetch_json", side_effect=[changed, ConnectionResetError()]):
++            with self.assertRaisesRegex(ValueError, "destination mismatch"):
++                c.collect()
++
++    def test_malformed_json_fails_closed(self):
++        with patch.object(c, "fetch_json", side_effect=json.JSONDecodeError("invalid", "{", 1)):
++            with self.assertRaises(json.JSONDecodeError):
++                c.collect()
++
++    def test_bad_live_response_cannot_fall_back(self):
++        def escalation(url):
++            item = self.fetch(url)
++            item["authority"]["execution"] = True
++            return item
++
++        with patch.object(c, "fetch_json", escalation), self.assertRaises(ValueError):
++            c.collect()
++
++
+ if __name__ == "__main__":
+     unittest.main()

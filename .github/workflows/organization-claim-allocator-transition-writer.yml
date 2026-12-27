@@ -93,8 +93,13 @@ jobs:
           runtime = Path(os.environ["RUNNER_TEMP"]) / "runtime"
           (runtime / consumer.ALLOCATOR_REL).parent.mkdir(parents=True)
           shutil.copy(consumer.ALLOCATOR_REL, runtime / consumer.ALLOCATOR_REL)
-          for rel in consumer.REQUEST_RELS:
-              if rel.is_file():
+          import json
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          selected = consumer.workflow_request_paths(Path.cwd(), os.environ["GITHUB_EVENT_NAME"], event)
+          for rel in selected:
+              if not rel.is_file():
+                  raise SystemExit("request disappeared during staging")
+              else:
                   (runtime / rel).parent.mkdir(parents=True, exist_ok=True)
                   shutil.copy(rel, runtime / rel)
                   print("queued:", rel)
@@ -106,11 +111,21 @@ jobs:
           export STEGVERSE_ORG_LEDGER_GIT_DIR="$GITHUB_WORKSPACE/.git"
           mkdir -p "$RUNNER_TEMP/results"
           # No explicit Organization root: the Organization ledger is the declared store.
+          # Reuse the existing owner-defined read-only helper on the same pinned ledger.
+          # A failure is retained and no allocation is attempted; never synthesize an epoch.
+          if ! hb_epoch="$(python scripts/organization_ledger_head_epoch.py \
+            --source-root "$GITHUB_WORKSPACE" \
+            --repo-ledger-root "git+$GITHUB_WORKSPACE#$LEDGER_REF:$REPO_LEDGER_NAMESPACE")"; then
+            printf '%s\n' "$hb_epoch" | tee "$RUNNER_TEMP/results/epoch-refusal.json"
+            exit 1
+          fi
+          printf '%s\n' "$hb_epoch" > "$RUNNER_TEMP/results/carrier-epoch.txt"
           status=0
           python scripts/consume_org_claim_allocator_request.py \
             --source-root "$GITHUB_WORKSPACE" \
             --runtime-root "$RUNNER_TEMP/runtime" \
             --repo-ledger-root "git+$GITHUB_WORKSPACE#$LEDGER_REF:$REPO_LEDGER_NAMESPACE" \
+            --hb-epoch "$hb_epoch" \
             > "$RUNNER_TEMP/results/consumption.json" || status=$?
           cat "$RUNNER_TEMP/results/consumption.json"
           # ALLOW, DENY and FAIL_CLOSED are all terminal dispositions; only a
@@ -118,6 +133,12 @@ jobs:
           python - <<'PY'
           import json, os
           result = json.load(open(os.environ["RUNNER_TEMP"] + "/results/consumption.json"))
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          import consume_org_claim_allocator_request as consumer
+          root = Path(os.environ["RUNNER_TEMP"]) / "runtime"
+          consumer.verify_site_attempt(Path.cwd(), root, result)
           attempts = result.get("attempts") if isinstance(result.get("attempts"), list) else [result]
           typed = {"ORGANIZATION_WORKER_CLAIM_GRANTED", "ORGANIZATION_WORKER_CLAIM_REFUSED",
                    "ORGANIZATION_WORKER_CLAIM_FAIL_CLOSED"}

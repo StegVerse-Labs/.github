@@ -1,0 +1,62 @@
+{
+  "authority": {
+    "credential_authority": "TV/TVC",
+    "github_token_runtime_authority": "NONE",
+    "heartbeat_grants_claim_authority": false,
+    "runtime_execution_inferred": false,
+    "workercoordinator_authority_owner": "StegVerse-Labs/.github WorkerCoordinator"
+  },
+  "canonical_task_record": "data/canonical-task-records/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json",
+  "dependencies": [],
+  "goal": "Native allocator projection of KV-AVATAR-ARTKV-CREATOR-ECONOMY-001 (COSV 10100000110000), exact source-only six-file Personal Projection Gallery and interchangeable preset fixture scope. Existing ArtKV/escrow rights/split simulations only: no real payments, provider calls, live KV writes, deployment or releases. Native eligibility remains proposed until original authenticated ingress and current owner-issued WorkerCoordinator claim/fence; no reuse of adjacent native task identity.",
+  "organization": "StegVerse-Labs",
+  "priority_class": "normal",
+  "requested_at": "2026-12-26T20:24:00Z",
+  "requirements": {
+    "mandatory": [
+      {
+        "mode": "scoped_exclusive",
+        "preemptible": true,
+        "repository": {
+          "default_branch": "main",
+          "full_name": "StegVerse-Labs/Site",
+          "host": "github.com",
+          "name": "Site",
+          "owner": "StegVerse-Labs"
+        },
+        "scope": {
+          "capabilities": [
+            "kv-avatar-gallery-source-fixture",
+            "kv-avatar-preset-entitlement-source-fixture",
+            "artkv-media-escrow-license-split-simulation-fixture",
+            "kv-avatar-provider-independent-render-fallback-fixture"
+          ],
+          "contracts": [],
+          "dependency_surfaces": [
+            "site:workspace-device-kv"
+          ],
+          "paths": [
+            "README.md",
+            "assets/kv-avatar-gallery-fixture.js",
+            "assets/kv-avatar-gallery-locked.js",
+            "docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_SITE_SOURCE_CANDIDATE.md",
+            "my-kv.html",
+            "tests/kv-avatar-gallery-fixture.test.cjs"
+          ],
+          "release_surfaces": [],
+          "workflows": []
+        }
+      }
+    ],
+    "optional": []
+  },
+  "schema": "stegverse.org-task/v0.2",
+  "status": "proposed",
+  "task_id": "TASK-2026-0020",
+  "workspace": {
+    "branch": "work/kv-gallery-source-fixture",
+    "direct_push_allowed": false,
+    "merge_target": "main",
+    "pull_request_required": true
+  }
+}
