@@ -267,7 +267,7 @@ GALLERY_COSV = "10100000110000"
 def require_gallery_ingress_projection(source: Path, catalog: Mapping[str, Any]) -> None:
     """Reject unprojected Gallery queue entries; this checks source consistency only.
 
-    The actual ingress, consumption and WorkerCoordinator receipts must still
+    The actual ingress, consumption and claim/fence receipts must still
     originate in their existing native authorities. This gate neither verifies
     a signature from source metadata nor creates an authorization.
     """
