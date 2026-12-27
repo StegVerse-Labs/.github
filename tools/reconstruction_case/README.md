@@ -50,4 +50,4 @@ The packet hash in the public record is mixed with a random value that only the 
 
 ## Test
 
-`python3 -m unittest tests.test_reconstruction_case`. The cases in `fixtures/reconstruction-case/` are fictional.
+`python3 -m unittest tests.test_reconstruction_case`. The cases in `tests/fixtures/reconstruction-case/` are fictional.

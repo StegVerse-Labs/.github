@@ -10,7 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FIX = ROOT / "fixtures" / "reconstruction-case"
+FIX = ROOT / "tests" / "fixtures" / "reconstruction-case"
 spec = importlib.util.spec_from_file_location("reconstruction_case", ROOT / "tools" / "reconstruction_case" / "case.py")
 case = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(case)
