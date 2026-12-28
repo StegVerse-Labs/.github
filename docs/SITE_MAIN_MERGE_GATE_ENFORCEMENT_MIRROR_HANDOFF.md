@@ -48,3 +48,9 @@ The [same owner review](SITE_WRITER_PROTECTED_PR_REVIEW.md#pin-the-executable-ac
 ### Reviewed merge-tree readback (2026-12-27)
 
 The [source replay](SITE_WRITER_PROTECTED_PR_REVIEW.md#verify-the-reviewed-test-tree-and-the-landed-tree) ties the reviewed executable tree and both ordered parents to the trusted test merge checkout. After the eligible protected merge, it requires an identical tree and parent pair on current main and a successful push run from the approved Bootstrap workflow. All 12 offline cases passed. GitHub readback for Site #1760 exercised the stale-base refusal without writing to Site. The existing owner review must supply verified effective rules, issuer and exact hosted CI evidence in addition to the original admission, scoped claim/fence and independent decision. G435 continues to record this goal as PROPOSED.
+
+### HIL public page proof writer review (2026-12-27)
+
+The [existing writer draft](https://github.com/StegVerse-Labs/.github/pull/3658) carries the [tested HIL proof conversion](SITE_WRITER_PROTECTED_PR_REVIEW.md#hil-public-page-proof-writer-candidate). The remaining default-branch writer becomes a read-only proof producer and prepares a one-receipt review patch on changed PASS. The existing fail-closed disposition remains a failed run with its changed diagnostic. The source-only replay verifies the pinned workflow checkout, deployed source, receipt path and digests, and preserves ordinary Site review. The committed review candidate changes neither Site main nor the existing writer.
+
+Registry G435 holds the Site enforcement and recheck/claim goals as PROPOSED with null claim and fence. Authenticated Site source-owner and independent P4 decisions, native claim and fence, effective GitHub rules and a protected green merge with current-main Bootstrap remain open. Site #1760 remains on the separate Bootstrap review path.
