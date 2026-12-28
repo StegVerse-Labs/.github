@@ -105,3 +105,17 @@ python3 docs/evidence/site-merge-gate/replay_hil_public_page_proof_review.py /pa
 ```
 
 All 5,137 Site source blob IDs and modes matched [Site main `70b5a035`](https://github.com/StegVerse-Labs/Site/commit/70b5a0355d9423e55511c8ea32febdff39b109c4). The checkout, no-op, diagnostic, source digest, changed authority flags, symlink, exact artifact and stale-patch cases passed in disposable Git. The incumbent proof suite, workflow inventory check, single-row inventory and registry checks, and composition apply-check with the filed joint candidate passed. Patch SHA-256 `67ce299b5cd0f3057b56429c82cc1caaaac408704f4cf7e84079aecb7d7bc698`. The existing exact-SHA control patch also applies. Site source adoption and effective rules remain with the existing scoped owners.
+
+## Verify the PR checks for the reviewed base and head
+
+Use the [job readback replay](evidence/site-merge-gate/replay_site_pr_checks.py) with the [tested-tree replay](#verify-the-reviewed-test-tree-and-the-landed-tree). Record `repository_id`, `pull_number`, `base_sha` and `head_sha` in `review.json`. Add a `required_checks` object keyed by the independently reviewed job names. Each value has the numeric `workflow_id` and `app_id`.
+
+Start with fresh authenticated GitHub readbacks. Collect every page of check runs for the reviewed head using `filter=latest`, and every page of repository workflow runs filtered by that head and `event=pull_request`. In `evidence.json` save the combined lists as `check_runs` and `workflow_runs`, and carry the provider totals as `check_total_count` and `workflow_total_count`. A shifting page or repeated ID needs a fresh read. Run:
+
+```sh
+python3 docs/evidence/site-merge-gate/replay_site_pr_checks.py --review review.json --evidence evidence.json
+```
+
+A required name must occur exactly once. The job must have the reviewed issuer, head and success conclusion. Its GitHub check suite must identify a successful run of the reviewed workflow for the same repository, PR, head and base. A later run for the same reviewed input invalidates an older success. Use the separate checkout log and tested-tree replay to verify the synthetic merge SHA and ordered parents. Effective branch rules and independent review establish merge eligibility.
+
+Nine offline cases passed. The read-only replay matched [Labs #3649’s allocator transition](https://github.com/StegVerse-Labs/.github/actions/runs/52251564762) and refused the ambiguous `validate` name on [Site #1760](https://github.com/StegVerse-Labs/Site/actions/runs/51706355096). These examples exercise the readback logic. The future Site gate uses the independently approved distinct job names.
