@@ -245,8 +245,10 @@ class ExactResumeTests(unittest.TestCase):
 
     def test_bootstrap_keeps_existing_allocator_shard_in_sync(self):
         task = dict(self.task, runtime_refs={}, existing_evidence_refs=[])
-        registry = self.runtime / "canonical-task-registry.json"
-        shards = self.runtime / "canonical-task-records"
+        data = self.runtime / "data"
+        data.mkdir()
+        registry = data / "canonical-task-registry.json"
+        shards = data / "canonical-task-records"
         shards.mkdir()
         shard = shards / (TASK + ".json")
         registry.write_text(json.dumps({"generation": 7, "tasks": [task]}))
@@ -268,6 +270,12 @@ class ExactResumeTests(unittest.TestCase):
             return exact_runner.persist_registry(task_id=TASK, registry=registry, registry_shards=shards,
                                                  ingress_path=ingress, consumption_path=consumed)
 
+        shard.write_text(json.dumps({"task_id": TASK}))
+        self.assertIsNone(exact_runner.allocator_pair(TASK, registry, shards))
+        catalog = self.runtime / "tasks"
+        catalog.mkdir()
+        (catalog / "TASK-2099-0001.json").write_text(json.dumps({
+            "canonical_task_record": "data/canonical-task-records/" + TASK + ".json"}))
         shard.write_text(json.dumps(task))
         self.assertEqual(persist(), registry)
         result = json.loads(registry.read_text())

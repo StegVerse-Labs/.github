@@ -395,19 +395,28 @@ def invoke_immediate_successor(*, task_id: str, runtime: Path) -> dict[str, Any]
     }
 
 
-def persist_registry(*, task_id: str, registry: Path, registry_shards: Path, ingress_path: Path, consumption_path: Path) -> Path:
-    # Only a resident aggregate and its own existing canonical sibling may
-    # be advanced together. Never write into a checkout from an external registry.
-    before = load(registry)
-    rows = [row for row in before.get("tasks", []) if row.get("task_id") == task_id]
+def allocator_pair(task_id: str, registry: Path, registry_shards: Path):
+    """Pair only explicit allocator records in the resident registry layout."""
     sibling = registry.parent / "canonical-task-records"
-    paired = bool(rows) and registry_shards == sibling and registry.name == "canonical-task-registry.json"
+    if (registry.name != "canonical-task-registry.json" or registry_shards != sibling
+            or registry.parent.name != "data"):
+        return None
+    catalog = registry.parent.parent / "tasks"
+    ref = f"data/canonical-task-records/{task_id}.json"
+    if not any(load(path).get("canonical_task_record") == ref for path in catalog.glob("TASK-*.json")):
+        return None
     shard = sibling / f"{task_id}.json"
-    paired = paired and (shard.exists() or shard.is_symlink())
-    if paired:
-        require(len(rows) == 1 and shard.parent == sibling and not sibling.is_symlink()
-                and not shard.is_symlink() and not registry.is_symlink()
-                and load(shard) == rows[0], "pre_ingress_shard_diverged")
+    rows = [row for row in load(registry).get("tasks", []) if row.get("task_id") == task_id]
+    require(len(rows) == 1 and shard.parent == sibling and not sibling.is_symlink()
+            and not shard.is_symlink() and not registry.is_symlink() and shard.is_file()
+            and load(shard) == rows[0], "pre_ingress_shard_diverged")
+    return shard, rows[0]
+
+
+def persist_registry(*, task_id: str, registry: Path, registry_shards: Path, ingress_path: Path, consumption_path: Path) -> Path:
+    pair = allocator_pair(task_id, registry, registry_shards)
+    if pair:
+        shard, original = pair
         require(load(consumption_path).get("task_id") == task_id, "projection_task_mismatch")
     subprocess.run(
         [
@@ -443,11 +452,11 @@ def persist_registry(*, task_id: str, registry: Path, registry_shards: Path, ing
     matches = [task for task in registry_value.get("tasks", []) if task.get("task_id") == task_id]
     if matches:
         require(len(matches) == 1 and valid_projected_state(matches[0]), "persisted_post_ingress_registry_invalid")
-        if paired:
+        if pair:
             # The admitted single writer owns both files. A drift or interrupted
             # write must stop dispatch and be reconciled before another attempt.
-            require(load(shard) == rows[0], "concurrent_shard_change")
-            with tempfile.TemporaryDirectory(dir=sibling) as tmp:
+            require(load(shard) == original, "concurrent_shard_change")
+            with tempfile.TemporaryDirectory(dir=shard.parent) as tmp:
                 staged = Path(tmp) / shard.name
                 staged.write_text(json.dumps(matches[0], indent=2, sort_keys=True) + "\n", encoding="utf-8")
                 staged.chmod(shard.stat().st_mode & 0o777)
@@ -503,6 +512,7 @@ def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
     registry_shards = Path(args.registry_shards).expanduser().resolve()
     task = validate_target_task(registry=registry, registry_shards=registry_shards, task_id=args.task_id)
 
+    allocator_pair(args.task_id, registry, registry_shards)
     original_raw = None
     if resume_exact is not None:
         require(provenance.get("transport_origin") == transport_boundary.ORIGIN_RELAY,
