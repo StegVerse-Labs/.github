@@ -20,3 +20,7 @@ Under `ORGANIZATION-ROLE-RUNTIME-REALITY-DEPLOYMENT-001` the organization is the
 See `docs/ORGANIZATION_ROLE_RUNTIME_REALITY_DEPLOYMENT.md`.
 
 Only the organization receipt and evidence required for ecosystem reconstruction propagate upward. Absence of retained runtime receipts remains UNKNOWN until authentic runtime evidence establishes the state.
+
+### Registration conformance receipt for #3662
+
+[TVC #580](https://github.com/StegVerse-Labs/TVC/pull/580) pins the single-task fixture at `ce06df766e2e4d6dbc76ad50b4952c7004c0b3e8`. The [main-push producer](https://github.com/StegVerse-Labs/TVC/actions/runs/52409217910/job/162116781008) passed 28 tests without skips. The request carries the unmodified receipt `adb402d04f95c9dd651b7993b4f5a28b70093b4f62d5c11ed606362847ea30b6`. Confirm its source and organization transition on the published ledger before using it. Registration changes require a fresh ratchet run on each rebased branch.
