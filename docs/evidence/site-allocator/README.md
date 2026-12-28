@@ -64,3 +64,7 @@ Review tests: `python -m unittest discover -s tests -p test_site_request_selecti
 Existing reviewed archive, actual eleven-path P4 coverage, and Site #1760
 execution gates remain unchanged. No application changes, registry transition,
 new intake or production invocation.
+
+## Enforcement original-ingress binding
+
+The existing TASK-2026-0018 route joins the same matching, unclaimed canonical ingress projection check as TASK-2026-0017 and TASK-2026-0019. Its original request/payload canonical hashes (not the raw file checksums) and materialization are pinned from [the original #3638 intake](https://github.com/StegVerse-Labs/.github/issues/3638#issuecomment-8056902478). Parent maintenance refuses any reuse of either held original ingress identity. The exact-byte retry, legacy blank dispatch, Gallery check and scope boundaries remain unchanged. No native request, receipt, queue, grant, or administrative operation is created by these checks.

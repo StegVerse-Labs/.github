@@ -27,3 +27,7 @@ This task is not a live claim. Scope excludes new providers, credentials, chain 
 Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
 
 Review [the inert projection](../tasks/TASK-2026-0018.json) and [catalog preflight](evidence/site-allocator/README.md). Keep this task proposed. Existing custody reference INTR-MAT-e4859152588201a8a312f2fa must resolve through its original owner. Require independent admission readback, allocator decision and receipt projection before any implementation. No authority or registry transition in this change.
+
+## Source-only allocator review correction
+
+TASK-2026-0018 must use the adopted single-target selector and matching, unclaimed canonical ingress projection. Bind the original enforcement materialization and canonical request/payload hashes from [#3638/8056902478](https://github.com/StegVerse-Labs/.github/issues/3638#issuecomment-8056902478); a queued catalog entry alone is insufficient. The original bytes and inner digests were independently recomputed. A source-only negative test shows the previously reviewed selector accepted a hypothetically queued specimen against the unchanged PROPOSED canonical row. The correction refuses that case on push, explicit retry, and isolated staged selection. This is not admission, administrative authority, or independent P4. Keep this route proposed until native authority is verified.

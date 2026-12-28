@@ -51,3 +51,5 @@ prior consumption checks; resume only with the actual verified native evidence.
 ## Review refreshed after the Gallery allocator merge
 
 The merged exact-byte current-main retry interface remains in use, including the Gallery admission check. The Site remediation routes require distinct, matching canonical ingress projections with no existing WorkerCoordinator claim or fence. G435 still records both tasks as proposed. Source review status and hosted checks do not stand in for native custody or independent P4 for the eleven-path Site branch.
+
+The provisional parent route also refuses reuse of any original enforcement ingress-identity field. The enforcement task remains distinct and does not grant source maintenance or social implementation authority. No change to the eleven-path P4 boundary.

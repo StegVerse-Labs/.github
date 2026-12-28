@@ -1,6 +1,6 @@
 ## Site allocator review for #3632 and #3638
 
-[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue. The two remediation routes require matching, unclaimed canonical ingress projections and separate identities. They use the existing exact-byte, current-main retry interface, which also serves the independently scoped Gallery route. No live request or admission is included.
+[Proposed native bindings and preflight](docs/evidence/site-allocator/README.md) cover social implementation, domain claim maintenance and prospective controls separately. All three remain outside the execution queue. All three Site review routes require matching, unclaimed canonical ingress projections and separate identities; enforcement must bind its own original intake. They use the existing exact-byte, current-main retry interface, which also serves the independently scoped Gallery route. No live request or admission is included.
 
 ## KV Assistant Version 3
 

@@ -270,7 +270,7 @@ GALLERY_GOAL = "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001"
 GALLERY_COSV = "10100000110000"
 
 
-SITE_ADMISSION_TASKS = {"TASK-2026-0017", "TASK-2026-0019"}
+SITE_ADMISSION_TASKS = {"TASK-2026-0017", "TASK-2026-0018", "TASK-2026-0019"}
 
 
 # Pin the original social ingress identity. This is ONLY a source consistency
@@ -280,6 +280,14 @@ SITE_SOCIAL_INGRESS = {
     "materialization_id": "INTR-MAT-3c244a8672c45815167048b1",
     "request_hash": "sha256:930b785c811c54e93df148d46b05b407bbe488b59cbab4b464d24be7f1f3045f",
     "payload_hash": "sha256:65880da1c9b17b7103ec466ebe3d418c620a820d6d3854852e19ecec33201cee",
+}
+
+
+# Separate original enforcement intake, reviewed as source consistency only.
+SITE_ENFORCEMENT_INGRESS = {
+    "materialization_id": "INTR-MAT-e4859152588201a8a312f2fa",
+    "request_hash": "sha256:71c7a6445918a79ab2c5e6d3d5a24b41bcb7f9f4a39e8c994ed481af7e62bf95",
+    "payload_hash": "sha256:1765d007d2ddc863b901039b5f7be2eeac41b1c7471691db2e1573f85617c81c",
 }
 
 
@@ -333,9 +341,14 @@ def require_site_ingress_projection(
     if target == "TASK-2026-0017" and any(
             runtime[key] != value for key, value in SITE_SOCIAL_INGRESS.items()):
         raise RuntimeError("SITE_SOCIAL_ORIGINAL_INGRESS_MISMATCH")
-    if target == "TASK-2026-0019" and any(
-            runtime[key] == value for key, value in SITE_SOCIAL_INGRESS.items()):
-        raise RuntimeError("SITE_PARENT_CHILD_INGRESS_REUSE")
+    if target == "TASK-2026-0018" and any(
+            runtime[key] != value for key, value in SITE_ENFORCEMENT_INGRESS.items()):
+        raise RuntimeError("SITE_ENFORCEMENT_ORIGINAL_INGRESS_MISMATCH")
+    if target == "TASK-2026-0019":
+        if any(runtime[key] == value for key, value in SITE_SOCIAL_INGRESS.items()):
+            raise RuntimeError("SITE_PARENT_CHILD_INGRESS_REUSE")
+        if any(runtime[key] == value for key, value in SITE_ENFORCEMENT_INGRESS.items()):
+            raise RuntimeError("SITE_PARENT_ENFORCEMENT_INGRESS_REUSE")
 
 
 def single_site_request(source: Path, root: Path, rel: Path):
