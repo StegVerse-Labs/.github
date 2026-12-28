@@ -21,7 +21,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "data" / "canonical-task-registry.json"
+# One task's row, not the live registry. TVC's receipt binds the bytes of every file these tests
+# open, so opening data/canonical-task-registry.json would make every task registration fail it.
+REGISTRY = ROOT / "tests" / "fixtures" / "tvc-conformance-registry.json"
 SHARDS = ROOT / "data" / "canonical-task-records"
 TASK_ID = "STEGVERSE-NATIVE-EMAIL-ACTION-MONITOR-001"
 
