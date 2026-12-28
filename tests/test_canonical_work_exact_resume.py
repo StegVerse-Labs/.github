@@ -243,6 +243,45 @@ class ExactResumeTests(unittest.TestCase):
             evidence = json.loads((consumed.parent.parent / "canonical-work-event-bootstrap.latest.json").read_text())
             self.assertIs(evidence["workercoordinator_claim_or_fence_observed"], False)
 
+    def test_bootstrap_keeps_existing_allocator_shard_in_sync(self):
+        task = dict(self.task, runtime_refs={}, existing_evidence_refs=[])
+        registry = self.runtime / "canonical-task-registry.json"
+        shards = self.runtime / "canonical-task-records"
+        shards.mkdir()
+        shard = shards / (TASK + ".json")
+        registry.write_text(json.dumps({"generation": 7, "tasks": [task]}))
+        before = registry.read_bytes()
+        request = json.loads(self.path.read_text())
+        keys = ("materialization_id", "request_hash", "payload_hash", "operation_id")
+        common = {key: request[key] for key in keys}
+        common.update(credential_authority="TV/TVC", claim_or_fence_minted=False)
+        ingress = self.runtime / "in.json"
+        consumed = self.runtime / "out.json"
+        ingress.write_text(json.dumps(dict(common, schema=exact_runner.INGRESS_SCHEMA,
+                                          state="INGRESS_ADMITTED", authority_effect="INGRESS_TRANSITION_ONLY",
+                                          github_token_runtime_authority="NONE")))
+        consumed.write_text(json.dumps(dict(common, schema=exact_runner.CONSUMPTION_SCHEMA,
+                                            state="INGRESS_BOUND_COORDINATION_PROJECTED",
+                                            task_id=TASK, correlation_id=TASK, ingress_receipt_ref=str(ingress))))
+
+        def persist():
+            return exact_runner.persist_registry(task_id=TASK, registry=registry, registry_shards=shards,
+                                                 ingress_path=ingress, consumption_path=consumed)
+
+        shard.write_text(json.dumps(task))
+        self.assertEqual(persist(), registry)
+        result = json.loads(registry.read_text())
+        self.assertEqual(result["generation"], 8)
+        self.assertEqual(result["tasks"], [json.loads(shard.read_text())])
+        self.assertEqual(result["tasks"][0]["coordination_state"], "INGRESS_ADMITTED")
+        self.assertEqual(result["tasks"][0]["worker_claim"], CLAIM)
+        registry.write_bytes(before)
+        drift = shard.read_bytes()
+        with self.assertRaisesRegex(SystemExit, "pre_ingress_shard_diverged"):
+            persist()
+        self.assertEqual(registry.read_bytes(), before)
+        self.assertEqual(shard.read_bytes(), drift)
+
     def test_held_raw_bytes_are_not_reread(self):
         mod = runner()
         path, raw, req = self.select()

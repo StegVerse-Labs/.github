@@ -11,6 +11,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 import re
 import subprocess
 import sys
@@ -394,6 +396,19 @@ def invoke_immediate_successor(*, task_id: str, runtime: Path) -> dict[str, Any]
 
 
 def persist_registry(*, task_id: str, registry: Path, registry_shards: Path, ingress_path: Path, consumption_path: Path) -> Path:
+    # Only a resident aggregate and its own existing canonical sibling may
+    # be advanced together. Never write into a checkout from an external registry.
+    before = load(registry)
+    rows = [row for row in before.get("tasks", []) if row.get("task_id") == task_id]
+    sibling = registry.parent / "canonical-task-records"
+    paired = bool(rows) and registry_shards == sibling and registry.name == "canonical-task-registry.json"
+    shard = sibling / f"{task_id}.json"
+    paired = paired and (shard.exists() or shard.is_symlink())
+    if paired:
+        require(len(rows) == 1 and shard.parent == sibling and not sibling.is_symlink()
+                and not shard.is_symlink() and not registry.is_symlink()
+                and load(shard) == rows[0], "pre_ingress_shard_diverged")
+        require(load(consumption_path).get("task_id") == task_id, "projection_task_mismatch")
     subprocess.run(
         [
             sys.executable,
@@ -428,6 +443,17 @@ def persist_registry(*, task_id: str, registry: Path, registry_shards: Path, ing
     matches = [task for task in registry_value.get("tasks", []) if task.get("task_id") == task_id]
     if matches:
         require(len(matches) == 1 and valid_projected_state(matches[0]), "persisted_post_ingress_registry_invalid")
+        if paired:
+            # The admitted single writer owns both files. A drift or interrupted
+            # write must stop dispatch and be reconciled before another attempt.
+            require(load(shard) == rows[0], "concurrent_shard_change")
+            with tempfile.TemporaryDirectory(dir=sibling) as tmp:
+                staged = Path(tmp) / shard.name
+                staged.write_text(json.dumps(matches[0], indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                staged.chmod(shard.stat().st_mode & 0o777)
+                os.replace(staged, shard)
+            require(load(shard) == matches[0] and load(registry) == registry_value,
+                    "post_ingress_shard_diverged")
         return registry
     shard = registry_shards / f"{task_id}.json"
     require(shard.is_file(), "persisted_post_ingress_task_shard_missing")

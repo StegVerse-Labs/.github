@@ -2525,4 +2525,4 @@ The retry compares the request with the Git blob at the checked-out commit befor
 
 ### CanonicalWork receipt integrity
 
-[Receipt publication and successor dispatch](docs/CANONICAL_WORK_COORDINATION_RUNTIME_MIRROR_HANDOFF.md#receipt-publication-and-successor-dispatch-review-site-3632) describes the request and task checks before dispatch, concurrent publication behavior and separate native WorkerCoordinator evidence required by the Site repair.
+[Receipt publication and successor dispatch](docs/CANONICAL_WORK_COORDINATION_RUNTIME_MIRROR_HANDOFF.md#receipt-publication-and-successor-dispatch-review-site-3632) describes the paired registry readback, request and task checks before dispatch, concurrent publication behavior and separate native WorkerCoordinator evidence required by the Site repair.
