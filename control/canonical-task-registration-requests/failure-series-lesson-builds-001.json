@@ -1,0 +1,144 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "failure-series-lesson-builds-001",
+ "task_id": "FAILURE-SERIES-LESSON-BUILDS-001",
+ "observed_registry_generation": 435,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__FAILURE__SERIES__LESSON__BUILDS__01.md (Drive 1_vK7ieaV4H-f2NL7H9iiJp3mdg4zvKX_, MD5 c6ce448b8e2463929fdbbf75dfb66674)",
+   "Ecosystem KV FAILURE__REGISTER__01.md (Drive 1JIafa-QGpBDi3hYWIFPwYjFga901Xl-G, MD5 07e330e359ae8055618978838c5e5614)",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-28T22:43:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries FAILURE-SERIES-LESSON-BUILDS-001 and no FAILURE-SERIES-* task identity exists in the registry (G435, 232 tasks, read in full 2026-12-28); the FAILURE-REMEDIATION identities present are a different family (incident remediation, not lesson builds)",
+  "Distinct from the landed StegLearn corpus work (Site PR #1859) and the Christmas Eve tranche (F-28 through F-38, SDK PR #644/#645): those are complete; this item covers only the register's 27 undeveloped lessons"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "FAILURE-SERIES-LESSON-BUILDS-001",
+  "correlation_id": "FAILURE-SERIES-LESSON-BUILDS-001",
+  "root_correlation_id": "FAILURE-SERIES-LESSON-BUILDS-001",
+  "parent_task_id": null,
+  "goal": "Failure Series lesson builds (principal's direction, 2026-12-28): build the 27 Failure Series lessons that stand written in FAILURE__REGISTER__01 but not yet developed, each as a live StegLearn lesson plus its StegVerse-SDK specimen, in register order, F-01 first: F-01, F-03 through F-27, F-39. Operative text: QUEUE__WORK__FAILURE__SERIES__LESSON__BUILDS__01 (Ecosystem KV coordination folder, Drive 1_vK7ieaV4H-f2NL7H9iiJp3mdg4zvKX_, stored 4,843 B, MD5 c6ce448b8e2463929fdbbf75dfb66674). Source of record: FAILURE__REGISTER__01 (Ecosystem KV coordination folder, Drive 1JIafa-QGpBDi3hYWIFPwYjFga901Xl-G, stored 21,822 B, MD5 07e330e359ae8055618978838c5e5614), whose 39 entries carry each failure, its detection, the remediation that stands, and the lesson's name; the 12 developed lessons (F-02, F-28 through F-38) are the reference specimens. Per lesson: one page, one act, two questions, in the standing lesson form; language companion in the standing language set; route and catalog entry on the StegLearn face, landed only through StegVerse-Labs/Site (face-sync); the addition receipted on the StegLearn chain with the full chain replaying MATCH; the specimen in StegVerse-SDK demo library in the ST-002 form (a directory plus a validate entry in the task catalog, no new workflow file; a validate body cds by repo-relative path, never by $0), discharged by a dispatcher run showing the new group passing. F-01 builds first and carries its one question openly on its face (whether any honest detection of silent truncation exists from the truncated record alone). Boundaries: ST-002 governs every build; the Personal-Information Invariant binds all lesson and specimen material; the register is not edited by this item; a lesson is live when the face serves it and the chain replays MATCH, not when its PR opens.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__FAILURE__SERIES__LESSON__BUILDS__01.md (Drive 1_vK7ieaV4H-f2NL7H9iiJp3mdg4zvKX_, MD5 c6ce448b8e2463929fdbbf75dfb66674)",
+   "Ecosystem KV FAILURE__REGISTER__01.md (Drive 1JIafa-QGpBDi3hYWIFPwYjFga901Xl-G, MD5 07e330e359ae8055618978838c5e5614)",
+   "StegVerse-Labs/.github#3507",
+   "data/canonical-task-registry.json G435"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/Site",
+    "StegVerse-Labs/SDK"
+   ],
+   "components": [
+    "steglearn-failure-series",
+    "steglearn-face",
+    "sdk-demo-library"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "FAILURE__REGISTER__01 censuses 39 classes written in full; 12 lessons developed (F-02 and F-28 through F-38, live on the face; the tranche receipted at StegLearn chain entries 269-280); 27 stand written and undeveloped, verified by the coordinator's read of the register 2026-12-28",
+   "StegLearn offload discharged 2026-12-27 (STEGLEARN__LEG__RECORD__01): the corpus and chain live in StegVerse-Labs/Site and serve through the steglearn Worker, so every landing surface for this item is a lane-operated repository surface"
+  ],
+  "expected_evidence_predicates": [
+   "FAILURE_LESSON_LIVE_WITH_CHAIN_RECEIPT",
+   "FAILURE_SPECIMEN_DISPATCHER_PASS",
+   "FAILURE_SERIES_REMAINDER_DISCHARGED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github#3507"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Failure Series lesson builds (principal's direction, 2026-12-28): build the 27 Failure Series lessons that stand written in FAILURE__REGISTER__01 but not yet developed, each as a live StegLearn lesson plus its StegVerse-SDK specimen, in register order, F-01 first: F-01, F-03 through F-27, F-39. Operative text: QUEUE__WORK__FAILURE__SERIES__LESSON__BUILDS__01 (Ecosystem KV coordination folder, Drive 1_vK7ieaV4H-f2NL7H9iiJp3mdg4zvKX_, stored 4,843 B, MD5 c6ce448b8e2463929fdbbf75dfb66674). Source of record: FAILURE__REGISTER__01 (Ecosystem KV coordination folder, Drive 1JIafa-QGpBDi3hYWIFPwYjFga901Xl-G, stored 21,822 B, MD5 07e330e359ae8055618978838c5e5614), whose 39 entries carry each failure, its detection, the remediation that stands, and the lesson's name; the 12 developed lessons (F-02, F-28 through F-38) are the reference specimens. Per lesson: one page, one act, two questions, in the standing lesson form; language companion in the standing language set; route and catalog entry on the StegLearn face, landed only through StegVerse-Labs/Site (face-sync); the addition receipted on the StegLearn chain with the full chain replaying MATCH; the specimen in StegVerse-SDK demo library in the ST-002 form (a directory plus a validate entry in the task catalog, no new workflow file; a validate body cds by repo-relative path, never by $0), discharged by a dispatcher run showing the new group passing. F-01 builds first and carries its one question openly on its face (whether any honest detection of silent truncation exists from the truncated record alone). Boundaries: ST-002 governs every build; the Personal-Information Invariant binds all lesson and specimen material; the register is not edited by this item; a lesson is live when the face serves it and the chain replays MATCH, not when its PR opens.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/Site",
+     "StegVerse-Labs/SDK"
+    ],
+    "components": [
+     "steglearn-failure-series",
+     "steglearn-face",
+     "sdk-demo-library"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "FAILURE_LESSON_LIVE_WITH_CHAIN_RECEIPT",
+    "FAILURE_SPECIMEN_DISPATCHER_PASS",
+    "FAILURE_SERIES_REMAINDER_DISCHARGED"
+   ],
+   "finish_point": {
+    "acceptance_test": "All 27 lessons stand live on the StegLearn face at their routes, each receipted on the StegLearn chain with the full chain replaying MATCH, and each matching SDK specimen group passes in a dispatcher run",
+    "predicate": "FAILURE_SERIES_REMAINDER_DISCHARGED",
+    "verifier_entrypoint": "Independent lane readback of the StegLearn face routes, the StegLearn chain replay, and the SDK dispatcher run results against the queue item in the Ecosystem KV coordination folder",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:de8504ac1e27e1bcdcd0c44361586e95d825c6f36be9e80d8dae3407f107a97c",
+  "supersedes_scope_digest": null
+ }
+}
