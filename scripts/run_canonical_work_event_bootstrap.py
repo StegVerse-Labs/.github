@@ -322,6 +322,30 @@ def wait_for_consumption(*, runtime: Path, materialization_id: str, timeout_seco
     raise SystemExit("FAIL_CLOSED: canonical_work_consumption_receipt_timeout")
 
 
+def require_bound_consumption(*, task, request, ingress_path, consumption_path):
+    """Check persisted evidence against the invocation before projection or dispatch."""
+    ingress = load(ingress_path)
+    consumed = load(consumption_path)
+    require(ingress.get("schema") == INGRESS_SCHEMA and ingress.get("state") == "INGRESS_ADMITTED",
+            "persisted_ingress_not_admitted")
+    require(consumed.get("schema") == CONSUMPTION_SCHEMA and
+            consumed.get("state") == "INGRESS_BOUND_COORDINATION_PROJECTED", "consumption_not_projected")
+    for key in ("materialization_id", "request_hash", "payload_hash", "operation_id"):
+        expected = request.get(key)
+        require(isinstance(expected, str) and bool(expected) and
+                ingress.get(key) == expected and consumed.get(key) == expected,
+                f"receipt_binding_mismatch:{key}")
+    for key in ("task_id", "correlation_id"):
+        require(bool(task.get(key)) and consumed.get(key) == task[key], f"consumption_binding_mismatch:{key}")
+    require(consumed.get("ingress_receipt_ref") == str(ingress_path), "consumption_ingress_ref_mismatch")
+    for record in (ingress, consumed):
+        require(record.get("claim_or_fence_minted") is False and
+                record.get("credential_authority") == "TV/TVC", "receipt_authority_drift")
+    require(consumed.get("runtime_execution_attempted") is False and
+            consumed.get("authority_effect") == "NONE_COORDINATION_PROJECTION_ONLY",
+            "consumption_effect_drift")
+
+
 def invoke_immediate_successor(*, task_id: str, runtime: Path) -> dict[str, Any]:
     """Immediately evaluate the admitted task through the existing WorkerCoordinator.
 
@@ -489,6 +513,8 @@ def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
     ingress_path = runtime / "receipts" / "sovereign-network" / "canonical-work-intr-ingress" / f"{materialization_id}.json"
     require(ingress_path.is_file(), "write_once_ingress_receipt_missing")
     consumption_path = wait_for_consumption(runtime=runtime, materialization_id=materialization_id, timeout_seconds=args.consumer_timeout_seconds)
+    require_bound_consumption(task=task, request=request, ingress_path=ingress_path,
+                              consumption_path=consumption_path)
     persisted_registry_path = persist_registry(
         task_id=args.task_id,
         registry=registry,
@@ -524,10 +550,9 @@ def run(*, origin_verifier: Callable[..., Mapping[str, Any]] | None,
         "receiver_liveness_predicate": False,
         "second_listener_implementation_created": False,
         "immediate_successor_evaluation": immediate_successor,
-        "workercoordinator_claim_or_fence_observed": bool(
-            isinstance(immediate_successor.get("result"), dict)
-            and immediate_successor["result"].get("workers_activated", 0)
-        ),
+        # An activation count does not identify a task-bound grant or a live fence.
+        "workercoordinator_claim_or_fence_observed": False,
+        "workercoordinator_evidence_state": "REQUIRES_NATIVE_GRANT_READBACK",
         "master_records_reconciliation_observed": False,
         "task_execution_observed": False,
         "task_egress_or_closure_observed": False,

@@ -2522,3 +2522,7 @@ The proposed [Gallery task](tasks/TASK-2026-0020.json) and [request specimen](do
 The existing organization allocator writer supports an explicit, exact-main Site retry with all three workflow-dispatch inputs: `request_path` (the committed allowlisted request), `request_sha256` (its raw bytes' lowercase SHA-256), and `target_task_id` (the native task). Incomplete, stale, cross-target or wrong-byte retries refuse instead of falling back to legacy allocation. A Gallery queue entry additionally requires matching admitted canonical source projections, with the existing ingress and consumption receipt references. Those checks are source consistency, not authentication or execution authority. Actual native admission and WorkerCoordinator allocation remain necessary; no live Gallery request is present.
 
 The retry compares the request with the Git blob at the checked-out commit before it accepts the supplied digest. Staged-only requests and changed worktree bytes fail closed.
+
+### CanonicalWork receipt integrity
+
+[Receipt publication and successor dispatch](docs/CANONICAL_WORK_COORDINATION_RUNTIME_MIRROR_HANDOFF.md#receipt-publication-and-successor-dispatch-review-site-3632) describes the request and task checks before dispatch, concurrent publication behavior and separate native WorkerCoordinator evidence required by the Site repair.

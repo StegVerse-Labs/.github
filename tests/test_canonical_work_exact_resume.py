@@ -209,6 +209,40 @@ class ExactResumeTests(unittest.TestCase):
         self.assertEqual(install.call_count, 2)
         convergence.assert_not_called()
 
+    def test_wrong_task_stops_before_projection_and_activation_is_not_a_grant(self):
+        mod = runner()
+        req = json.loads(self.path.read_text())
+        ingress = self.runtime / "receipts/sovereign-network/canonical-work-intr-ingress" / (MID + ".json")
+        consumed = self.runtime / "receipts/sovereign-host/canonical-work-intr-materialization" / (MID + ".json")
+        common = {key: req[key] for key in ("materialization_id", "request_hash", "payload_hash", "operation_id")}
+        common.update(credential_authority="TV/TVC", claim_or_fence_minted=False)
+        admitted = dict(common, schema=mod.INGRESS_SCHEMA, state="INGRESS_ADMITTED")
+        projected = dict(common, schema=mod.CONSUMPTION_SCHEMA, task_id="unrelated", correlation_id=TASK,
+                         ingress_receipt_ref=str(ingress), state="INGRESS_BOUND_COORDINATION_PROJECTED",
+                         runtime_execution_attempted=False, authority_effect="NONE_COORDINATION_PROJECTION_ONLY")
+        for path in (ingress, consumed):
+            path.parent.mkdir(parents=True)
+        ingress.write_text(json.dumps(admitted))
+        consumed.write_text(json.dumps(projected))
+        argv = ["--task-id", TASK, "--runtime-root", str(self.runtime)]
+        with (patch.object(mod, "resolve_transport_provenance", return_value={"state": "BOUND"}),
+              patch.object(mod, "require_shared_route"),
+              patch.object(mod, "validate_target_task", return_value=self.task),
+              patch.object(mod, "run_builder", return_value=self.path),
+              patch.object(mod, "post_one", return_value=admitted),
+              patch.object(mod, "persist_registry", return_value=self.path) as persist,
+              patch.object(mod, "invoke_immediate_successor",
+                           return_value={"result": {"workers_activated": 1}}) as successor):
+            with self.assertRaisesRegex(SystemExit, "consumption_binding_mismatch:task_id"):
+                mod.run(origin_verifier=None, argv=argv)
+            persist.assert_not_called()
+            successor.assert_not_called()
+            consumed.write_text(json.dumps(dict(projected, task_id=TASK)))
+            self.assertEqual(mod.run(origin_verifier=None, argv=argv), 0)
+            successor.assert_called_once()
+            evidence = json.loads((consumed.parent.parent / "canonical-work-event-bootstrap.latest.json").read_text())
+            self.assertIs(evidence["workercoordinator_claim_or_fence_observed"], False)
+
     def test_held_raw_bytes_are_not_reread(self):
         mod = runner()
         path, raw, req = self.select()
@@ -226,6 +260,70 @@ class ExactResumeTests(unittest.TestCase):
             mod.post_one(runtime=self.runtime, request_path=path, request_raw=raw,
                          provenance=provenance, admit=refuse)
         self.assertEqual(captured, [raw])
+
+
+class ConsumptionBoundaryTests(unittest.TestCase):
+    def test_persisted_pair_binds_exact_resume_before_projection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            request = json.loads((ROOT / "tests/fixtures/canonical_work_exact_resume/request.json").read_text())
+            task = {"task_id": TASK, "correlation_id": TASK}
+            ingress = Path(tmp) / "ingress.json"
+            consumption = Path(tmp) / "consumption.json"
+            fields = ("materialization_id", "request_hash", "payload_hash", "operation_id")
+            common = {key: request[key] for key in fields}
+            common.update(credential_authority="TV/TVC", claim_or_fence_minted=False)
+            admitted = dict(common, schema=exact_runner.INGRESS_SCHEMA, state="INGRESS_ADMITTED")
+            projected = dict(common, **task, schema=exact_runner.CONSUMPTION_SCHEMA,
+                             state="INGRESS_BOUND_COORDINATION_PROJECTED", ingress_receipt_ref=str(ingress),
+                             runtime_execution_attempted=False, authority_effect="NONE_COORDINATION_PROJECTION_ONLY")
+
+            def check(first, second):
+                ingress.write_text(json.dumps(first))
+                consumption.write_text(json.dumps(second))
+                exact_runner.require_bound_consumption(task=task, request=request, ingress_path=ingress,
+                                                       consumption_path=consumption)
+
+            check(admitted, projected)
+            for key in projected:
+                with self.subTest(consumption=key), self.assertRaises(SystemExit):
+                    check(admitted, dict(projected, **{key: "different"}))
+            for key in admitted:
+                with self.subTest(ingress=key), self.assertRaises(SystemExit):
+                    check(dict(admitted, **{key: "different"}), projected)
+
+    def test_concurrent_publication_keeps_one_complete_receipt(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        import runpy
+        carrier = types.ModuleType("heartbeat_runtime.intr_carrier_profile")
+        carrier.validate_carrier_binding = None
+        with patch.dict(sys.modules, {carrier.__name__: carrier}):
+            publish = runpy.run_path(str(ROOT / "scripts/consume_canonical_work_intr_materialization_request.py"))["publish_receipt"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "receipt.json"
+            barrier = Barrier(8)
+
+            def writer(i):
+                barrier.wait(timeout=10)
+                try:
+                    publish(path, json.dumps({"id": i}))
+                    return i
+                except ValueError as exc:
+                    if str(exc) != "write_once_collision":
+                        raise
+                    return None
+
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                winners = [i for i in pool.map(writer, range(8)) if i is not None]
+            self.assertEqual(winners, [json.loads(path.read_text())["id"]])
+            publish(path, path.read_text())
+            self.assertEqual(list(Path(tmp).iterdir()), [path])
+            latest = Path(tmp) / "latest.json"
+            publish(latest, path.read_text(), latest=True)
+            publish(latest, '{"id": 10}', latest=True)
+            self.assertEqual(json.loads(latest.read_text()), {"id": 10})
+            self.assertEqual(json.loads(path.read_text()), {"id": winners[0]})
+
 
 if __name__ == "__main__":
     unittest.main()
