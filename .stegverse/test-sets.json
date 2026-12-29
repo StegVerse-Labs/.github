@@ -13609,6 +13609,8 @@
    ".github/workflows/**"
   ],
   "tests/test_canonical_work_exact_resume.py": [
+   "data/canonical-task-records/**",
+   "scripts/consume_canonical_work_intr_materialization_request.py",
    "scripts/install_and_run_canonical_work_event_bootstrap.py",
    "scripts/run_canonical_work_event_bootstrap.py",
    "tests/fixtures/canonical_work_exact_resume/payloads/**",
