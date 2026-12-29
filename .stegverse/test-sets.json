@@ -6259,6 +6259,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_reconstruction_case.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_reconstruction_case.py"
+   ],
+   "tests": [
+    "tests/test_reconstruction_case.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_reference_snapshot_reacquisition.py",
    "inputs": [],
    "surfaces": [
@@ -11680,6 +11692,7 @@
    "control/resident-execution-request.d/org-claim-allocator-sdk-structural-validator-001.json",
    "control/resident-execution-request.d/org-claim-allocator-workspace-kv-site-001.json",
    "data/canonical-task-records/**",
+   "data/canonical-task-registry.json",
    "org-kernel/kernel.py",
    "resident-runtime/aggregate_repo_transition.py",
    "resident-runtime/organization_batch_custody.py",
@@ -13619,12 +13632,13 @@
   ],
   "tests/test_canonical_work_in_process_admission.py": [
    "data/canonical-task-records/**",
-   "data/canonical-task-registry.json",
    "org-boundary/runtime/origin_attestation.py",
    "resident-runtime/organization_egress_boundary.py",
    "scripts/install_and_run_canonical_work_event_bootstrap.py",
    "scripts/install_canonical_work_universal_intr_route.py",
    "scripts/run_canonical_work_event_bootstrap.py",
+   "tests/fixtures/**",
+   "tests/fixtures/tvc-conformance-registry.json",
    "tests/test_origin_attestation_tvc_conformance.py",
    "workers/canonical_work_intr_ingress.py",
    "workers/universal_intr_profiled_ingress.py"
@@ -16273,6 +16287,12 @@
   "tests/test_reconcile_hil_esrl_acceptance.py": [
    "scripts/reconcile_hil_esrl_acceptance.py"
   ],
+  "tests/test_reconstruction_case.py": [
+   "tests/fixtures/**",
+   "tools/reconstruction_case/**",
+   "tools/reconstruction_case/TERMS.md",
+   "tools/reconstruction_case/case.py"
+  ],
   "tests/test_reference_snapshot_reacquisition.py": [
    "heartbeat_runtime/reference_snapshot.py"
   ],
@@ -16953,6 +16973,7 @@
   "tests/test_site_request_selection.py": [
    "data/canonical-task-records/**",
    "data/canonical-task-records/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json",
+   "data/canonical-task-registry.json",
    "docs/evidence/kv-gallery-allocator/gallery.request.json.txt",
    "scripts/consume_org_claim_allocator_request.py",
    "tasks/TASK-2026-0020.json"
@@ -18464,6 +18485,9 @@
    ".stegverse/transition-ledger/emit.py",
    "resident-runtime/aggregate_repo_transition.py",
    "resident-runtime/organization_batch_custody.py"
+  ],
+  "tools/reconstruction_case/case.py": [
+   "tools/reconstruction_case/TERMS.md"
   ],
   "tools/validate_active_worker_states.py": [
    "control/active-worker-state-policy.json",

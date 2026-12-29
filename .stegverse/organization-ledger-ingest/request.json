@@ -3,24 +3,23 @@
  "operation": "sealed_test_receipt",
  "provenance": {
   "repository": "StegVerse-Labs/TVC",
-  "run_id": 52003415750,
-  "head_sha": "3d6502160255f0d2f37ffae54f264021b142aa46",
+  "run_id": 52409217910,
+  "head_sha": "c03dae01af579aec2c5723dd3ccd6918be79dfa2",
   "workflow": ".github/workflows/merge-admitted-pull-request-validation.yml",
   "job": "conformance-receipt",
   "log_block": "TVC_LABS_CONFORMANCE_RECEIPT_JSON_BEGIN..TVC_LABS_CONFORMANCE_RECEIPT_JSON_END",
-  "seal_rechecked": "Canonical SHA-256 independently recomputed from actual main-push logged JSON; all 67 observed Labs Git blob identities equal PR #3652 head 4967ecfed488216de2c8cc5f0127e6dc2100d0ec."
+  "seal_rechecked": "Canonical SHA-256 recomputed from TVC main-push job 162116781008. All 67 observed paths match Labs #3662 at ce06df766e2e4d6dbc76ad50b4952c7004c0b3e8."
  },
  "receipt": {
   "authority_effect": "NONE",
   "changed_paths": [],
   "consumed_source": {
-   "commit": "3a4f2e31e5be66985a25a59f9374329d8bcfabc3",
-   "observed_commit": "3a4f2e31e5be66985a25a59f9374329d8bcfabc3",
+   "commit": "ce06df766e2e4d6dbc76ad50b4952c7004c0b3e8",
+   "observed_commit": "ce06df766e2e4d6dbc76ad50b4952c7004c0b3e8",
    "observed_surface": {
     ".stegverse/transition-ledger/contract.json": "sha256:2dec8cfe7b6d6f0cf11fa8e165b013d462470bb6e266e682b556697c61e62b47",
     ".stegverse/transition-ledger/emit.py": "sha256:056b602281a21975f286fd0d919c3b63dacb14d1f41db7a4e56127eee7277eac",
     ".stegverse/transition-ledger/org-contract.json": "sha256:950301f5e871c00211b1dfbbd68a23a497b912d74d858866821a1169e8da65b5",
-    "data/canonical-task-registry.json": "sha256:934f94b0da74f3c8b7d260b34702b81238b1986473dfd1060bb6c5ed0dbbba81",
     "heartbeat_runtime/__init__.py": "sha256:0fb0e3fd3834f4138f3be21e6f43f90396fc8bec0549513a69a8636bf26cbdca",
     "heartbeat_runtime/admitted_worker_runtime.py": "sha256:4775006019fd6ebfac66a6c8aa7cb67eb57f01b5b83f01e20e4db1003755b13a",
     "heartbeat_runtime/assignment_timer.py": "sha256:db30f293ee7e9f5f319545f792855c62cdc05d09fda10af9c6d58b9cbaf59f8b",
@@ -77,7 +76,8 @@
     "scripts/workspace_device_kv_query_extension.py": "sha256:bc144572899bcc551d1431bce2445dd842463aa17f93a989d5260baf615073ab",
     "tests/__init__.py": "sha256:cf32acd1327c5ba6b48438940225fc9d06cf35f4d7785dac05ebe10bb8fa9fae",
     "tests/conftest.py": "sha256:821a2e9a70297258c94cbe6c5312b2547451e8eebc55e7652831dff13dc29459",
-    "tests/test_canonical_work_in_process_admission.py": "sha256:41c12edda849dc0f7c99d50454cfc7951bdd450194f63e4edc77c9999e31956b",
+    "tests/fixtures/tvc-conformance-registry.json": "sha256:1f6a2aceb13a48d322b769449e32535891a6bbd9bb586c90f2eb517011d2c570",
+    "tests/test_canonical_work_in_process_admission.py": "sha256:a846370a8869f115b32abc1f9b8e103757c41748aaf6c1c891d5124b9075b900",
     "tests/test_origin_attestation_tvc_conformance.py": "sha256:4f53d363062dcef3e8137b833e978e27c7448cf280db99fc8ce51f665290141f",
     "workers/canonical_state_transition_custody.py": "sha256:5bbceef55a52a5ca9078b275b264615d4071be7e9a8be189294c7ba280ccb84d",
     "workers/canonical_work_intr_ingress.py": "sha256:0a1f4d6286e70dd892572a8411ea5c3a9efd478f212e59a59b5eab64416384a4",
@@ -85,7 +85,7 @@
     "workers/sv002_intr_materialization_consumer.py": "sha256:04912a7c2a18d4f1b3898a65c07dc2e940d291d215757429cedf8ca5667b6e1b",
     "workers/universal_intr_profiled_ingress.py": "sha256:5f9e4f5da326cd0a940ec6bc0a4d552fdeb44a57e893745913d367389c12bbbc"
    },
-   "observed_surface_sha256": "sha256:62b8e6c3a69853e9be87bbde7119c2888c829a4d36b1d986fc3316a7fc8243fe",
+   "observed_surface_sha256": "sha256:1fca2981b54772c5648037b67377538711183fe58421ebc8d1a6dea16a96a5b4",
    "repository": "StegVerse-Labs/.github"
   },
   "counts": {
@@ -99,7 +99,7 @@
   "disposition": "ALLOW",
   "event": "push",
   "failing_on_head": [],
-  "head_sha": "3d6502160255f0d2f37ffae54f264021b142aa46",
+  "head_sha": "c03dae01af579aec2c5723dd3ccd6918be79dfa2",
   "ledger_candidate": {
    "appended_by": "the organization ledger writer only; this repository's CI never appends",
    "appended_by_this_job": false,
@@ -146,7 +146,7 @@
    "repository": "StegVerse-Labs/.github",
    "sha256": "2e7c79a550d8379ddcbd7764b6a75ea13b63d2019729b84351af379afe5ad53d"
   },
-  "receipt_sha256": "sha256:7c66b5f4780c9f9d121223620710aa3d03ff8c2e0fe60ef5579bbbb09dec5448",
+  "receipt_sha256": "sha256:adb402d04f95c9dd651b7993b4f5a28b70093b4f62d5c11ed606362847ea30b6",
   "ref": "refs/heads/main",
   "refusals": [],
   "repository": "StegVerse-Labs/TVC",
@@ -192,7 +192,7 @@
    "tests.test_origin_attestation_tvc_conformance.TvcConformanceTests::test_this_boundarys_signature_serialization_is_the_authoritys",
    "tests.test_origin_attestation_tvc_conformance.TvcConformanceTests::test_without_the_key_the_signature_does_not_verify"
   ],
-  "tested_commit": "3d6502160255f0d2f37ffae54f264021b142aa46",
+  "tested_commit": "c03dae01af579aec2c5723dd3ccd6918be79dfa2",
   "tvc_surface": {
    "scripts/tv_credential_sign_export_resident.py": "sha256:b6cf28d0032b5a9c6cd1da3ecb899c0b408749069a607c4e1e32219a5985ebff",
    "scripts/tv_credential_verify_export_resident.py": "sha256:c78806f20430d61537eba4f6d22351610cf92770cd1aebf2c80811c506a3e4b7"
