@@ -1,0 +1,13 @@
+{
+  "schema": "stegverse.machine-task/v1",
+  "task_id": "CANONICAL-REGISTRY-DERIVATION-001",
+  "goal_id": "OFFLOAD-F05-CANONICAL-REGISTRY-DERIVATION-TOOLING",
+  "state": "PROPOSED",
+  "objective": "Stage and read back one canonical registry registration from a current-generation request without a coordinator workspace.",
+  "entrypoint": "tools/canonical_registry_derivation.py",
+  "inputs": ["registration request", "clean repository checkout", "new output directory outside the checkout"],
+  "outputs": ["staged request", "candidate tree", "plan/apply/verify receipt", "registry delta"],
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "execution_authority_minted": false,
+  "completion_requires": "Independent lane operation and readback with the coordinator VM verifiably down."
+}
