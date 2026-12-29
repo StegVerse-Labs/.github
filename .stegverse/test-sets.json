@@ -13616,12 +13616,13 @@
   ],
   "tests/test_canonical_work_in_process_admission.py": [
    "data/canonical-task-records/**",
-   "data/canonical-task-registry.json",
    "org-boundary/runtime/origin_attestation.py",
    "resident-runtime/organization_egress_boundary.py",
    "scripts/install_and_run_canonical_work_event_bootstrap.py",
    "scripts/install_canonical_work_universal_intr_route.py",
    "scripts/run_canonical_work_event_bootstrap.py",
+   "tests/fixtures/**",
+   "tests/fixtures/tvc-conformance-registry.json",
    "tests/test_origin_attestation_tvc_conformance.py",
    "workers/canonical_work_intr_ingress.py",
    "workers/universal_intr_profiled_ingress.py"
