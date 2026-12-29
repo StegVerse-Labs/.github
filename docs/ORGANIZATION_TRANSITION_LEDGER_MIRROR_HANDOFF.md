@@ -24,3 +24,7 @@ Only the organization receipt and evidence required for ecosystem reconstruction
 ### Registration conformance receipt for #3662
 
 [TVC #580](https://github.com/StegVerse-Labs/TVC/pull/580) pins the single-task fixture at `ce06df766e2e4d6dbc76ad50b4952c7004c0b3e8`. The [main-push producer](https://github.com/StegVerse-Labs/TVC/actions/runs/52409217910/job/162116781008) passed 28 tests without skips. The request carries the unmodified receipt `adb402d04f95c9dd651b7993b4f5a28b70093b4f62d5c11ed606362847ea30b6`. Confirm its source and organization transition on the published ledger before using it. Registration changes require a fresh ratchet run on each rebased branch.
+
+### Site authorization conformance evidence for #3665
+
+[TVC #581 main push](https://github.com/StegVerse-Labs/TVC/actions/runs/52410240149/job/162120214777) tested Labs `084444c54e2c7a51b6fed06a66d09e90f96ef47c` with the isolated #3662 fixture. All 28 tests passed without skips. The writer request carries the original sealed receipt `sha256:a0a9462d9cefe7989fa55031bb1446476373fe64b159b07ad37709e454f1218d`. Preserve #3666's separate registration receipt on the ledger first. Require hosted writer readback and matching consumer output before crediting conformance. No custody, claim, fence, P4 decision or release follows from this evidence.
