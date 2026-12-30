@@ -1,0 +1,74 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "DOOR-NONCROSSING-CLASSES-001",
+  "correlation_id": "DOOR-NONCROSSING-CLASSES-001",
+  "root_correlation_id": "DOOR-NONCROSSING-CLASSES-001",
+  "parent_task_id": null,
+  "goal": "Door non-crossing classes conversion (successor record to DOOR__CONVERSION__07, filed 2026-12-26): convert the crossing door's non-crossing classes - FOLD, SIGNATURE, REFUND, AUTHORIZATION, REVOCATION, TRANSCRIPT, and the DOWNSTREAM singletons - off the coordinator host. DOOR__CONVERSION__07 (45,752 B, SHA-256 28823c59c72d5fde7d8bae23fdae4c6c691432bd9bb2131456e11d3d59a20840) stands discharged at the crossing-execution scope with the named remainder standing open: the door's non-crossing classes and their endpoint issuance routes still execute on this host, their conversion owned by no filed leg, taken by a successor record in the sequence. Leg A: census every named class and its endpoint issuance route and determine per class the converted form (edge-surface execution, or stage-and-establish through the Site dispatcher loops) on the __07/__09 precedent, the census opening the successor record; no class named in the remainder is dropped silently. Leg B: build each class's converted path and demote the on-host writers (door staging and endpoint issuance) to mirror in the MIRROR__DEMOTION form - origination refuses in the mirror form, receipted on the refusal side chains, local folds advancing only by mirror sync. Leg C: cure the endpoint HTTP 500 / issue_pair bound named at DOOR__CONVERSION__08 Amendment 06 and assigned at Amendment 07 Section E(ii) to MIRROR__DEMOTION__03's successor record - the endpoint answers HTTP 500 after the executor executes because its success-path pair issuance (CHAIN.issue_pair, the EVALUATION writer) stands closed under MIRROR__DEMOTION__03; the /sign response pair is carried by a converted path so the success path completes, without reopening EVALUATION origination on this host. Leg D: proof at this leg's scope - a stopped-host specimen in the __07 Amendment 05 form and mirror-refusal proofs per demoted writer. Boundaries: MIRROR__DEMOTION__03 stands; the settlement machinery (leg 2, DOOR__CONVERSION__09, discharged) is out of scope; staged runs and published folds are preserved and nothing staged is re-driven by hand; no gate or assertion is weakened; key material is never handled under this item (any signing goes only through the converted SKAP release paths); ST-002 governs any build; F08 is not this item's discharge predicate. Operative text: QUEUE__WORK__DOOR__NONCROSSING__CLASSES__01 (Ecosystem KV, Drive 1HRqq-_l5PTQeynKpaYYoj9y2UOe01oib, MD5 2398ded3091b9655e0acbaeaf45b0ed4).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__DOOR__NONCROSSING__CLASSES__01.md (Drive 1HRqq-_l5PTQeynKpaYYoj9y2UOe01oib, MD5 2398ded3091b9655e0acbaeaf45b0ed4)",
+    "StegVerse-Labs/.github#3507",
+    "data/canonical-task-registry.json G435"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "crossing-door",
+      "machine-economy-endpoint",
+      "noncrossing-classes",
+      "mirror-demotion-03-successor"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "SKAP-TREE-STATE-READS-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "DOOR__CONVERSION__07 discharge grading: the blanket demotion predicate DOES NOT STAND in its blanket form - the door's non-crossing classes and their endpoint issuance routes still execute on this host, with the remainder named open for a successor record",
+    "DOOR__CONVERSION__07 step 5 scope proof: a TRANSCRIPT presentation to the door answered the ordinary 409 reservation refusal, not the mirror refusal - the non-crossing classes are untouched, exactly as scoped",
+    "DOOR__CONVERSION__08 Amendment 06: the endpoint answered HTTP 500 after the executor had executed in both attempts, its success-path pair issuance (CHAIN.issue_pair, the EVALUATION writer) standing closed under MIRROR__DEMOTION__03; Amendment 07 Section E(ii) assigns the bound to MIRROR__DEMOTION__03's successor record"
+  ],
+  "expected_evidence_predicates": [
+    "NONCROSSING_CLASSES_CENSUSED_AND_SCOPED",
+    "NONCROSSING_EXECUTION_CONVERTED_OFF_HOST",
+    "NONCROSSING_WRITERS_DEMOTED_TO_MIRROR",
+    "SIGN_RESPONSE_PAIR_BOUND_CURED",
+    "NONCROSSING_ABSENCE_RUN_PASSED_AT_SCOPE"
+  ],
+  "handoff_projection_refs": [
+    "StegVerse-Labs/.github#3507"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/DOOR-NONCROSSING-CLASSES-001.json"
+}
