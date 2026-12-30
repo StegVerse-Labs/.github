@@ -2534,3 +2534,7 @@ The retry compares the request with the Git blob at the checked-out commit befor
 ### Site authorization conformance evidence for #3665
 
 [TVC #581 main push](https://github.com/StegVerse-Labs/TVC/actions/runs/52410240149/job/162120214777) tested Labs `084444c54e2c7a51b6fed06a66d09e90f96ef47c` with the isolated #3662 fixture. All 28 tests passed without skips. The writer request carries the original sealed receipt `sha256:a0a9462d9cefe7989fa55031bb1446476373fe64b159b07ad37709e454f1218d`. Preserve #3666's separate registration receipt on the ledger first. Require hosted writer readback and matching consumer output before crediting conformance. No custody, claim, fence, P4 decision or release follows from this evidence.
+
+## SF-5 economic evidence integration (source review)
+
+[Worker-cost and organization custody reader](scripts/sf5_read.py) joins a native verified batch to worker observations using the heartbeat epoch as well as the transition sequence. [Rail replay](scripts/sf5_rail.py) reports settlement observations separately from external net. Run `python3 scripts/sf5_selfcheck.py` from the repository root. [Scope and trust boundary](docs/LANE_SELF_FUNDING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md#sf-5-read-only-integration).

@@ -10,3 +10,9 @@ Operative text: Ecosystem KV QUEUE__WORK__LANE_SELF_FUNDING__01.md
 (Drive 15Ee0wx2PIEEprDX-XEpKzKuScUGya5K9, MD5 125363aa0db62c11b0d264bb13f6261d) -- task, eligibility, and discharge form stand in its
 first lines. Scope digest: sha256:5588f9089ee1985ac66887caaa550a9f6cc0b50fc3bc49f0797a39135c6c1048.
 Pairing: StegVerse-Labs/.github#3477.
+
+## SF-5 read-only integration
+
+The source under review consumes the existing worker estimator and organization_batch_custody.export_batch. It does not grant authority or publish a production balance. Use scripts/sf5_read.py read_state with the native module, ledger root, exact batch ID, retained observations, canonical lanes and an independently provided origin verifier. Never substitute the self-check fixture for that verifier. The existing owner must validate origin and scope, worker identity and fence at execution, reviewer independence, invoiced usage, settlement finality and nonprincipal evidence. Input consists of canonical-json required evidence of types sf5.bindings, sf5.invoice_controls, sf5.verified_usage, sf5.acceptances and sf5.settlements. One binding references an earlier receipt in the same batch. Cross-batch joins remain outside this reader. Inputs must use consistent currency units, exclude fees already netted from settlements and carry the accounting period. Unknown coverage keeps the month open.
+
+Run python3 scripts/sf5_selfcheck.py at repository root. Synthetic tests carry no economic value. The rail replay takes exact NDJSON bytes, manifest, DCAC records, pinned DCAC head and timezone-aware bounds. Its raw structural observations require comparison with the cure-aware published verifier. Never book paid DCAC links twice or subtract refund requests as proven return transfers. No secrets, private usage exports or provider records belong in this repository. The source review does not establish admission, activation, independent acceptance, or discharge.
