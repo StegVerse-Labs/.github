@@ -1,0 +1,11 @@
+{
+  "schema": "stegverse.reconstruction-case/v1",
+  "case_id": "SVRC-00000000000000b2",
+  "opened_at": "2026-12-26T18:00:00Z",
+  "delete_by": "2027-01-25",
+  "nonce": "a8e0c577c76c6c75c6816e93e955d79e362c6fe4b6aa4d41ddd6966f14aa8aba",
+  "question": "I was quoted 1000 USDC and received 975.515. Where did the rest go?",
+  "settlement_asset": "USDC",
+  "overage_accepted": false,
+  "terms_sha256": "edbe54174cee742a180d3f928d0c02768ff9ddb05e089b039bd89e217c591ba7"
+}

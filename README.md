@@ -2515,6 +2515,10 @@ The single-event selector requires 0017 to use `site:social-presence` and 0018 t
 The [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md#grant-scope-and-replay) describes how the consumer checks the full claim scope before issuing or replaying a fence.
 
 
+### CanonicalWork receipt integrity
+
+[Receipt publication and successor dispatch](docs/CANONICAL_WORK_COORDINATION_RUNTIME_MIRROR_HANDOFF.md#receipt-publication-and-successor-dispatch-review-site-3632) describes the paired registry readback, request and task checks before dispatch, concurrent publication behavior and separate native WorkerCoordinator evidence required by the Site repair.
+
 ### KV Gallery native allocator binding (source-only)
 
 The proposed [Gallery task](tasks/TASK-2026-0020.json) and [request specimen](docs/evidence/kv-gallery-allocator/gallery.request.json.txt) bind the registered Gallery goal to its distinct six-path Site scope. The request is deliberately not in a live request directory. No claim, payment, deployment or activation is conveyed. The existing verified allocator owns actual eligibility and a scoped grant; see the [Gallery handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md).
@@ -2522,3 +2526,11 @@ The proposed [Gallery task](tasks/TASK-2026-0020.json) and [request specimen](do
 The existing organization allocator writer supports an explicit, exact-main Site retry with all three workflow-dispatch inputs: `request_path` (the committed allowlisted request), `request_sha256` (its raw bytes' lowercase SHA-256), and `target_task_id` (the native task). Incomplete, stale, cross-target or wrong-byte retries refuse instead of falling back to legacy allocation. A Gallery queue entry additionally requires matching admitted canonical source projections, with the existing ingress and consumption receipt references. Those checks are source consistency, not authentication or execution authority. Actual native admission and WorkerCoordinator allocation remain necessary; no live Gallery request is present.
 
 The retry compares the request with the Git blob at the checked-out commit before it accepts the supplied digest. Staged-only requests and changed worktree bytes fail closed.
+
+### Registration conformance receipt for #3662
+
+[TVC #580](https://github.com/StegVerse-Labs/TVC/pull/580) pins the single-task fixture at `ce06df766e2e4d6dbc76ad50b4952c7004c0b3e8`. The [main-push producer](https://github.com/StegVerse-Labs/TVC/actions/runs/52409217910/job/162116781008) passed 28 tests without skips. The request carries the unmodified receipt `adb402d04f95c9dd651b7993b4f5a28b70093b4f62d5c11ed606362847ea30b6`. Confirm its source and organization transition on the published ledger before using it. Registration changes require a fresh ratchet run on each rebased branch.
+
+### Site authorization conformance evidence for #3665
+
+[TVC #581 main push](https://github.com/StegVerse-Labs/TVC/actions/runs/52410240149/job/162120214777) tested Labs `084444c54e2c7a51b6fed06a66d09e90f96ef47c` with the isolated #3662 fixture. All 28 tests passed without skips. The writer request carries the original sealed receipt `sha256:a0a9462d9cefe7989fa55031bb1446476373fe64b159b07ad37709e454f1218d`. Preserve #3666's separate registration receipt on the ledger first. Require hosted writer readback and matching consumer output before crediting conformance. No custody, claim, fence, P4 decision or release follows from this evidence.

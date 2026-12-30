@@ -27,13 +27,12 @@ LABS = "StegVerse-Labs/.github"
 # TVC_LABS_CONFORMANCE_RECEIPT_JSON_BEGIN/END; its seal names Labs#3317's head 006b32a0. The contract's
 # surface_paths_observed_at still records it: its surface is byte-identical to Labs main.
 TVC_LABS_RECEIPT_SHA256 = "sha256:9823142846b9a4cb98b6ef48bc2d652c9efe7be908e24fa2502eb8e397560270"
-# The committed request: TVC main push run 52003415750 (TVC#579) printed the exact sealed Labs receipt;
-# it names Labs#3652 pin 3a4f2e31 and matches all 67 observed surface files at 4967ecfe.
-# Previous request/receipt remains in Git history. These constants track the actual producer run.
-COMMITTED_RUN_ID = 52003415750
-COMMITTED_RECEIPT_SHA256 = "sha256:7c66b5f4780c9f9d121223620710aa3d03ff8c2e0fe60ef5579bbbb09dec5448"
-COMMITTED_LABS_COMMIT = "3a4f2e31e5be66985a25a59f9374329d8bcfabc3"
-COMMITTED_TVC_HEAD = "3d6502160255f0d2f37ffae54f264021b142aa46"
+# TVC #581 main push against the isolated Labs #3665 admission and receipt paths.
+# Keep the earlier #580 registration fixture proof in the append-only ledger.
+COMMITTED_RUN_ID = 52410240149
+COMMITTED_RECEIPT_SHA256 = "sha256:a0a9462d9cefe7989fa55031bb1446476373fe64b159b07ad37709e454f1218d"
+COMMITTED_LABS_COMMIT = "084444c54e2c7a51b6fed06a66d09e90f96ef47c"
+COMMITTED_TVC_HEAD = "7f99104979193cd9e308f091b74f78121ae426af"
 
 
 def _load(name, path):
@@ -223,7 +222,7 @@ class Admission(Refusals, unittest.TestCase):
     def test_the_committed_request_is_tvc_run_40137248073s_labs_receipt_and_is_admitted(self):
         """The committed request's TVC receipt is admitted. The method name is kept so the test-suite ratchet sees the
         same test at the head (TEST_PRESENT_AT_BASE_RUNS_AT_HEAD); the request now carries run COMMITTED_RUN_ID
-        (52003415750, TVC main 3d650216 after TVC#579 / Labs#3652 pin 3a4f2e31), which supersedes runs
+        (52410240149, TVC main 7f991049 after TVC#581 / Labs#3665 pin 084444c5), following 52409217910, 52003415750 and
         42139387349 (TVC main 0a54e497), 40917305561 (TVC main dbfccec9), 40999761329 (TVC main e9d646ad), 40166845193 (TVC#551),
         40160000328 (TVC#546) and 40137248073 (TVC#539)."""
         request = ing.read_request(ROOT / ing.REQUEST_PATH)
