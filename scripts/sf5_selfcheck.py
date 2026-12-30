@@ -11,13 +11,13 @@ class Example(unittest.TestCase):
         self.obs['records'][0] = worker
         b = dict(worker, event_id='job', claim_fence_ref='f', commit_sha='c',
                  source_evidence_digest='d', lane_id='a', organization_receipt_ref='r1',
-                 outcome='FAILED')
+                 outcome='COMPLETED')
         amount = dict(provider='p', account='a', currency='USD', period='2026-12', minor=7)
         self.rows = dict(bindings=b, invoice_controls=dict(amount, invoice_ref='i'),
                          verified_usage=dict(amount, event_id='job', receipt_ref='u',
                                              task_id=b['task_id'], claim_fence_ref='f',
                                              provider_usage_id='j'),
-                         acceptances=dict(b, reviewer_id='peer', decision='ACCEPTED',
+                         acceptances=dict(b, reviewer_id='peer', reviewer_lane_id='b', decision='ACCEPTED',
                                           acceptance_id='id', receipt_ref='review'),
                          settlements=dict(rail='demo', receipt_id='test', status='SETTLED',
                                           kind='external', fee=2, fee_receipt='fee',

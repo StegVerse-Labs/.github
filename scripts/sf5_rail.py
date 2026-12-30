@@ -52,12 +52,12 @@ def replay(raw, manifest, dcac, head, start, end):
         check(c['index_in_pair'] == 0, 'pair start')
         pair = c['pair_id']
         ids[pair] += 1
-        if not start <= datetime.fromisoformat(c['ts']) < end:
-            continue
-        if c['kind'] == 'REFUND_ENDPOINT_SIDE':
+        when = datetime.fromisoformat(c['ts'])
+        if c['kind'] == 'REFUND_ENDPOINT_SIDE' and when < end:
             r = c['refund']
-            refunds.setdefault(r['settlement_tx_hash'], [])
-            refunds[r['settlement_tx_hash']].append(r['refundable_micro_usdc'])
+            refunds.setdefault(r['settlement_tx_hash'], []).append((when, pair, r['refundable_micro_usdc']))
+        if not start <= when < end:
+            continue
         if c['kind'] not in ('SETTLEMENT_ENDPOINT_SIDE', 'RECEIPT_ENDPOINT_SIDE'):
             continue
         s = c.get('settlement') or {}
@@ -91,10 +91,23 @@ def replay(raw, manifest, dcac, head, start, end):
             linked.add(tx)
     check(previous == head, 'DCAC head')
     valid = {t:v for t,v in transfers.items() if all(ids[i] == 1 and i not in negated for i in v[:2])}
+    # A settlement is owed back once, in the period of its first refund record, however many
+    # records name it. Records that disagree on the amount are listed, never summed.
+    owed, disputed, repeats = {}, [], {}
+    for source, records in refunds.items():
+        if not start <= records[0][0]:
+            continue
+        if len(records) > 1:
+            repeats[source] = [r[1] for r in records]
+        if len({r[2] for r in records}) == 1:
+            owed[source] = records[0][2]
+        else:
+            disputed.append(source)
+    in_period = [r for records in refunds.values() for r in records if r[0] >= start]
     return dict(broken_links=breaks, ordinal_mismatches=numbering, eligible_for_close=False, entries=len(lines), unique_pair_ids=len(ids), pair_occurrences=sum(ids.values()),
                 reused_pair_ids=sorted(k for k,v in ids.items() if v > 1),
                 dcac_entries=len(dcac), dcac_paid_links=len(linked), amount_missing=incomplete, settled_records=len(transfers)+len(incomplete),
                 unambiguous_records=len(valid), gross_observed_micro_usdc=sum(v[2] for v in valid.values()),
-                refund_records=sum(map(len,refunds.values())), duplicate_refund_keys=sum(len(x)>1 for x in refunds.values()), refund_links=len(refunds.keys() & valid.keys()),
-                refundable_micro_usdc=sum(x[0] for x in refunds.values() if len(x)==1), external_net_micro_usdc=None,
+                refund_records=len(in_period), duplicate_refund_keys=len(repeats), repeated_refund_pairs=repeats, refund_links=len(owed.keys() & valid.keys()),
+                refund_sources=len(owed), disputed_refund_sources=sorted(disputed), refundable_micro_usdc=sum(owed.values()), refund_returns_verified=False, external_net_micro_usdc=None,
                 basis='Receipt timestamps. DCAC references add no revenue. Return legs and payer independence unverified.')
