@@ -1,0 +1,36 @@
+{
+  "identity": "StegVerse-Labs/.github:task:SITE-CLAIM-LIFECYCLE-PROJECTION-SYNC-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8184392448",
+    "https://github.com/StegVerse-Labs/Site/actions/runs/52512141264/job/162460287077",
+    "StegVerse-Labs/.github#3671"
+  ],
+  "observed_at": "2026-12-30T05:30:01Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED, no admitted lane claim or WorkerCoordinator fence at filing",
+    "unassigned_work": "One future fragment synchronization producer, #3671",
+    "canonical_owner_installed": "Site repository and canonical governance controller exist; task admission still pending",
+    "thread_required": "Open registration intake #3671"
+  },
+  "authority_effect": "NONE"
+}

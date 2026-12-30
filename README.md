@@ -2534,3 +2534,7 @@ The retry compares the request with the Git blob at the checked-out commit befor
 ### Site authorization conformance evidence for #3665
 
 [TVC #581 main push](https://github.com/StegVerse-Labs/TVC/actions/runs/52410240149/job/162120214777) tested Labs `084444c54e2c7a51b6fed06a66d09e90f96ef47c` with the isolated #3662 fixture. All 28 tests passed without skips. The writer request carries the original sealed receipt `sha256:a0a9462d9cefe7989fa55031bb1446476373fe64b159b07ad37709e454f1218d`. Preserve #3666's separate registration receipt on the ledger first. Require hosted writer readback and matching consumer output before crediting conformance. No custody, claim, fence, P4 decision or release follows from this evidence.
+
+## Site claim lifecycle
+
+The [projection synchronization proposal](docs/SITE_CLAIM_LIFECYCLE_PROJECTION_SYNC_MIRROR_HANDOFF.md) covers future claim batches, including releases and openings that leave the total unchanged. The [original Site remediation](docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md) retains the existing domain claim and historical evidence.
