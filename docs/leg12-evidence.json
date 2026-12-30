@@ -172,7 +172,31 @@
       "exception": null
     },
     {
-      "id": "B4",
+      "id": "B4/stegverse-seat",
+      "status": "OPEN",
+      "window": null,
+      "source": null,
+      "receipt": null,
+      "exception": null
+    },
+    {
+      "id": "B4/lane-reference-door",
+      "status": "OPEN",
+      "window": null,
+      "source": null,
+      "receipt": null,
+      "exception": null
+    },
+    {
+      "id": "B4/stegverse-ai-loop",
+      "status": "OPEN",
+      "window": null,
+      "source": null,
+      "receipt": null,
+      "exception": null
+    },
+    {
+      "id": "B4/svai-hbclock",
       "status": "OPEN",
       "window": null,
       "source": null,

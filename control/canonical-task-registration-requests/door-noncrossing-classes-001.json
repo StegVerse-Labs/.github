@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "door-noncrossing-classes-001",
  "task_id": "DOOR-NONCROSSING-CLASSES-001",
- "observed_registry_generation": 435,
+ "observed_registry_generation": 437,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3507",
  "allocation_request_ref": null,
@@ -113,7 +113,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Door non-crossing classes conversion (successor record to DOOR__CONVERSION__07, filed 2026-12-26): convert the crossing door's non-crossing classes - FOLD, SIGNATURE, REFUND, AUTHORIZATION, REVOCATION, TRANSCRIPT, and the DOWNSTREAM singletons - off the coordinator host. DOOR__CONVERSION__07 (45,752 B, SHA-256 28823c59c72d5fde7d8bae23fdae4c6c691432bd9bb2131456e11d3d59a20840) stands discharged at the crossing-execution scope with the named remainder standing open: the door's non-crossing classes and their endpoint issuance routes still execute on this host, their conversion owned by no filed leg, taken by a successor record in the sequence. Leg A: census every named class and its endpoint issuance route and determine per class the converted form (edge-surface execution, or stage-and-establish through the Site dispatcher loops) on the __07/__09 precedent, the census opening the successor record; no class named in the remainder is dropped silently. Leg B: build each class's converted path and demote the on-host writers (door staging and endpoint issuance) to mirror in the MIRROR__DEMOTION form - origination refuses in the mirror form, receipted on the refusal side chains, local folds advancing only by mirror sync. Leg C: cure the endpoint HTTP 500 / issue_pair bound named at DOOR__CONVERSION__08 Amendment 06 and assigned at Amendment 07 Section E(ii) to MIRROR__DEMOTION__03's successor record - the endpoint answers HTTP 500 after the executor executes because its success-path pair issuance (CHAIN.issue_pair, the EVALUATION writer) stands closed under MIRROR__DEMOTION__03; the /sign response pair is carried by a converted path so the success path completes, without reopening EVALUATION origination on this host. Leg D: proof at this leg's scope - a stopped-host specimen in the __07 Amendment 05 form and mirror-refusal proofs per demoted writer. Boundaries: MIRROR__DEMOTION__03 stands; the settlement machinery (leg 2, DOOR__CONVERSION__09, discharged) is out of scope; staged runs and published folds are preserved and nothing staged is re-driven by hand; no gate or assertion is weakened; key material is never handled under this item (any signing goes only through the converted SKAP release paths); ST-002 governs any build; F08 is not this item's discharge predicate. Operative text: QUEUE__WORK__DOOR__NONCROSSING__CLASSES__01 (Ecosystem KV, Drive 1HRqq-_l5PTQeynKpaYYoj9y2UOe01oib, MD5 2398ded3091b9655e0acbaeaf45b0ed4).",
    "targets": {

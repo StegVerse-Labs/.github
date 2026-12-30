@@ -2537,4 +2537,4 @@ The retry compares the request with the Git blob at the checked-out commit befor
 
 ### Whole-ecosystem absence test
 
-[Leg 12 handoff](docs/OFFLOAD_PROGRAM_ABSENCE_TEST_001_MIRROR_HANDOFF.md) and [blank evidence worksheet](docs/leg12-evidence.json) cover the 18 functions in the G437 registration. The test requires a single witnessed coordinator outage. Prior component exercises do not discharge it.
+[Leg 12 handoff](docs/OFFLOAD_PROGRAM_ABSENCE_TEST_001_MIRROR_HANDOFF.md) and [blank evidence worksheet](docs/leg12-evidence.json) cover 18 functions and 46 observations. The December 30 window was partial. The outbound gate remains closed.
