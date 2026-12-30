@@ -2,7 +2,7 @@
   "schema": "stegverse.canonical-task-registration-request/v1",
   "request_id": "site-claim-lifecycle-projection-sync-001",
   "task_id": "SITE-CLAIM-LIFECYCLE-PROJECTION-SYNC-001",
-  "observed_registry_generation": 437,
+  "observed_registry_generation": 438,
   "registration_mode": "NEW_IDENTITY",
   "issue": "StegVerse-Labs/.github#3671",
   "allocation_request_ref": null,
@@ -39,7 +39,7 @@
     "observed_at": "2026-12-30T05:30:01Z"
   },
   "collision_analysis": [
-    "G437 has no matching identity. Parent #3632 owns historical publication and active domain disposition, not a reusable future producer.",
+    "G438 has no matching identity. Parent #3632 owns historical publication and active domain disposition, not a reusable future producer.",
     "Site #1761 owns social source and #3638 owns administrative controls. Neither is assumed or modified.",
     "Retired Site adoption stays retired. No changes to existing task rows or runtime requests."
   ],
