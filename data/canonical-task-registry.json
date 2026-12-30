@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 436,
+  "generation": 437,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -31437,6 +31437,73 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/DIRECTORY-PRESENCE-AUTOMATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+      "correlation_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+      "root_correlation_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+      "parent_task_id": null,
+      "goal": "Offload program absence test (Leg 12 of the offload completion program, Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): the program's final whole-ecosystem absence test. With the coordinator VM verifiably down for a full receipted window, every census function (F01-F05, F07-F13, B1-B6) is exercised from its published record, repo home, KV package, or StegNode participation install - never from a process on the coordinator VM - and each function's absence predicate from census section 6 is graded PASS or named in the six-field failure form. Precondition: Legs 1-11 discharged at their filed scopes, including every outstanding absence window (Leg 8 F05, Leg 9 F13/F07, Leg 9/B3, Leg 11 per-surface). Discharge: the per-function verdicts and the program verdict are appended to census section 9 in the Ecosystem KV filing; a PASS closes the program and lifts the gate that no owner outbound rides a VM-dependent surface. Boundaries: scheduled with the owner; no function is re-homed, re-built, or repaired inside the test window - a failure is graded and filed, not cured in place; ST-002 (no new workflow files); no personal information in any evidence.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01 (Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg)",
+        "StegVerse-Labs/.github#3669",
+        "data/canonical-task-registry.json G436"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-program-absence-test",
+          "census-offload-completion"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Offload program Legs 1-11 state as filed in census section 9 (Ecosystem KV, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): Legs 2, 3, 4, 5, 6, 7, 10 absence windows PASS of record; Legs 8, 9, 9/B3, 11 builds discharged, windows named as this task's precondition",
+        "Registry stands at G436 via PR #3670 (squash 1dcaa5416b3c1df51f61fc77221d4efe32cb49d9); this request derives G436 to G437 through the merged tooling as the F05 absence window's live registration"
+      ],
+      "expected_evidence_predicates": [
+        "VM_DOWN_WINDOW_RECEIPTED",
+        "EVERY_CENSUS_FUNCTION_EXERCISED_FROM_PUBLISHED_RECORD",
+        "PROGRAM_VERDICT_FILED_TO_CENSUS"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-PROGRAM-ABSENCE-TEST-001.json"
     }
   ],
   "human_actions": [],
