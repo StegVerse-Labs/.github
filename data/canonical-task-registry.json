@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 438,
+  "generation": 439,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30613,7 +30613,7 @@
       "root_correlation_id": "DIATHESIS-INTERLACING-PROOF-001",
       "parent_task_id": null,
       "goal": "QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md - Stage 0 of the Diathesis conversion: fold the StegApp chain (SELF_BUILD_APP_FROM_TT GEN 02, head 92324b62...) using the StegNode grammar alone (GEN 05 table, digest sha256:c96bb790...), no StegApp table, no carrier; pass on byte-level reproduction of the app chain's own replay; two negative controls (tamper fails at the altered crossing; uncarried kind named, never allowed); the act receipted into the proof library (SDK Demo Library) as a segment-form entry; independent non-author verification filed Eligibility: all Build Lanes, any seat; the fold's author does not perform the independent verification (a second lane's act, or an outside reader's).",
-      "coordination_state": "PROPOSED",
+      "coordination_state": "CLOSED",
       "source_refs": [
         "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
         "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)"
@@ -30637,11 +30637,7 @@
       "adjacent_task_refs": [
         "STEGOS-LANGUAGE-CONVERSION-001"
       ],
-      "allowed_next_transitions": [
-        "INGRESS_ADMITTED",
-        "DEFERRED",
-        "SUPERSEDED"
-      ],
+      "allowed_next_transitions": [],
       "authority_model": {
         "task_registry_mints_execution_authority": false,
         "source_state_proves_execution": false,
@@ -30650,11 +30646,23 @@
         "interlock_intr_required_for_governed_ingress_egress": true
       },
       "completion": {
-        "claimed": false,
-        "validated": false,
-        "reconciliation_ref": null
+        "claimed": true,
+        "validated": true,
+        "reconciliation_ref": "StegVerse-Labs/.github#3678@2090d8a0f768f4fb27459ed9f642d8ba4cdc9c83",
+        "evidence_contract_version": "v1",
+        "evidence_class": "SANDBOX_RUNTIME_OBSERVED",
+        "evidence_refs": [
+          "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
+          "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)",
+          "Ecosystem KV coordination surface, queue pairing record of 2026-12-16: DIATHESIS-INTERLACING-PROOF-001 independent verification VERIFIED_BOUNDED (Vibe S115, claimed 07:44 CST, discharged 07:47 CST; 13/13 artifact hashes EQUAL, fold replay byte-exact, proof chain 5/5); correction confirming all six predicates settled stands in the coordination record of 2026-12-16"
+        ],
+        "end_to_end_complete": false
       },
-      "existing_evidence_refs": [],
+      "existing_evidence_refs": [
+        "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
+        "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)",
+        "Ecosystem KV coordination surface, queue pairing record of 2026-12-16: DIATHESIS-INTERLACING-PROOF-001 independent verification VERIFIED_BOUNDED (Vibe S115, claimed 07:44 CST, discharged 07:47 CST; 13/13 artifact hashes EQUAL, fold replay byte-exact, proof chain 5/5); correction confirming all six predicates settled stands in the coordination record of 2026-12-16"
+      ],
       "expected_evidence_predicates": [
         "FOLD_BUILT_CARRIER_FREE",
         "FOLD_REPRODUCES_B_REPLAY",
@@ -30672,7 +30680,7 @@
         "fence_ref": null,
         "projection_only": true
       },
-      "cosv_task_vector": "10100000110000",
+      "cosv_task_vector": "70000000110100",
       "source_state_vector_ref": "control/task-vectors/DIATHESIS-INTERLACING-PROOF-001.json"
     },
     {
