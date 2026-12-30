@@ -30648,7 +30648,7 @@
       "completion": {
         "claimed": true,
         "validated": true,
-        "reconciliation_ref": "StegVerse-Labs/.github#3678",
+        "reconciliation_ref": "StegVerse-Labs/.github#3678@2090d8a0f768f4fb27459ed9f642d8ba4cdc9c83",
         "evidence_contract_version": "v1",
         "evidence_class": "SANDBOX_RUNTIME_OBSERVED",
         "evidence_refs": [
