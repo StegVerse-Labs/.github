@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SITE-CLAIM-LIFECYCLE-PROJECTION-SYNC-001",
+  "scope": {
+    "goal": "Implement a deterministic Site review-time producer for future session claim fragment batches that emits the paired COSV projection diff. Bind before and after fragment identities, preserve source claims and reject incomplete transitions even at unchanged totals. Exclude historical claim disposition, social content, branch policy and deployment.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "site-claim-batch-review-producer",
+        "site-claim-membership-swap-regression"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "EXACT_FRAGMENT_BATCH_AND_ORIGINAL_RELEASE_IDENTITIES_BOUND",
+      "SAME_COUNT_SWAP_DETECTED_AND_BOTH_PROJECTIONS_SYNCHRONIZED",
+      "DUPLICATE_DRIFT_AND_INCOMPLETE_EVENTS_REJECTED",
+      "SOURCE_CLAIMS_UNCHANGED_AND_REPLAY_IDEMPOTENT",
+      "NATIVE_SITE_VALIDATORS_PASS_WITH_INDEPENDENT_REVIEW"
+    ],
+    "finish_point": {
+      "acceptance_test": "A nonauthor reproduces a constant-count swap and mixed transitions. Only two projection files change, repeated output is empty, malformed inputs fail and original claims remain byte-identical. Native validators and required CI pass.",
+      "predicate": "SITE_CLAIM_LIFECYCLE_PRODUCER_ACCEPTED",
+      "verifier_entrypoint": "StegVerse-Labs/Site scripts/check_cosv_task_projection.py and focused regression suite for claim batch synchronization",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:22894d59713642403027754ca23bb62ed8cab677276a405911a3c5ccf7cddf87",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

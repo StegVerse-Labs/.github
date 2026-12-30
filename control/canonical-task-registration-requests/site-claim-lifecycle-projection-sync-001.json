@@ -1,0 +1,148 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "site-claim-lifecycle-projection-sync-001",
+  "task_id": "SITE-CLAIM-LIFECYCLE-PROJECTION-SYNC-001",
+  "observed_registry_generation": 438,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3671",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED, no admitted lane claim or WorkerCoordinator fence at filing",
+      "unassigned_work": "One future fragment synchronization producer, #3671",
+      "canonical_owner_installed": "Site repository and canonical governance controller exist; task admission still pending",
+      "thread_required": "Open registration intake #3671"
+    },
+    "evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8184392448",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/52512141264/job/162460287077",
+      "StegVerse-Labs/.github#3671"
+    ],
+    "observed_at": "2026-12-30T05:30:01Z"
+  },
+  "collision_analysis": [
+    "G438 has no matching identity. Parent #3632 owns historical publication and active domain disposition, not a reusable future producer.",
+    "Site #1761 owns social source and #3638 owns administrative controls. Neither is assumed or modified.",
+    "Retired Site adoption stays retired. No changes to existing task rows or runtime requests."
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "SITE-CLAIM-LIFECYCLE-PROJECTION-SYNC-001",
+    "correlation_id": "SITE-CLAIM-LIFECYCLE-PROJECTION-SYNC-001",
+    "root_correlation_id": "SITE-COSV-REPOSITORY-WIDE-ADOPTION-001",
+    "parent_task_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+    "goal": "Implement a deterministic Site review-time producer for future session claim fragment batches that emits the paired COSV projection diff. Bind before and after fragment identities, preserve source claims and reject incomplete transitions even at unchanged totals. Exclude historical claim disposition, social content, branch policy and deployment.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-Labs/.github#3671",
+      "docs/SITE_CLAIM_LIFECYCLE_PROJECTION_SYNC_MIRROR_HANDOFF.md",
+      "StegVerse-Labs/.github#3632",
+      "https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8184392448",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/52512141264/job/162460287077"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "site-claim-batch-review-producer",
+        "site-claim-membership-swap-regression"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [],
+    "expected_evidence_predicates": [
+      "EXACT_FRAGMENT_BATCH_AND_ORIGINAL_RELEASE_IDENTITIES_BOUND",
+      "SAME_COUNT_SWAP_DETECTED_AND_BOTH_PROJECTIONS_SYNCHRONIZED",
+      "DUPLICATE_DRIFT_AND_INCOMPLETE_EVENTS_REJECTED",
+      "SOURCE_CLAIMS_UNCHANGED_AND_REPLAY_IDEMPOTENT",
+      "NATIVE_SITE_VALIDATORS_PASS_WITH_INDEPENDENT_REVIEW"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "existing_evidence_refs": [
+      "https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8184392448",
+      "https://github.com/StegVerse-Labs/Site/actions/runs/52512141264/job/162460287077"
+    ],
+    "handoff_projection_refs": [
+      "docs/SITE_CLAIM_LIFECYCLE_PROJECTION_SYNC_MIRROR_HANDOFF.md"
+    ]
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Implement a deterministic Site review-time producer for future session claim fragment batches that emits the paired COSV projection diff. Bind before and after fragment identities, preserve source claims and reject incomplete transitions even at unchanged totals. Exclude historical claim disposition, social content, branch policy and deployment.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-claim-batch-review-producer",
+          "site-claim-membership-swap-regression"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "EXACT_FRAGMENT_BATCH_AND_ORIGINAL_RELEASE_IDENTITIES_BOUND",
+        "SAME_COUNT_SWAP_DETECTED_AND_BOTH_PROJECTIONS_SYNCHRONIZED",
+        "DUPLICATE_DRIFT_AND_INCOMPLETE_EVENTS_REJECTED",
+        "SOURCE_CLAIMS_UNCHANGED_AND_REPLAY_IDEMPOTENT",
+        "NATIVE_SITE_VALIDATORS_PASS_WITH_INDEPENDENT_REVIEW"
+      ],
+      "finish_point": {
+        "acceptance_test": "A nonauthor reproduces a constant-count swap and mixed transitions. Only two projection files change, repeated output is empty, malformed inputs fail and original claims remain byte-identical. Native validators and required CI pass.",
+        "predicate": "SITE_CLAIM_LIFECYCLE_PRODUCER_ACCEPTED",
+        "verifier_entrypoint": "StegVerse-Labs/Site scripts/check_cosv_task_projection.py and focused regression suite for claim batch synchronization",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:22894d59713642403027754ca23bb62ed8cab677276a405911a3c5ccf7cddf87",
+    "supersedes_scope_digest": null
+  }
+}

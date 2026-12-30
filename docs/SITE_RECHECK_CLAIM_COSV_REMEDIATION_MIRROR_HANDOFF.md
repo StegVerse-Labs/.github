@@ -1,10 +1,18 @@
-# Site recheck claim / COSV remediation — Mirror Handoff
+# Site recheck claim and COSV remediation
 
-Proposed Goal Task: `SITE-RECHECK-CLAIM-COSV-REMEDIATION-001` (new identity; not canonical until registry transition merges). Proposed transition output COSV `10100000110000`. Authority: NONE_REGISTRATION_ONLY; no WorkerCoordinator claim/fence, no InTr admission.
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
 
-Intake: [StegVerse-Labs/.github#3632](https://github.com/StegVerse-Labs/.github/issues/3632). Predecessor retired: SITE-COSV-REPOSITORY-WIDE-ADOPTION-001. Registry source pinned G430, commit b17966b890596a6729e19edb76198936eb3ac400; proposed successor G431. Do not reopen the predecessor. Branch candidate is derived by the canonical registration script; local byte verification passed; complete collision and generation CI must be run on the real repository. 
+G436 lists SITE-RECHECK-CLAIM-COSV-REMEDIATION-001 as PROPOSED, COSV 10100000110000, claim and fence null. [Intake #3632](https://github.com/StegVerse-Labs/.github/issues/3632). Parent prompt budget reached 20/20. Preserve the existing identity and its full acceptance criteria. No reset, retirement or implied authority.
 
-## Current evidence
+## R084 allocation of remaining work
+
+- Parent retains #1759 historical provenance, actual domain disposition and integrated Bootstrap evidence. Preserve the active domain until owner evidence supports release. Use [current reconciliation](https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8184683751) only as review evidence. Regenerate from the live base.
+- [Future producer](SITE_CLAIM_LIFECYCLE_PROJECTION_SYNC_MIRROR_HANDOFF.md) tracks prevention of recurrent fragment drift under #3671.
+- [Social presence](SITE_SOCIAL_PRESENCE_BOOTSTRAP_REMEDIATION_MIRROR_HANDOFF.md) owns Site #1761. [Merge enforcement](SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md) owns #3638 and privileged policy evidence.
+
+Labs #3662, #3667 and #3665 merged. [Writer evidence](https://github.com/StegVerse-Labs/.github/actions/runs/52470939760) and [main ratchet](https://github.com/StegVerse-Labs/.github/actions/runs/52473257616) do not admit Site work. Reconcile [#3649 adoption](https://github.com/StegVerse-Labs/.github/pull/3649#issuecomment-8178126374), original custody consumption, actual scoped grants and [P4 coverage](https://github.com/StegVerse-org/.github/issues/166#issuecomment-8178035707) before production. Require protected landing and current-main Bootstrap at the exact resulting SHA. The earlier notes below reflect their original snapshots.
+
+## Historical evidence
 - Site #1759 merged 2c4a46f325e33bda449853005e75905ccacbaafd; run 51698575765 failed due to missing active pre-work claim and unfinished-workload mapping. Historical failure must not be rewritten as successful or retroactively authorized. Current-main claims, orchestration and heartbeat checks in push 51698575157 passed before separate COSV failure.
 - Site #1713 merged bcb4e9d444f88e545f53e000d6b61e2091546844; claim SITE-DOMAIN-NODE-CONNECTION-20261119 still active. Two sampled previously unwired public pages served the continuity entry; full live acceptance remains unverified. Preserve owner, claim scope and release predicates.
 - Bootstrap 44536125375 and 51698575157 report 68 active claims/IDs, one unindexed; published Site main holds 67. Issue #3632 carries exact locally focused-tested two-row projection candidate. Full live loader and CI are pending.
