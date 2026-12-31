@@ -14010,6 +14010,7 @@
    "schemas/canonical-task-registration-request.schema.json",
    "scripts/canonical_task_registration_transition.py",
    "scripts/derive_registry_candidate.py",
+   "tests/fixtures/canonical_task_registration/registry-g428.json.gz",
    "tools/canonical_registry_derivation.py"
   ],
   "tests/test_device_kv_intr_event_materialization.py": [
