@@ -10,6 +10,8 @@ It never mints claim/fence state and never starts a second scheduler/runtime.
 from __future__ import annotations
 
 import argparse
+import os
+import tempfile
 import hashlib
 import json
 from pathlib import Path
@@ -115,6 +117,27 @@ def project_worker(worker_registry: dict[str, Any], task_id: str) -> dict[str, A
     }
 
 
+def publish_receipt(path: Path, raw: str, *, latest: bool = False) -> None:
+    """Publish fully written bytes. Only the convenience pointer is replaceable."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            stream.write(raw.encode("utf-8"))
+            stream.flush()
+            os.fsync(stream.fileno())
+            stream.close()
+            if latest:
+                os.replace(temp, path)
+            else:
+                try:
+                    os.link(temp, path)
+                except FileExistsError:
+                    require(load(path) == json.loads(raw), "write_once_collision")
+        finally:
+            temp.unlink(missing_ok=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runtime-root", required=True)
@@ -128,6 +151,7 @@ def main() -> int:
     ingress_path = runtime / "receipts" / "sovereign-network" / "canonical-work-intr-ingress" / f"{args.materialization_id}.json"
     request = load(request_path)
     validate_request(request)
+    require(request.get("materialization_id") == args.materialization_id, "materialization_filename_mismatch")
     ingress = load(ingress_path)
     require(ingress.get("schema") == INGRESS_SCHEMA and ingress.get("state") == "INGRESS_ADMITTED", "ingress_receipt_not_admitted")
     for key in ("materialization_id", "request_hash", "transport_intent_hash", "payload_hash", "operation_id", "packet_id"):
@@ -169,14 +193,10 @@ def main() -> int:
     out = runtime / "receipts" / "sovereign-host" / "canonical-work-intr-materialization" / f"{args.materialization_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
-    if out.exists():
-        existing = load(out)
-        require(existing == receipt, "write_once_collision")
-    else:
-        out.write_text(raw, encoding="utf-8")
+    publish_receipt(out, raw)
     latest = runtime / "receipts" / "sovereign-host" / "canonical-work-intr-materialization-consumption.latest.json"
     latest.parent.mkdir(parents=True, exist_ok=True)
-    latest.write_text(raw, encoding="utf-8")
+    publish_receipt(latest, raw, latest=True)
     print(raw, end="")
     return 0
 

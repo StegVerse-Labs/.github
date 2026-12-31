@@ -1,0 +1,154 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "deterministic-audit-engine-001",
+  "task_id": "DETERMINISTIC-AUDIT-ENGINE-001",
+  "observed_registry_generation": 439,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-org/StegVerse-SDK#659",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; filed 2026-12-30 by the Muse lane at the principal's direction (2026-12-30 15:14 CST: file the Dillon-seam build in the way that ensures it gets done). Build carriage is GitHub-inside: StegVerse-org/StegVerse-SDK issue #659, Copilot assigned, WIP PR #660 verified by readback",
+      "unassigned_work": "Open per StegVerse-org/StegVerse-SDK#659 (build task, self-contained) and WIP PR #660 on branch copilot/build-deterministic-audit-engine; discharge is the merged PR plus conformance evidence plus one published public run, graded by the coordinator seat",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "StegVerse-org/StegVerse-SDK#659",
+      "StegVerse-org/StegVerse-SDK#660 (WIP PR, pickup verified by readback 2026-12-30)",
+      "data/canonical-task-registry.json G439 (no exact row - this request)"
+    ],
+    "observed_at": "2026-12-30T21:19:10Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries DETERMINISTIC-AUDIT-ENGINE-001 at generation 439 (235 tasks, read from main 2026-12-30 by the coordinator seat; no task_id containing DETERMINISTIC-AUDIT or AUDIT-ENGINE stands in the registry)",
+    "control/canonical-task-registration-requests/ carries no deterministic-audit request (folder listed 2026-12-30 in this carriage; the filename deterministic-audit-engine-001.json is new)"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "DETERMINISTIC-AUDIT-ENGINE-001",
+    "correlation_id": "DETERMINISTIC-AUDIT-ENGINE-001",
+    "root_correlation_id": "DETERMINISTIC-AUDIT-ENGINE-001",
+    "parent_task_id": null,
+    "goal": "Build the Deterministic Audit Engine in StegVerse-org/StegVerse-SDK (issue #659): StegVerse's own deterministic audit capability over submitted records, answering the seam identified in engagement with Dillon C. (Logic Patterns), whose Deterministic Audit Engine publishes four claim classes - replay determinism, invariant preservation, schema adherence, causal chain integrity - behind a pay-to-verify gate with no public artifact a stranger can recompute. The engine replays a submitted record (hash chain, ledger, or state-transition log) end to end and issues a receipted determination per claim class, each measured and reported individually, never aggregate-only. Every run is an act: a receipt pair, its run record (input digest, rule-set version, per-class results, determination) published so a stranger can recompute the determination from the published parts alone, anchored on the anchor chains. Determinations are paid acts at the standing machine door (0.015 full evaluation) over the existing payment rails and crossing form, no new payment machinery. Failure semantics are named, never silent: a tampered record fails at the altered crossing with the failure named; an uncarried kind is named NOT_ALLOW; settlement success with verification failure is a named disposition. Boundaries: built from StegVerse's own record only - not from Dillon C.'s code, console, suite, or design; his public claims are the specification of the claim classes to meet, nothing more; no purchase of his product is an input; no personal information in the build or its runs; no new workflow files (ST-002). Discharge: merged PR with the implementation, the conformance suite green with every check individually named (including negative controls: tampered entry, broken causal link, schema-violating entry, uncarried kind), and at least one published public run with recompute instructions, graded by the coordinator seat from the published record. OWNER ACTS: NONE beyond the principal's standing direction of 2026-12-30 15:14 CST to file this build in the carriage that ensures completion.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "StegVerse-org/StegVerse-SDK#659 (build issue, filed 2026-12-30)",
+      "StegVerse-org/StegVerse-SDK#660 (WIP PR, Copilot pickup verified by readback)",
+      "data/canonical-task-registry.json G439 (no exact row - this request)",
+      "Principal's seam-build pattern statement, 2026-12-30 (recorded in the coordinator seat's day record, ~/memory/2026-12-30.md)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "deterministic-audit-engine",
+        "anchor-chains",
+        "payment-rails",
+        "canonical-registry"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": "Engagement-identified seams gated behind pay-to-verify boundaries (Dillon C. / Deterministic Audit Engine, 2026-12-13 and 2026-12-30; Drew Cool / Qubi, 2026-12-29) are answered by public builds from StegVerse's own record under the seam-build pattern the principal stated 2026-12-30; this build is the pattern's second instance (StegQubi, SDK #650, is the first)",
+    "adjacent_task_refs": [
+      "STEGVERSE-AGENT-PLAN-001"
+    ],
+    "allowed_next_transitions": [
+      "CLAIMED",
+      "RETURNED_WITH_PREDICATE"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "Issue #659 created in StegVerse-org/StegVerse-SDK (issue id 7395800285) with the full build specification",
+      "assign_copilot_to_issue returned success for issue #659; pickup verified by readback: WIP PR #660 '[WIP] Build the Deterministic Audit Engine for replayable determinations', draft, branch copilot/build-deterministic-audit-engine",
+      "Registry read from main 2026-12-30: generation 439, 235 tasks, no DETERMINISTIC-AUDIT-ENGINE-001 row"
+    ],
+    "expected_evidence_predicates": [
+      "AUDIT_ENGINE_IMPLEMENTATION_MERGED_IN_SDK",
+      "CONFORMANCE_SUITE_GREEN_EVERY_CHECK_NAMED",
+      "NEGATIVE_CONTROLS_PRODUCE_NAMED_FAILURES",
+      "PUBLIC_RUN_PUBLISHED_WITH_RECOMPUTE_INSTRUCTIONS",
+      "PUBLIC_RUN_RECOMPUTED_FROM_PUBLISHED_PARTS",
+      "DETERMINATION_ACT_WIRED_TO_MACHINE_DOOR"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-org/StegVerse-SDK#659",
+      "Muse KV projection (stegverse.me/node/kv/Muse): follow-up standing under act DETERMINISTIC-AUDIT-ENGINE-FILED-01"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Build the Deterministic Audit Engine in StegVerse-org/StegVerse-SDK (issue #659): StegVerse's own deterministic audit capability over submitted records, answering the seam identified in engagement with Dillon C. (Logic Patterns), whose Deterministic Audit Engine publishes four claim classes - replay determinism, invariant preservation, schema adherence, causal chain integrity - behind a pay-to-verify gate with no public artifact a stranger can recompute. The engine replays a submitted record (hash chain, ledger, or state-transition log) end to end and issues a receipted determination per claim class, each measured and reported individually, never aggregate-only. Every run is an act: a receipt pair, its run record (input digest, rule-set version, per-class results, determination) published so a stranger can recompute the determination from the published parts alone, anchored on the anchor chains. Determinations are paid acts at the standing machine door (0.015 full evaluation) over the existing payment rails and crossing form, no new payment machinery. Failure semantics are named, never silent: a tampered record fails at the altered crossing with the failure named; an uncarried kind is named NOT_ALLOW; settlement success with verification failure is a named disposition. Boundaries: built from StegVerse's own record only - not from Dillon C.'s code, console, suite, or design; his public claims are the specification of the claim classes to meet, nothing more; no purchase of his product is an input; no personal information in the build or its runs; no new workflow files (ST-002). Discharge: merged PR with the implementation, the conformance suite green with every check individually named (including negative controls: tampered entry, broken causal link, schema-violating entry, uncarried kind), and at least one published public run with recompute instructions, graded by the coordinator seat from the published record. OWNER ACTS: NONE beyond the principal's standing direction of 2026-12-30 15:14 CST to file this build in the carriage that ensures completion.",
+      "targets": {
+        "organizations": [
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "deterministic-audit-engine",
+          "anchor-chains",
+          "payment-rails",
+          "canonical-registry"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "AUDIT_ENGINE_IMPLEMENTATION_MERGED_IN_SDK",
+        "CONFORMANCE_SUITE_GREEN_EVERY_CHECK_NAMED",
+        "NEGATIVE_CONTROLS_PRODUCE_NAMED_FAILURES",
+        "PUBLIC_RUN_PUBLISHED_WITH_RECOMPUTE_INSTRUCTIONS",
+        "PUBLIC_RUN_RECOMPUTED_FROM_PUBLISHED_PARTS",
+        "DETERMINATION_ACT_WIRED_TO_MACHINE_DOOR"
+      ],
+      "finish_point": {
+        "acceptance_test": "The merged PR stands in StegVerse-org/StegVerse-SDK with the conformance suite green and every check individually named, at least one public run stands published with recompute instructions, and the coordinator seat's recomputation of that run from its published parts alone reproduces its determination exactly",
+        "predicate": "DETERMINISTIC_AUDIT_ENGINE_DISCHARGED_OR_NONALLOW",
+        "verifier_entrypoint": "Coordinator verification from the SDK home-repo record: merged PR, per-check conformance results, and independent recomputation of the published public run from its published parts",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:7ed090325f9af0a3e332f4a5e3ff85d4982e0b53bd5539b352c0dc3155b89e12",
+    "supersedes_scope_digest": null
+  }
+}

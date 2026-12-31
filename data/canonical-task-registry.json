@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 436,
+  "generation": 440,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -30613,7 +30613,7 @@
       "root_correlation_id": "DIATHESIS-INTERLACING-PROOF-001",
       "parent_task_id": null,
       "goal": "QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md - Stage 0 of the Diathesis conversion: fold the StegApp chain (SELF_BUILD_APP_FROM_TT GEN 02, head 92324b62...) using the StegNode grammar alone (GEN 05 table, digest sha256:c96bb790...), no StegApp table, no carrier; pass on byte-level reproduction of the app chain's own replay; two negative controls (tamper fails at the altered crossing; uncarried kind named, never allowed); the act receipted into the proof library (SDK Demo Library) as a segment-form entry; independent non-author verification filed Eligibility: all Build Lanes, any seat; the fold's author does not perform the independent verification (a second lane's act, or an outside reader's).",
-      "coordination_state": "PROPOSED",
+      "coordination_state": "CLOSED",
       "source_refs": [
         "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
         "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)"
@@ -30637,11 +30637,7 @@
       "adjacent_task_refs": [
         "STEGOS-LANGUAGE-CONVERSION-001"
       ],
-      "allowed_next_transitions": [
-        "INGRESS_ADMITTED",
-        "DEFERRED",
-        "SUPERSEDED"
-      ],
+      "allowed_next_transitions": [],
       "authority_model": {
         "task_registry_mints_execution_authority": false,
         "source_state_proves_execution": false,
@@ -30650,11 +30646,23 @@
         "interlock_intr_required_for_governed_ingress_egress": true
       },
       "completion": {
-        "claimed": false,
-        "validated": false,
-        "reconciliation_ref": null
+        "claimed": true,
+        "validated": true,
+        "reconciliation_ref": "StegVerse-Labs/.github#3678@2090d8a0f768f4fb27459ed9f642d8ba4cdc9c83",
+        "evidence_contract_version": "v1",
+        "evidence_class": "SANDBOX_RUNTIME_OBSERVED",
+        "evidence_refs": [
+          "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
+          "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)",
+          "Ecosystem KV coordination surface, queue pairing record of 2026-12-16: DIATHESIS-INTERLACING-PROOF-001 independent verification VERIFIED_BOUNDED (Vibe S115, claimed 07:44 CST, discharged 07:47 CST; 13/13 artifact hashes EQUAL, fold replay byte-exact, proof chain 5/5); correction confirming all six predicates settled stands in the coordination record of 2026-12-16"
+        ],
+        "end_to_end_complete": false
       },
-      "existing_evidence_refs": [],
+      "existing_evidence_refs": [
+        "control/canonical-task-registration-requests/diathesis-interlacing-proof-01.json",
+        "Ecosystem KV QUEUE__WORK__DIATHESIS__INTERLACING__PROOF__01.md (Drive 1kCTZPsi-N7VdD0PNucZ7a5kOPVurv2FG, SHA-256 4adca32638f086270e4f5a2dc657c9d2040301fe94008d8e0360e26467830832)",
+        "Ecosystem KV coordination surface, queue pairing record of 2026-12-16: DIATHESIS-INTERLACING-PROOF-001 independent verification VERIFIED_BOUNDED (Vibe S115, claimed 07:44 CST, discharged 07:47 CST; 13/13 artifact hashes EQUAL, fold replay byte-exact, proof chain 5/5); correction confirming all six predicates settled stands in the coordination record of 2026-12-16"
+      ],
       "expected_evidence_predicates": [
         "FOLD_BUILT_CARRIER_FREE",
         "FOLD_REPRODUCES_B_REPLAY",
@@ -30672,7 +30680,7 @@
         "fence_ref": null,
         "projection_only": true
       },
-      "cosv_task_vector": "10100000110000",
+      "cosv_task_vector": "70000000110100",
       "source_state_vector_ref": "control/task-vectors/DIATHESIS-INTERLACING-PROOF-001.json"
     },
     {
@@ -31373,6 +31381,214 @@
     },
     {
       "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "DIRECTORY-PRESENCE-AUTOMATION-001",
+      "correlation_id": "DIRECTORY-PRESENCE-AUTOMATION-001",
+      "root_correlation_id": "DIRECTORY-PRESENCE-AUTOMATION-001",
+      "parent_task_id": null,
+      "goal": "Directory presence automation (Rigel, 2026-12-26): automate what the x402 directory intermediaries sell - discovery-conformance standing, directory submission carriage, and listing-presence verification for the 8374 machine-economy endpoint's routes - as standing lane work on StegVerse's own surfaces. Leg A: the endpoint's four discovery items (/.well-known/x402.json, /openapi.json, /llms.txt, CORS with the x402 payment headers exposed; cured in-house 2026-12-23, verified live 2026-12-26) read from the live public face as conformance state readable at query time, in state-transition form - no wall-clock polling runtime. Leg B: maintain the endpoint's listings in the public x402 directories (x402scan and the 402 Index, listed since 2026-11-18; PaidByBots, queued by the counterparty 2026-12-23; further directories as identified), each submission or update verified by readback of the live listing. Leg C: listing presence and health read from each directory's public face at query time, deltas reported as state changes. Boundaries: ingress unconditional and unpriced - no revenue-share, distribution fee, paid placement, or commercial term with a directory is entered under this item (any such term is the principal's determination); ST-002 (no new workflow files); no personal information in any submission. Operative text: QUEUE__WORK__DIRECTORY__PRESENCE__AUTOMATION__01 (Ecosystem KV, Drive 1Pl96wHDrb5ZlKtE6oD10gwuZLqoIjqNq, MD5 89a4a5687c4635489d95fd0d7ca4045f).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__DIRECTORY__PRESENCE__AUTOMATION__01.md (Drive 1Pl96wHDrb5ZlKtE6oD10gwuZLqoIjqNq, MD5 89a4a5687c4635489d95fd0d7ca4045f)",
+        "StegVerse-Labs/.github#3507",
+        "data/canonical-task-registry.json G435"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "directory-presence-automation",
+          "x402-discovery-conformance",
+          "directory-listings"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "All four discovery items verified live 2026-12-26 by the filing seat: /.well-known/x402.json 200, /openapi.json 200, /llms.txt 200, CORS on the public face carries Access-Control-Allow-Origin: * with the x402 payment headers exposed"
+      ],
+      "expected_evidence_predicates": [
+        "DIRECTORY_CONFORMANCE_STANDING_READABLE",
+        "DIRECTORY_LISTINGS_VERIFIED_BY_READBACK",
+        "DIRECTORY_PRESENCE_AUTOMATION_IN_PLACE"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/DIRECTORY-PRESENCE-AUTOMATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+      "correlation_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+      "root_correlation_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+      "parent_task_id": null,
+      "goal": "Offload program absence test (Leg 12 of the offload completion program, Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): the program's final whole-ecosystem absence test. With the coordinator VM verifiably down for a full receipted window, every census function (F01-F05, F07-F13, B1-B6) is exercised from its published record, repo home, KV package, or StegNode participation install - never from a process on the coordinator VM - and each function's absence predicate from census section 6 is graded PASS or named in the six-field failure form. Precondition: Legs 1-11 discharged at their filed scopes, including every outstanding absence window (Leg 8 F05, Leg 9 F13/F07, Leg 9/B3, Leg 11 per-surface). Discharge: the per-function verdicts and the program verdict are appended to census section 9 in the Ecosystem KV filing; a PASS closes the program and lifts the gate that no owner outbound rides a VM-dependent surface. Boundaries: scheduled with the owner; no function is re-homed, re-built, or repaired inside the test window - a failure is graded and filed, not cured in place; ST-002 (no new workflow files); no personal information in any evidence.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01 (Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg)",
+        "StegVerse-Labs/.github#3669",
+        "data/canonical-task-registry.json G436"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "offload-program-absence-test",
+          "census-offload-completion"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Offload program Legs 1-11 state as filed in census section 9 (Ecosystem KV, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): Legs 2, 3, 4, 5, 6, 7, 10 absence windows PASS of record; Legs 8, 9, 9/B3, 11 builds discharged, windows named as this task's precondition",
+        "Registry stands at G436 via PR #3670 (squash 1dcaa5416b3c1df51f61fc77221d4efe32cb49d9); this request derives G436 to G437 through the merged tooling as the F05 absence window's live registration"
+      ],
+      "expected_evidence_predicates": [
+        "VM_DOWN_WINDOW_RECEIPTED",
+        "EVERY_CENSUS_FUNCTION_EXERCISED_FROM_PUBLISHED_RECORD",
+        "PROGRAM_VERDICT_FILED_TO_CENSUS"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/OFFLOAD-PROGRAM-ABSENCE-TEST-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "DOOR-NONCROSSING-CLASSES-001",
+      "correlation_id": "DOOR-NONCROSSING-CLASSES-001",
+      "root_correlation_id": "DOOR-NONCROSSING-CLASSES-001",
+      "parent_task_id": null,
+      "goal": "Door non-crossing classes conversion (successor record to DOOR__CONVERSION__07, filed 2026-12-26): convert the crossing door's non-crossing classes - FOLD, SIGNATURE, REFUND, AUTHORIZATION, REVOCATION, TRANSCRIPT, and the DOWNSTREAM singletons - off the coordinator host. DOOR__CONVERSION__07 (45,752 B, SHA-256 28823c59c72d5fde7d8bae23fdae4c6c691432bd9bb2131456e11d3d59a20840) stands discharged at the crossing-execution scope with the named remainder standing open: the door's non-crossing classes and their endpoint issuance routes still execute on this host, their conversion owned by no filed leg, taken by a successor record in the sequence. Leg A: census every named class and its endpoint issuance route and determine per class the converted form (edge-surface execution, or stage-and-establish through the Site dispatcher loops) on the __07/__09 precedent, the census opening the successor record; no class named in the remainder is dropped silently. Leg B: build each class's converted path and demote the on-host writers (door staging and endpoint issuance) to mirror in the MIRROR__DEMOTION form - origination refuses in the mirror form, receipted on the refusal side chains, local folds advancing only by mirror sync. Leg C: cure the endpoint HTTP 500 / issue_pair bound named at DOOR__CONVERSION__08 Amendment 06 and assigned at Amendment 07 Section E(ii) to MIRROR__DEMOTION__03's successor record - the endpoint answers HTTP 500 after the executor executes because its success-path pair issuance (CHAIN.issue_pair, the EVALUATION writer) stands closed under MIRROR__DEMOTION__03; the /sign response pair is carried by a converted path so the success path completes, without reopening EVALUATION origination on this host. Leg D: proof at this leg's scope - a stopped-host specimen in the __07 Amendment 05 form and mirror-refusal proofs per demoted writer. Boundaries: MIRROR__DEMOTION__03 stands; the settlement machinery (leg 2, DOOR__CONVERSION__09, discharged) is out of scope; staged runs and published folds are preserved and nothing staged is re-driven by hand; no gate or assertion is weakened; key material is never handled under this item (any signing goes only through the converted SKAP release paths); ST-002 governs any build; F08 is not this item's discharge predicate. Operative text: QUEUE__WORK__DOOR__NONCROSSING__CLASSES__01 (Ecosystem KV, Drive 1HRqq-_l5PTQeynKpaYYoj9y2UOe01oib, MD5 2398ded3091b9655e0acbaeaf45b0ed4).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__DOOR__NONCROSSING__CLASSES__01.md (Drive 1HRqq-_l5PTQeynKpaYYoj9y2UOe01oib, MD5 2398ded3091b9655e0acbaeaf45b0ed4)",
+        "StegVerse-Labs/.github#3507",
+        "data/canonical-task-registry.json G435"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "crossing-door",
+          "machine-economy-endpoint",
+          "noncrossing-classes",
+          "mirror-demotion-03-successor"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SKAP-TREE-STATE-READS-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "DOOR__CONVERSION__07 discharge grading: the blanket demotion predicate DOES NOT STAND in its blanket form - the door's non-crossing classes and their endpoint issuance routes still execute on this host, with the remainder named open for a successor record",
+        "DOOR__CONVERSION__07 step 5 scope proof: a TRANSCRIPT presentation to the door answered the ordinary 409 reservation refusal, not the mirror refusal - the non-crossing classes are untouched, exactly as scoped",
+        "DOOR__CONVERSION__08 Amendment 06: the endpoint answered HTTP 500 after the executor had executed in both attempts, its success-path pair issuance (CHAIN.issue_pair, the EVALUATION writer) standing closed under MIRROR__DEMOTION__03; Amendment 07 Section E(ii) assigns the bound to MIRROR__DEMOTION__03's successor record"
+      ],
+      "expected_evidence_predicates": [
+        "NONCROSSING_CLASSES_CENSUSED_AND_SCOPED",
+        "NONCROSSING_EXECUTION_CONVERTED_OFF_HOST",
+        "NONCROSSING_WRITERS_DEMOTED_TO_MIRROR",
+        "SIGN_RESPONSE_PAIR_BOUND_CURED",
+        "NONCROSSING_ABSENCE_RUN_PASSED_AT_SCOPE"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/DOOR-NONCROSSING-CLASSES-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
       "task_id": "ANCHOR-CHAIN-ASSESSMENT-001",
       "correlation_id": "ANCHOR-CHAIN-ASSESSMENT-001",
       "root_correlation_id": "ANCHOR-CHAIN-ASSESSMENT-001",
@@ -31805,38 +32021,41 @@
     },
     {
       "schema": "stegverse.canonical-task-record/v1",
-      "task_id": "DIRECTORY-PRESENCE-AUTOMATION-001",
-      "correlation_id": "DIRECTORY-PRESENCE-AUTOMATION-001",
-      "root_correlation_id": "DIRECTORY-PRESENCE-AUTOMATION-001",
+      "task_id": "DETERMINISTIC-AUDIT-ENGINE-001",
+      "correlation_id": "DETERMINISTIC-AUDIT-ENGINE-001",
+      "root_correlation_id": "DETERMINISTIC-AUDIT-ENGINE-001",
       "parent_task_id": null,
-      "goal": "Directory presence automation (Rigel, 2026-12-26): automate what the x402 directory intermediaries sell - discovery-conformance standing, directory submission carriage, and listing-presence verification for the 8374 machine-economy endpoint's routes - as standing lane work on StegVerse's own surfaces. Leg A: the endpoint's four discovery items (/.well-known/x402.json, /openapi.json, /llms.txt, CORS with the x402 payment headers exposed; cured in-house 2026-12-23, verified live 2026-12-26) read from the live public face as conformance state readable at query time, in state-transition form - no wall-clock polling runtime. Leg B: maintain the endpoint's listings in the public x402 directories (x402scan and the 402 Index, listed since 2026-11-18; PaidByBots, queued by the counterparty 2026-12-23; further directories as identified), each submission or update verified by readback of the live listing. Leg C: listing presence and health read from each directory's public face at query time, deltas reported as state changes. Boundaries: ingress unconditional and unpriced - no revenue-share, distribution fee, paid placement, or commercial term with a directory is entered under this item (any such term is the principal's determination); ST-002 (no new workflow files); no personal information in any submission. Operative text: QUEUE__WORK__DIRECTORY__PRESENCE__AUTOMATION__01 (Ecosystem KV, Drive 1Pl96wHDrb5ZlKtE6oD10gwuZLqoIjqNq, MD5 89a4a5687c4635489d95fd0d7ca4045f).",
+      "goal": "Build the Deterministic Audit Engine in StegVerse-org/StegVerse-SDK (issue #659): StegVerse's own deterministic audit capability over submitted records, answering the seam identified in engagement with Dillon C. (Logic Patterns), whose Deterministic Audit Engine publishes four claim classes - replay determinism, invariant preservation, schema adherence, causal chain integrity - behind a pay-to-verify gate with no public artifact a stranger can recompute. The engine replays a submitted record (hash chain, ledger, or state-transition log) end to end and issues a receipted determination per claim class, each measured and reported individually, never aggregate-only. Every run is an act: a receipt pair, its run record (input digest, rule-set version, per-class results, determination) published so a stranger can recompute the determination from the published parts alone, anchored on the anchor chains. Determinations are paid acts at the standing machine door (0.015 full evaluation) over the existing payment rails and crossing form, no new payment machinery. Failure semantics are named, never silent: a tampered record fails at the altered crossing with the failure named; an uncarried kind is named NOT_ALLOW; settlement success with verification failure is a named disposition. Boundaries: built from StegVerse's own record only - not from Dillon C.'s code, console, suite, or design; his public claims are the specification of the claim classes to meet, nothing more; no purchase of his product is an input; no personal information in the build or its runs; no new workflow files (ST-002). Discharge: merged PR with the implementation, the conformance suite green with every check individually named (including negative controls: tampered entry, broken causal link, schema-violating entry, uncarried kind), and at least one published public run with recompute instructions, graded by the coordinator seat from the published record. OWNER ACTS: NONE beyond the principal's standing direction of 2026-12-30 15:14 CST to file this build in the carriage that ensures completion.",
       "coordination_state": "PROPOSED",
       "source_refs": [
-        "Ecosystem KV QUEUE__WORK__DIRECTORY__PRESENCE__AUTOMATION__01.md (Drive 1Pl96wHDrb5ZlKtE6oD10gwuZLqoIjqNq, MD5 89a4a5687c4635489d95fd0d7ca4045f)",
-        "StegVerse-Labs/.github#3507",
-        "data/canonical-task-registry.json G435"
+        "StegVerse-org/StegVerse-SDK#659 (build issue, filed 2026-12-30)",
+        "StegVerse-org/StegVerse-SDK#660 (WIP PR, Copilot pickup verified by readback)",
+        "data/canonical-task-registry.json G439 (no exact row - this request)",
+        "Principal's seam-build pattern statement, 2026-12-30 (recorded in the coordinator seat's day record, ~/memory/2026-12-30.md)"
       ],
       "targets": {
         "organizations": [
-          "StegVerse-Labs"
+          "StegVerse-org"
         ],
         "repositories": [
-          "StegVerse-Labs/.github"
+          "StegVerse-org/StegVerse-SDK"
         ],
         "components": [
-          "directory-presence-automation",
-          "x402-discovery-conformance",
-          "directory-listings"
+          "deterministic-audit-engine",
+          "anchor-chains",
+          "payment-rails",
+          "canonical-registry"
         ]
       },
       "dependencies": [],
       "blockers": [],
-      "systemic_incident_ref": null,
-      "adjacent_task_refs": [],
+      "systemic_incident_ref": "Engagement-identified seams gated behind pay-to-verify boundaries (Dillon C. / Deterministic Audit Engine, 2026-12-13 and 2026-12-30; Drew Cool / Qubi, 2026-12-29) are answered by public builds from StegVerse's own record under the seam-build pattern the principal stated 2026-12-30; this build is the pattern's second instance (StegQubi, SDK #650, is the first)",
+      "adjacent_task_refs": [
+        "STEGVERSE-AGENT-PLAN-001"
+      ],
       "allowed_next_transitions": [
-        "INGRESS_ADMITTED",
-        "DEFERRED",
-        "SUPERSEDED"
+        "CLAIMED",
+        "RETURNED_WITH_PREDICATE"
       ],
       "authority_model": {
         "task_registry_mints_execution_authority": false,
@@ -31851,15 +32070,21 @@
         "reconciliation_ref": null
       },
       "existing_evidence_refs": [
-        "All four discovery items verified live 2026-12-26 by the filing seat: /.well-known/x402.json 200, /openapi.json 200, /llms.txt 200, CORS on the public face carries Access-Control-Allow-Origin: * with the x402 payment headers exposed"
+        "Issue #659 created in StegVerse-org/StegVerse-SDK (issue id 7395800285) with the full build specification",
+        "assign_copilot_to_issue returned success for issue #659; pickup verified by readback: WIP PR #660 '[WIP] Build the Deterministic Audit Engine for replayable determinations', draft, branch copilot/build-deterministic-audit-engine",
+        "Registry read from main 2026-12-30: generation 439, 235 tasks, no DETERMINISTIC-AUDIT-ENGINE-001 row"
       ],
       "expected_evidence_predicates": [
-        "DIRECTORY_CONFORMANCE_STANDING_READABLE",
-        "DIRECTORY_LISTINGS_VERIFIED_BY_READBACK",
-        "DIRECTORY_PRESENCE_AUTOMATION_IN_PLACE"
+        "AUDIT_ENGINE_IMPLEMENTATION_MERGED_IN_SDK",
+        "CONFORMANCE_SUITE_GREEN_EVERY_CHECK_NAMED",
+        "NEGATIVE_CONTROLS_PRODUCE_NAMED_FAILURES",
+        "PUBLIC_RUN_PUBLISHED_WITH_RECOMPUTE_INSTRUCTIONS",
+        "PUBLIC_RUN_RECOMPUTED_FROM_PUBLISHED_PARTS",
+        "DETERMINATION_ACT_WIRED_TO_MACHINE_DOOR"
       ],
       "handoff_projection_refs": [
-        "StegVerse-Labs/.github#3507"
+        "StegVerse-org/StegVerse-SDK#659",
+        "Muse KV projection (stegverse.me/node/kv/Muse): follow-up standing under act DETERMINISTIC-AUDIT-ENGINE-FILED-01"
       ],
       "worker_claim": {
         "authority": "WORKERCOORDINATOR",
@@ -31868,7 +32093,7 @@
         "projection_only": true
       },
       "cosv_task_vector": "10100000110000",
-      "source_state_vector_ref": "control/task-vectors/DIRECTORY-PRESENCE-AUTOMATION-001.json"
+      "source_state_vector_ref": "control/task-vectors/DETERMINISTIC-AUDIT-ENGINE-001.json"
     },
     {
       "schema": "stegverse.canonical-task-record/v1",
@@ -34229,6 +34454,77 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/PUBLIC-SURFACE-NODE-READ-CENSUS-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "RECONSTRUCTION-CASE-SERVICE-001",
+      "correlation_id": "RECONSTRUCTION-CASE-SERVICE-001",
+      "root_correlation_id": "RECONSTRUCTION-CASE-SERVICE-001",
+      "parent_task_id": null,
+      "goal": "Reconstruction case service (Rigel, ratified 2026-12-26): stand up the fixed-scope record reconstruction and determination case service at the ratified price - $25 per case (up to 200 records, receipt-level resolution, one settlement export, one evidence packet with reproducible arithmetic and named unknowns; overage $6.50 per additional 100 records, span x resolution at the landed rail prices), entered in PRICING__OF__RECORD__09 (Ecosystem KV, Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19). Leg A: a public case-intake route issuing a receipted case ID and stating the terms before work (fixed scope, price, overage form, data terms - redacted inputs only, case-scoped, deletion date named at intake, no private keys or API secrets accepted). Leg B: deterministic reconstruction of the submitted record set against its checkpoints and reconciliation of quoted value, fees, spread, and proceeds on the existing record machinery, the determination and packet hash on the record, customer inputs never on any public record. Leg C: delivery of the recomputable evidence packet and payment collected by StegVerse LLC, the contracting entity, through its standing routes. Boundaries: the ratified price form only (no lane repricing or scope extension); no custody of customer funds at any point (the service sells the determination, never intermediation); the Personal-Information Invariant binds the ecosystem side; ST-002 governs any build. Derivation of record: REVENUE__PROPOSALS__GRADING__01 under the StegVerse product revenue launch goal (SV-RECON-001 measured governed reconstruction costs; span x resolution; the $300 lane-month capacity basis). Operative text: QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01 (Ecosystem KV, Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b).",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Ecosystem KV QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01.md (Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b)",
+        "Ecosystem KV PRICING__OF__RECORD__09.md (Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19)",
+        "StegVerse-Labs/.github#3507",
+        "data/canonical-task-registry.json G435"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "reconstruction-case-service",
+          "case-intake",
+          "determination-delivery"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "DIRECTORY-PRESENCE-AUTOMATION-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Price ratified by the principal 2026-12-26 and entered in PRICING__OF__RECORD__09, filed in the Ecosystem KV coordination folder with stored size/MD5 verified",
+        "Derivation of record: REVENUE__PROPOSALS__GRADING__01 (revenue launch goal documents) - SV-RECON-001 measured governed reconstruction at $0.006880-$0.007116 per admissible outcome; span x resolution price form; $300 lane-month capacity basis"
+      ],
+      "expected_evidence_predicates": [
+        "CASE_INTAKE_LIVE_WITH_TERMS",
+        "CASE_EXECUTION_PROVED_ON_FIXTURE",
+        "CASE_SERVICE_STANDING"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github#3507"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/RECONSTRUCTION-CASE-SERVICE-001.json"
     },
     {
       "schema": "stegverse.canonical-task-record/v1",

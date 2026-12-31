@@ -1,0 +1,35 @@
+{
+  "identity": "StegVerse-Labs/.github:task:RECONSTRUCTION-CASE-SERVICE-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01.md (Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b)",
+    "Ecosystem KV PRICING__OF__RECORD__09.md (Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19)",
+    "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-26T22:52:45Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

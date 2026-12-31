@@ -181,6 +181,47 @@ class CandidateTests(unittest.TestCase):
         again = self.run_cli((self.root / "out/request.json").read_bytes(), success=True)
         self.assertEqual(files, again["verify"]["derived_files"])
 
+    def test_portable_entrypoint_and_delta(self):
+        self.fixture(427)
+        fixture_root = self.cli.parents[1]
+        (fixture_root / "tools").mkdir()
+        tool = fixture_root / "tools/canonical_registry_derivation.py"
+        shutil.copyfile(ROOT / "tools/canonical_registry_derivation.py", tool)
+        r = self.request
+        r["record"].update(parent_task_id=r["task_id"], authority_model="NONE_REGISTRATION_ONLY",
+                           completion={"predicate": "LANE_RESEAT_V1_1_REVIEW_DISCHARGED_OR_NONALLOW"},
+                           worker_claim=None)
+        r["sealed_scope"]["schema"] = "stegverse.dual-scope-seal/v1"
+        self.src.write_bytes(dump(r))
+        base = (fixture_root / "data/canonical-task-registry.json").read_bytes()
+        cmd = [sys.executable, "-B", str(tool), "--request", str(self.src),
+               "--out", str(self.out), "--repair-legacy"]
+        result = subprocess.run(cmd, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        delta = json.loads(result.stdout)
+        self.assertEqual(delta, json.loads((self.out / "delta.json").read_bytes()))
+        receipt = json.loads((self.out / "receipt.json").read_bytes())
+        self.assertTrue(all(receipt[mode]["disposition"] == "ALLOW" for mode in ("plan", "apply", "verify")))
+        before = json.loads(base)
+        after = json.loads((self.out / "candidate/data/canonical-task-registry.json").read_bytes())
+        self.assertEqual((delta["predecessor_generation"], delta["successor_generation"]), (427, 428))
+        self.assertEqual(after["tasks"], before["tasks"] + [delta["row"]])
+        self.assertEqual(delta["derived_files"], receipt["verify"]["derived_files"])
+        self.assertEqual((fixture_root / "data/canonical-task-registry.json").read_bytes(), base)
+        verify = subprocess.run([sys.executable, "-B", str(fixture_root / "scripts/canonical_task_registration_transition.py"),
+                                 "verify", "--request", str(self.out / "request.json"),
+                                 "--base", str(fixture_root), "--head", str(self.out / "candidate")],
+                                capture_output=True)
+        self.assertEqual(verify.returncode, 0, verify.stderr)
+        r["observed_registry_generation"] = 1
+        self.src.write_bytes(dump(r))
+        stale_out = self.root / "stale"
+        failed = subprocess.run(cmd[:cmd.index("--out") + 1] + [str(stale_out), "--repair-legacy"],
+                                capture_output=True)
+        self.assertEqual(failed.returncode, 1)
+        self.assertEqual(json.loads(failed.stderr)["failure_code"], "REGISTRY_GENERATION_NOT_OBSERVED_TIP")
+        self.assertFalse(stale_out.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

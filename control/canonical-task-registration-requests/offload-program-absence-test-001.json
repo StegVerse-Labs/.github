@@ -1,0 +1,141 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "offload-program-absence-test-001",
+ "task_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+ "observed_registry_generation": 436,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the offload program census (Leg 12), Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01 (Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg)",
+   "StegVerse-Labs/.github#3669",
+   "StegVerse-Labs/.github PR #3670 (squash 1dcaa5416b3c1df51f61fc77221d4efe32cb49d9)"
+  ],
+  "observed_at": "2026-12-30T05:28:26Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries OFFLOAD-PROGRAM-ABSENCE-TEST-001 and no OFFLOAD-PROGRAM-* task identity exists in the registry (G436, 233 tasks, read in full 2026-12-30)",
+  "Distinct from WORKSPACE-OFFLOAD-001 (the 2026-12-17 workspace offload census task): this item is the offload completion program's final absence test (Leg 12), not the census that opened it",
+  "Distinct from CANONICAL-REGISTRY-DERIVATION-001 (the F05 tooling task): that task built the derivation surface; this registration is filed through it as the F05 absence window's live specimen"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+  "correlation_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+  "root_correlation_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+  "parent_task_id": null,
+  "goal": "Offload program absence test (Leg 12 of the offload completion program, Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): the program's final whole-ecosystem absence test. With the coordinator VM verifiably down for a full receipted window, every census function (F01-F05, F07-F13, B1-B6) is exercised from its published record, repo home, KV package, or StegNode participation install - never from a process on the coordinator VM - and each function's absence predicate from census section 6 is graded PASS or named in the six-field failure form. Precondition: Legs 1-11 discharged at their filed scopes, including every outstanding absence window (Leg 8 F05, Leg 9 F13/F07, Leg 9/B3, Leg 11 per-surface). Discharge: the per-function verdicts and the program verdict are appended to census section 9 in the Ecosystem KV filing; a PASS closes the program and lifts the gate that no owner outbound rides a VM-dependent surface. Boundaries: scheduled with the owner; no function is re-homed, re-built, or repaired inside the test window - a failure is graded and filed, not cured in place; ST-002 (no new workflow files); no personal information in any evidence.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01 (Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg)",
+   "StegVerse-Labs/.github#3669",
+   "data/canonical-task-registry.json G436"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "offload-program-absence-test",
+    "census-offload-completion"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Offload program Legs 1-11 state as filed in census section 9 (Ecosystem KV, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): Legs 2, 3, 4, 5, 6, 7, 10 absence windows PASS of record; Legs 8, 9, 9/B3, 11 builds discharged, windows named as this task's precondition",
+   "Registry stands at G436 via PR #3670 (squash 1dcaa5416b3c1df51f61fc77221d4efe32cb49d9); this request derives G436 to G437 through the merged tooling as the F05 absence window's live registration"
+  ],
+  "expected_evidence_predicates": [
+   "VM_DOWN_WINDOW_RECEIPTED",
+   "EVERY_CENSUS_FUNCTION_EXERCISED_FROM_PUBLISHED_RECORD",
+   "PROGRAM_VERDICT_FILED_TO_CENSUS"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github#3507"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Offload program absence test (Leg 12 of the offload completion program, Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): the program's final whole-ecosystem absence test. With the coordinator VM verifiably down for a full receipted window, every census function (F01-F05, F07-F13, B1-B6) is exercised from its published record, repo home, KV package, or StegNode participation install - never from a process on the coordinator VM - and each function's absence predicate from census section 6 is graded PASS or named in the six-field failure form. Precondition: Legs 1-11 discharged at their filed scopes, including every outstanding absence window (Leg 8 F05, Leg 9 F13/F07, Leg 9/B3, Leg 11 per-surface). Discharge: the per-function verdicts and the program verdict are appended to census section 9 in the Ecosystem KV filing; a PASS closes the program and lifts the gate that no owner outbound rides a VM-dependent surface. Boundaries: scheduled with the owner; no function is re-homed, re-built, or repaired inside the test window - a failure is graded and filed, not cured in place; ST-002 (no new workflow files); no personal information in any evidence.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "offload-program-absence-test",
+     "census-offload-completion"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "VM_DOWN_WINDOW_RECEIPTED",
+    "EVERY_CENSUS_FUNCTION_EXERCISED_FROM_PUBLISHED_RECORD",
+    "PROGRAM_VERDICT_FILED_TO_CENSUS"
+   ],
+   "finish_point": {
+    "acceptance_test": "With the coordinator VM verifiably down for a full receipted window, every census function's absence predicate is re-run from its published record or repo/KV home; each function's verdict and the program verdict stand appended to census section 9 in the Ecosystem KV filing",
+    "predicate": "PROGRAM_VERDICT_FILED_TO_CENSUS",
+    "verifier_entrypoint": "Independent lane readback of the window receipt and the per-function evidence against census section 9 (Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg)",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:2a5f0214a5d6c7d5051a0278fa076d09ad0dbdab0177e695406f1c6b64c684f4",
+  "supersedes_scope_digest": null
+ }
+}

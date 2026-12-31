@@ -2,7 +2,7 @@
  "schema": "stegverse.canonical-task-registration-request/v1",
  "request_id": "reconstruction-case-service-001",
  "task_id": "RECONSTRUCTION-CASE-SERVICE-001",
- "observed_registry_generation": 435,
+ "observed_registry_generation": 439,
  "registration_mode": "NEW_IDENTITY",
  "issue": "StegVerse-Labs/.github#3507",
  "allocation_request_ref": null,
@@ -111,7 +111,7 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dualscope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
    "goal": "Reconstruction case service (Rigel, ratified 2026-12-26): stand up the fixed-scope record reconstruction and determination case service at the ratified price - $25 per case (up to 200 records, receipt-level resolution, one settlement export, one evidence packet with reproducible arithmetic and named unknowns; overage $6.50 per additional 100 records, span x resolution at the landed rail prices), entered in PRICING__OF__RECORD__09 (Ecosystem KV, Drive 1qnA8gJcW6gGeOG2I0Ov2k0vNz0ulZPd5, MD5 d28e4c8331e3b41099fcd56d84007f19). Leg A: a public case-intake route issuing a receipted case ID and stating the terms before work (fixed scope, price, overage form, data terms - redacted inputs only, case-scoped, deletion date named at intake, no private keys or API secrets accepted). Leg B: deterministic reconstruction of the submitted record set against its checkpoints and reconciliation of quoted value, fees, spread, and proceeds on the existing record machinery, the determination and packet hash on the record, customer inputs never on any public record. Leg C: delivery of the recomputable evidence packet and payment collected by StegVerse LLC, the contracting entity, through its standing routes. Boundaries: the ratified price form only (no lane repricing or scope extension); no custody of customer funds at any point (the service sells the determination, never intermediation); the Personal-Information Invariant binds the ecosystem side; ST-002 governs any build. Derivation of record: REVENUE__PROPOSALS__GRADING__01 under the StegVerse product revenue launch goal (SV-RECON-001 measured governed reconstruction costs; span x resolution; the $300 lane-month capacity basis). Operative text: QUEUE__WORK__RECONSTRUCTION__CASE__SERVICE__01 (Ecosystem KV, Drive 1ADAN8YL4MweCVBu16bBJfGSYGxGE7_Yn, MD5 88e5ba20b8dd5650a1019334b4e4899b).",
    "targets": {
