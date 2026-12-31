@@ -55,7 +55,7 @@ def replay(raw, manifest, dcac, head, start, end):
         when = datetime.fromisoformat(c['ts'])
         if c['kind'] == 'REFUND_ENDPOINT_SIDE' and when < end:
             r = c['refund']
-            refunds.setdefault(r['settlement_tx_hash'], []).append((when, pair, r['refundable_micro_usdc']))
+            refunds.setdefault(r['settlement_tx_hash'], []).append((when, pair, r.get('refundable_micro_usdc')))
         if not start <= when < end:
             continue
         if c['kind'] not in ('SETTLEMENT_ENDPOINT_SIDE', 'RECEIPT_ENDPOINT_SIDE'):
@@ -92,14 +92,15 @@ def replay(raw, manifest, dcac, head, start, end):
     check(previous == head, 'DCAC head')
     valid = {t:v for t,v in transfers.items() if all(ids[i] == 1 and i not in negated for i in v[:2])}
     # A settlement is owed back once, in the period of its first refund record, however many
-    # records name it. Records that disagree on the amount are listed, never summed.
+    # records name it. Records that disagree, or whose amount is not a positive whole number,
+    # are listed as disputed, never summed.
     owed, disputed, repeats = {}, [], {}
     for source, records in refunds.items():
         if not start <= records[0][0]:
             continue
         if len(records) > 1:
             repeats[source] = [r[1] for r in records]
-        if len({r[2] for r in records}) == 1:
+        if all(type(r[2]) is int and r[2] > 0 for r in records) and len({r[2] for r in records}) == 1:
             owed[source] = records[0][2]
         else:
             disputed.append(source)

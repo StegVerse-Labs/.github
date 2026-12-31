@@ -58,6 +58,11 @@ class Refunds(unittest.TestCase):
         r = replay([(2, 'tx1', 500), (3, 'tx1', 600)])
         self.assertEqual((r['disputed_refund_sources'], r['refundable_micro_usdc']), (['tx1'], 0))
 
+    def test_an_amount_that_is_not_a_positive_integer_is_disputed(self):
+        for bad in (-500, 0, None, True, 5.0, '500'):
+            r = replay([(2, 'tx1', bad)])
+            self.assertEqual((r['disputed_refund_sources'], r['refundable_micro_usdc']), (['tx1'], 0), bad)
+
     def test_a_repeat_in_a_later_period_is_not_owed_again(self):
         refunds = [(2, 'tx1', 500), (20, 'tx1', 500)]
         self.assertEqual(replay(refunds, 1, 10)['refundable_micro_usdc'], 500)
@@ -105,18 +110,21 @@ class Gate(unittest.TestCase):
         self.assertIn('WORKER_USAGE_BOUND', r['failed_predicates'])
         self.assertIsNone(r['lanes']['a']['monthly_gap'])
 
-    def test_disposition_alone_does_not_open_it(self):
-        r = report.report(replay([]), ['a'], disposition=dict(decision='ALLOW', receipt_ref='x'))
-        self.assertFalse(r['production'])
-
-    def test_every_predicate_is_needed(self):
+    def test_production_stays_false_on_the_most_favourable_input(self):
+        rail_ = dict(replay([]), eligible_for_close=True)
         state = dict(observed_flows=[dict(lane='a')], bound_events=1, accepted_task_receipts=1, external_net=0)
-        good = dict(rail=replay([]), lanes=['a'], state=state, disposition=dict(decision='ALLOW', receipt_ref='x'))
-        self.assertTrue(report.report(**good)['production'])
-        for key in ('bound_events', 'accepted_task_receipts'):
-            self.assertFalse(report.report(**dict(good, state=dict(state, **{key: 0})))['production'])
-        self.assertFalse(report.report(**dict(good, state=dict(state, external_net=None)))['production'])
-        self.assertFalse(report.report(**dict(good, disposition=None))['production'])
+        r = report.report(rail_, ['a'], state)
+        self.assertIs(r['production'], False)
+        self.assertEqual(r['failed_predicates'], ['PRODUCTION_DISPOSITION_VERIFIED'])
+
+    def test_caller_cannot_supply_a_disposition(self):
+        self.assertRaises(TypeError, report.report, replay([]), ['a'], None, dict(decision='ALLOW', receipt_ref='x'))
+
+    def test_ineligible_rail_and_foreign_lane_are_named(self):
+        state = dict(observed_flows=[dict(lane='foreign')], bound_events=1, accepted_task_receipts=1, external_net=0)
+        failed = report.report(dict(replay([]), broken_links=[5]), ['a'], state)['failed_predicates']
+        self.assertIn('RAIL_ELIGIBLE_FOR_CLOSE', failed)
+        self.assertIn('EVERY_LANE_KNOWN', failed)
 
 
 if __name__ == '__main__':
