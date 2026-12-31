@@ -102,6 +102,54 @@ class Read(selfcheck.Example):
         self.assertRaises(ValueError, read.flows, src, [])
 
 
+    def deliver(self, allow=True, origin=True, tamper=False):
+        class Native:
+            def build_state_receipt(_, **fields):
+                if tamper:
+                    fields['required_evidence_manifest'].pop()
+                return dict(fields, schema='stegverse.canonical-state-transition-receipt/v1')
+
+            def submit_state_receipt(_, receipt):
+                self.sent = receipt
+                return {'status': 'BOUNDARY'}
+
+        self.sent = None
+        row = self.rows
+        context = dict(transition_id='delivery', recorded_at='2026-12-01T00:00:00Z',
+                       governance_decision_ref_where_applicable='g', subject_or_correlation_id=row['bindings']['task_id'])
+        return read.deliver_work(Native(), context, row['bindings'], [row['verified_usage']],
+                                 [row['invoice_controls']], [row['acceptances']], self.obs, ['a','b'],
+                                 lambda *_: allow, lambda *_: origin)
+
+    def test_delivery_boundary_and_digests(self):
+        self.assertEqual(self.deliver(), {'status': 'BOUNDARY'})
+        entries = self.sent['required_evidence_manifest']
+        self.assertEqual(len(entries), 4)
+        for item in entries:
+            self.assertEqual(item['sha256'], rail.digest(rail.canonical(item['content'])))
+            self.assertEqual(item['origin_transition_id'], 'delivery')
+
+    def test_denied_before_submission(self):
+        for change in [dict(allow=1), dict(origin=False), dict(tamper=True)]:
+            self.assertRaises(ValueError, self.deliver, **change)
+            self.assertIsNone(self.sent)
+
+    def test_wrong_event_id(self):
+        self.rows['verified_usage']['event_id'] = 'foreign'
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+    def test_nonunique_observation(self):
+        self.obs['records'].append(self.obs['records'][0])
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+    def test_denied_self_acceptance(self):
+        self.rows['acceptances']['reviewer_lane_id'] = self.rows['bindings']['lane_id']
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+
 class Gate(unittest.TestCase):
     def test_rail_alone_is_never_production(self):
         r = report.report(replay([(2, 'tx1', 500)]), ['a'])
