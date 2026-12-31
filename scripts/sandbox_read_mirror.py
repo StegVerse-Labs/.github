@@ -205,7 +205,8 @@ def fetch(base: str, out: Path, get=_get) -> dict:
     body, observed_at = get(url)
     if _http_date(observed_at) is None:
         raise MirrorFailure("OBSERVED_AT_ABSENT", "the docket response carries a parseable UTC HTTP Date header",
-                            f"got {observed_at!r}; the mirror reads no clock of its own, so it records none")
+                            "the header is missing or is not an explicit-UTC HTTP date (its value is not repeated here); "
+                            "the mirror reads no clock of its own, so it records none")
     index = parse_docket(body)
     closing, closed_at = get(url)
     if closing != body:
@@ -216,7 +217,9 @@ def fetch(base: str, out: Path, get=_get) -> dict:
         raise MirrorFailure("SNAPSHOT_CLOSED_AT_INVALID",
                             "the closing docket response carries a UTC HTTP Date header not earlier than "
                             "the opening one",
-                            f"opening {observed_at!r}, closing {closed_at!r}; re-run fetch, and report a "
+                            ("the closing header is missing or is not an explicit-UTC HTTP date"
+                             if t1 is None else "the closing header is earlier than the opening one")
+                            + " (header values are not repeated here); re-run fetch, and report a "
                             "non-UTC or zone-less Date header to the chamber operator")
     refuse_other_files(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -280,9 +283,9 @@ def check_observation(manifest: dict, n: int) -> str:
     observed, closed = manifest.get("observed_at"), manifest.get("snapshot_closed_at")
     t0, t1 = _http_date(observed), _http_date(closed)
     if t0 is None:
-        errs.append(f"observed_at is an HTTP date (got {observed!r})")
+        errs.append("observed_at is an HTTP date (value not repeated here)")
     if t1 is None:
-        errs.append(f"snapshot_closed_at is an HTTP date (got {closed!r})")
+        errs.append("snapshot_closed_at is an HTTP date (value not repeated here)")
     if t0 is not None and t1 is not None and t1 < t0:
         errs.append("snapshot_closed_at is not earlier than observed_at")
     if manifest["files"]["docket.json"].get("response_date") != observed:

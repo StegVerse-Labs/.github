@@ -275,6 +275,24 @@ class SandboxReadMirrorTest(unittest.TestCase):
             mp.write_text(json.dumps(man))
             self.assertEqual(self.code(m.verify, self.out), "MIRROR_OBSERVATION_MALFORMED", bad)
 
+    def test_a_bad_date_header_is_never_echoed_in_the_failure(self):
+        marker = "MARKER-9f3c Thu, 17 Dec 2026 22:40:01 +0100"
+        for opening, closing in ((marker, DATE), (DATE, marker)):
+            with self.assertRaises(m.MirrorFailure) as cm:
+                m.fetch(BASE, self.out, get=self.dated_get(opening, closing))
+            self.assertNotIn("MARKER-9f3c", json.dumps(cm.exception.fields))
+            self.assertEqual(list(self.out.iterdir()), [])
+        m.fetch(BASE, self.out, get=fake_get({"A-001": ("OPEN", 1)}))
+        mp = self.out / "MIRROR_MANIFEST.json"
+        good = mp.read_text()
+        for key in ("observed_at", "snapshot_closed_at"):
+            man = json.loads(good)
+            man[key] = marker
+            mp.write_text(json.dumps(man))
+            with self.assertRaises(m.MirrorFailure) as cm:
+                m.verify(self.out)
+            self.assertNotIn("MARKER-9f3c", json.dumps(cm.exception.fields))
+
     def test_mixed_aware_and_naive_closing_date_refuses_fetch_before_write(self):
         naive = "Thu, 17 Dec 2026 22:40:01 -0000"
         for opening, closing, code in ((DATE, naive, "SNAPSHOT_CLOSED_AT_INVALID"),
