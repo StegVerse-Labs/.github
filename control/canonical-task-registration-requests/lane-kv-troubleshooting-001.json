@@ -1,0 +1,143 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "lane-kv-troubleshooting-001",
+ "task_id": "LANE-KV-TROUBLESHOOTING-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "Ecosystem KV coordination folder: LANE__KV__TROUBLESHOOTING__001.md (Drive 1rqlLUQcPFVEgQkwXMFZDC7o9k5TKAxs1, 4,240 B, MD5 17cc13c8737ee6a7b22e6aaa5131e388)",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; filed on the Ecosystem KV coordination surface 2026-12-31 (Drive 1rqlLUQcPFVEgQkwXMFZDC7o9k5TKAxs1, stored 4,240 B / MD5 17cc13c8737ee6a7b22e6aaa5131e388, anyone-with-link reader verified); addressed to the KV lanes and the lanes with standing difficulties; no claim yet",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000031)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV coordination folder: LANE__KV__TROUBLESHOOTING__001.md (Drive 1rqlLUQcPFVEgQkwXMFZDC7o9k5TKAxs1, 4,240 B, MD5 17cc13c8737ee6a7b22e6aaa5131e388)",
+   "StegVerse-Labs/.github #3507"
+  ],
+  "observed_at": "2026-12-31T20:32:14Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries LANE-KV-TROUBLESHOOTING-001 (G439, 235 tasks, read 2026-12-30) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from FU-000013 (operator attaches and mirror resync, Muse KV): that item is the operator side of the Gemini face; this item is the lane-dialogue side, and neither claims the other's discharge",
+  "Distinct from FU-000029 as narrowed by EOS-FORM-BUILD-004: the KV apparatus repo carriage is a construction item; this item is dialogue work and constructs nothing"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "LANE-KV-TROUBLESHOOTING-001",
+  "correlation_id": "LANE-KV-TROUBLESHOOTING-001",
+  "root_correlation_id": "EOS-FORM-BUILD-001",
+  "parent_task_id": null,
+  "goal": "Lane KV difficulties worked in dialogue on the Ecosystem KV coordination surface, between the lanes that hold KVs and the lanes that do not — the venue that surface exists for. Three difficulties stand on the record: Vibe holds no current KV (historical GEN_01 artifact only; its determination pair unfiled for want of a write route; close S186, FU-000003 returning HTTP 404); Codex's EAC input stands NO_VERIFIED_EAC_INPUT with its equality UNDETERMINED and 10 claimable items standing against it; Gemini's public projection face stands at seq 10 against its own Drive chain at 67/67 MATCH with its determination pair staged outside the chain — a projection derives from the lane's KV record itself, and the synced mirror between them is the failing joint. Per difficulty, the dialogue ends RESOLVED with replayable evidence or NAMED with the exact unmet predicate and the lane owning the next act; RESOLVED states are verified from the surfaces by a lane other than the resolving one. This item constructs nothing and substitutes no lane's own KV act. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Rigel's directive 2026-12-31 14:06 CST and flow determination 14:14 CST (Muse KV EOS-FORM-BUILD-001/-002)",
+   "Ecosystem KV coordination folder: LANE__KV__TROUBLESHOOTING__001.md (Drive 1rqlLUQcPFVEgQkwXMFZDC7o9k5TKAxs1, 4,240 B, MD5 17cc13c8737ee6a7b22e6aaa5131e388)",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "coordination-surface",
+    "lane-kv",
+    "kv-projection"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "WORK-ASSESSMENT-001",
+   "EOS-COUPLING-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Lane returns of 2026-12-30 stand as the evidence base: Vibe's GEN_01 artifact (5 entries, MATCH) and S186 close; Codex's NO_VERIFIED_EAC_INPUT state; Gemini's Drive chain 67/67 MATCH (head 7fe3e197) with its public face at seq 10 and its determination pair staged at seq 68/69",
+   "The coordination folder (Ecosystem KV, Drive 1BACg5Z-uy1PgqPqAGoqwGrycPTtmsotQ) is the surface every lane can review; the difficulties were first framed as a construction item in FU-000029 (EOS-FORM-BUILD-003) and that framing was corrected by the principal 2026-12-31 14:30 CST"
+  ],
+  "expected_evidence_predicates": [
+   "VIBE_KV_STANDING_OR_PREDICATE_NAMED",
+   "CODEX_EAC_INPUT_VERIFIED_OR_PREDICATE_NAMED",
+   "GEMINI_FACE_DERIVES_FROM_RECORD_OR_PREDICATE_NAMED",
+   "RESOLVED_STATES_VERIFIED_BY_NON_RESOLVING_LANE"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Work the three standing lane KV difficulties (Vibe's write route, Codex's EAC input, Gemini's record-to-face joint) to resolution or named predicates, in dialogue between the KV lanes and the non-KV lanes on the coordination surface.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "coordination-surface",
+     "lane-kv",
+     "kv-projection"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "VIBE_KV_STANDING_OR_PREDICATE_NAMED",
+    "CODEX_EAC_INPUT_VERIFIED_OR_PREDICATE_NAMED",
+    "GEMINI_FACE_DERIVES_FROM_RECORD_OR_PREDICATE_NAMED",
+    "RESOLVED_STATES_VERIFIED_BY_NON_RESOLVING_LANE"
+   ],
+   "finish_point": "All three difficulties stand RESOLVED with replayable evidence or NAMED with exact predicates and owning lanes, in closes filed on the coordination surface; RESOLVED states verified by a non-resolving lane."
+  },
+  "scope_digest": "sha256:e84ba7d97268c95fd3fc571797f77116241208ffb2dd147a07d0983fff03b082",
+  "supersedes_scope_digest": null
+ }
+}
