@@ -112,9 +112,9 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
-   "goal": "Give the read-face migration VM-independent sources: the standing offer and router catalog standing as anchored records in the Site repo's published tree.",
+   "goal": "Publish the two standing records the 8374 read-face migration (Site#2006, PR #2007) is blocked on — the standing offer and the router catalog — as ecosystem records at published addresses a Cloudflare Worker can read. A declared task in the Site repo (ST-002: no new workflow files) fetches the two public faces (8374.stegverse.org/offer; /router/catalog — 339 sellers, chain 1,420 entries / 710 pairs at last read) and commits them into the repo's published tree, each carrying the chain anchor it was taken at and the fetch time; the task is re-runnable in the same form, from the ecosystem's own machinery, with no step on the coordinator VM beyond the public faces it already serves and no step by any lane's hand. On discharge, a comment on Site#2006 names the addresses as PR #2007's unblocked sources. The crossing write path (leg 2 of #2006) is untouched. OWNER ACTS: NONE.",
    "targets": {
     "organizations": [
      "StegVerse-Labs"
@@ -134,9 +134,14 @@
     "RERUN_DEMONSTRATED_SECOND_COMMIT",
     "SOURCES_NAMED_ON_SITE_2006"
    ],
-   "finish_point": "Both records standing at published addresses with their anchors; a re-run demonstrated; the addresses named on Site#2006."
+   "finish_point": {
+    "acceptance_test": "Both records standing at published addresses with their anchors; a re-run demonstrated; the addresses named on Site#2006.",
+    "predicate": "ME_FACES_SOURCE_PUBLICATION_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-Labs/Site#2010",
+    "lowest_supported_mode": "E0"
+   }
   },
-  "scope_digest": "sha256:e8719089d29de7bbb5f5e8213c6ab3bd3a5fd4ac8889be5a7c3b4f382b20510e",
+  "scope_digest": "sha256:7d97e403f8dbe7d9c9f8ca8e44c2897fc04d3df03673bdfd208b895cdd7af1df",
   "supersedes_scope_digest": null
  }
 }

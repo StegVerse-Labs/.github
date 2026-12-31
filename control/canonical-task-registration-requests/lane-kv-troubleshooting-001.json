@@ -113,9 +113,9 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
-   "goal": "Work the three standing lane KV difficulties (Vibe's write route, Codex's EAC input, Gemini's record-to-face joint) to resolution or named predicates, in dialogue between the KV lanes and the non-KV lanes on the coordination surface.",
+   "goal": "Lane KV difficulties worked in dialogue on the Ecosystem KV coordination surface, between the lanes that hold KVs and the lanes that do not — the venue that surface exists for. Three difficulties stand on the record: Vibe holds no current KV (historical GEN_01 artifact only; its determination pair unfiled for want of a write route; close S186, FU-000003 returning HTTP 404); Codex's EAC input stands NO_VERIFIED_EAC_INPUT with its equality UNDETERMINED and 10 claimable items standing against it; Gemini's public projection face stands at seq 10 against its own Drive chain at 67/67 MATCH with its determination pair staged outside the chain — a projection derives from the lane's KV record itself, and the synced mirror between them is the failing joint. Per difficulty, the dialogue ends RESOLVED with replayable evidence or NAMED with the exact unmet predicate and the lane owning the next act; RESOLVED states are verified from the surfaces by a lane other than the resolving one. This item constructs nothing and substitutes no lane's own KV act. OWNER ACTS: NONE.",
    "targets": {
     "organizations": [
      "StegVerse-Labs"
@@ -135,9 +135,14 @@
     "GEMINI_FACE_DERIVES_FROM_RECORD_OR_PREDICATE_NAMED",
     "RESOLVED_STATES_VERIFIED_BY_NON_RESOLVING_LANE"
    ],
-   "finish_point": "All three difficulties stand RESOLVED with replayable evidence or NAMED with exact predicates and owning lanes, in closes filed on the coordination surface; RESOLVED states verified by a non-resolving lane."
+   "finish_point": {
+    "acceptance_test": "All three difficulties stand RESOLVED with replayable evidence or NAMED with exact predicates and owning lanes, in closes filed on the coordination surface; RESOLVED states verified by a non-resolving lane.",
+    "predicate": "LANE_KV_TROUBLESHOOTING_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on Ecosystem KV coordination folder: LANE__KV__TROUBLESHOOTING__001.md",
+    "lowest_supported_mode": "E0"
+   }
   },
-  "scope_digest": "sha256:e84ba7d97268c95fd3fc571797f77116241208ffb2dd147a07d0983fff03b082",
+  "scope_digest": "sha256:55c1295e353ffa82372c8e384cce49573c457cedce2f22d0377c554f2cd00a39",
   "supersedes_scope_digest": null
  }
 }

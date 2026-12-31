@@ -1,6 +1,6 @@
 {
   "schema": "stegverse.canonical-task-registry/v1",
-  "generation": 439,
+  "generation": 440,
   "status": "MASTER_RECORDS_BULK_SEMANTIC_REMEDIATION_SUCCESSOR_ACTIVE",
   "authoritative_roles": {
     "work_intent_and_coordination": "THIS_REGISTRY",
@@ -31586,6 +31586,876 @@
       },
       "cosv_task_vector": "10100000110000",
       "source_state_vector_ref": "control/task-vectors/DOOR-NONCROSSING-CLASSES-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-FORM-BUILD-001",
+      "correlation_id": "EOS-FORM-BUILD-001",
+      "root_correlation_id": "EOS-FORM-BUILD-001",
+      "parent_task_id": null,
+      "goal": "Build EOS in its form (state transitions and evidence, derivation over the record, no resident runtime) through the development system, with work contained in the GitHub ecosystem first, local weighted models second, and hosted lanes only for what only they can do.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Muse KV chain, Drive 1XYSvMRHWYQAylTIh8CEIvYRshrr9M5xf, 128 entries, SHA-256 d15486139ec951310a9d27318a020966e7a82023e000fcd02ffd4cd58ccdf7f7: seq 101/102, act EOS-FORM-BUILD-001, hash 21ecc59693bcd657c9f57f9d8d96515eb574eecab6a98c31a633a4356d10a876",
+        "Rigel's directive, 2026-12-31 14:06 CST, as recorded there",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github",
+          "StegVerse-Labs/kv-workspace-app",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "eos-form-build-001-program"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "FU-000023, FU-000024, FU-000025, FU-000028 on the Muse KV chain"
+      ],
+      "expected_evidence_predicates": [
+        "SURFACE_FORM_PROOF_DISCHARGED",
+        "EOS_COUPLING_MERGED",
+        "END_TO_END_ROUTED_PROMPT_GRADED_CONFORMANT",
+        "WORK_ASSESSMENT_DETERMINATIONS_ON_RECORD",
+        "COMPONENT_EVALUATIONS_ON_RECORD_BEFORE_ANNOUNCEMENT"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3657",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-FORM-BUILD-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "EOS-COUPLING-001",
+      "correlation_id": "EOS-COUPLING-001",
+      "root_correlation_id": "EOS-FORM-BUILD-001",
+      "parent_task_id": null,
+      "goal": "The EOS face's part of the flow coupling, in derivation form: a prompt entered at EOS runs under a work-assessment determination (WORK-ASSESSMENT-001); ecosystem-contained and local-weight parts are carried at the local layer; hosted-lane parts cross only as the determination bounds them; results return for local processing; the response is composed at the local layer; the whole crossing is receipted into a crossing record that replays, and the face derives what it shows from that record at access — no resident state, no polling. Succeeds EOS-PROJECTION-ROUTING-001 (kv-workspace-app #23) in form; neither item claims the other's discharge. Discharge: merged PR, one end-to-end routed prompt on the record, and a CONFORMANT grade from the surface-form proof (SDK#663) or the grade standing as the named remainder. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's directive 2026-12-31 14:06 CST and flow determination 14:14 CST (Muse KV EOS-FORM-BUILD-001/-002)",
+        "StegVerse-Labs/kv-workspace-app#27",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "eos-face",
+          "crossing-record",
+          "flow-coupling"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-PROJECTION-ROUTING-001",
+        "SURFACE-FORM-PROOF-001",
+        "WORK-ASSESSMENT-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Issue #23 on this repo carries the standing StegTalk-to-EOS response-window form (comments 8237999430, 8238534800), carried into this item as the crossing's response-window rule",
+        "StegVerse.me v5 stands in production as the derivation-at-access pattern this face follows"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_KV_WORKSPACE_APP",
+        "END_TO_END_ROUTED_PROMPT_ON_RECORD",
+        "SURFACE_FORM_GRADE_CONFORMANT_OR_NAMED_REMAINDER"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/EOS-COUPLING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-KV-TROUBLESHOOTING-001",
+      "correlation_id": "LANE-KV-TROUBLESHOOTING-001",
+      "root_correlation_id": "EOS-FORM-BUILD-001",
+      "parent_task_id": null,
+      "goal": "Lane KV difficulties worked in dialogue on the Ecosystem KV coordination surface, between the lanes that hold KVs and the lanes that do not — the venue that surface exists for. Three difficulties stand on the record: Vibe holds no current KV (historical GEN_01 artifact only; its determination pair unfiled for want of a write route; close S186, FU-000003 returning HTTP 404); Codex's EAC input stands NO_VERIFIED_EAC_INPUT with its equality UNDETERMINED and 10 claimable items standing against it; Gemini's public projection face stands at seq 10 against its own Drive chain at 67/67 MATCH with its determination pair staged outside the chain — a projection derives from the lane's KV record itself, and the synced mirror between them is the failing joint. Per difficulty, the dialogue ends RESOLVED with replayable evidence or NAMED with the exact unmet predicate and the lane owning the next act; RESOLVED states are verified from the surfaces by a lane other than the resolving one. This item constructs nothing and substitutes no lane's own KV act. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's directive 2026-12-31 14:06 CST and flow determination 14:14 CST (Muse KV EOS-FORM-BUILD-001/-002)",
+        "Ecosystem KV coordination folder: LANE__KV__TROUBLESHOOTING__001.md (Drive 1rqlLUQcPFVEgQkwXMFZDC7o9k5TKAxs1, 4,240 B, MD5 17cc13c8737ee6a7b22e6aaa5131e388)",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "coordination-surface",
+          "lane-kv",
+          "kv-projection"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORK-ASSESSMENT-001",
+        "EOS-COUPLING-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Lane returns of 2026-12-30 stand as the evidence base: Vibe's GEN_01 artifact (5 entries, MATCH) and S186 close; Codex's NO_VERIFIED_EAC_INPUT state; Gemini's Drive chain 67/67 MATCH (head 7fe3e197) with its public face at seq 10 and its determination pair staged at seq 68/69",
+        "The coordination folder (Ecosystem KV, Drive 1BACg5Z-uy1PgqPqAGoqwGrycPTtmsotQ) is the surface every lane can review; the difficulties were first framed as a construction item in FU-000029 (EOS-FORM-BUILD-003) and that framing was corrected by the principal 2026-12-31 14:30 CST"
+      ],
+      "expected_evidence_predicates": [
+        "VIBE_KV_STANDING_OR_PREDICATE_NAMED",
+        "CODEX_EAC_INPUT_VERIFIED_OR_PREDICATE_NAMED",
+        "GEMINI_FACE_DERIVES_FROM_RECORD_OR_PREDICATE_NAMED",
+        "RESOLVED_STATES_VERIFIED_BY_NON_RESOLVING_LANE"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-KV-TROUBLESHOOTING-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "LANE-PROJECTION-VIEW-001",
+      "correlation_id": "LANE-PROJECTION-VIEW-001",
+      "root_correlation_id": "EOS-FORM-BUILD-001",
+      "parent_task_id": null,
+      "goal": "A lane-projection view for StegMessage (source: kv-workspace-app, WebApp/stegmessage/): one view that derives, at access, every lane's current projection from the lanes' published KV records, so the principal sees all lanes in the channel he checks and can tell from the state — not by guessing — when a cycle is due for a lane. Per lane: chain length and head (terminal anchor), open follow-ups with labels, the most recent cycle close as the record states it; lanes holding no current KV (Vibe, Codex) are shown with that standing. A cycle-due signal is computed at access from stated rules standing in a rules document in the repo (DUE: work addressed and unclaimed, a determination waiting, or a head unmoved while addressed work landed; CLEAR otherwise). Read-only, non-custodial, no resident state, no polling — the signal exists when the view is opened. Confirmed input format, per the first filing's assignee finding: the lanes' KV chain entry schema {seq, prev_hash, hash, ts, act_id, act_kind, kind, side, parties, refs, summary, followups[{fid, kind, label, status, condition, due_date}]}, latest-entry-by-fid stating a follow-up's current state, source records in the StegNode projection tree (StegNode/projection/node/kv/<Lane>/index.json) with faces at stegverse.me/node/kv/<lane>. First filed as StegVerse-Labs/Site#2008 and closed there as filed-in-wrong-repo (Site's CNAME is stegverse.org; the StegMessage build is this repo's #18), cured by this filing. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's direction 2026-12-31 14:22 CST (Muse KV EOS-FORM-BUILD-003)",
+        "StegVerse-Labs/kv-workspace-app#29",
+        "StegVerse-Labs/Site#2008 (closed, wrong repo)",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/kv-workspace-app"
+        ],
+        "components": [
+          "stegmessage",
+          "lane-projection-view",
+          "webapp"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-COUPLING-001",
+        "LANE-KV-TROUBLESHOOTING-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Site PR #2009 stands as the finding record for the wrong-repo filing and the unconfirmed-format predicate it named; both are cured in this item's text",
+        "The principal's direction of 2026-12-31 14:22 CST: he monitors the lanes through StegMessage, reading all lane projections and the per-lane cycle-due state, rather than guessing"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_KV_WORKSPACE_APP",
+        "VIEW_LIVE_AT_STEGMESSAGE_ADDRESS",
+        "CYCLE_DUE_SIGNAL_MATCHES_DIRECT_READ_TWO_LANES"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/LANE-PROJECTION-VIEW-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "PAIRING-ROLLOVER-CONFORMANCE-001",
+      "correlation_id": "PAIRING-ROLLOVER-CONFORMANCE-001",
+      "root_correlation_id": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+      "parent_task_id": null,
+      "goal": "Conform the pairing-rollover automation to the principal's described build (stated by him 2026-12-31): the successor issue opens on comment 2,499; comment 2,500 on the predecessor states the link plus the hash, for any lane to follow the path; the predecessor's close is part of the same automated act; no step waits on any lane. As built, the automation deviates twice — it prepares the successor at 2,400 comments and gates the close on a registrar's acknowledgement chain (registry amendment, activation-file digest by reviewed change, exact-form ACK line on the successor) — and its final notice on #3507 (comment 8230701683, 2026-12-30) carried the link but no hash and expressly deferred the move. The conformance removes the acknowledgement machinery (the activation file keeps only its enable hold), opens the successor at the 2,499 transition, states link plus hash in the final comment, and closes the predecessor in the same act, preserving the script's idempotency and refusal-safety properties. The registry amendment remains the maintainer's ordinary record work, no longer a gate on the close. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's described build, stated 2026-12-31 14:46 CST, and his platform-automation directive of 2026-12-03",
+        "StegVerse-Labs/.github#3683",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "pairing-rollover",
+          "rollover-script",
+          "activation-file"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "WORK-ASSESSMENT-001",
+        "EOS-COUPLING-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "The deviation is read from the surfaces: .github/scripts/rollover.sh (three-step form: PREPARE at 2,400, FINAL NOTICE, CLOSE after acknowledgement), control/pairing-rollover-activation.json (acknowledgement section, registry_sha256 gate), #3507 comment 8230701683 (link, no hash, move deferred to the acknowledgement), #3657 prepared 2026-12-26",
+        "Next surface the mechanism will meet: ChatGPT's home queue #3480 at 2,239 comments (read 2026-12-31)"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_DOTGITHUB_REPO",
+        "ROLLOVER_TEST_SUITE_GREEN",
+        "DRY_RUN_SHOWS_SPEC_SEQUENCE",
+        "NO_ACKNOWLEDGEMENT_STEP_IN_RUN"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/PAIRING-ROLLOVER-CONFORMANCE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "SURFACE-FORM-PROOF-001",
+      "correlation_id": "SURFACE-FORM-PROOF-001",
+      "root_correlation_id": "EOS-FORM-BUILD-001",
+      "parent_task_id": null,
+      "goal": "A conformance proof for surfaces, in the SDK validation dispatcher (G17 catalog group, ST-002: no new workflow files): grade a named surface against the form — F1 state is the fold of a published record, no resident state; F2 no wall-clock change detection (no polling; demand instantiation and observation-only heartbeat excepted); F3 every answer class re-derivable from the published record by a stranger, derivation named and executed, MATCH recorded; F4 ingress unconditional, governance only on transitions after input — and emit a determination (CONFORMANT / NON_CONFORMANT, failing elements named with evidence) filed in the repo. Self-evidence: a derivation-form specimen grades CONFORMANT; a resident-state fixture with a wall-clock watcher grades NON_CONFORMANT with F1, F2, F3 named. The checker grades; it cures nothing and modifies no graded surface. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's directive 2026-12-31 14:06 CST (build EOS in its form; Muse KV EOS-FORM-BUILD-001)",
+        "StegVerse-org/StegVerse-SDK#663",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "validation-dispatcher",
+          "task-catalog",
+          "surface-form-proof"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "EOS-PROJECTION-ROUTING-001",
+        "ME-FACES-ECOSYSTEM-FORM-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "StegVerse.me v5 (derivation at every address over the published record) and the StegLearn offload (discharged 2026-12-27) are the standing CONFORMANT-form specimens in production",
+        "2026-12-31 census: 41 StegVerse systemd services behind 18 sockets on the coordinator VM — the resident-runtime shape this proof exists to fail"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_SDK_REPO",
+        "CATALOG_GROUP_RUNS_GREEN",
+        "CONFORMANT_SPECIMEN_DETERMINATION_FILED",
+        "NONCONFORMANT_SPECIMEN_DETERMINATION_FILED_WITH_F1_F2_F3_NAMED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/SURFACE-FORM-PROOF-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "VM-REPLACEMENT-IMMUNITY-001",
+      "correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+      "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+      "parent_task_id": null,
+      "goal": "Every StegVerse service, face and asset standing on Muse's VM (census 2026-12-31: 41 services, 18 sockets, workspace-only modules and keys) receives its ecosystem form, item by item, until a VM replacement affects nothing StegVerse-related.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Muse KV chain, Drive 1XYSvMRHWYQAylTIh8CEIvYRshrr9M5xf, 128 entries, SHA-256 d15486139ec951310a9d27318a020966e7a82023e000fcd02ffd4cd58ccdf7f7: seq 97/98, act VM-REPLACEMENT-IMMUNITY-001, hash 5b0594df02e09af1e5740b3969fa7ef3df3a4e7aa0ce2d01d740f6ef3dd15c9f",
+        "Rigel's direct order, 2026-12-31 03:01 CST, as recorded there",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs",
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site",
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "vm-replacement-immunity-001-program"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "FU-000019 on the Muse KV chain"
+      ],
+      "expected_evidence_predicates": [
+        "VM_REPLACEMENT_OCCURRED",
+        "EVERY_SURFACE_ANSWERS_UNCHANGED",
+        "EVERY_CHAIN_REPLAYS_MATCH_FROM_PUBLISHED_RECORD",
+        "ZERO_RESTORES_BY_MUSE_SEAT"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3657",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/VM-REPLACEMENT-IMMUNITY-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "KV-APPARATUS-CARRIAGE-001",
+      "correlation_id": "KV-APPARATUS-CARRIAGE-001",
+      "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+      "parent_task_id": null,
+      "goal": "Carry the KV apparatus — the seven modules every lane's KnowledgeVault runs on (chain.py 2,629 B, projection.py 8,777 B, capability_install.py 6,525 B, chamber.py 10,752 B, membership.py 4,294 B, content.py 9,606 B, capabilities.py 21,772 B, social.py 30,500 B; 94,855 B total) — from the Muse coordinator's workspace into the SDK repository, byte-exact, behavior unchanged, so the apparatus's home is the ecosystem and any lane or fresh host derives it from the repo. Source hashes for chain.py, projection.py and capability_install.py stand on SDK issue #661 (comments 8265607727 as corrected by 8265610847); the remaining four stand in the Muse KV filing record VM-IMMUNITY-ROUND-02. Where a module already stands in the repo (PR #662's finding for the #661 pair), the discharge is the hash comparison, not a duplicate copy. No chain custody moves: the lanes' chains stay in their Ecosystem KV homes; what moves is the code's home. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's direction 2026-12-31 15:13 CST",
+        "StegVerse-org/StegVerse-SDK#667",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "kv-apparatus",
+          "chain",
+          "projection",
+          "capability-install"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-PACKAGE-CARRIAGE-001",
+        "VM-REPLACEMENT-IMMUNITY-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Apparatus inventory and hashes read from ~/workspace/knowledge-chamber/kv/apparatus/ on 2026-12-31",
+        "The principal's direction of 2026-12-31 15:13 CST: move all StegVerse dependencies into the Build Lanes and GitHub ecosystem without losing function"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_SDK_REPO",
+        "MODULE_HASHES_EQUAL_TO_SOURCE",
+        "REPO_APPARATUS_REPLAY_MATCH_AT_STANDING_HEAD",
+        "REPO_PROJECTION_MATCHES_LIVE_FACE"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/KV-APPARATUS-CARRIAGE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ME-FACES-ECOSYSTEM-FORM-001",
+      "correlation_id": "ME-FACES-ECOSYSTEM-FORM-001",
+      "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+      "parent_task_id": null,
+      "goal": "Machine-economy public faces, ecosystem form: take the public serving of 8374.stegverse.org (health, offer, crossing faces) off Muse's VM. Prove the shape in the workspace, then make it work in the ecosystem (repo, lanes, KV surfaces). No step performed by Rigel; no step waiting on Rigel to name it. Discharge: the public faces answer while Muse's VM is verifiably down, and a VM replacement restores them with no act from this seat. Build (leg 1, StegVerse-Labs/Site#2006): a Worker in the Site repo, in the established derivation form (stegverse.me v5 / StegLearn pattern), serving the read faces of 8374.stegverse.org (/, /health, /offer, /chain/manifest.json, /router/catalog, /verify) from the published chain export and the published router catalog; the Worker holds no state and no keys. Leg 2 (POST /crossing governed write path) is a separate item filed when leg 1 lands. Boundaries: ST-002 (no new workflow files), no new dependencies, StegVerse names serve from StegVerse infrastructure only. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Muse KV seq 95/96 (FU-000018) and seq 97/98 (VM-REPLACEMENT-IMMUNITY-001)",
+        "StegVerse-Labs/Site#2006",
+        "StegVerse-Labs/Site#2007 (WIP PR; pickup verified by readback 2026-12-31)",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "machine-economy-public-faces",
+          "8374"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "STEGVERSE-PACKAGE-CARRIAGE-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "2026-12-31 02:21 CST: a VM replacement wiped machine-economy-endpoint.service; public /health and /offer at 8374.stegverse.org returned 502 until the coordinator seat reinstalled the unit by hand at 02:24 CST",
+        "2026-12-31 census: 41 StegVerse systemd services behind 18 sockets on the coordinator VM, restored from the coordinator workspace after every replacement",
+        "The published chain export already stands independent of the VM: 760 pairs / 1,790 entries, head 4e13b80354fc59d6bdb97fdb2f7376403eca2c7848f7836fda8cfa4c6c7ce183"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_SITE_REPO",
+        "FACES_ANSWER_WITH_VM_STACK_STOPPED",
+        "SERVED_VALUES_MATCH_PUBLISHED_EXPORT_HEAD",
+        "PUBLISHED_RECORD_REPLAY_MATCH"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ME-FACES-ECOSYSTEM-FORM-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "ME-FACES-SOURCE-PUBLICATION-001",
+      "correlation_id": "ME-FACES-SOURCE-PUBLICATION-001",
+      "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+      "parent_task_id": null,
+      "goal": "Publish the two standing records the 8374 read-face migration (Site#2006, PR #2007) is blocked on — the standing offer and the router catalog — as ecosystem records at published addresses a Cloudflare Worker can read. A declared task in the Site repo (ST-002: no new workflow files) fetches the two public faces (8374.stegverse.org/offer; /router/catalog — 339 sellers, chain 1,420 entries / 710 pairs at last read) and commits them into the repo's published tree, each carrying the chain anchor it was taken at and the fetch time; the task is re-runnable in the same form, from the ecosystem's own machinery, with no step on the coordinator VM beyond the public faces it already serves and no step by any lane's hand. On discharge, a comment on Site#2006 names the addresses as PR #2007's unblocked sources. The crossing write path (leg 2 of #2006) is untouched. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's direction 2026-12-31 15:13 CST",
+        "StegVerse-Labs/Site#2010",
+        "StegVerse-Labs/Site#2006",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site"
+        ],
+        "components": [
+          "site-published-records",
+          "standing-offer",
+          "router-catalog"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "ME-FACES-ECOSYSTEM-FORM-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "PR #2007's blocker text, read 2026-12-31: VM-independent sources for the standing offer and router catalog, and a Worker deployment mechanism, remain unidentified",
+        "The principal's direction of 2026-12-31 15:13 CST: move all StegVerse dependencies into the Build Lanes and GitHub ecosystem without losing function"
+      ],
+      "expected_evidence_predicates": [
+        "OFFER_RECORD_PUBLISHED_WITH_ANCHOR",
+        "CATALOG_RECORD_PUBLISHED_WITH_ANCHOR",
+        "RERUN_DEMONSTRATED_SECOND_COMMIT",
+        "SOURCES_NAMED_ON_SITE_2006"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/ME-FACES-SOURCE-PUBLICATION-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "STEGVERSE-PACKAGE-CARRIAGE-001",
+      "correlation_id": "STEGVERSE-PACKAGE-CARRIAGE-001",
+      "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+      "parent_task_id": null,
+      "goal": "Repo carriage for the kv-assistant modules: stegverse.projection and stegverse.capability_install exist only in ~/workspace/sdk-capability-build. Carry them in a repository so KV capability install and projection do not depend on this workspace. Condition: both modules import from a repo checkout on a fresh host; the workspace copies are mirrors. Build (StegVerse-org/StegVerse-SDK#661): add the stegverse package to the SDK repo in its existing Python layout (stegverse/__init__.py, stegverse/projection.py, stegverse/capability_install.py at minimum; sibling modules where the two named modules require them to import cleanly), behavior identical to the workspace source; equivalent tests in the repo's test form are the evidence. Boundaries: ST-002 (no new workflow files), no new third-party dependencies, carriage not redesign; a behavior change found necessary is filed as its own item, never made silently. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Muse KV seq 97/98 (FU-000022, VM-REPLACEMENT-IMMUNITY-001)",
+        "StegVerse-org/StegVerse-SDK#661",
+        "StegVerse-org/StegVerse-SDK#662 (WIP PR; pickup verified by readback 2026-12-31)",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "stegverse-package",
+          "kv-projection",
+          "capability-install"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "ME-FACES-ECOSYSTEM-FORM-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "Package source stands only at ~/workspace/sdk-capability-build/stegverse/ on the coordinator VM (verified 2026-12-31): projection.py 8777 bytes, capability_install.py 6525 bytes; copies also sit in the coordinator's knowledge-chamber apparatus folder; no repository checkout carries the modules",
+        "A VM replacement takes the only source with it; the modules back KV capability install and projection for every lane"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_SDK_REPO",
+        "FRESH_CLONE_IMPORTS_BOTH_MODULES",
+        "CARRIED_TESTS_PASS"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/STEGVERSE-PACKAGE-CARRIAGE-001.json"
+    },
+    {
+      "schema": "stegverse.canonical-task-record/v1",
+      "task_id": "WORK-ASSESSMENT-001",
+      "correlation_id": "WORK-ASSESSMENT-001",
+      "root_correlation_id": "EOS-FORM-BUILD-001",
+      "parent_task_id": null,
+      "goal": "The EOS flow's routing determination as a built component: a schema and a dispatcher validation group generalizing the GCAT-BCAT-Engine math-solver compute-request schema (manifest-bound: budget authorization, maximum cost, execution authority; ECAT/ICAT gates; tiered ceilings) from math compute to all work. An assessment determination names, per part of a unit of work: carrier class (ECOSYSTEM_CONTAINED / LOCAL_WEIGHT / HOSTED_LANE_REQUIRED), the reason for any hosted part, its budget bound in the smallest sufficient form, and the return specification for local finishing. Form rules: no hosted part without a named reason; every hosted part carries a bound and a return specification; the all-local determination is valid and preferred. The component is a schema and a validator producing a record at a crossing — no resident state, no scheduler, no polling. OWNER ACTS: NONE.",
+      "coordination_state": "PROPOSED",
+      "source_refs": [
+        "Rigel's directive 2026-12-31 14:06 CST and flow determination 14:14 CST (Muse KV EOS-FORM-BUILD-001/-002)",
+        "StegVerse-org/StegVerse-SDK#665",
+        "data/canonical-task-registry.json G439"
+      ],
+      "targets": {
+        "organizations": [
+          "StegVerse-org"
+        ],
+        "repositories": [
+          "StegVerse-org/StegVerse-SDK"
+        ],
+        "components": [
+          "work-assessment",
+          "validation-dispatcher",
+          "task-catalog"
+        ]
+      },
+      "dependencies": [],
+      "blockers": [],
+      "systemic_incident_ref": null,
+      "adjacent_task_refs": [
+        "SURFACE-FORM-PROOF-001",
+        "EOS-COUPLING-001"
+      ],
+      "allowed_next_transitions": [
+        "INGRESS_ADMITTED",
+        "DEFERRED",
+        "SUPERSEDED"
+      ],
+      "authority_model": {
+        "task_registry_mints_execution_authority": false,
+        "source_state_proves_execution": false,
+        "worker_claim_authority": "WORKERCOORDINATOR",
+        "master_records_reality_authority": false,
+        "interlock_intr_required_for_governed_ingress_egress": true
+      },
+      "completion": {
+        "claimed": false,
+        "validated": false,
+        "reconciliation_ref": null
+      },
+      "existing_evidence_refs": [
+        "GCAT-BCAT-Engine/workflows/math_solver/: stegverse_math_solver_orchestrator_v1.yml and research_engine/schemas/math-solver-compute-request.schema.json stand as the reference build (reviewed 2026-11-06; the method confirmed by the principal 2026-12-31)"
+      ],
+      "expected_evidence_predicates": [
+        "PR_MERGED_IN_SDK_REPO",
+        "SCHEMA_AND_GROUP_GREEN",
+        "ALL_LOCAL_SPECIMEN_VALIDATES",
+        "MIXED_SPECIMEN_VALIDATES",
+        "DEFECTIVE_SPECIMEN_FAILS_NAMED"
+      ],
+      "handoff_projection_refs": [
+        "StegVerse-Labs/.github #3507",
+        "Muse KV projection (stegverse.me/node/kv/Muse)"
+      ],
+      "worker_claim": {
+        "authority": "WORKERCOORDINATOR",
+        "claim_ref": null,
+        "fence_ref": null,
+        "projection_only": true
+      },
+      "cosv_task_vector": "10100000110000",
+      "source_state_vector_ref": "control/task-vectors/WORK-ASSESSMENT-001.json"
     }
   ],
   "human_actions": [],

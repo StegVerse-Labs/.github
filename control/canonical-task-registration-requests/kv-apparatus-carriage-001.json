@@ -113,9 +113,9 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
-   "goal": "Move the KV apparatus's home from the coordinator's workspace to the SDK repository, byte-exact, so no VM replacement can strand the lanes' machinery in one seat's workspace.",
+   "goal": "Carry the KV apparatus — the seven modules every lane's KnowledgeVault runs on (chain.py 2,629 B, projection.py 8,777 B, capability_install.py 6,525 B, chamber.py 10,752 B, membership.py 4,294 B, content.py 9,606 B, capabilities.py 21,772 B, social.py 30,500 B; 94,855 B total) — from the Muse coordinator's workspace into the SDK repository, byte-exact, behavior unchanged, so the apparatus's home is the ecosystem and any lane or fresh host derives it from the repo. Source hashes for chain.py, projection.py and capability_install.py stand on SDK issue #661 (comments 8265607727 as corrected by 8265610847); the remaining four stand in the Muse KV filing record VM-IMMUNITY-ROUND-02. Where a module already stands in the repo (PR #662's finding for the #661 pair), the discharge is the hash comparison, not a duplicate copy. No chain custody moves: the lanes' chains stay in their Ecosystem KV homes; what moves is the code's home. OWNER ACTS: NONE.",
    "targets": {
     "organizations": [
      "StegVerse-org"
@@ -136,9 +136,14 @@
     "REPO_APPARATUS_REPLAY_MATCH_AT_STANDING_HEAD",
     "REPO_PROJECTION_MATCHES_LIVE_FACE"
    ],
-   "finish_point": "PR merged in StegVerse-org/StegVerse-SDK; module hashes equal to source; the replay and projection exercises run from the repo-carried apparatus matching the published record, recorded on the issue."
+   "finish_point": {
+    "acceptance_test": "PR merged in StegVerse-org/StegVerse-SDK; module hashes equal to source; the replay and projection exercises run from the repo-carried apparatus matching the published record, recorded on the issue.",
+    "predicate": "KV_APPARATUS_CARRIAGE_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-org/StegVerse-SDK#667",
+    "lowest_supported_mode": "E0"
+   }
   },
-  "scope_digest": "sha256:3f692e4c653775e321c0152018f5aac2114c46fdf4850037ebffdf089877f2c0",
+  "scope_digest": "sha256:888bfda3f311d7d23aeec881f203b7471f567155e519345dcba21f9007c02a19",
   "supersedes_scope_digest": null
  }
 }

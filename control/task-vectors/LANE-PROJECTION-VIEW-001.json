@@ -1,0 +1,33 @@
+{
+  "identity": "StegVerse-Labs/.github:task:LANE-PROJECTION-VIEW-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "StegVerse-Labs/kv-workspace-app#29"
+  ],
+  "observed_at": "2026-12-31T20:53:20Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; filed GitHub-inside 2026-12-31 as StegVerse-Labs/kv-workspace-app#29, Copilot assigned (pickup verified by assignee readback); Site#2008 closed as filed-in-wrong-repo; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the governing Muse KV follow-up (FU-000030)",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

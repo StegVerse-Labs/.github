@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "WORK-ASSESSMENT-001",
+  "scope": {
+    "goal": "The EOS flow's routing determination as a built component: a schema and a dispatcher validation group generalizing the GCAT-BCAT-Engine math-solver compute-request schema (manifest-bound: budget authorization, maximum cost, execution authority; ECAT/ICAT gates; tiered ceilings) from math compute to all work. An assessment determination names, per part of a unit of work: carrier class (ECOSYSTEM_CONTAINED / LOCAL_WEIGHT / HOSTED_LANE_REQUIRED), the reason for any hosted part, its budget bound in the smallest sufficient form, and the return specification for local finishing. Form rules: no hosted part without a named reason; every hosted part carries a bound and a return specification; the all-local determination is valid and preferred. The component is a schema and a validator producing a record at a crossing — no resident state, no scheduler, no polling. OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "work-assessment",
+        "validation-dispatcher",
+        "task-catalog"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PR_MERGED_IN_SDK_REPO",
+      "SCHEMA_AND_GROUP_GREEN",
+      "ALL_LOCAL_SPECIMEN_VALIDATES",
+      "MIXED_SPECIMEN_VALIDATES",
+      "DEFECTIVE_SPECIMEN_FAILS_NAMED"
+    ],
+    "finish_point": {
+      "acceptance_test": "PR merged in StegVerse-org/StegVerse-SDK; schema and catalog group green; three specimen determinations stand in the merged tree (all-local validates, mixed validates, defective fails with the rule named).",
+      "predicate": "WORK_ASSESSMENT_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-org/StegVerse-SDK#665",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:1bfbde70c1186f304c060a3aad446e8188e53badaac8ffa980d4eb601f0d096b",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
