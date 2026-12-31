@@ -141,6 +141,99 @@ class Read(selfcheck.Example):
         self.assertRaises(ValueError, read.flows, src, [])
 
 
+    def deliver(self, allow=True, origin=True, tamper=False, epoch=987, lanes=None, extra=None):
+        class Native:
+            def build_state_receipt(_, **fields):
+                if tamper:
+                    fields['required_evidence_manifest'].pop()
+                return dict(fields, schema='stegverse.canonical-state-transition-receipt/v1')
+
+            def submit_state_receipt(_, receipt, *, hb_epoch):
+                self.assertEqual(hb_epoch, epoch)
+                self.assertNotIn('hb_epoch', receipt)
+                self.sent = receipt
+                return {'status': 'BOUNDARY'}
+
+        self.sent = None
+        row = self.rows
+        context = dict(hb_epoch=epoch, transition_id='delivery', recorded_at='2026-12-01T00:00:00Z',
+                       governance_decision_ref_where_applicable='g', subject_or_correlation_id=row['bindings']['task_id'])
+        rows = [row] if extra is None else [row, extra]
+        bindings = [x['bindings'] for x in rows] if extra else row['bindings']
+        return read.deliver_work(Native(), context, bindings, [x['verified_usage'] for x in rows],
+                                 [row['invoice_controls']], [x['acceptances'] for x in rows], self.obs,
+                                 ['a','b'] if lanes is None else lanes,
+                                 lambda ctx, manifest: allow if ctx['hb_epoch'] == epoch else False, lambda *_: origin)
+
+    def test_invalid_writer_epoch_never_submits(self):
+        for value in (None, True, -1, '1', 1.5):
+            self.assertRaises(ValueError, self.deliver, epoch=value)
+            self.assertIsNone(self.sent)
+
+    def test_delivery_boundary_and_digests(self):
+        self.assertEqual(self.deliver(), {'status': 'BOUNDARY'})
+        entries = self.sent['required_evidence_manifest']
+        self.assertEqual(len(entries), 4)
+        for item in entries:
+            self.assertEqual(item['sha256'], rail.digest(rail.canonical(item['content'])))
+            self.assertEqual(item['origin_transition_id'], 'delivery')
+
+    def test_denied_before_submission(self):
+        for change in [dict(allow=1), dict(origin=False), dict(tamper=True)]:
+            self.assertRaises(ValueError, self.deliver, **change)
+            self.assertIsNone(self.sent)
+
+    def test_wrong_event_id(self):
+        self.rows['verified_usage']['event_id'] = 'foreign'
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+    def test_nonunique_observation(self):
+        self.obs['records'].append(self.obs['records'][0])
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+    def test_denied_self_acceptance(self):
+        self.rows['acceptances']['reviewer_lane_id'] = self.rows['bindings']['lane_id']
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+
+    def test_writer_rules(self):
+        for lanes in ([], ['a','b','a'], ['a','b','UNASSIGNED']):
+            self.assertRaises(ValueError, self.deliver, lanes=lanes)
+            self.assertIsNone(self.sent)
+        for outcome in (None, '', False):
+            self.rows['bindings']['outcome'] = outcome
+            self.assertRaises(ValueError, self.deliver)
+            self.assertIsNone(self.sent)
+        del self.rows['bindings']['outcome']
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+    def test_round_trip_shared_invoice(self):
+        from copy import deepcopy
+        extra = deepcopy(self.rows)
+        worker = dict(self.obs['records'][0], task_id='other', external_entity_job_ref='second')
+        self.obs['records'].append(worker)
+        for k in ('bindings', 'verified_usage', 'acceptances'):
+            extra[k].update(event_id='second', task_id='other')
+        extra['verified_usage'].update(provider_usage_id='new', receipt_ref='new')
+        extra['acceptances'].update(acceptance_id='other', receipt_ref='other')
+        self.assertRaises(ValueError, self.deliver, extra=extra)
+        self.assertIsNone(self.sent)
+        self.rows['invoice_controls']['minor'] = 14
+        self.deliver(extra=extra)
+        envelope = self.export_batch(None, 'demo')
+        envelope['source_receipts'][1] = self.sent
+        envelope['organization_receipts'][1]['source_transition_id'] = 'delivery'
+        self.export_batch = lambda *_: envelope
+        state = self.run_read()
+        self.assertEqual((state['bound_events'], state['accepted_task_receipts']), (2, 2))
+        self.assertEqual(state['observed_flows'][0]['partial_net_minor'], -14)
+        self.assertIsNone(state['external_net'])
+
+
 class Gate(unittest.TestCase):
     def test_rail_alone_is_never_production(self):
         r = report.report(replay([(2, 'tx1', 500)]), ['a'])

@@ -168,3 +168,70 @@ def read_state(custody, root, batch_id, observations, lanes, verify_origin):
     return dict(batch_id=batch_id, observed_flows=rows, bound_events=len(events),
                 accepted_task_receipts=len(accepted), acceptances_not_counted=sorted(not_counted), worker_basis=estimator.build(observations),
                 month_closed=False, external_net=None, authority_effect='NONE')
+
+
+def deliver_work(custody, transition, binding, usage, controls, acceptances, observations,
+                 lanes, verify_authority, verify_origin):
+    """Deliver a binding or list of bindings with complete invoice controls.
+
+    The resident owner supplies canonical_state_transition_custody, its existing
+    transition context including the supplied writer hb_epoch, a verifier of that exact submission and an independent
+    verifier for the original evidence. Never infer trust from exported fields.
+    A returned native boundary is not a successful delivery.
+    """
+    import hashlib
+    import json
+
+    def encode(row):
+        return json.dumps(row, sort_keys=True, separators=(',', ':'), ensure_ascii=False,
+                          allow_nan=False).encode()
+
+    def snapshot(row):
+        return json.loads(encode(row))
+
+    context = snapshot(transition)
+    # The carrier supplies its epoch, distinct from historical worker evidence.
+    require(type(context.get('hb_epoch')) is int and context['hb_epoch'] >= 0)
+    require(context['transition_id'] and context['recorded_at']
+            and context['governance_decision_ref_where_applicable'])
+    require('required_evidence_manifest' not in context)
+    data = snapshot(dict(bindings=binding if isinstance(binding, list) else [binding], verified_usage=usage,
+                         invoice_controls=controls, acceptances=acceptances))
+    check_lanes(lanes)
+    fields = ('goal_id', 'task_id', 'worker_id', 'transition_id', 'transition_sequence', 'heartbeat_epoch')
+    unique(observations['records'], fields)
+    events = unique(data['bindings'], ['event_id'])
+    require(events and len(events) == len(data['bindings']))
+    for b in events.values():
+        check_binding(b, lanes)
+        require(b['worker_id'] and all(b[k] is not None for k in fields))
+        matches = [x for x in observations['records'] if x.get('external_entity_job_ref') == b['event_id']]
+        require(len(matches) == 1 and all(matches[0][k] == b[k] for k in fields))
+    subject = context['subject_or_correlation_id']
+    require(subject and (len(events) > 1 or subject == data['bindings'][0]['task_id']))
+    require({(u['event_id'],) for u in data['verified_usage']} == set(events))
+    require({(a['event_id'],) for a in data['acceptances']} == set(events))
+    for u in data['verified_usage']:
+        b = events[(u['event_id'],)]
+        require(u['task_id'] == b['task_id'] and u['claim_fence_ref'] == b['claim_fence_ref'])
+    reconcile(data)
+    for a in unique(data['acceptances'], ['acceptance_id']).values():
+        check_acceptance(a, events[(a['event_id'],)], lanes)
+    items = {}
+    for table, rows in data.items():
+        for row in rows:
+            digest = hashlib.sha256(encode(row)).hexdigest()
+            key = 'sf5.' + table + '.' + digest
+            items[key] = dict(evidence_id=key, evidence_type='sf5.' + table,
+                              origin_transition_id=context['transition_id'],
+                              encoding='canonical-json', sha256=digest, content=row)
+    manifest = [items[key] for key in sorted(items)]
+    require(verify_authority(snapshot(context), snapshot(manifest)) is True)
+    for item in manifest:
+        require(verify_origin(None, snapshot(context), snapshot(item)) is True)
+    writer_epoch = context.pop('hb_epoch')
+    receipt = custody.build_state_receipt(required_evidence_manifest=snapshot(manifest), **snapshot(context))
+    require(receipt['schema'] == 'stegverse.canonical-state-transition-receipt/v1')
+    require(all(receipt[k] == v for k, v in context.items()))
+    require(encode(receipt['required_evidence_manifest']) == encode(manifest))
+    return custody.submit_state_receipt(receipt, hb_epoch=writer_epoch)
