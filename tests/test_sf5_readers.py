@@ -102,24 +102,31 @@ class Read(selfcheck.Example):
         self.assertRaises(ValueError, read.flows, src, [])
 
 
-    def deliver(self, allow=True, origin=True, tamper=False):
+    def deliver(self, allow=True, origin=True, tamper=False, epoch=987):
         class Native:
             def build_state_receipt(_, **fields):
                 if tamper:
                     fields['required_evidence_manifest'].pop()
                 return dict(fields, schema='stegverse.canonical-state-transition-receipt/v1')
 
-            def submit_state_receipt(_, receipt):
+            def submit_state_receipt(_, receipt, *, hb_epoch):
+                self.assertEqual(hb_epoch, epoch)
+                self.assertNotIn('hb_epoch', receipt)
                 self.sent = receipt
                 return {'status': 'BOUNDARY'}
 
         self.sent = None
         row = self.rows
-        context = dict(transition_id='delivery', recorded_at='2026-12-01T00:00:00Z',
+        context = dict(hb_epoch=epoch, transition_id='delivery', recorded_at='2026-12-01T00:00:00Z',
                        governance_decision_ref_where_applicable='g', subject_or_correlation_id=row['bindings']['task_id'])
         return read.deliver_work(Native(), context, row['bindings'], [row['verified_usage']],
                                  [row['invoice_controls']], [row['acceptances']], self.obs, ['a','b'],
-                                 lambda *_: allow, lambda *_: origin)
+                                 lambda ctx, manifest: allow if ctx['hb_epoch'] == epoch else False, lambda *_: origin)
+
+    def test_invalid_writer_epoch_never_submits(self):
+        for value in (None, True, -1, '1', 1.5):
+            self.assertRaises(ValueError, self.deliver, epoch=value)
+            self.assertIsNone(self.sent)
 
     def test_delivery_boundary_and_digests(self):
         self.assertEqual(self.deliver(), {'status': 'BOUNDARY'})

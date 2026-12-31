@@ -159,7 +159,7 @@ def deliver_work(custody, transition, binding, usage, controls, acceptances, obs
     """Deliver one verified work event with its complete provider controls.
 
     The resident owner supplies canonical_state_transition_custody, its existing
-    transition context, a verifier of that exact submission and an independent
+    transition context including the supplied writer hb_epoch, a verifier of that exact submission and an independent
     verifier for the original evidence. Never infer trust from exported fields.
     A returned native boundary is not a successful delivery.
     """
@@ -174,6 +174,8 @@ def deliver_work(custody, transition, binding, usage, controls, acceptances, obs
         return json.loads(encode(row))
 
     context = snapshot(transition)
+    # The carrier supplies its epoch, distinct from historical worker evidence.
+    require(type(context.get('hb_epoch')) is int and context['hb_epoch'] >= 0)
     require(context['transition_id'] and context['recorded_at']
             and context['governance_decision_ref_where_applicable'])
     require('required_evidence_manifest' not in context)
@@ -211,8 +213,9 @@ def deliver_work(custody, transition, binding, usage, controls, acceptances, obs
     require(verify_authority(snapshot(context), snapshot(manifest)) is True)
     for item in manifest:
         require(verify_origin(snapshot(context), snapshot(item)) is True)
+    writer_epoch = context.pop('hb_epoch')
     receipt = custody.build_state_receipt(required_evidence_manifest=snapshot(manifest), **snapshot(context))
     require(receipt['schema'] == 'stegverse.canonical-state-transition-receipt/v1')
     require(all(receipt[k] == v for k, v in context.items()))
     require(encode(receipt['required_evidence_manifest']) == encode(manifest))
-    return custody.submit_state_receipt(receipt)
+    return custody.submit_state_receipt(receipt, hb_epoch=writer_epoch)
