@@ -1,0 +1,144 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "kv-apparatus-carriage-001",
+ "task_id": "KV-APPARATUS-CARRIAGE-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-org/StegVerse-SDK#667",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; filed GitHub-inside 2026-12-31 as StegVerse-org/StegVerse-SDK#667, Copilot assigned (pickup verified by assignee readback); no WorkerCoordinator claim",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000029)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-org/StegVerse-SDK#667"
+  ],
+  "observed_at": "2026-12-31T21:17:14Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries KV-APPARATUS-CARRIAGE-001 (G439, 235 tasks, read 2026-12-31) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Extends STEGVERSE-PACKAGE-CARRIAGE-001 (SDK#661) from its two named modules to the whole apparatus; the two items' discharges are separately evidenced and neither borrows the other's",
+  "Filed under FU-000029 as narrowed by EOS-FORM-BUILD-004 (the KV apparatus repo carriage is the one construction that item retains)"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "KV-APPARATUS-CARRIAGE-001",
+  "correlation_id": "KV-APPARATUS-CARRIAGE-001",
+  "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+  "parent_task_id": null,
+  "goal": "Carry the KV apparatus — the seven modules every lane's KnowledgeVault runs on (chain.py 2,629 B, projection.py 8,777 B, capability_install.py 6,525 B, chamber.py 10,752 B, membership.py 4,294 B, content.py 9,606 B, capabilities.py 21,772 B, social.py 30,500 B; 94,855 B total) — from the Muse coordinator's workspace into the SDK repository, byte-exact, behavior unchanged, so the apparatus's home is the ecosystem and any lane or fresh host derives it from the repo. Source hashes for chain.py, projection.py and capability_install.py stand on SDK issue #661 (comments 8265607727 as corrected by 8265610847); the remaining four stand in the Muse KV filing record VM-IMMUNITY-ROUND-02. Where a module already stands in the repo (PR #662's finding for the #661 pair), the discharge is the hash comparison, not a duplicate copy. No chain custody moves: the lanes' chains stay in their Ecosystem KV homes; what moves is the code's home. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Rigel's direction 2026-12-31 15:13 CST",
+   "StegVerse-org/StegVerse-SDK#667",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-org/StegVerse-SDK"
+   ],
+   "components": [
+    "kv-apparatus",
+    "chain",
+    "projection",
+    "capability-install"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "STEGVERSE-PACKAGE-CARRIAGE-001",
+   "VM-REPLACEMENT-IMMUNITY-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Apparatus inventory and hashes read from ~/workspace/knowledge-chamber/kv/apparatus/ on 2026-12-31",
+   "The principal's direction of 2026-12-31 15:13 CST: move all StegVerse dependencies into the Build Lanes and GitHub ecosystem without losing function"
+  ],
+  "expected_evidence_predicates": [
+   "PR_MERGED_IN_SDK_REPO",
+   "MODULE_HASHES_EQUAL_TO_SOURCE",
+   "REPO_APPARATUS_REPLAY_MATCH_AT_STANDING_HEAD",
+   "REPO_PROJECTION_MATCHES_LIVE_FACE"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Move the KV apparatus's home from the coordinator's workspace to the SDK repository, byte-exact, so no VM replacement can strand the lanes' machinery in one seat's workspace.",
+   "targets": {
+    "organizations": [
+     "StegVerse-org"
+    ],
+    "repositories": [
+     "StegVerse-org/StegVerse-SDK"
+    ],
+    "components": [
+     "kv-apparatus",
+     "chain",
+     "projection",
+     "capability-install"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PR_MERGED_IN_SDK_REPO",
+    "MODULE_HASHES_EQUAL_TO_SOURCE",
+    "REPO_APPARATUS_REPLAY_MATCH_AT_STANDING_HEAD",
+    "REPO_PROJECTION_MATCHES_LIVE_FACE"
+   ],
+   "finish_point": "PR merged in StegVerse-org/StegVerse-SDK; module hashes equal to source; the replay and projection exercises run from the repo-carried apparatus matching the published record, recorded on the issue."
+  },
+  "scope_digest": "sha256:3f692e4c653775e321c0152018f5aac2114c46fdf4850037ebffdf089877f2c0",
+  "supersedes_scope_digest": null
+ }
+}
