@@ -93,6 +93,7 @@ def main() -> int:
         return 0
     if match and method == "PATCH":
         issues[match.group(1)]["state"] = fields.get("state", issues[match.group(1)]["state"])
+        issues[match.group(1)]["body"] = fields.get("body", issues[match.group(1)].get("body", ""))
         print(json.dumps(view(match.group(1))))
         save()
         return 0
