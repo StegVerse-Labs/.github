@@ -15,7 +15,7 @@ class Example(unittest.TestCase):
         amount = dict(provider='p', account='a', currency='USD', period='2026-12', minor=7)
         self.rows = dict(bindings=b, invoice_controls=dict(amount, invoice_ref='i'),
                          verified_usage=dict(amount, event_id='job', receipt_ref='u',
-                                             task_id=b['task_id'], claim_fence_ref='f',
+                                             task_id=b['task_id'], claim_fence_ref='f', invoice_ref='i',
                                              provider_usage_id='j'),
                          acceptances=dict(b, reviewer_id='peer', reviewer_lane_id='b', decision='ACCEPTED',
                                           acceptance_id='id', receipt_ref='review'),

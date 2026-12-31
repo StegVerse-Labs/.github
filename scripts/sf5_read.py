@@ -26,17 +26,37 @@ def unique(rows,fields):
         require(all(k) and result.setdefault(k,r)==r)
     return result
 
+def check_lanes(lanes):
+    require(lanes and len(set(lanes)) == len(lanes) and 'UNASSIGNED' not in lanes)
+
+
+def check_binding(b, lanes):
+    """One binding's own fields. A writer must hold the same rule: a retained row cannot be corrected."""
+    require(all(b.get(k) for k in ('event_id', 'claim_fence_ref', 'commit_sha', 'source_evidence_digest',
+                                   'organization_receipt_ref', 'outcome')) and b.get('lane_id') in lanes)
+
+
+def check_acceptance(a, b, lanes):
+    """One acceptance against the binding it names."""
+    require(a.get('decision') == 'ACCEPTED' and a.get('reviewer_id')
+            and a['reviewer_id'] != b['worker_id'] and a.get('receipt_ref'))
+    # No lane verifies its own exercise: another worker of the same lane is not independent.
+    require(a.get('reviewer_lane_id') in lanes and a['reviewer_lane_id'] != b['lane_id'])
+    require(all(a.get(k) == b[k] for k in ('event_id','goal_id','task_id','commit_sha','source_evidence_digest','claim_fence_ref')))
+
+
 def reconcile(src):
-    fields=['provider','account','currency','period']
+    # Per invoice, not per month: one account can be invoiced more than once in a period.
+    fields=['provider','account','currency','period','invoice_ref']
     controls=unique(src['invoice_controls'],fields)
     rows=unique(src['verified_usage'],['provider','account','provider_usage_id'])
     sums=Counter()
     for r in rows.values():
-        require(type(r['minor'])==int and r['minor']>=0 and r['receipt_ref'])
+        require(type(r['minor'])==int and r['minor']>=0 and r['receipt_ref'] and r.get('invoice_ref'))
         sums[tuple(r[f] for f in fields)]+=r['minor']
     require(set(sums)==set(controls))
     for key,r in controls.items():
-        require(r['invoice_ref'] and type(r['minor'])==int and r['minor']==sums[key])
+        require(type(r['minor'])==int and r['minor']==sums[key])
     return [dict(zip(fields,k),minor=v) for k,v in sorted(sums.items())]
 
 def allocation(src,ev):
@@ -109,7 +129,7 @@ def read_state(custody, root, batch_id, observations, lanes, verify_origin):
     require(len(set(batch['ordered_receipt_hashes'])) == len(org))
     tables = {k: [] for k in ('bindings', 'invoice_controls', 'verified_usage',
                               'settlements', 'refunds', 'acceptances')}
-    require(lanes and len(set(lanes)) == len(lanes) and 'UNASSIGNED' not in lanes)
+    check_lanes(lanes)
     for position, (receipt, transition) in enumerate(zip(org, source)):
         require(receipt['source_transition_id'] == transition['transition_id'])
         if transition['schema'] != 'stegverse.canonical-state-transition-receipt/v1':
@@ -130,8 +150,8 @@ def read_state(custody, root, batch_id, observations, lanes, verify_origin):
     events = unique(tables['bindings'], ['event_id'])
     for b in events.values():
         key = tuple(b[k] for k in ('goal_id','task_id','worker_id','transition_id','transition_sequence','heartbeat_epoch'))
-        require(key in obs and b['lane_id'] in lanes and b['claim_fence_ref']
-                and b['commit_sha'] and b['source_evidence_digest'] and b['outcome'])
+        check_binding(b, lanes)
+        require(key in obs)
         require(obs[key]['external_entity_job_ref'] == b['event_id'])
     for u in tables['verified_usage']:
         if u.get('event_id'):
@@ -139,11 +159,7 @@ def read_state(custody, root, batch_id, observations, lanes, verify_origin):
     accepted, not_counted = set(), []
     for a in unique(tables['acceptances'], ['acceptance_id']).values():
         b = events[(a['event_id'],)]
-        require(a['decision'] == 'ACCEPTED' and a['reviewer_id']
-                and a['reviewer_id'] != b['worker_id'] and a['receipt_ref'])
-        # No lane verifies its own exercise: another worker of the same lane is not independent.
-        require(a['reviewer_lane_id'] in lanes and a['reviewer_lane_id'] != b['lane_id'])
-        require(all(a[k] == b[k] for k in ('goal_id','task_id','commit_sha','source_evidence_digest','claim_fence_ref')))
+        check_acceptance(a, b, lanes)
         if b['outcome'] in ACCEPTABLE_OUTCOMES:
             accepted.add((b['goal_id'], b['task_id']))
         else:
@@ -156,7 +172,7 @@ def read_state(custody, root, batch_id, observations, lanes, verify_origin):
 
 def deliver_work(custody, transition, binding, usage, controls, acceptances, observations,
                  lanes, verify_authority, verify_origin):
-    """Deliver one verified work event with its complete provider controls.
+    """Deliver a binding or list of bindings with complete invoice controls.
 
     The resident owner supplies canonical_state_transition_custody, its existing
     transition context including the supplied writer hb_epoch, a verifier of that exact submission and an independent
@@ -179,28 +195,28 @@ def deliver_work(custody, transition, binding, usage, controls, acceptances, obs
     require(context['transition_id'] and context['recorded_at']
             and context['governance_decision_ref_where_applicable'])
     require('required_evidence_manifest' not in context)
-    data = snapshot(dict(bindings=[binding], verified_usage=usage,
+    data = snapshot(dict(bindings=binding if isinstance(binding, list) else [binding], verified_usage=usage,
                          invoice_controls=controls, acceptances=acceptances))
-    b = data['bindings'][0]
-    require(b['event_id'] and b['lane_id'] in lanes and b['worker_id']
-            and b['claim_fence_ref'] and b['organization_receipt_ref']
-            and b['source_evidence_digest'] and b['commit_sha'])
+    check_lanes(lanes)
     fields = ('goal_id', 'task_id', 'worker_id', 'transition_id', 'transition_sequence', 'heartbeat_epoch')
-    require(all(b[k] is not None for k in fields))
-    matches = [x for x in observations['records'] if x.get('external_entity_job_ref') == b['event_id']]
-    require(len(matches) == 1 and all(matches[0][k] == b[k] for k in fields))
-    require(context['subject_or_correlation_id'] == b['task_id'])
-    require(data['verified_usage'] and data['invoice_controls'] and data['acceptances'])
+    unique(observations['records'], fields)
+    events = unique(data['bindings'], ['event_id'])
+    require(events and len(events) == len(data['bindings']))
+    for b in events.values():
+        check_binding(b, lanes)
+        require(b['worker_id'] and all(b[k] is not None for k in fields))
+        matches = [x for x in observations['records'] if x.get('external_entity_job_ref') == b['event_id']]
+        require(len(matches) == 1 and all(matches[0][k] == b[k] for k in fields))
+    subject = context['subject_or_correlation_id']
+    require(subject and (len(events) > 1 or subject == data['bindings'][0]['task_id']))
+    require({(u['event_id'],) for u in data['verified_usage']} == set(events))
+    require({(a['event_id'],) for a in data['acceptances']} == set(events))
     for u in data['verified_usage']:
-        require(u['event_id'] == b['event_id'] and u['task_id'] == b['task_id']
-                and u['claim_fence_ref'] == b['claim_fence_ref'])
+        b = events[(u['event_id'],)]
+        require(u['task_id'] == b['task_id'] and u['claim_fence_ref'] == b['claim_fence_ref'])
     reconcile(data)
     for a in unique(data['acceptances'], ['acceptance_id']).values():
-        require(a['decision'] == 'ACCEPTED' and a['reviewer_id'] and a['receipt_ref']
-                and a['reviewer_id'] != b['worker_id'] and a['reviewer_lane_id'] in lanes
-                and a['reviewer_lane_id'] != b['lane_id'])
-        require(all(a[k] == b[k] for k in ('event_id', 'goal_id', 'task_id', 'commit_sha',
-                                          'source_evidence_digest', 'claim_fence_ref')))
+        check_acceptance(a, events[(a['event_id'],)], lanes)
     items = {}
     for table, rows in data.items():
         for row in rows:
@@ -212,7 +228,7 @@ def deliver_work(custody, transition, binding, usage, controls, acceptances, obs
     manifest = [items[key] for key in sorted(items)]
     require(verify_authority(snapshot(context), snapshot(manifest)) is True)
     for item in manifest:
-        require(verify_origin(snapshot(context), snapshot(item)) is True)
+        require(verify_origin(None, snapshot(context), snapshot(item)) is True)
     writer_epoch = context.pop('hb_epoch')
     receipt = custody.build_state_receipt(required_evidence_manifest=snapshot(manifest), **snapshot(context))
     require(receipt['schema'] == 'stegverse.canonical-state-transition-receipt/v1')

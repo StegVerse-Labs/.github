@@ -69,6 +69,45 @@ class Refunds(unittest.TestCase):
         self.assertEqual(replay(refunds, 10, 31)['refundable_micro_usdc'], 0)
 
 
+class Invoices(unittest.TestCase):
+    """Usage is matched to the invoice it names, so one account can have several in a month."""
+
+    def src(self, usage, controls):
+        group = dict(provider='p', account='a', currency='USD', period='2026-12')
+        return dict(verified_usage=[dict(group, provider_usage_id=u, receipt_ref='r', invoice_ref=i, minor=m) for u, i, m in usage],
+                    invoice_controls=[dict(group, invoice_ref=i, minor=m) for i, m in controls])
+
+    def test_two_invoices_in_one_month(self):
+        rows = read.reconcile(self.src([('u1', 'i1', 7), ('u2', 'i2', 9)], [('i1', 7), ('i2', 9)]))
+        self.assertEqual([(r['invoice_ref'], r['minor']) for r in rows], [('i1', 7), ('i2', 9)])
+
+    def test_one_invoice_covers_two_events_at_its_total(self):
+        self.assertEqual(read.reconcile(self.src([('u1', 'i1', 7), ('u2', 'i1', 7)], [('i1', 14)]))[0]['minor'], 14)
+
+    def test_mismatches_are_refused(self):
+        for usage, controls in (
+                ([('u1', 'i1', 7), ('u2', 'i2', 9)], [('i1', 9), ('i2', 7)]),   # same month total, swapped
+                ([('u1', 'i1', 7), ('u2', 'i1', 7)], [('i1', 7)]),              # invoice below its usage
+                ([('u1', 'i1', 7)], [('i1', 7), ('i2', 9)]),                    # invoice with no usage
+                ([('u1', 'i1', 7), ('u2', 'i2', 9)], [('i1', 7)]),              # usage with no invoice
+                ([('u1', '', 7)], [('i1', 7)]),                                 # usage naming none
+                ([('u1', 'i1', 7)], [('i1', 7), ('i1', 9)])):                   # invoice stated twice
+            self.assertRaises(ValueError, read.reconcile, self.src(usage, controls))
+
+
+class Rules(selfcheck.Example):
+    def test_binding_fields_are_each_required(self):
+        for key in ('event_id', 'claim_fence_ref', 'commit_sha', 'source_evidence_digest', 'organization_receipt_ref', 'outcome', 'lane_id'):
+            for bad in ('', None):
+                self.assertRaises(ValueError, read.check_binding, dict(self.rows['bindings'], **{key: bad}), ['a', 'b'])
+            self.assertRaises(ValueError, read.check_binding, {k: v for k, v in self.rows['bindings'].items() if k != key}, ['a', 'b'])
+
+    def test_lane_lists(self):
+        read.check_lanes(['a', 'b'])
+        for bad in ([], ['a', 'a'], ['a', 'UNASSIGNED']):
+            self.assertRaises(ValueError, read.check_lanes, bad)
+
+
 class Read(selfcheck.Example):
     """The shipped checks run here too, so they run on every pull request."""
 
@@ -102,7 +141,7 @@ class Read(selfcheck.Example):
         self.assertRaises(ValueError, read.flows, src, [])
 
 
-    def deliver(self, allow=True, origin=True, tamper=False, epoch=987):
+    def deliver(self, allow=True, origin=True, tamper=False, epoch=987, lanes=None, extra=None):
         class Native:
             def build_state_receipt(_, **fields):
                 if tamper:
@@ -119,8 +158,11 @@ class Read(selfcheck.Example):
         row = self.rows
         context = dict(hb_epoch=epoch, transition_id='delivery', recorded_at='2026-12-01T00:00:00Z',
                        governance_decision_ref_where_applicable='g', subject_or_correlation_id=row['bindings']['task_id'])
-        return read.deliver_work(Native(), context, row['bindings'], [row['verified_usage']],
-                                 [row['invoice_controls']], [row['acceptances']], self.obs, ['a','b'],
+        rows = [row] if extra is None else [row, extra]
+        bindings = [x['bindings'] for x in rows] if extra else row['bindings']
+        return read.deliver_work(Native(), context, bindings, [x['verified_usage'] for x in rows],
+                                 [row['invoice_controls']], [x['acceptances'] for x in rows], self.obs,
+                                 ['a','b'] if lanes is None else lanes,
                                  lambda ctx, manifest: allow if ctx['hb_epoch'] == epoch else False, lambda *_: origin)
 
     def test_invalid_writer_epoch_never_submits(self):
@@ -155,6 +197,41 @@ class Read(selfcheck.Example):
         self.rows['acceptances']['reviewer_lane_id'] = self.rows['bindings']['lane_id']
         self.assertRaises(ValueError, self.deliver)
         self.assertIsNone(self.sent)
+
+
+    def test_writer_rules(self):
+        for lanes in ([], ['a','b','a'], ['a','b','UNASSIGNED']):
+            self.assertRaises(ValueError, self.deliver, lanes=lanes)
+            self.assertIsNone(self.sent)
+        for outcome in (None, '', False):
+            self.rows['bindings']['outcome'] = outcome
+            self.assertRaises(ValueError, self.deliver)
+            self.assertIsNone(self.sent)
+        del self.rows['bindings']['outcome']
+        self.assertRaises(ValueError, self.deliver)
+        self.assertIsNone(self.sent)
+
+    def test_round_trip_shared_invoice(self):
+        from copy import deepcopy
+        extra = deepcopy(self.rows)
+        worker = dict(self.obs['records'][0], task_id='other', external_entity_job_ref='second')
+        self.obs['records'].append(worker)
+        for k in ('bindings', 'verified_usage', 'acceptances'):
+            extra[k].update(event_id='second', task_id='other')
+        extra['verified_usage'].update(provider_usage_id='new', receipt_ref='new')
+        extra['acceptances'].update(acceptance_id='other', receipt_ref='other')
+        self.assertRaises(ValueError, self.deliver, extra=extra)
+        self.assertIsNone(self.sent)
+        self.rows['invoice_controls']['minor'] = 14
+        self.deliver(extra=extra)
+        envelope = self.export_batch(None, 'demo')
+        envelope['source_receipts'][1] = self.sent
+        envelope['organization_receipts'][1]['source_transition_id'] = 'delivery'
+        self.export_batch = lambda *_: envelope
+        state = self.run_read()
+        self.assertEqual((state['bound_events'], state['accepted_task_receipts']), (2, 2))
+        self.assertEqual(state['observed_flows'][0]['partial_net_minor'], -14)
+        self.assertIsNone(state['external_net'])
 
 
 class Gate(unittest.TestCase):
