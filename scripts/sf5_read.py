@@ -12,6 +12,10 @@ if __package__:
 else:
     import estimate_worker_cost_basis as estimator
 
+# Outcomes an acceptance may count. An accepted failure is a true record, not an accepted task.
+ACCEPTABLE_OUTCOMES = ('COMPLETED', 'SUCCEEDED')
+
+
 def require(ok):
     if not ok: raise ValueError('Missing or conflicting evidence')
 
@@ -71,10 +75,19 @@ def flows(src,ev):
             require(s['kind']=='internal' and s['from_lane'] in src['lanes'] and s['from_lane']!=lane)
             buckets[key]['internal_in']+=s['minor']
             buckets[s['from_lane'],*key[1:]]['internal_out']+=s['minor']
+    returns=set()
+    for r in unique(src.get('refunds',[]),['rail','settlement_receipt_id']).values():
+        # One row per refunded settlement. It counts against the lane whether owed or returned.
+        require(r['lane'] in src['lanes'] and r['currency'] and r['period'] and type(r['minor']) is int and r['minor']>0)
+        require(r['standing'] in ('OWED','RETURNED') and r['refund_receipt_ref'])
+        if r['standing']=='RETURNED':
+            require(r['return_ref'] and (r['rail'],r['return_ref']) not in returns)
+            returns.add((r['rail'],r['return_ref']))
+        buckets[r['lane'],r['period'],r['currency']]['refund_'+r['standing'].lower()]+=r['minor']
     out=[]
     for (lane,period,currency),v in sorted(buckets.items()):
         out.append(dict(lane=lane,period=period,currency=currency,observed_minor=dict(v),
-            partial_net_minor=v['external_after_fee']+v['internal_in']-v['internal_out']-v['usage'],
+            partial_net_minor=v['external_after_fee']+v['internal_in']-v['internal_out']-v['usage']-v['refund_owed']-v['refund_returned'],
             complete_month_gap=None))
     return out
 
@@ -95,7 +108,7 @@ def read_state(custody, root, batch_id, observations, lanes, verify_origin):
     require([r['receipt_sha256'] for r in org] == batch['ordered_receipt_hashes'])
     require(len(set(batch['ordered_receipt_hashes'])) == len(org))
     tables = {k: [] for k in ('bindings', 'invoice_controls', 'verified_usage',
-                              'settlements', 'acceptances')}
+                              'settlements', 'refunds', 'acceptances')}
     require(lanes and len(set(lanes)) == len(lanes) and 'UNASSIGNED' not in lanes)
     for position, (receipt, transition) in enumerate(zip(org, source)):
         require(receipt['source_transition_id'] == transition['transition_id'])
@@ -123,14 +136,19 @@ def read_state(custody, root, batch_id, observations, lanes, verify_origin):
     for u in tables['verified_usage']:
         if u.get('event_id'):
             require((u['event_id'],) in events)
-    accepted = set()
+    accepted, not_counted = set(), []
     for a in unique(tables['acceptances'], ['acceptance_id']).values():
         b = events[(a['event_id'],)]
         require(a['decision'] == 'ACCEPTED' and a['reviewer_id']
                 and a['reviewer_id'] != b['worker_id'] and a['receipt_ref'])
+        # No lane verifies its own exercise: another worker of the same lane is not independent.
+        require(a['reviewer_lane_id'] in lanes and a['reviewer_lane_id'] != b['lane_id'])
         require(all(a[k] == b[k] for k in ('goal_id','task_id','commit_sha','source_evidence_digest','claim_fence_ref')))
-        accepted.add((b['goal_id'], b['task_id']))
+        if b['outcome'] in ACCEPTABLE_OUTCOMES:
+            accepted.add((b['goal_id'], b['task_id']))
+        else:
+            not_counted.append(a['acceptance_id'])
     rows = flows(dict(tables, lanes=lanes), list(events.values()))
     return dict(batch_id=batch_id, observed_flows=rows, bound_events=len(events),
-                accepted_task_receipts=len(accepted), worker_basis=estimator.build(observations),
+                accepted_task_receipts=len(accepted), acceptances_not_counted=sorted(not_counted), worker_basis=estimator.build(observations),
                 month_closed=False, external_net=None, authority_effect='NONE')
