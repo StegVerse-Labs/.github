@@ -45,6 +45,8 @@ def _refusal(code: str, detail: Any, repair: str) -> dict[str, Any]:
 
 def _task_ids(root: Path) -> list[Any]:
     registry = json.loads((root / chain.REGISTRY_REL).read_bytes())
+    if not isinstance(registry, dict) or not isinstance(registry.get("tasks"), list):
+        raise ValueError("the Registry is not an object with a tasks list")
     return [row.get("task_id") if isinstance(row, dict) else None for row in registry["tasks"]]
 
 
@@ -64,14 +66,18 @@ def _requests_by_task(head: Path) -> dict[Any, list[tuple[int, Path]]]:
 
 
 def verify_added_rows(base: Path, head: Path) -> dict[str, Any]:
-    before, after = _task_ids(base), _task_ids(head)
+    before = _task_ids(base)  # the live base: a fault here is not the change's to repair
+    try:
+        after = _task_ids(head)
+    except (OSError, ValueError) as error:
+        return _refusal("REGISTRY_UNREADABLE", str(error), "restore a Registry that is valid JSON with a tasks list")
     known = {task_id for task_id in before if isinstance(task_id, str)}
-    added = [task_id for task_id in after if task_id not in known]
+    # Strings only: a list or object is unhashable, and the unnamed count below refuses it.
+    added = [task_id for task_id in after if isinstance(task_id, str) and task_id not in known]
     unnamed = sum(1 for task_id in after if not isinstance(task_id, str)) - sum(
         1 for task_id in before if not isinstance(task_id, str))
     if unnamed > 0:
         return _refusal("REGISTRY_ROW_WITHOUT_TASK_ID", {"added": unnamed}, "give every new row a task_id")
-    added = [task_id for task_id in added if isinstance(task_id, str)]
     if len(after) - len(before) > len(added) or len(set(added)) != len(added):
         return _refusal("REGISTRY_ROW_DUPLICATED", {"rows_before": len(before), "rows_after": len(after)},
                         "keep one row per task_id")

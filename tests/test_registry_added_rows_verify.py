@@ -1,6 +1,8 @@
 """Tests for scripts/registry_added_rows_verify.py, on the chain verifier's own fixtures."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import shutil
 import sys
@@ -90,6 +92,38 @@ class AddedRows(unittest.TestCase):
             registry["tasks"].append(row)
             (head / crt.REGISTRY).write_bytes(crt.dump(registry))
             self.refused(head, code)
+
+    def refused_with_receipt(self, head: Path, code: str) -> None:
+        """Through the command line: a refusal exits 1 and still leaves its receipt."""
+        receipt = head / "added-rows.json"
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(rows.main(["--base", str(self.base), "--head", str(head), "--receipt-out", str(receipt)]), 1)
+        body = json.loads(receipt.read_text(encoding="utf-8"))
+        self.assertEqual(body["failure_code"], code)
+        for field in ("failed_predicate", "required_evidence_or_repair", "retry_entrypoint",
+                      "owning_existing_goal", "next_attempt"):
+            self.assertTrue(body[field], field)
+
+    def test_a_task_id_that_is_not_a_string_is_refused_with_a_receipt(self):
+        for task_id in ([], ["A"], {}, {"id": "A"}, None, 7, True):
+            with self.subTest(task_id=task_id):
+                shutil.rmtree(self.tmp / "head", ignore_errors=True)
+                head = self.tmp / "head"
+                shutil.copytree(self.base, head)
+                path = head / crt.REGISTRY
+                registry = json.loads(path.read_bytes())
+                registry["tasks"].append({"task_id": task_id})
+                path.write_text(json.dumps(registry), encoding="utf-8")
+                self.refused_with_receipt(head, "REGISTRY_ROW_WITHOUT_TASK_ID")
+
+    def test_a_registry_that_cannot_be_read_is_refused_with_a_receipt(self):
+        for text in ("{", "[]", "{}", '{"tasks": {}}', '{"tasks": null}'):
+            with self.subTest(text=text):
+                shutil.rmtree(self.tmp / "head", ignore_errors=True)
+                head = self.tmp / "head"
+                shutil.copytree(self.base, head)
+                (head / crt.REGISTRY).write_text(text, encoding="utf-8")
+                self.refused_with_receipt(head, "REGISTRY_UNREADABLE")
 
 
 if __name__ == "__main__":
