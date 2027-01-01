@@ -10,15 +10,4 @@ The original request on main at 44824343 fails schema validation. The corrected 
 
 ## Integration
 
-Land the parent first. Retarget the proposal to main and check the live predecessor. If #3639 or any other batch has landed, refresh the observed generation and derive all outputs again against that base. Do not replace unrelated rows. The following checks use a clean base checkout identified by BASE and the proposed checkout as the working directory.
-
-```sh
-set -eu
-request=control/canonical-task-registration-requests/eos-patent-prep-001.json
-engine=scripts/canonical_task_registration_transition.py
-python "$engine" plan --base "$BASE" --request "$request"
-python "$engine" verify --base "$BASE" --head . --request "$request"
-python scripts/goal_scope_seal.py check --base "$BASE" --head .
-```
-
-For a changed base, use the engine's apply mode on a clean successor before verify. Require independent review, hosted checks and merged registry readback before closing the failure. Verify the existing rows are unchanged, the new row equals its record and all four new identity files match the derivation. Coordination and review stay on [#3657](https://github.com/StegVerse-Labs/.github/issues/3657).
+[PR #3685](https://github.com/StegVerse-Labs/.github/pull/3685) must land first. [Draft #3687](https://github.com/StegVerse-Labs/.github/pull/3687) now carries the preparation and its [review registration](EOS_PATENT_PACKET_REVIEW_001_MIRROR_HANDOFF.md) as one batch, preparation first. Use the batch replay instructions in that handoff. A standalone verify of the first manifest against the combined output expects a different aggregate and is insufficient for this revision. Preserve the parent and all earlier registry rows. Independent review, hosted checks against the actual base and merged readback remain open.
