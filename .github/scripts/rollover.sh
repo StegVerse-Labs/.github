@@ -29,14 +29,20 @@
 # names this predecessor, and recompute the hash from what is read there. If it
 # differs, do not follow the path.
 #
-# If the last slot was taken before the final comment could be posted, the path
-# is added to the end of the predecessor's own description by the same request
-# that closes it, and the successor gets a note. A refused comment counts as the
-# cap only when a fresh read shows the cap; any other refusal stops the run with
-# exit 4 and closes nothing.
+# The path counts as stated only when the predecessor's last comment is this
+# automation's final comment and its link and hash are right for the successor's
+# title as it stands. The marker alone proves nothing about the path. This is
+# read afresh before the close. A final comment that is missing, buried, or out
+# of date is posted again if there is room.
 #
-# If the opening comment is not the successor's first comment, the run says so.
-# It does not hold the close: that order cannot be repaired afterwards.
+# If there is no room, the path is added to the end of the predecessor's own
+# description by the same request that closes it, and the successor gets a note.
+# A refused comment counts as the cap only when a fresh read shows the cap; any
+# other refusal stops the run with exit 4 and closes nothing.
+#
+# If the opening comment is not the successor's first comment, the run says so
+# and reports its outcome as DEGRADED, not COMPLETE. It does not hold the close:
+# that order cannot be repaired afterwards.
 #
 # Scope: every open issue that carries the label. Taking the label off an issue
 # takes it out of the automation, up to the moment of the close.
@@ -234,6 +240,27 @@ has_receipt() {
   [ -n "$RECEIPT_TIME" ]
 }
 
+# Does the predecessor's last comment state the path as it stands now? It must be
+# the automation's own, end with the FINAL receipt, and carry exactly one link
+# line and one hash line, both equal to PATH_URL and PATH_HASH. Those two are
+# read afresh here and left set for the caller.
+path_stated() {
+  local pred="$1" succ="$2" comments ok
+  read_path "$pred" "$succ"
+  comments="$(all_comments "$pred")" || die "could not read the comments of #${pred}"
+  ok="$(jq -r --arg bot "$BOT_LOGIN" --arg line "$(receipt_line FINAL "$pred" "$succ")" \
+      --arg url "Successor: ${PATH_URL}" --arg hash "Path hash: ${PATH_HASH}" '
+    (.[-1] // null) as $c
+    | if $c == null or $c.user.login != $bot then "no"
+      else ($c.body | gsub("\r"; "") | sub("\\s+$"; "") | split("\n")) as $lines
+        | if $lines[-1] == $line
+             and [$lines[] | select(startswith("Successor: "))] == [$url]
+             and [$lines[] | select(startswith("Path hash: "))] == [$hash]
+          then "yes" else "no" end
+      end' <<<"$comments")" || die "could not read the last comment of #${pred}"
+  [ "$ok" = "yes" ]
+}
+
 # Is the first comment on the successor the opening receipt, with its mention?
 first_comment_is_opening() {
   local pred="$1" succ="$2" page ok
@@ -343,35 +370,94 @@ $(receipt_line OPENING "$pred" "$succ")"
   fi
 }
 
-# Note on the successor that the predecessor filled before a final comment.
+# Note on the successor that the predecessor is full and its last comment does not
+# state the path. The note points at the description and carries no hash of its
+# own: a second copy could fall out of date.
 post_capped_note() {
   local pred="$1" succ="$2" note
   if [ -z "$succ" ]; then
-    echo "DRY RUN: would note on the successor that the predecessor capped without a final comment"
+    echo "DRY RUN: would note on the successor that the predecessor is full without a usable final comment"
     return 0
   fi
   if has_receipt "$succ" CAPPED "$pred" "$succ"; then
     return 0
   fi
-  read_path "$pred" "$succ"
-  note="The predecessor $(issue_url "$pred") reached GitHub's ${CAP}-comment cap before a final comment could be posted there. This issue is its successor. The path is stated at the end of the predecessor's description instead.
-
-Path hash: ${PATH_HASH}
+  note="The predecessor $(issue_url "$pred") reached GitHub's ${CAP}-comment cap and its last comment does not state the current path. This issue is its successor. The link and path hash are at the end of the predecessor's description instead.
 
 $(receipt_line CAPPED "$pred" "$succ")"
   if [ "$dry_run" = "true" ]; then
-    echo "DRY RUN: would note on #${succ} that the predecessor capped without a final comment"
+    echo "DRY RUN: would note on #${succ} that the predecessor is full without a usable final comment"
   else
     post_receipt "$succ" CAPPED "$pred" "$succ" "$note" "capped note"
   fi
 }
 
+# Post the final comment: the link and the path hash.
+post_final() {
+  local pred="$1" succ="$2" count="$3" final_body reread recount
+  if [ -z "$succ" ]; then
+    echo "DRY RUN: would post the final comment on #${pred}, stating the successor's link and path hash"
+    return 0
+  fi
+  read_path "$pred" "$succ"
+  if [ "$dry_run" = "true" ]; then
+    echo "DRY RUN: would post the final comment on #${pred}, stating ${PATH_URL} and path hash ${PATH_HASH}"
+    return 0
+  fi
+  final_body="${MARKER}: this surface has reached ${count} comments, and this is its last. Continue on the successor.
+
+Successor: ${PATH_URL}
+Path hash: ${PATH_HASH}
+
+The hash is the SHA-256 of these four lines, each ending in a newline: \`PAIRING-ROLLOVER-PATH\`, \`predecessor=${REPO}#${pred}\`, \`successor=${REPO}#${succ}\`, and \`title=\` followed by the successor's title. If it does not match what you read there, do not follow the path.
+
+$(receipt_line FINAL "$pred" "$succ")"
+  if gh api -X POST "repos/${REPO}/issues/${pred}/comments" -f "body=${final_body}" >/dev/null; then
+    echo "final comment posted on #${pred}"
+    return 0
+  fi
+  # The post failed. That is the cap only if a fresh read says so; and the
+  # comment may have landed even though the answer was lost. Until the reads
+  # below settle which, the final comment is a write of unknown outcome.
+  PENDING_WRITE="final comment on #${pred}"
+  reread="$(read_object "repos/${REPO}/issues/${pred}")" || die "could not re-read #${pred} after the refused post"
+  recount="$(comment_count "$reread")" || die "the comment count of #${pred} could not be re-read"
+  if path_stated "$pred" "$succ"; then
+    PENDING_WRITE=""
+    echo "final comment is present on #${pred} although the post reported a failure"
+  elif [ "$recount" -ge "$CAP" ]; then
+    # Known: it did not land. The capped note is its own write, tracked on its own.
+    PENDING_WRITE=""
+    echo "final comment refused and #${pred} now stands at ${recount} comments: the cap"
+    post_capped_note "$pred" "$succ"
+  else
+    PENDING_WRITE=""
+    echo "RETRYABLE: the final comment on #${pred} was refused and the issue is not at the cap (${recount} comments)"
+    echo "nothing was closed; run again"
+    exit 4
+  fi
+}
+
+# Make sure the path is stated: in the last comment if it is there or can be
+# posted, otherwise by a note here and the description at the close.
+state_path() {
+  local pred="$1" succ="$2" count="$3"
+  if [ -n "$succ" ] && path_stated "$pred" "$succ"; then
+    echo "the last comment on #${pred} states the path"
+  elif [ "$count" -ge "$CAP" ]; then
+    echo "#${pred} is at the ${CAP}-comment cap and its last comment does not state the path; no comment can be posted there"
+    post_capped_note "$pred" "$succ"
+  else
+    post_final "$pred" "$succ" "$count"
+  fi
+}
+
 # Close a predecessor, but only on a fresh proof: one open successor, which is
-# the issue expected; its opening comment; and the path stated, either in the
-# final comment or, when the last slot was lost, in the predecessor's own
+# the issue expected; its opening comment; and the path stated as it stands now,
+# either in the last comment or, when the predecessor is full, in its own
 # description by the same request that closes it.
 close_predecessor() {
-  local pred="$1" succ="$2" found capped="false" body
+  local pred="$1" succ="$2" found stated="false" outcome="COMPLETE" fresh_count body
   if [ -z "$succ" ]; then
     echo "DRY RUN: would close #${pred}"
     return 0
@@ -382,26 +468,16 @@ close_predecessor() {
     echo "#${succ} is not the one open successor of #${pred}, so #${pred} stays open"
     return 0
   fi
-  if ! has_receipt "$pred" FINAL "$pred" "$succ"; then
-    if has_receipt "$succ" CAPPED "$pred" "$succ"; then
-      capped="true"
-    elif [ "$dry_run" = "true" ]; then
-      echo "DRY RUN: would close #${pred}"
-      return 0
-    else
-      echo "the path is not stated for #${pred} yet, so it stays open"
-      return 0
-    fi
-  fi
   if ! has_receipt "$succ" OPENING "$pred" "$succ"; then
     echo "#${succ} has no opening comment yet, so #${pred} stays open"
     return 0
   fi
   if ! first_comment_is_opening "$pred" "$succ"; then
+    outcome="DEGRADED"
     echo "NOTIFICATION_PREDICATE_FAILED: the opening comment on #${succ} is not its first comment; the principal was not a participant from comment 1"
   fi
-  if [ "$capped" = "true" ]; then
-    read_path "$pred" "$succ"
+  if path_stated "$pred" "$succ"; then
+    stated="true"
   fi
   # Last, and immediately before the write: the predecessor itself, afresh.
   if ! eligible_predecessor "$pred"; then
@@ -410,7 +486,18 @@ close_predecessor() {
   fi
   if [ "$dry_run" = "true" ]; then
     echo "DRY RUN: would close #${pred}"
-  elif [ "$capped" = "true" ]; then
+    return 0
+  fi
+  if [ "$stated" = "true" ]; then
+    gh api -X PATCH "repos/${REPO}/issues/${pred}" -f "state=closed" >/dev/null
+    echo "#${pred} closed; its successor is #${succ}"
+  else
+    fresh_count="$(comment_count "$PRED_JSON")" || die "the comment count of #${pred} could not be read before closing it"
+    if [ "$fresh_count" -lt "$CAP" ]; then
+      echo "RETRYABLE: the last comment on #${pred} does not state the current path, and there is room for one that does"
+      echo "nothing was closed; run again"
+      exit 4
+    fi
     body="$(jq -r '.body // ""' <<<"$PRED_JSON")" || die "could not read the description of #${pred}"
     body="${body}
 
@@ -423,9 +510,11 @@ Path hash: ${PATH_HASH}
 $(receipt_line PATH "$pred" "$succ")"
     gh api -X PATCH "repos/${REPO}/issues/${pred}" -f "state=closed" -f "body=${body}" >/dev/null
     echo "#${pred} closed, with the path in its description; its successor is #${succ}"
+  fi
+  if [ "$outcome" = "DEGRADED" ]; then
+    echo "OUTCOME: DEGRADED: the path is stated and #${pred} is closed, but first-comment participation on #${succ} was missed"
   else
-    gh api -X PATCH "repos/${REPO}/issues/${pred}" -f "state=closed" >/dev/null
-    echo "#${pred} closed; its successor is #${succ}"
+    echo "OUTCOME: COMPLETE"
   fi
 }
 
@@ -458,9 +547,7 @@ if [[ "$own_line" =~ ^ROLLOVER-SUCCESSOR-OF:\ (.+)#([0-9]+)[[:space:]]*$ ]] && [
     require_unambiguous "$pred" "$claimants"
     if [ "$(jq -r '.[0].number // ""' <<<"$claimants")" = "$ISSUE" ]; then
       post_opening "$pred" "$ISSUE"
-      if ! has_receipt "$pred" FINAL "$pred" "$ISSUE"; then
-        post_capped_note "$pred" "$ISSUE"
-      fi
+      state_path "$pred" "$ISSUE" "$pred_count"
       close_predecessor "$pred" "$ISSUE"
     else
       echo "#${ISSUE} is not the one open successor of #${pred}; nothing is done for it"
@@ -553,58 +640,5 @@ post_opening "$ISSUE" "$successor_number"
 
 # ---- STATE the path in comment 2,500, then CLOSE ---------------------------
 
-post_final() {
-  local final_body reread recount
-  if [ -z "$successor_number" ]; then
-    echo "DRY RUN: would post the final comment on #${ISSUE}, stating the successor's link and path hash"
-    return 0
-  fi
-  read_path "$ISSUE" "$successor_number"
-  if [ "$dry_run" = "true" ]; then
-    echo "DRY RUN: would post the final comment on #${ISSUE}, stating ${PATH_URL} and path hash ${PATH_HASH}"
-    return 0
-  fi
-  final_body="${MARKER}: this surface has reached ${count} comments, and this is its last. Continue on the successor.
-
-Successor: ${PATH_URL}
-Path hash: ${PATH_HASH}
-
-The hash is the SHA-256 of these four lines, each ending in a newline: \`PAIRING-ROLLOVER-PATH\`, \`predecessor=${REPO}#${ISSUE}\`, \`successor=${REPO}#${successor_number}\`, and \`title=\` followed by the successor's title. If it does not match what you read there, do not follow the path.
-
-$(receipt_line FINAL "$ISSUE" "$successor_number")"
-  if gh api -X POST "repos/${REPO}/issues/${ISSUE}/comments" -f "body=${final_body}" >/dev/null; then
-    echo "final comment posted on #${ISSUE}"
-    return 0
-  fi
-  # The post failed. That is the cap only if a fresh read says so; and the
-  # comment may have landed even though the answer was lost. Until the reads
-  # below settle which, the final comment is a write of unknown outcome.
-  PENDING_WRITE="final comment on #${ISSUE}"
-  reread="$(read_object "repos/${REPO}/issues/${ISSUE}")" || die "could not re-read #${ISSUE} after the refused post"
-  recount="$(comment_count "$reread")" || die "the comment count of #${ISSUE} could not be re-read"
-  if has_receipt "$ISSUE" FINAL "$ISSUE" "$successor_number"; then
-    PENDING_WRITE=""
-    echo "final comment is present on #${ISSUE} although the post reported a failure"
-  elif [ "$recount" -ge "$CAP" ]; then
-    # Known: it did not land. The capped note is its own write, tracked on its own.
-    PENDING_WRITE=""
-    echo "final comment refused and #${ISSUE} now stands at ${recount} comments: the cap"
-    post_capped_note "$ISSUE" "$successor_number"
-  else
-    PENDING_WRITE=""
-    echo "RETRYABLE: the final comment on #${ISSUE} was refused and the issue is not at the cap (${recount} comments)"
-    echo "nothing was closed; run again"
-    exit 4
-  fi
-}
-
-if has_receipt "$ISSUE" FINAL "$ISSUE" "$successor_number"; then
-  echo "final comment already present on #${ISSUE}"
-elif [ "$count" -ge "$CAP" ]; then
-  echo "#${ISSUE} is at the ${CAP}-comment cap; no final comment can be posted there"
-  post_capped_note "$ISSUE" "$successor_number"
-else
-  post_final
-fi
-
+state_path "$ISSUE" "$successor_number" "$count"
 close_predecessor "$ISSUE" "$successor_number"

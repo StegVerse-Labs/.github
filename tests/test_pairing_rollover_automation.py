@@ -47,7 +47,26 @@ def by_bot(body: str, **over) -> dict:
 
 
 OPENING = by_bot("@StegVerse this is the successor.\n\n" + receipt("OPENING"))
-FINAL = by_bot(
+
+
+def path_hash(title: str, succ: str, pred: str = SURFACE) -> str:
+    text = f"PAIRING-ROLLOVER-PATH\npredecessor={REPO}#{pred}\nsuccessor={REPO}#{succ}\ntitle={title}\n"
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def final_body(title: str = "the successor", succ: str = "3600", *, url: str | None = None,
+               digest: str | None = None) -> str:
+    """A final comment that states the path to a successor with this title."""
+    return (
+        "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments, and this is its last.\n\n"
+        f"Successor: {url or f'https://github.com/{REPO}/issues/{succ}'}\n"
+        f"Path hash: {digest or path_hash(title, succ)}\n\n" + receipt("FINAL", succ=succ)
+    )
+
+
+FINAL = by_bot(final_body())
+# The first form's final notice: the marker, with no link and no hash.
+LEGACY_FINAL = by_bot(
     "PAIRING-ROLLOVER-AUTOMATION: this surface has reached 2499 comments. "
     "No further comment can be posted here.\n\n" + receipt("FINAL")
 )
@@ -171,11 +190,6 @@ def successors_of(state: dict) -> list:
 def test_script_parses():
     result = subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
-
-
-def path_hash(title: str, succ: str, pred: str = SURFACE) -> str:
-    text = f"PAIRING-ROLLOVER-PATH\npredecessor={REPO}#{pred}\nsuccessor={REPO}#{succ}\ntitle={title}\n"
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 @pytest.mark.parametrize("count", [0, 2400, 2498])
@@ -414,15 +428,106 @@ def test_final_posted_but_the_answer_was_lost(tmp_path):
 
 
 def test_marker_on_a_middle_page_is_found(tmp_path):
-    # A final notice posted under a lower threshold, with traffic after it.
+    # A final notice posted under a lower threshold, with traffic after it. The
+    # path has to be readable from the last comment, so it is stated again there.
     old = surface(2499)
     old["comments"][1234] = FINAL
     new = successor(comments=["lane traffic"] * 150 + [OPENING] + ["lane traffic"] * 150)
     result, state = run(tmp_path, {SURFACE: old, "3600": new})
     assert result.returncode == 0, result.stderr
-    # Neither marker is posted a second time.
-    assert writes(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
+    # The opening is found and not posted again.
+    base = f"repos/{REPO}/issues/{SURFACE}"
+    assert writes(state) == [["POST", f"{base}/comments"], ["PATCH", base]]
+    assert bodies(state, SURFACE)[-1].endswith(receipt("FINAL")) and len(old["comments"]) == 2499
     assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+
+
+# ---- the path is checked, not only its marker -----------------------------------
+
+
+def path_in_last_comment(state: dict, succ: str = "3600") -> bool:
+    last = state["issues"][SURFACE]["comments"][-1]
+    title = state["issues"][succ]["title"]
+    return (isinstance(last, dict) and last.get("login") == BOT
+            and f"Successor: https://github.com/{REPO}/issues/{succ}\n" in last["body"]
+            and f"Path hash: {path_hash(title, succ)}\n" in last["body"]
+            and last["body"].endswith(receipt("FINAL", succ=succ)))
+
+
+BAD_FINALS = {
+    "marker only": LEGACY_FINAL,
+    "hash over an earlier title": by_bot(final_body("the title before it was renamed")),
+    "link to another issue": by_bot(final_body(url=f"https://github.com/{REPO}/issues/3601")),
+    "link that only begins right": by_bot(final_body(url=f"https://github.com/{REPO}/issues/36000")),
+    "two hashes": by_bot("Path hash: " + "0" * 64 + "\n" + final_body()),
+    "two links": by_bot(f"Successor: https://github.com/{REPO}/issues/3601\n" + final_body()),
+    "right text by another login": {"body": final_body(), "login": "StegVerse"},
+}
+
+
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+@pytest.mark.parametrize("name", sorted(BAD_FINALS))
+def test_a_full_surface_whose_last_comment_has_no_right_path_gets_it_in_the_description(tmp_path, name, on):
+    old = surface(2499, body="What this surface is for.")
+    old["comments"].append(BAD_FINALS[name])
+    result, state = run(tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING])}, env={"ISSUE_NUMBER": on})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert path_in_description(state, "3600")
+    assert len(patches(state)) == 1
+
+
+@pytest.mark.parametrize("name", sorted(BAD_FINALS))
+def test_a_wrong_final_comment_with_room_left_is_followed_by_a_right_one(tmp_path, name):
+    # 2,499 comments, the last of them wrong: one slot is left, and it is used.
+    old = surface(2498)
+    old["comments"].append(BAD_FINALS[name])
+    result, state = run(tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING])})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert len(state["issues"][SURFACE]["comments"]) == 2500
+    assert path_in_last_comment(state)
+    assert state["issues"][SURFACE].get("body", "") == ""
+
+
+def test_a_wrong_final_comment_that_cannot_be_replaced_below_the_cap_closes_nothing(tmp_path):
+    old = surface(2498)
+    old["comments"].append(LEGACY_FINAL)
+    result, state = run(
+        tmp_path, {SURFACE: old, "3600": successor(comments=[OPENING])},
+        comment_post_failure={"issue": int(SURFACE), "mode": "refuse"},
+    )
+    assert result.returncode == 4
+    assert "RETRYABLE" in result.stdout
+    assert patches(state) == []
+
+
+@pytest.mark.parametrize("count,code,closed", [(2499, 0, True), (2450, 4, False)])
+def test_a_title_changed_during_the_run_is_caught_before_the_close(tmp_path, count, code, closed):
+    # The successor is renamed after the final comment is posted. Full: the
+    # current path goes into the description. Not full: nothing is closed, and
+    # the next run states the path again.
+    issues = {SURFACE: surface(count), "3600": successor(comments=[OPENING])}
+    env = {"ROLLOVER_THRESHOLD": str(count)}
+    result, state = run(tmp_path, issues, env=env, rename_after_post={"on": SURFACE, "issue": "3600", "title": "renamed"})
+    assert result.returncode == code, result.stdout + result.stderr
+    assert (state["issues"][SURFACE]["state"] == "closed") is closed
+    if closed:
+        assert path_in_description(state, "3600")
+    else:
+        assert patches(state) == []
+        result, state = run(tmp_path, {}, env=env)
+        assert result.returncode == 0, result.stderr
+        assert state["issues"][SURFACE]["state"] == "closed" and path_in_last_comment(state)
+
+
+def test_the_outcome_is_degraded_when_the_opening_was_late_and_complete_otherwise(tmp_path):
+    for name, comments, outcome in (("late", ["lane traffic", OPENING], "DEGRADED"), ("first", [OPENING], "COMPLETE")):
+        where = tmp_path / name
+        where.mkdir()
+        result, state = run(where, {SURFACE: notified(), "3600": successor(comments=comments)})
+        assert state["issues"][SURFACE]["state"] == "closed"
+        assert [line.split(":")[1].strip() for line in result.stdout.splitlines() if line.startswith("OUTCOME:")] == [outcome]
 
 
 # ---- receipts: the automation's own comments, not words that look like them -------

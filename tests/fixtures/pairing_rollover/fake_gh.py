@@ -155,6 +155,11 @@ def main() -> int:
         issues[number]["comments"].append(
             {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"], "login": BOT}
         )
+        renaming = state.get("rename_after_post") or {}
+        if str(renaming.get("on")) == number:
+            # Someone renames an issue just after this comment lands, once.
+            issues[str(renaming["issue"])]["title"] = renaming["title"]
+            del state["rename_after_post"]
         print(json.dumps({"body": fields["body"]}))
         save()
         return 0
