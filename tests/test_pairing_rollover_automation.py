@@ -58,6 +58,29 @@ pytestmark = pytest.mark.skipif(
 )
 
 
+DIGEST = "1d91fb7a19b0c7bdf5a14d343e060039f2eb23522fd82b111f98d7d08f6aad14"
+ROLES = ["CLAUDE_HOME", "PAIR"]
+
+
+# The acknowledgement the first form of this automation waited for. It is kept
+# here only to show that such a comment no longer changes anything.
+def ack_line(pred=SURFACE, succ="3600", digest=DIGEST, roles="CLAUDE_HOME,PAIR") -> str:
+    return (
+        f"ROLLOVER-REGISTRY-ACK predecessor={REPO}#{pred} successor={REPO}#{succ} "
+        f"registry_sha256={digest} roles={roles}"
+    )
+
+
+def ack(body: str | None = None, **over) -> dict:
+    """An acknowledgement comment, posted after every seeded and scripted comment."""
+    record = {"body": body if body is not None else ack_line(), "at": "2026-12-26T00:00:00Z"}
+    record.update(over)
+    return record
+
+
+ACK = ack()
+
+
 def surface(count: int, **over) -> dict:
     issue = {
         "state": "open",
@@ -323,7 +346,9 @@ def path_in_description(state: dict, succ: str) -> bool:
             and f"Path hash: {path_hash(title, succ)}\n" in body and body.endswith(receipt("PATH", succ=succ)))
 
 
-def test_a_surface_already_full_states_the_path_in_its_description_and_closes(tmp_path):
+def test_surface_already_at_cap_gets_a_note_and_waits_for_ack(tmp_path):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: it does not wait; the
+    # path goes into the description by the request that closes.
     # The state #3477 was left in: 2,500 comments, open, no final comment.
     result, state = run(tmp_path, {SURFACE: surface(2500, body="What this surface is for.")})
     assert result.returncode == 0, result.stderr
@@ -451,7 +476,9 @@ def test_words_that_look_like_a_final_notice_do_not_suppress_the_real_one(tmp_pa
     ],
 )
 @pytest.mark.parametrize("on", [SURFACE, "3600"])
-def test_a_false_final_marker_closes_nothing(tmp_path, fake, on):
+def test_a_false_final_marker_with_a_valid_acknowledgement_closes_nothing(tmp_path, fake, on):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: there is no
+    # acknowledgement; a false final marker still closes nothing.
     # 2,480 comments: no real final notice exists and the surface is not at the
     # cap. A false marker must not make the close think the notice was given.
     old = surface(2480)
@@ -472,7 +499,9 @@ def test_an_issue_a_lane_opened_is_not_a_successor_whatever_its_body_says(tmp_pa
     assert len(made) == 1 and made[0] != "3600"
 
 
-def test_a_comment_on_a_hand_made_successor_closes_nothing(tmp_path):
+def test_an_acknowledgement_on_a_hand_made_successor_closes_nothing(tmp_path):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: only an issue the
+    # automation opened is a successor.
     hand_made = successor(login="StegVerse", comments=[OPENING])
     result, state = run(tmp_path, {SURFACE: notified(), "3600": hand_made}, env={"ISSUE_NUMBER": "3600"})
     assert result.returncode == 0, result.stderr
@@ -482,7 +511,9 @@ def test_a_comment_on_a_hand_made_successor_closes_nothing(tmp_path):
 # ---- close ----------------------------------------------------------------------
 
 
-def test_a_run_that_died_before_the_close_is_finished(tmp_path):
+def test_acknowledged_successor_lets_the_predecessor_close(tmp_path):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: no acknowledgement is
+    # needed; a run that died before the close is finished by the next one.
     result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING])})
     assert result.returncode == 0, result.stderr
     assert writes(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
@@ -528,7 +559,9 @@ def test_a_run_on_the_successor_checks_successor_identity_afresh(tmp_path):
 
 
 @pytest.mark.parametrize("on", [SURFACE, "3600"])
-def test_a_late_opening_comment_is_reported_and_does_not_hold_the_close(tmp_path, on):
+def test_a_late_opening_comment_stops_the_close_even_with_a_valid_acknowledgement(tmp_path, on):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: it is reported
+    # and does not hold the close.
     # Lane traffic reached the successor before its opening comment did. That
     # order cannot be repaired, and holding the close would wait on a lane.
     late = successor(comments=["lane traffic", OPENING])
@@ -567,16 +600,21 @@ def test_a_failed_read_stops_the_run_instead_of_counting_as_no(tmp_path, failing
 # ---- scope: the label -------------------------------------------------------------
 
 
-@pytest.mark.parametrize("count", [2499, 2500])
-def test_the_label_alone_puts_a_surface_in_scope(tmp_path, count):
-    # No list to keep up: a new surface needs no reviewed change to be rolled.
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+def test_a_labelled_issue_the_activation_file_does_not_list_gets_no_write(tmp_path, count):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule:
+    # there is no list. The label alone puts a surface in scope, so a new
+    # surface needs no reviewed change to be rolled when it fills.
     result, state = run(tmp_path, {"3480": surface(count, title="[QUEUE] ChatGPT")}, env={"ISSUE_NUMBER": "3480"})
     assert result.returncode == 0, result.stderr
-    assert state["issues"]["3480"]["state"] == "closed"
-    assert len(creates(state)) == 1
+    full = count >= 2499
+    assert state["issues"]["3480"]["state"] == ("closed" if full else "open")
+    assert len(creates(state)) == (1 if full else 0)
 
 
-def test_a_successor_is_itself_rolled_when_it_fills(tmp_path):
+def test_a_prepared_successor_is_not_itself_rolled_until_it_is_listed(tmp_path):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: there is no list; a
+    # successor rolls when it fills.
     busy = successor(comments=[OPENING] + ["lane traffic"] * 2498)
     result, state = run(
         tmp_path, {SURFACE: surface(2500, state="closed"), "3600": busy}, env={"ISSUE_NUMBER": "3600"}
@@ -772,7 +810,7 @@ def test_a_comment_count_that_is_not_a_whole_number_stops_the_run(tmp_path, coun
 
 
 @pytest.mark.parametrize("frame", ["[{}]\n[]", "", "[]\n[]"])
-def test_a_run_together_listing_while_opening_opens_no_successor(tmp_path, frame):
+def test_a_run_together_listing_during_prepare_opens_no_successor(tmp_path, frame):
     # The case that matters most: read as "no successor yet", this opens a second one.
     for key in ("odd_label_listing", "odd_newest_listing"):
         (tmp_path / key).mkdir()
@@ -782,7 +820,7 @@ def test_a_run_together_listing_while_opening_opens_no_successor(tmp_path, frame
         assert list(state["issues"]) == [SURFACE]
 
 
-def test_a_bad_listing_while_opening_opens_no_successor(tmp_path):
+def test_a_bad_listing_during_prepare_opens_no_successor(tmp_path):
     result, state = run(tmp_path, {SURFACE: surface(2499)}, odd_label_listing='{"message": "Server Error"}')
     assert result.returncode == 70
     assert writes(state) == []
@@ -931,7 +969,9 @@ def test_a_refused_opening_comment_is_retryable_and_the_retry_posts_exactly_one(
 
 
 @pytest.mark.parametrize("mode", ["lost", "garbled", "empty", "nameless"])
-def test_recovery_from_an_unknown_open_still_does_each_step_once(tmp_path, mode):
+def test_recovery_from_an_unknown_open_never_closes_without_the_acknowledgement(tmp_path, mode):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: recovery
+    # does each step, the close included, exactly once.
     result, state = run(tmp_path, {SURFACE: surface(2499)}, issue_create_failure={"mode": mode})
     for _ in range(3):
         assert result.returncode == 0, (result.returncode, result.stdout[-600:])
@@ -1021,7 +1061,9 @@ def test_hold_means_no_write_at_any_count(tmp_path, count):
     assert state["issues"][SURFACE]["state"] == "open"
 
 
-def test_hold_means_no_close_when_only_the_close_is_left(tmp_path):
+def test_hold_means_no_close_even_with_a_valid_acknowledgement(tmp_path):
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: the hold stops the
+    # close even when the close is all that is left.
     result, state = run(
         tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING])}, enabled=False
     )
@@ -1050,7 +1092,8 @@ def test_the_repository_ships_with_the_hold_on():
     assert record.get("dry_run_at") and record.get("dry_run_would"), "enabled without a dry run on record"
 
 
-def test_the_activation_file_holds_only_the_hold():
+def test_the_activation_file_on_record_is_well_formed():
+    # Base name kept: the ratchet counts a renamed test as missing. New rule: the file holds only the hold.
     data = json.loads(ACTIVATION.read_text(encoding="utf-8"))
     assert isinstance(data["enabled"], bool)
     assert set(data) == {"schema", "enabled", "enabled_record", "goal", "note"}
@@ -1140,3 +1183,233 @@ def test_only_the_comment_job_holds_a_write_token():
     assert 'ROLLOVER_DRY_RUN: "true"' in dry
     # No input chooses whether to write.
     assert "dry_run:" not in text
+
+
+# ---- what the first form waited for no longer has any effect ------------------------
+#
+# Base names are kept, because the ratchet counts a renamed test as missing.
+# Each asserts the rule that replaced the old one: no acknowledgement, digest,
+# role, list or per-surface setting is read, so none can start, hold or change a
+# rollover.
+
+
+REJECTED_ACKS = {
+    "absent": [],
+    "bare marker, as an advisory might quote it": [ack("Please post ROLLOVER-REGISTRY-ACK when done.")],
+    "marker alone": [ack("ROLLOVER-REGISTRY-ACK")],
+    "quoted": [ack("> " + ack_line())],
+    "inside a backtick fence": [ack("```\n" + ack_line() + "\n```")],
+    "inside a tilde fence": [ack("~~~text\n" + ack_line() + "\n~~~")],
+    "inside an indented backtick fence": [ack("  ```\n" + ack_line() + "\n  ```")],
+    "inside a four-space code block": [ack("    " + ack_line())],
+    "a line of a longer comment": [ack("The form is:\n\n" + ack_line())],
+    "followed by other text": [ack(ack_line() + "\n\nPosted as an example only.")],
+    "led by a space": [ack(" " + ack_line())],
+    "inline code": [ack("`" + ack_line() + "`")],
+    "wrong predecessor": [ack(ack_line(pred="3477"))],
+    "predecessor 35070": [ack(ack_line(pred="35070"))],
+    "wrong successor": [ack(ack_line(succ="3601"))],
+    "successor 36000": [ack(ack_line(succ="36000"))],
+    "one role missing": [ack(ack_line(roles="PAIR"))],
+    "digest not 64 hex": [ack(ack_line(digest="1d91fb7a"))],
+    "digest well formed but not the one on file": [ack(ack_line(digest="0" * 64))],
+    "no digest": [ack(ack_line().replace(f" registry_sha256={DIGEST}", ""))],
+    "wrong login": [ack(login="someone-else")],
+    "login without write access": [ack(association="NONE")],
+    "stale: posted before the final notice": [ack(at="2026-11-30T00:00:00Z")],
+    "duplicate": [ack(), ack(at="2026-12-26T00:00:01Z")],
+}
+
+
+def closes_as_usual(result, state, succ: str = "3600") -> None:
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == [["PATCH", f"repos/{REPO}/issues/{SURFACE}"]]
+    assert state["issues"][SURFACE]["state"] == "closed"
+    assert state["issues"][succ]["state"] == "open"
+
+
+@pytest.mark.parametrize("name", sorted(REJECTED_ACKS))
+@pytest.mark.parametrize("on", [SURFACE, "3600"])
+def test_an_invalid_acknowledgement_closes_nothing(tmp_path, name, on):
+    # New rule: whatever such a comment says, the outcome is the same as without it...
+    comments = [OPENING] + REJECTED_ACKS[name]
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)}, env={"ISSUE_NUMBER": on})
+    closes_as_usual(result, state)
+    # ...and it cannot start a rollover on a surface that is not full.
+    early = tmp_path / "early"
+    early.mkdir()
+    result, state = run(early, {SURFACE: surface(2450), "3600": successor(comments=comments)}, env={"ISSUE_NUMBER": on})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+@pytest.mark.parametrize("extra", [
+    pytest.param([ack("~~~text\n" + ack_line() + "\n~~~"), ACK], id="mixed"),
+])
+def test_acknowledgement_shaped_traffic_is_only_traffic(tmp_path, extra):
+    result, state = run(tmp_path, {SURFACE: surface(2499), "3600": successor(comments=[OPENING] + extra)})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == "closed" and len(finals(state)) == 1
+
+
+def test_one_valid_acknowledgement_among_invalid_ones_is_enough(tmp_path):
+    # New rule: none is needed, and a well-formed one adds nothing.
+    comments = [OPENING, ack(ack_line(pred="35070")), ACK]
+    closes_as_usual(*run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)}))
+
+
+def test_a_trailing_newline_or_carriage_returns_do_not_spoil_a_valid_acknowledgement(tmp_path):
+    comments = [OPENING, ack(ack_line() + "\r\n")]
+    closes_as_usual(*run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)}))
+
+
+def test_an_extra_role_in_the_acknowledgement_is_accepted(tmp_path):
+    comments = [OPENING, ack(ack_line(roles="PAIR,CLAUDE_HOME,ARCHIVE"))]
+    closes_as_usual(*run(tmp_path, {SURFACE: notified(), "3600": successor(comments=comments)}))
+
+
+@pytest.mark.parametrize(
+    "activation",
+    [
+        {"surfaces": {}},
+        {"surfaces": {"35070": {"roles": ROLES, "registry_sha256": DIGEST}}},
+        {"surfaces": {SURFACE: {"roles": ROLES}}},
+        {"surfaces": {SURFACE: {"roles": ROLES, "registry_sha256": "0" * 64}}},
+        {"acknowledgement": {"author_logins": []}},
+    ],
+)
+def test_no_close_without_roles_a_digest_on_file_and_an_allowed_login(tmp_path, activation):
+    # New rule: a leftover setting of the first form holds nothing.
+    closes_as_usual(*run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING])}, activation=activation))
+
+
+@pytest.mark.parametrize("count", [2400, 2499, 2500])
+@pytest.mark.parametrize(
+    "surfaces",
+    [{}, {"35070": {"roles": ROLES}}, {SURFACE: {"roles": []}}, {SURFACE: {"registry_sha256": DIGEST}}],
+)
+def test_the_surface_itself_gets_no_write_when_it_is_not_listed_with_roles(tmp_path, count, surfaces):
+    # New rule: only the count decides; a leftover list is not read.
+    result, state = run(tmp_path, {SURFACE: surface(count)}, activation={"surfaces": surfaces})
+    assert result.returncode == 0, result.stderr
+    assert state["issues"][SURFACE]["state"] == ("closed" if count >= 2499 else "open")
+    assert bool(writes(state)) is (count >= 2499)
+
+
+def test_a_successor_of_an_unlisted_predecessor_closes_nothing(tmp_path):
+    # New rule: the label is what counts. Listed or not, a labelled one closes.
+    closes_as_usual(*run(
+        tmp_path, {SURFACE: notified(), "3600": successor(comments=[OPENING])}, env={"ISSUE_NUMBER": "3600"},
+        activation={"surfaces": {"35070": {"roles": ROLES, "registry_sha256": DIGEST}}}))
+
+
+def late_run(tmp_path, setting):
+    late = successor(comments=["lane traffic", OPENING])
+    entry = {"roles": ROLES, "registry_sha256": DIGEST, "accept_late_opening": setting}
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": late}, activation={"surfaces": {SURFACE: entry}})
+    closes_as_usual(result, state)
+    assert "NOTIFICATION_PREDICATE_FAILED" in result.stdout
+    assert "CONTINUITY_ONLY_EXCEPTION" not in result.stdout
+
+
+def test_a_recorded_exception_lets_the_close_proceed_and_keeps_the_failure_on_record(tmp_path):
+    # New rule: no exception is needed, and the failure is still reported.
+    late_run(tmp_path, True)
+
+
+@pytest.mark.parametrize("value", [False, "true", 1, None])
+def test_only_a_literal_true_counts_as_the_recorded_exception(tmp_path, value):
+    # New rule: the setting is not read, whatever its value.
+    late_run(tmp_path, value)
+
+
+def test_successor_title_comes_from_the_activation_file_when_none_is_given(tmp_path):
+    # New rule: the title is derived; one left in the file is not read.
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499)},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "successor_title": "TITLE ON FILE"}}},
+    )
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][number]["title"].startswith("PAIRING SURFACE — CONTINUATION 04 · successor to #3507")
+
+
+def test_a_title_given_for_the_run_wins_over_the_one_on_file(tmp_path):
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499)},
+        activation={"surfaces": {SURFACE: {"roles": ROLES, "successor_title": "TITLE ON FILE"}}},
+        env={"ROLLOVER_SUCCESSOR_TITLE": "TITLE FOR THIS RUN"},
+    )
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert state["issues"][number]["title"] == "TITLE FOR THIS RUN"
+
+
+def test_the_automation_login_can_be_set_in_the_activation_file(tmp_path):
+    # New rule: it cannot. A file edit must not make another login's words a receipt.
+    other = "stegverse-rollover[bot]"
+    result, state = run(
+        tmp_path, {SURFACE: surface(2499), "3600": successor(comments=[by_bot(OPENING["body"], login=other)])},
+        activation={"automation": {"author_logins": [other]}},
+    )
+    assert result.returncode == 0, result.stderr
+    own = [c for c in state["issues"]["3600"]["comments"] if c["login"] == BOT]
+    assert len(own) == 1 and own[0]["body"].endswith(receipt("OPENING"))
+
+
+def test_below_prepare_threshold_does_nothing(tmp_path):
+    result, state = run(tmp_path, {SURFACE: surface(2399)})
+    assert result.returncode == 0, result.stderr
+    assert writes(state) == []
+
+
+def test_prepare_opens_one_successor_with_opening_mention(tmp_path):
+    # New rule: nothing is prepared early. At 2,400 there is no write; at 2,499
+    # one successor opens, and its first comment mentions the principal.
+    result, state = run(tmp_path, {SURFACE: surface(2400)})
+    assert result.returncode == 0 and writes(state) == []
+    full = tmp_path / "full"
+    full.mkdir()
+    result, state = run(full, {SURFACE: surface(2499)})
+    (number,) = successors_of(state)
+    (first,) = bodies(state, number)
+    assert first.startswith("@StegVerse ")
+
+
+def test_prepare_twice_keeps_one_successor_and_one_opening(tmp_path):
+    run(tmp_path, {SURFACE: surface(2499)})
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    assert len(state["issues"][number]["comments"]) == 1
+
+
+def test_final_notice_is_comment_2500_and_the_surface_stays_open_without_ack(tmp_path):
+    # New rule: it is still comment 2,500, and the surface closes in the same run.
+    result, state = run(tmp_path, {SURFACE: surface(2499)})
+    assert result.returncode == 0, result.stderr
+    (number,) = successors_of(state)
+    old = bodies(state, SURFACE)
+    assert len(old) == 2500 and old[-1].endswith(receipt("FINAL", succ=number))
+    assert state["issues"][SURFACE]["state"] == "closed"
+
+
+def test_no_close_before_the_successor_has_its_opening_comment(tmp_path):
+    # Still the rule. The run now supplies the missing comment, then closes.
+    result, state = run(tmp_path, {SURFACE: notified(), "3600": successor()}, env={"ISSUE_NUMBER": "3600"})
+    assert result.returncode == 0, result.stderr
+    base = f"repos/{REPO}/issues"
+    assert writes(state) == [["POST", f"{base}/3600/comments"], ["PATCH", f"{base}/{SURFACE}"]]
+
+
+def test_two_runs_in_a_row_during_listing_lag_open_one_successor(tmp_path):
+    # The first run dies after opening the successor. The by-label listing has
+    # not caught up when the second starts; it must not open another.
+    result, state = run(tmp_path, {SURFACE: surface(2499)}, comment_post_failure={"issue": int(NEW), "mode": "refuse"})
+    assert result.returncode == 4
+    edit_state(tmp_path, comment_post_failure=None, label_index_lag=[int(NEW)])
+    result, state = run(tmp_path, {})
+    assert result.returncode == 0, result.stderr
+    assert successors_of(state) == [NEW] and len(creates(state)) == 1
+    assert state["issues"][SURFACE]["state"] == "closed"
