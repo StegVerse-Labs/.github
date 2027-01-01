@@ -2554,3 +2554,5 @@ The reader remains read-only. Production activation requires a separate authenti
 [Review round 02](docs/EOS_PATENT_PACKET_REVIEW_002_MIRROR_HANDOFF.md) joins the preparation and first review in the proposed registration batch. Use the four-request replay after the parent lands.
 
 [Review round 03](docs/EOS_PATENT_PACKET_REVIEW_003_MIRROR_HANDOFF.md) joins the four-request batch. Its handoff describes the read-only replay and the scope corrections.
+
+The [round 03 registration handoff](docs/EOS_PATENT_PACKET_REVIEW_003_MIRROR_HANDOFF.md) covers the fourth proposed request. After changing registration verification dependencies, regenerate the [test manifest](.stegverse/test-sets.json) using the [Item B replay](docs/SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
