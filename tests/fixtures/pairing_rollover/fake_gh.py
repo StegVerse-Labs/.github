@@ -93,6 +93,7 @@ def main() -> int:
         return 0
     if match and method == "PATCH":
         issues[match.group(1)]["state"] = fields.get("state", issues[match.group(1)]["state"])
+        issues[match.group(1)]["body"] = fields.get("body", issues[match.group(1)].get("body", ""))
         print(json.dumps(view(match.group(1))))
         save()
         return 0
@@ -154,6 +155,11 @@ def main() -> int:
         issues[number]["comments"].append(
             {"body": fields["body"], "at": "2026-12-25T00:00:%02dZ" % state["clock"], "login": BOT}
         )
+        renaming = state.get("rename_after_post") or {}
+        if str(renaming.get("on")) == number:
+            # Someone renames an issue just after this comment lands, once.
+            issues[str(renaming["issue"])]["title"] = renaming["title"]
+            del state["rename_after_post"]
         print(json.dumps({"body": fields["body"]}))
         save()
         return 0
