@@ -1,0 +1,142 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "pairing-rollover-conformance-001",
+ "task_id": "PAIRING-ROLLOVER-CONFORMANCE-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3683",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; filed GitHub-inside 2026-12-31 as StegVerse-Labs/.github#3683, Copilot assigned (pickup verified by assignee readback); no WorkerCoordinator claim",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000032)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/.github#3683"
+  ],
+  "observed_at": "2026-12-31T20:48:01Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries PAIRING-ROLLOVER-CONFORMANCE-001 (G439, 235 tasks, read 2026-12-30) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from PAIRING-SURFACE-ROLLOVER-AUTOMATION-001 (the automation's original build goal, named in control/pairing-rollover-activation.json): that item built the mechanism; this item conforms the built mechanism to the principal's stated build, and neither claims the other's discharge",
+  "The completed #3507 to #3657 rollover stands as performed under the old form (Muse KV QUEUE-ROLLOVER-3507-3657, seq 109/110); this item changes the mechanism for the next surface and rewrites no part of that record"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "PAIRING-ROLLOVER-CONFORMANCE-001",
+  "correlation_id": "PAIRING-ROLLOVER-CONFORMANCE-001",
+  "root_correlation_id": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001",
+  "parent_task_id": null,
+  "goal": "Conform the pairing-rollover automation to the principal's described build (stated by him 2026-12-31): the successor issue opens on comment 2,499; comment 2,500 on the predecessor states the link plus the hash, for any lane to follow the path; the predecessor's close is part of the same automated act; no step waits on any lane. As built, the automation deviates twice — it prepares the successor at 2,400 comments and gates the close on a registrar's acknowledgement chain (registry amendment, activation-file digest by reviewed change, exact-form ACK line on the successor) — and its final notice on #3507 (comment 8230701683, 2026-12-30) carried the link but no hash and expressly deferred the move. The conformance removes the acknowledgement machinery (the activation file keeps only its enable hold), opens the successor at the 2,499 transition, states link plus hash in the final comment, and closes the predecessor in the same act, preserving the script's idempotency and refusal-safety properties. The registry amendment remains the maintainer's ordinary record work, no longer a gate on the close. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Rigel's described build, stated 2026-12-31 14:46 CST, and his platform-automation directive of 2026-12-03",
+   "StegVerse-Labs/.github#3683",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "pairing-rollover",
+    "rollover-script",
+    "activation-file"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "WORK-ASSESSMENT-001",
+   "EOS-COUPLING-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "The deviation is read from the surfaces: .github/scripts/rollover.sh (three-step form: PREPARE at 2,400, FINAL NOTICE, CLOSE after acknowledgement), control/pairing-rollover-activation.json (acknowledgement section, registry_sha256 gate), #3507 comment 8230701683 (link, no hash, move deferred to the acknowledgement), #3657 prepared 2026-12-26",
+   "Next surface the mechanism will meet: ChatGPT's home queue #3480 at 2,239 comments (read 2026-12-31)"
+  ],
+  "expected_evidence_predicates": [
+   "PR_MERGED_IN_DOTGITHUB_REPO",
+   "ROLLOVER_TEST_SUITE_GREEN",
+   "DRY_RUN_SHOWS_SPEC_SEQUENCE",
+   "NO_ACKNOWLEDGEMENT_STEP_IN_RUN"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Remove the registrar-acknowledgement gate from the rollover automation and conform its sequence to the principal's build: successor opened at 2,499, link plus hash in comment 2,500, predecessor closed in the same automated act.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "pairing-rollover",
+     "rollover-script",
+     "activation-file"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PR_MERGED_IN_DOTGITHUB_REPO",
+    "ROLLOVER_TEST_SUITE_GREEN",
+    "DRY_RUN_SHOWS_SPEC_SEQUENCE",
+    "NO_ACKNOWLEDGEMENT_STEP_IN_RUN"
+   ],
+   "finish_point": "PR merged in StegVerse-Labs/.github; the rollover test suite green against the new form; a dry run at the threshold showing the specified sequence with no acknowledgement step."
+  },
+  "scope_digest": "sha256:dd10e77ade73aaeb59087d8c500d62476ab8fbd92a144e5095a1bc1cf4566fcd",
+  "supersedes_scope_digest": null
+ }
+}

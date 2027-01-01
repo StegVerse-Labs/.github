@@ -54,3 +54,23 @@ This append supersedes the review-pending and first-landing clauses above; the h
 - **Remaining acceptance predicate:** OFFLOAD_ITEM_5_VM_DOWN_ABSENCE_TEST_PENDING. A fresh G429-observed admissible request (or the actual current generation when attempted), clean repository checkout, staged candidate, all three ALLOW receipts and independently replayable evidence that the coordinator VM is down while a non-coordinator lane operates the function. Do not shut down services merely to produce an acceptance receipt. No merge or live registration authority follows from derivation. Item 4's historical 291-entry replay remains independent verification of outputs, not absence.
 - **Canonical state:** [WORKSPACE-OFFLOAD-001](../data/canonical-task-records/WORKSPACE-OFFLOAD-001.json) remains PROPOSED, claim/fence null. No new registration, release or authority. No rerun of settled producer tests while the failed predicate concerns a live candidate and VM-down operation.
 - [Origin repair referral](https://github.com/StegVerse-Labs/.github/issues/3579#issuecomment-7854178855), [R014 release](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7852675692), [R015 bounded documentation claim](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-7861850271). Review this append independently before adoption. Cumulative prompt count is not established by receipt aliases; the observed prior CODEX lower bound is four, plus this qualifying R015 entry (at least five).
+
+## F05 portable entrypoint and registry readback
+
+The declared task is `tasks/CANONICAL-REGISTRY-DERIVATION-001.json`. From a clean checkout at the current base, any lane can stage a filed request without the coordinator workspace:
+
+```sh
+python3 -B tools/canonical_registry_derivation.py --request "$REQUEST" --out "$NEW_PATH"
+```
+
+`$NEW_PATH` must be a new directory outside the checkout with an existing parent. For a known legacy seal, explicitly add `--repair-legacy` and review the staged request and `receipt.json` repairs. The tool does not refresh stale observations. `delta.json` and stdout expose the predecessor and successor generations and hashes, appended row and derived-file hashes; `candidate/` holds the derived files. A nonzero exit is not a candidate for submission; discard any incomplete output. The tool performs no network, git, ledger, or authority operation.
+
+To propose the transition, use the staged request with the existing transition engine's `apply` mode against the same clean base, carry any reviewed request repair into the filed request, and submit the resulting files through the repository PR workflow. Verify against the unchanged base with `scripts/canonical_task_registration_transition.py verify --request <filed-request> --base <base-checkout> --head <candidate-checkout>`. Review the registry diff and receipt; never overwrite another transition or reuse a stale base. After merge, every lane can read the row and generation from `data/canonical-task-registry.json` and the delta from the PR diff. These are registration projections, not a claim, fence, admission, or execution authority.
+
+**CHECKED OUT:** F05 implementation and one current-generation registration candidate.
+
+**DISCHARGED:** Not established.
+
+**EVIDENCE:** Local plan, apply and verify readback for `DIRECTORY-PRESENCE-AUTOMATION-001` against G435 produced G436; the PR carries the generated registry delta. Local tests and a candidate do not establish merge or independent VM-down operation.
+
+**REMAINDER:** An independent lane must run the end-to-end path on the current merged base, provide readback on a principal-controlled surface and independently verifiable evidence that the Muse coordinator VM was down during operation, then file the settlement on the issue. No VM shutdown is performed or inferred here.

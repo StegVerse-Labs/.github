@@ -1,0 +1,11 @@
+{"record_id": "B0", "at": "2026-12-01T10:00:00Z", "kind": "BALANCE", "asset": "USDC", "amount": "0"}
+{"record_id": "G0", "at": "2026-12-01T10:00:00Z", "kind": "BALANCE", "asset": "ETH", "amount": "0.05"}
+{"record_id": "Q1", "at": "2026-12-01T10:01:00Z", "kind": "QUOTE", "asset": "USDC", "quantity": "500", "price": "2.00"}
+{"record_id": "F1", "at": "2026-12-01T10:02:00Z", "kind": "FILL", "asset": "USDC", "quantity": "300", "price": "1.99", "quote_ref": "Q1", "event_ref": "trade-1001"}
+{"record_id": "F2", "at": "2026-12-01T10:03:00Z", "kind": "FILL", "asset": "USDC", "quantity": "200", "price": "1.985", "quote_ref": "Q1", "event_ref": "trade-1002"}
+{"record_id": "E1", "at": "2026-12-01T10:04:00Z", "kind": "FEE", "asset": "USDC", "amount": "2.485", "label": "Venue fee", "event_ref": "fee-2001"}
+{"record_id": "N1", "at": "2026-12-01T10:05:00Z", "kind": "FEE", "asset": "ETH", "amount": "0.0004", "label": "Network fee", "event_ref": "gas-3001", "rate": "2500", "rate_ref": "venue-rate-3001"}
+{"record_id": "E2", "at": "2026-12-01T10:06:00Z", "kind": "FEE", "asset": "USDC", "amount": "1", "label": "Withdrawal fee", "event_ref": "fee-2002"}
+{"record_id": "P1", "at": "2026-12-01T10:07:00Z", "kind": "PAYOUT", "asset": "USDC", "amount": "990.515", "event_ref": "payout-4001"}
+{"record_id": "G1", "at": "2026-12-01T10:08:00Z", "kind": "BALANCE", "asset": "ETH", "amount": "0.0496"}
+{"record_id": "B1", "at": "2026-12-01T10:09:00Z", "kind": "BALANCE", "asset": "USDC", "amount": "0"}

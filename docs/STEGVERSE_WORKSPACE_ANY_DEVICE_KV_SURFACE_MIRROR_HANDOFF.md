@@ -1,6 +1,6 @@
 # StegVerse WorkSpace Any-Device KV Surface Mirror Handoff
 
-Updated: 2026-10-17
+Updated: 2026-12-26
 
 Goal Task ID: `STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001`  
 Handoff: `docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md`  
@@ -101,3 +101,29 @@ Open items and their owners are recorded on Site#1509 (comments 6168883346 and 6
 This handoff does not claim runtime execution, provider execution, WorkSpace deployment, InTr admission, a WorkerCoordinator claim, or completion of any WorkSpace evidence predicate. It does not claim a Master Records organization record either.
 
 SPPA review follow-up: the six storage-boundary regressions now run with stdlib unittest, with a scoped loader override that restores the fixture-declared Git topology after the suite-wide POSIX default and is removed at cleanup. The existing generated test-set manifest includes the suite. All 45 SPPA tests pass without pytest; this is local source validation, not exact-head CI, custody evidence or promotion authority.
+
+## Version 3 review package · 2026-12-22
+
+KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001 under STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001 · COSV 10500000110000. Registry status unchanged.
+
+- Package at `docs/kv-assistant-v3/` with [run instructions](kv-assistant-v3/REVIEW.md) and [manifest](kv-assistant-v3/manifest.json).
+- Manifest SHA-256 `809f370a0a9fbe8080bd0670b9b5b4213a9471f632087f314cca5f4efec89d2b`
+- From the package directory run `node review.cjs --serve` and open the printed loopback URL. No ChatGPT access needed.
+- Sites V3 source commit `9cb59c31c490ac12666f5bb069ebda8a4dfe192f`. All 12 tracked paths included. Two files have privacy substitutions documented with original hashes and byte offsets. Exact private strings and hosted archive equivalence cannot be verified from the public package.
+- Original and supplemental Node suites passed. Browser checks C1–C5 passed with isolated test storage for name persistence, independent local activation, failed replay, project isolation and the 390 × 844 opening layout. Physical iOS and independent lane replay remain unverified.
+- The reported anonymous response at https://stegverse-coordination-kv.fabulousbluff6.chatgpt.site is HTTP 401 “Sign in required”. This platform staging surface requires OpenAI credentials and is not a StegVerse face.
+- Native AI inference, installation-package integration and authoritative StegOS capability activation remain outstanding. No release or authority change.
+
+### Public review runtime · 2026-12-25
+
+[StegVerse review](https://kv-review-v3.stegverse.org/) · [Runtime evidence and rebuild instructions](kv-assistant-v3-runtime/README.md) · [Ecosystem KV receipt](https://drive.google.com/file/d/1LzZC-0a9bLagQCUTRuEUNxdQcOOHg805/view)
+
+Anonymous HTTP 200 for landing, app and replay. Manifest and all 16 payload files matched with credentials omitted. Browser checks C1–C5 passed. This isolated review has no resident access or production authority. Independent lane acceptance remains open.
+
+### Non-author replay and production admission · 2026-12-26 UTC
+
+[Muse's independent verdict](https://drive.google.com/file/d/15k4C4z5-GqhOsO573YLlpVn-jJg9O6wC/view) discharges KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001 at the reviewable-package grade. Muse fetched commit 8a901fd14cb886fbac199c23544c2cfa29fac2a2 without ChatGPT credentials on December 22 and matched the manifest and all 16 payload entries. Both Node suites and C1–C5 passed on loopback. This supersedes the earlier pending package replay. [ClaudeChat R69](https://github.com/StegVerse-Labs/.github/pull/3616#pullrequestreview-6472515125) was static only.
+
+The December 25 public hostname has [author evidence](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8078726454). [Live non-author acceptance](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8082715384) is requested separately. Physical iOS remains untested. The hosted module regenerated with SHA-256 4654320d30e5b2ac8c3c63e3dd6b55d33501fba7c4a02368f15894ac6dd62f07.
+
+G435 remains PROPOSED / UNCLAIMED. [WU1–WU3 intake](https://github.com/StegVerse-Labs/Site/issues/1509#issuecomment-8082721943) · [allocator routing](https://github.com/StegVerse-Labs/.github/issues/3183#issuecomment-8082726285) · [resident projection owner](https://github.com/StegVerse-Labs/continuity-vault-kit/issues/292#issuecomment-8082726681). Site bridge calls rehydrateRegistration, absent from the inspected continuity implementation at 483f507e3572b1259202152bfe8c3d1b36b68b90. Require authenticated admission and a scoped WorkerCoordinator claim and fence before production changes. No code changes to the reviewed app or production KV.

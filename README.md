@@ -1,3 +1,19 @@
+## KV Assistant Version 3
+
+[Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
+
+[Public V3 review](https://kv-review-v3.stegverse.org/) · [Runtime evidence](docs/kv-assistant-v3-runtime/README.md)
+
+[Muse package verdict](https://drive.google.com/file/d/15k4C4z5-GqhOsO573YLlpVn-jJg9O6wC/view) · [Hosted replay request](https://github.com/StegVerse-Labs/.github/issues/3507#issuecomment-8082715384)
+
+## KV Avatar Projection and ArtKV creator economy — registration intake
+
+[Owner intake #3641](https://github.com/StegVerse-Labs/.github/issues/3641) and [mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) propose a bounded source-only Personal Projection Gallery and interchangeable presets, rights-aware ArtKV/media-escrow licensing fixtures and provider-independent fallback. Registration is coordination only; require authentic admission/claim before implementation, no live payments, listings or deployment.
+
+## Site main merge-gate enforcement remediation
+
+[Owner intake #3638](https://github.com/StegVerse-Labs/.github/issues/3638) and [mirror handoff](docs/SITE_MAIN_MERGE_GATE_ENFORCEMENT_MIRROR_HANDOFF.md) preserve exact-head PR #1766 rejection and the publicly observed absence of effective main protection. Registration is proposal only; prospective branch enforcement requires authentic owner admission and authorized administrator action. Existing SPPA retains production-promotion and custody authority; no chain or provider mutation.
+
 ## Stage conformance diagnostic — evidence continuity
 
 `STAGE-CONFORM-DIAGNOSTIC-001` tracks the offline GEN02 diagnostic census, successor cure generations, independent replay, and authorized SDK landing. [Mirror handoff](docs/STAGE_CONFORM_DIAGNOSTIC_MIRROR_HANDOFF.md) retains bounded VM, CLOUD and DNS review receipts and remaining landing/registration predicates. This documentation neither admits the proposed Registry task nor grants native or live-stage authority.
@@ -403,9 +419,13 @@ HeartBeat and HB-derived carriers remain timing/reference/freshness/correlation/
 
 ### Canonical Work task ingress
 
+For an original filed materialization, the existing authenticated custody owner may supply an in-process exact-resume object to the bootstrap runner. The held request bytes, existing runtime payload bytes, filed raw SHA-256 hashes, materialization ID and selected canonical task must agree; the builder is not invoked for that original intake. Any local queue or ingress/consumption receipt for that identity halts replay for owner reconciliation. The owner must also independently reconcile the live custody ledger, prior consumption and competing lane activity under the existing single-writer boundary. This preflight grants no origin, ingress, consumption, claim, fence, P4, or merge authority. The existing shared router still verifies owner-origin and bilateral emission evidence.
+
 Canonical Work task ingress applies to tasks that already exist in the canonical Task Registry. The existing resident Canonical Work consumer may visit multiple explicit task request specifications without creating a second dispatcher, WorkerCoordinator, scheduler, heartbeat, or oscillator. Each request binds the existing `task_id + task.v1 vector` to its registered source state before execution eligibility is evaluated.
 
 The ingress mechanism does not create task identity, mint a WorkerCoordinator claim or fence, grant credentials, authorize an Interlock/InTr transition, or prove runtime execution. The Task Registry remains work-intent/coordination truth, WorkerCoordinator remains claim/fence authority, TV/TVC remains credential authority, Interlock/InTr remains governed transition authority, and Organization owns runtime/observed reality; Master Records is limited to organization records and reconstruction. Multiple explicit task request specifications therefore reuse the same resident ingress mechanism while preserving each task's exact identity and evidence predicates.
+
+The existing Canonical Work install/bootstrap wrapper exposes an in-process `run_with_materializer` invocation for the authenticated custody owner. Relay evidence, the TV/TVC origin verifier, and the claimed organization's existing bilateral emission reader must be bound together by that owner; a command line, environment variable, hosted workflow, source declaration, or receipt file alone cannot supply either verifier. Missing bindings fail closed before registry projection refresh or route installation. The wrapper retains collision and route checks and delegates the exact request to the existing authenticated ingress without subprocess loss of the authority bindings. No new credential path or authority is created, and only the retained native ingress and WorkerCoordinator evidence can establish admission or claim.
 
 A newly registered canonical task may be present as an exact `data/canonical-task-records/<task_id>.json` shard before a preserved sovereign resident's monolithic `data/canonical-task-registry.json` has been refreshed. The generic Canonical Work resident consumer may self-materialize that exact source shard into the resident task-shard directory while preserving the existing monolithic registry. This is stale-registry recovery only: the shard must resolve the requested task identity exactly, and materialization does not create task identity or grant execution authority.
 
@@ -2450,6 +2470,8 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 
 ## Registry derivation
 
+[Site social-presence Bootstrap remediation handoff](docs/SITE_SOCIAL_PRESENCE_BOOTSTRAP_REMEDIATION_MIRROR_HANDOFF.md): separate source repair proposal for Site #1761, independently exposed after the original COSV denominator passed on Site #1760. Registration is not admission.
+
 [Workspace offload handoff and replay](docs/WORKSPACE_OFFLOAD_001_MIRROR_HANDOFF.md) documents how to stage and verify a candidate with `scripts/derive_registry_candidate.py` outside the checkout.
 
 ### EVM rail domain bindings
@@ -2459,3 +2481,66 @@ The record-searchability source CI now pins the approved GEN03 manifest before p
 ### Arbitrum and BNB rail domain bindings
 
 [Arbitrum and BNB binding evidence](docs/evidence/evm-rails-2-domain-binding-20261128.json): arbitrum.stegverse.org -> 127.0.0.1:8821 and bnb.stegverse.org -> 127.0.0.1:8822 join existing Cloudflare tunnel 8374. All eight public checks passed on 2026-11-28 America/Chicago; all prior DNS and ingress preserved. [Canonical handoff](docs/RAIL_HARNESS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).
+
+### Site claim/COSV standing-red remediation (2026-12-24)
+
+[Canonical handoff](docs/SITE_RECHECK_CLAIM_COSV_REMEDIATION_MIRROR_HANDOFF.md) records G431 registration, the evidenced native release proposal [Site #1760](https://github.com/StegVerse-Labs/Site/pull/1760), exact-head COSV 67/67/0 and the subsequent separately owned [social Bootstrap predicate #1761](https://github.com/StegVerse-Labs/Site/issues/1761). No admission, merge, current-main green, or registry discharge inferred.
+
+
+### KV Avatar / Personal Projection Gallery registration reconciliation (2026-12-25)
+
+[Canonical handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md): PR [#3642](https://github.com/StegVerse-Labs/.github/pull/3642) merged, Registry G434, goal KV-AVATAR-ARTKV-CREATOR-ECONOMY-001 / COSV 10100000110000 registered PROPOSED, claim/fence null. Original authority request on [#3641](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8061053372). Byte-pinned offline Site source candidate (locked MyKV panel, synthetic demo and 24 passing local tests) is not admitted Site mutation, native KV readback, browser verification or commercial launch. No real payments or listings.
+
+### Heartbeat response collector
+
+[Receipt refresh repair](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md) tracks Site run 2284 and the distinction between verified receipt history and current public reachability. The [outage replay and admission request](docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md#replay-and-admission) cover all seven public sources. [Version 3](docs/evidence/site-heartbeat-refresh-2284/Site_Heartbeat_2284_v3.patch) retries first-contact 404s per node and stops on missing verified receipts. Site admission and a matching worker claim and fence remain pending.
+
+### KV Gallery G435 evidence continuation (2026-12-25)
+[Mirror handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md) records Vibe S173 independent 24/24 fixture pass on immutable 15/15 hash-verified package, and [exact unsigned native owner preparation](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8077500684). G435 target remains PROPOSED, claim/fence null; source compatibility remains intact; native origin/claim and admitted Site CI/final review outstanding. No payments, live writes or deployment.
+
+### KV Gallery native allocator interface reconciliation (2026-12-25)
+[Canonical handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md), [owner cure #3183](https://github.com/StegVerse-Labs/.github/issues/3183#issuecomment-8078701030) and [Gallery disposition #3641](https://github.com/StegVerse-Labs/.github/issues/3641#issuecomment-8078706068): 535/535 designated Organization ledger receipt digests recomputed; no Gallery or grant match, no Gallery allocator identity in 16 source catalog entries. Four-file B-P8 epoch-wiring source candidate passed bounded owner-preflight only. G435 PROPOSED, no authentic admission/claim, no native workflow invoked, no Site mutation/payment/deployment or discharge. Existing owner must reconcile original ingress and exact Gallery claim scope before admitted Site integration.
+
+### Site allocator request isolation
+
+The transition workflows select a single changed Site request per event. A proposed catalog entry cannot run. See [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md) for scope and receipt checks.
+
+### Site allocator verification
+
+[The allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md) covers the verified ledger epoch and the original Site request. Regenerate the test manifest after test changes. The wrapper integration test belongs to the receipt-backed TVC conformance set.
+
+## Site allocator route binding
+The single-event selector requires 0017 to use `site:social-presence` and 0018 to use `site:main-merge-enforcement` even if the request and catalog both change together. Run `python -m pytest -q tests/test_site_request_selection.py`. Keep both out of the legacy request list. No owner decision, P4 coverage, live claim or authorization follows from this test.
+
+The [allocator handoff](docs/RESIDENT_ORG_CLAIM_ALLOCATOR_MIRROR_HANDOFF.md#grant-scope-and-replay) describes how the consumer checks the full claim scope before issuing or replaying a fence.
+
+
+### CanonicalWork receipt integrity
+
+[Receipt publication and successor dispatch](docs/CANONICAL_WORK_COORDINATION_RUNTIME_MIRROR_HANDOFF.md#receipt-publication-and-successor-dispatch-review-site-3632) describes the paired registry readback, request and task checks before dispatch, concurrent publication behavior and separate native WorkerCoordinator evidence required by the Site repair.
+
+### KV Gallery native allocator binding (source-only)
+
+The proposed [Gallery task](tasks/TASK-2026-0020.json) and [request specimen](docs/evidence/kv-gallery-allocator/gallery.request.json.txt) bind the registered Gallery goal to its distinct six-path Site scope. The request is deliberately not in a live request directory. No claim, payment, deployment or activation is conveyed. The existing verified allocator owns actual eligibility and a scoped grant; see the [Gallery handoff](docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md).
+
+The existing organization allocator writer supports an explicit, exact-main Site retry with all three workflow-dispatch inputs: `request_path` (the committed allowlisted request), `request_sha256` (its raw bytes' lowercase SHA-256), and `target_task_id` (the native task). Incomplete, stale, cross-target or wrong-byte retries refuse instead of falling back to legacy allocation. A Gallery queue entry additionally requires matching admitted canonical source projections, with the existing ingress and consumption receipt references. Those checks are source consistency, not authentication or execution authority. Actual native admission and WorkerCoordinator allocation remain necessary; no live Gallery request is present.
+
+The retry compares the request with the Git blob at the checked-out commit before it accepts the supplied digest. Staged-only requests and changed worktree bytes fail closed.
+
+### Registration conformance receipt for #3662
+
+[TVC #580](https://github.com/StegVerse-Labs/TVC/pull/580) pins the single-task fixture at `ce06df766e2e4d6dbc76ad50b4952c7004c0b3e8`. The [main-push producer](https://github.com/StegVerse-Labs/TVC/actions/runs/52409217910/job/162116781008) passed 28 tests without skips. The request carries the unmodified receipt `adb402d04f95c9dd651b7993b4f5a28b70093b4f62d5c11ed606362847ea30b6`. Confirm its source and organization transition on the published ledger before using it. Registration changes require a fresh ratchet run on each rebased branch.
+
+### Site authorization conformance evidence for #3665
+
+[TVC #581 main push](https://github.com/StegVerse-Labs/TVC/actions/runs/52410240149/job/162120214777) tested Labs `084444c54e2c7a51b6fed06a66d09e90f96ef47c` with the isolated #3662 fixture. All 28 tests passed without skips. The writer request carries the original sealed receipt `sha256:a0a9462d9cefe7989fa55031bb1446476373fe64b159b07ad37709e454f1218d`. Preserve #3666's separate registration receipt on the ledger first. Require hosted writer readback and matching consumer output before crediting conformance. No custody, claim, fence, P4 decision or release follows from this evidence.
+
+## SF-5 economic evidence integration (source review)
+
+[Worker-cost and organization custody reader](scripts/sf5_read.py) joins a native verified batch to worker observations using the heartbeat epoch as well as the transition sequence. [Rail replay](scripts/sf5_rail.py) reports settlement observations separately from external net. Run `python3 scripts/sf5_selfcheck.py` from the repository root. [Scope and trust boundary](docs/LANE_SELF_FUNDING_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md#sf-5-read-only-integration).
+
+## SF-5 receipt delivery
+
+The resident owner passes a complete invoice group with one binding or a list of bindings to [deliver_work](scripts/sf5_read.py) with the original worker observation, transition context including the carrier-supplied `hb_epoch` verified by the owner for this write, native custody module, exact submission authorization and original evidence verifier. Every usage row carries its invoice_ref. For a shared invoice, supply all events and one total in a single submission. The owner verifies scope for every event and its earlier organization receipt in the same batch. The origin callback accepts (organization_receipt, transition, item). Before submission the first argument is None and the second is the proposed context. The adapter builds canonical JSON evidence and calls the existing organization submission only after both checks pass. It returns the native disposition unchanged. A boundary is not delivery. Do not split a shared invoice, infer event identity from a service name, or replay a submission without retained-receipt reconciliation. Use the existing organization batch reader for readback. No default verifier or runtime trigger is installed.
+
+The reader remains read-only. Production activation requires a separate authenticated decision. Run `python3 -m unittest discover -s tests -p test_sf5_readers.py`. No payment, ledger write, grant or reporting activation is asserted by the source change.

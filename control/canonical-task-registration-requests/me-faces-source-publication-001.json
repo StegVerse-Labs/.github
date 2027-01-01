@@ -1,0 +1,142 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "me-faces-source-publication-001",
+ "task_id": "ME-FACES-SOURCE-PUBLICATION-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/Site#2010",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; filed GitHub-inside 2026-12-31 as StegVerse-Labs/Site#2010, Copilot assigned (pickup verified by assignee readback); no WorkerCoordinator claim",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000033)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/Site#2010"
+  ],
+  "observed_at": "2026-12-31T21:17:14Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries ME-FACES-SOURCE-PUBLICATION-001 (G439, 235 tasks, read 2026-12-31) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Predecessor to ME-FACES-ECOSYSTEM-FORM-001 (Site#2006), not a part of its discharge: #2006's Worker derivation consumes these records, and neither item claims the other's evidence",
+  "Distinct from the establishment loop's published chain exports: those carry chains; this item carries the offer and catalog state with their anchors"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "ME-FACES-SOURCE-PUBLICATION-001",
+  "correlation_id": "ME-FACES-SOURCE-PUBLICATION-001",
+  "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+  "parent_task_id": null,
+  "goal": "Publish the two standing records the 8374 read-face migration (Site#2006, PR #2007) is blocked on — the standing offer and the router catalog — as ecosystem records at published addresses a Cloudflare Worker can read. A declared task in the Site repo (ST-002: no new workflow files) fetches the two public faces (8374.stegverse.org/offer; /router/catalog — 339 sellers, chain 1,420 entries / 710 pairs at last read) and commits them into the repo's published tree, each carrying the chain anchor it was taken at and the fetch time; the task is re-runnable in the same form, from the ecosystem's own machinery, with no step on the coordinator VM beyond the public faces it already serves and no step by any lane's hand. On discharge, a comment on Site#2006 names the addresses as PR #2007's unblocked sources. The crossing write path (leg 2 of #2006) is untouched. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Rigel's direction 2026-12-31 15:13 CST",
+   "StegVerse-Labs/Site#2010",
+   "StegVerse-Labs/Site#2006",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/Site"
+   ],
+   "components": [
+    "site-published-records",
+    "standing-offer",
+    "router-catalog"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "ME-FACES-ECOSYSTEM-FORM-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "PR #2007's blocker text, read 2026-12-31: VM-independent sources for the standing offer and router catalog, and a Worker deployment mechanism, remain unidentified",
+   "The principal's direction of 2026-12-31 15:13 CST: move all StegVerse dependencies into the Build Lanes and GitHub ecosystem without losing function"
+  ],
+  "expected_evidence_predicates": [
+   "OFFER_RECORD_PUBLISHED_WITH_ANCHOR",
+   "CATALOG_RECORD_PUBLISHED_WITH_ANCHOR",
+   "RERUN_DEMONSTRATED_SECOND_COMMIT",
+   "SOURCES_NAMED_ON_SITE_2006"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dual-scope-seal/v1",
+  "scope": {
+   "goal": "Give the read-face migration VM-independent sources: the standing offer and router catalog standing as anchored records in the Site repo's published tree.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/Site"
+    ],
+    "components": [
+     "site-published-records",
+     "standing-offer",
+     "router-catalog"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "OFFER_RECORD_PUBLISHED_WITH_ANCHOR",
+    "CATALOG_RECORD_PUBLISHED_WITH_ANCHOR",
+    "RERUN_DEMONSTRATED_SECOND_COMMIT",
+    "SOURCES_NAMED_ON_SITE_2006"
+   ],
+   "finish_point": "Both records standing at published addresses with their anchors; a re-run demonstrated; the addresses named on Site#2006."
+  },
+  "scope_digest": "sha256:e8719089d29de7bbb5f5e8213c6ab3bd3a5fd4ac8889be5a7c3b4f382b20510e",
+  "supersedes_scope_digest": null
+ }
+}

@@ -1,0 +1,265 @@
+{
+  "task": "KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001",
+  "goal": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001",
+  "cosv": "10500000110000",
+  "version": 3,
+  "source_commit": "9cb59c31c490ac12666f5bb069ebda8a4dfe192f",
+  "sites_archive_metadata": {
+    "bytes": 112640,
+    "files": 9,
+    "sha256": "c65e432934f69c0045844b3d4a8b4033a2113870cb75d36ee25a14233ec265a7"
+  },
+  "entry": "node review.cjs --serve",
+  "instructions": "REVIEW.md",
+  "runtime": "dist/index.html",
+  "inventory": "Every payload file. manifest.json itself is pinned externally in the handoff and filing record.",
+  "files": [
+    {
+      "path": ".openai/hosting.json",
+      "bytes": 106,
+      "sha256": "7224bd4127ea898a5a3b5281e913b512bb0a52f6b2a65bd32e403c698685c487",
+      "origin": "source commit",
+      "original": {
+        "bytes": 106,
+        "sha256": "7224bd4127ea898a5a3b5281e913b512bb0a52f6b2a65bd32e403c698685c487"
+      }
+    },
+    {
+      "path": "README.md",
+      "bytes": 4056,
+      "sha256": "6994f5d937bfbc3a15f3ea04d967537fc755b48ae1806b40d5f5417512910113",
+      "origin": "source commit",
+      "original": {
+        "bytes": 4056,
+        "sha256": "6994f5d937bfbc3a15f3ea04d967537fc755b48ae1806b40d5f5417512910113"
+      }
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 2268,
+      "sha256": "8ab778d00b4fd6c81046ef53814001753a8acd563e6eae54eefdd8ba22085ec6",
+      "origin": "review addition"
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 33485,
+      "sha256": "25b11dd9d178f289521cad1b6bccd1fc7f52597d05aba6d28f4533082b4a7c29",
+      "origin": "source commit",
+      "original": {
+        "bytes": 33491,
+        "sha256": "2525ca6a05099843c4c0962978bcaf59df2a19394217313286982fecd4196971"
+      },
+      "privacy_edits_original_utf8_byte_offsets_end_exclusive": [
+        [
+          9936,
+          9938,
+          "KV"
+        ],
+        [
+          9946,
+          9960,
+          "KV Owner"
+        ]
+      ]
+    },
+    {
+      "path": "dist/assistant.css",
+      "bytes": 5423,
+      "sha256": "16ee913b090be99cc0848a1a653ad4dbf4083dc8303681dd5bd98864a009342f",
+      "origin": "source commit",
+      "original": {
+        "bytes": 5423,
+        "sha256": "16ee913b090be99cc0848a1a653ad4dbf4083dc8303681dd5bd98864a009342f"
+      }
+    },
+    {
+      "path": "dist/assistant.js",
+      "bytes": 15463,
+      "sha256": "e259a6ab729630b0dceaecc91bd0c335626f5e902729b4c19fc1bb2eb4bf78fe",
+      "origin": "source commit",
+      "original": {
+        "bytes": 15463,
+        "sha256": "e259a6ab729630b0dceaecc91bd0c335626f5e902729b4c19fc1bb2eb4bf78fe"
+      }
+    },
+    {
+      "path": "dist/data.js",
+      "bytes": 5888,
+      "sha256": "6051e252b524f0b841441459cad3f69c9aec1402278f9cecc2a75c095313af6e",
+      "origin": "source commit",
+      "original": {
+        "bytes": 5884,
+        "sha256": "48fbc8cc3f11f100156d49555d9854fbac81bc5d79bf73e813c586866936d2aa"
+      },
+      "privacy_edits_original_utf8_byte_offsets_end_exclusive": [
+        [
+          3606,
+          3611,
+          "the owner"
+        ]
+      ]
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 495,
+      "sha256": "d7101f0d06a11b93cb27f6d7605b05e44180f7aa4cde225ccc85b68af1cce5e2",
+      "origin": "source commit",
+      "original": {
+        "bytes": 495,
+        "sha256": "d7101f0d06a11b93cb27f6d7605b05e44180f7aa4cde225ccc85b68af1cce5e2"
+      }
+    },
+    {
+      "path": "dist/owner.css",
+      "bytes": 5250,
+      "sha256": "18e3ee69baec170cf788c0ee89851b0ff9b8216787c7cd5380e382e6ee127d60",
+      "origin": "source commit",
+      "original": {
+        "bytes": 5250,
+        "sha256": "18e3ee69baec170cf788c0ee89851b0ff9b8216787c7cd5380e382e6ee127d60"
+      }
+    },
+    {
+      "path": "dist/owner.js",
+      "bytes": 21501,
+      "sha256": "07edf2c396a124e9ae008fe95fce0accd7b4d1b958be0f12a0568796ad68a994",
+      "origin": "source commit",
+      "original": {
+        "bytes": 21501,
+        "sha256": "07edf2c396a124e9ae008fe95fce0accd7b4d1b958be0f12a0568796ad68a994"
+      }
+    },
+    {
+      "path": "dist/style.css",
+      "bytes": 8790,
+      "sha256": "cffd5dd8b5231ac8dafe37af0b7341db5520f3402ee05bc5331b554003068d76",
+      "origin": "source commit",
+      "original": {
+        "bytes": 8790,
+        "sha256": "cffd5dd8b5231ac8dafe37af0b7341db5520f3402ee05bc5331b554003068d76"
+      }
+    },
+    {
+      "path": "index.html",
+      "bytes": 4892,
+      "sha256": "f659cd04b062fd2eba3190c150b95f10df89a5a6cbe818e39b5e3ae838e1c0f4",
+      "origin": "review addition"
+    },
+    {
+      "path": "review.cjs",
+      "bytes": 2286,
+      "sha256": "292cdc20719860219540af836019046bf6823df9147de1c3a895234b8ec8f2a5",
+      "origin": "review addition"
+    },
+    {
+      "path": "tests/bootstrap.cjs",
+      "bytes": 251,
+      "sha256": "afd72be0a84d82aa9ba9647d810dc06a671b6303280680d9633e55ca11532d08",
+      "origin": "source commit",
+      "original": {
+        "bytes": 251,
+        "sha256": "afd72be0a84d82aa9ba9647d810dc06a671b6303280680d9633e55ca11532d08"
+      }
+    },
+    {
+      "path": "tests/independent.cjs",
+      "bytes": 972,
+      "sha256": "f8118a30ad79b9fba45a3c082d8f0a154d640942153dfd41860594be8a442055",
+      "origin": "review addition"
+    },
+    {
+      "path": "tests/replay.cjs",
+      "bytes": 885,
+      "sha256": "c1666a4520c1a5d315025a467986d0daee50ae3b8f338ea96af9d030c32f6c21",
+      "origin": "source commit",
+      "original": {
+        "bytes": 885,
+        "sha256": "c1666a4520c1a5d315025a467986d0daee50ae3b8f338ea96af9d030c32f6c21"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Assistant naming and persistence",
+      "source": [
+        "dist/assistant.js",
+        "dist/app.js"
+      ],
+      "tests": [
+        "index.html#review C1"
+      ],
+      "predicate": "Save Test Guide via the form and reload. Check rendered title and stored name."
+    },
+    {
+      "id": "C2",
+      "claim": "Independent activation",
+      "source": [
+        "dist/assistant.js",
+        "dist/app.js",
+        "dist/owner.js",
+        "dist/data.js"
+      ],
+      "tests": [
+        "index.html#review C2",
+        "tests/replay.cjs",
+        "tests/independent.cjs"
+      ],
+      "predicate": "Start with only the assistant. Activate each library item separately and check route availability. Type Enable Messaging and reload in browser."
+    },
+    {
+      "id": "C3",
+      "claim": "Failed replay",
+      "source": [
+        "dist/assistant.js"
+      ],
+      "tests": [
+        "index.html#review C3",
+        "tests/replay.cjs",
+        "tests/independent.cjs"
+      ],
+      "predicate": "Inject a mismatch, expect FAIL_CLOSED, reject altered digest and preserve unrelated activation."
+    },
+    {
+      "id": "C4",
+      "claim": "Project isolation",
+      "source": [
+        "dist/app.js",
+        "dist/assistant.js"
+      ],
+      "tests": [
+        "index.html#review C4",
+        "tests/replay.cjs",
+        "tests/independent.cjs"
+      ],
+      "predicate": "Create and switch projects, check separate names, chats and proofs, then return."
+    },
+    {
+      "id": "C5",
+      "claim": "iPhone-width layout",
+      "source": [
+        "dist/index.html",
+        "dist/style.css",
+        "dist/assistant.css",
+        "dist/owner.css",
+        "dist/assistant.js",
+        "dist/app.js"
+      ],
+      "tests": [
+        "index.html#review C5"
+      ],
+      "predicate": "390 x 844 CSS px opening screen. No page overflow, visible composer, send and suggestions, collapsed sidebar and mobile navigation."
+    }
+  ],
+  "non_exportable_remainders": [
+    "Sites hosting, authentication and original archive delivery. A reviewer cannot reproduce the platform sign-in gate or independently compare the hosted tar from this export. Archive metadata is platform-reported.",
+    "Original owner name and initials withheld under the privacy boundary. Two files differ only at the listed ranges. Original hashes are provenance, not proof of identical deployed bytes.",
+    "Browser profile and resident storage are private and excluded. Reload tests use clean synthetic data."
+  ],
+  "outstanding": [
+    "Native AI inference (local response rules only)",
+    "Installation-package integration",
+    "Authoritative StegOS capability activation (local replay only)",
+    "Physical iPhone and Safari validation"
+  ]
+}

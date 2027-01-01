@@ -42,6 +42,19 @@
         "pull_request_required": {"type": "boolean"}
       }
     },
+    "canonical_task_record": {"type": "string", "pattern": "^data/canonical-task-records/[A-Z0-9][A-Z0-9_-]*[.]json$"},
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heartbeat_grants_claim_authority", "workercoordinator_authority_owner", "credential_authority", "github_token_runtime_authority", "runtime_execution_inferred"],
+      "properties": {
+        "heartbeat_grants_claim_authority": {"const": false},
+        "workercoordinator_authority_owner": {"const": "StegVerse-Labs/.github WorkerCoordinator"},
+        "credential_authority": {"const": "TV/TVC"},
+        "github_token_runtime_authority": {"const": "NONE"},
+        "runtime_execution_inferred": {"const": false}
+      }
+    },
     "supersedes": {"type": "string", "pattern": "^TASK-[0-9]{4}-[0-9]{4,}$"}
   }
 }

@@ -74,7 +74,15 @@ class WorkspaceKvSiteClaimRequest(unittest.TestCase):
             other = json.loads(path.read_text(encoding="utf-8"))
             for held in (other.get("requirements") or {}).get("mandatory") or []:
                 for request_claim in mine:
-                    self.assertFalse(allocator.conflicts(request_claim, held), path.name)
+                    # Gallery is a distinct source-only proposal on the same protected
+                    # WorkSpace KV dependency. Assert that the native collision is
+                    # preserved, and refuse this exception if it becomes eligible.
+                    if other.get("task_id") == "TASK-2026-0020":
+                        self.assertEqual(other["status"], "proposed")
+                        self.assertTrue(allocator.conflicts(request_claim, held), path.name)
+                        self.assertIn("site:workspace-device-kv", held["scope"]["dependency_surfaces"])
+                    else:
+                        self.assertFalse(allocator.conflicts(request_claim, held), path.name)
 
 
 # Phase A StegApp candidate cases share this registered ratchet set. The request

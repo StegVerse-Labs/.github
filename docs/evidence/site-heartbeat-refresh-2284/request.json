@@ -1,0 +1,70 @@
+{
+  "always_on_receiver_required": false,
+  "authority_effect": "NONE_REQUEST_ONLY",
+  "authority_transfer": false,
+  "blind_consequence_retry_allowed": false,
+  "boundary_path": [
+    "DEVICE_SYSTEM",
+    "STEGOS_ECOSYSTEM"
+  ],
+  "carrier_binding": {
+    "authority_effect": "NONE_CARRIER_ONLY",
+    "binding_sha256": "sha256:78ccc13da8155a83f62608de55a5aeb8a1bd0930bf4b01e4d39431f4029a4eed",
+    "carrier_grants_admission_authority": false,
+    "carrier_grants_credential_authority": false,
+    "carrier_grants_execution_authority": false,
+    "carrier_grants_receiving_authority": false,
+    "carrier_grants_routing_authority": false,
+    "carrier_grants_transition_authority": false,
+    "carrier_profile": "stegverse.intr.hb-derived-carrier-profile/v1",
+    "channel": {
+      "amplitude_ratio": 1.0,
+      "channel_family": "H1_PHASE_SLOTS",
+      "channel_id": "HB:H1:P4",
+      "derivation": "PAYLOAD_SHA256_FIRST64_MOD_16",
+      "frequency_ratio": 1.0,
+      "phase_radians": 1.570796326795,
+      "phase_slot": 4,
+      "phase_slot_count": 16
+    },
+    "credential_authority": "TV/TVC",
+    "fundamental_mode": "HB",
+    "heartbeat_reference": {
+      "heartbeat_epoch": 1072430132,
+      "heartbeat_id": "HB-00HQHWDW",
+      "phase_offset_ms": 0,
+      "progression_dependency": "OSCILLATOR_ONLY",
+      "reference_frequency_hz": 100,
+      "sampled_unix_ms": 1798235901000
+    },
+    "packet_id": "CW-f9e600373ce24d82622d5a71",
+    "payload_hash": "sha256:f8ae5fb183d268b45df4ae58c22d96ced09a8574973630800b81b227f2c0aa15",
+    "schema": "stegverse.intr.hb-derived-carrier-binding/v1"
+  },
+  "claim_or_fence_minted": false,
+  "credential_authority": "TV/TVC",
+  "destination": {
+    "boundary": "STEGOS_ECOSYSTEM",
+    "subsystem": "CanonicalWork:Ingress"
+  },
+  "downstream_owner_ref": "STEGVERSE-CANONICAL-WORK-COORDINATION-001",
+  "event_triggered": true,
+  "exact_packet_transport_retry_allowed": true,
+  "github_token_runtime_authority": "NONE",
+  "interlock_required": true,
+  "materialization_id": "INTR-MAT-d8f5dab6bf6ee0fcf2fdfaa7",
+  "operation_id": "TASK_INGRESS",
+  "packet_id": "CW-f9e600373ce24d82622d5a71",
+  "payload_hash": "sha256:f8ae5fb183d268b45df4ae58c22d96ced09a8574973630800b81b227f2c0aa15",
+  "payload_ref": "runtime://intr-payloads/canonical-work/INTR-MAT-d8f5dab6bf6ee0fcf2fdfaa7.json",
+  "receiver_unavailable_disposition": "DURABLE_QUEUE_OR_EVENT_EPHEMERAL_MATERIALIZATION",
+  "request_grants_execution_authority": false,
+  "request_hash": "sha256:2c6b6617f1995599cc479f1056623b263f1a5efdf9b44ac93f2dbfb7df8c7719",
+  "schema": "stegverse.universal-intr-materialization-request/v1",
+  "second_user_device_required": false,
+  "state": "QUEUED_FOR_EVENT_EPHEMERAL_MATERIALIZATION",
+  "transport_grants_execution_authority": false,
+  "transport_intent_hash": "sha256:8cd1a7286ce108678fbb75b9cf9008288c76ebd3a88608c06b98a08ebea43494",
+  "transport_protocol": "InTr",
+  "transport_schema": "stegverse.universal-intr-transport/v1"
+}
