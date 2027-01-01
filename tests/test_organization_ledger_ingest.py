@@ -27,13 +27,12 @@ LABS = "StegVerse-Labs/.github"
 # TVC_LABS_CONFORMANCE_RECEIPT_JSON_BEGIN/END; its seal names Labs#3317's head 006b32a0. The contract's
 # surface_paths_observed_at still records it: its surface is byte-identical to Labs main.
 TVC_LABS_RECEIPT_SHA256 = "sha256:9823142846b9a4cb98b6ef48bc2d652c9efe7be908e24fa2502eb8e397560270"
-# The committed request: TVC push run 42139387349 at StegVerse-Labs/TVC 0a54e497 (main after TVC#577)
-# printed this receipt in the same block; its seal names Labs#3442's head 3481e8c0 (ALLOW, 25 tests, 0 skipped).
-# P1 ingest a34bacbf updated request.json; these constants track that committed request (not invented).
-COMMITTED_RUN_ID = 42139387349
-COMMITTED_RECEIPT_SHA256 = "sha256:54526ab5837857836ba0f612fd90013ff179f61cd67541572816c4ecc7ba00a0"
-COMMITTED_LABS_COMMIT = "3481e8c0e45cd7bf55172609f8ed011858d3d7e3"
-COMMITTED_TVC_HEAD = "0a54e497b1243a009a292e534d1b2048e12fa474"
+# TVC #581 main push against the isolated Labs #3665 admission and receipt paths.
+# Keep the earlier #580 registration fixture proof in the append-only ledger.
+COMMITTED_RUN_ID = 52410240149
+COMMITTED_RECEIPT_SHA256 = "sha256:a0a9462d9cefe7989fa55031bb1446476373fe64b159b07ad37709e454f1218d"
+COMMITTED_LABS_COMMIT = "084444c54e2c7a51b6fed06a66d09e90f96ef47c"
+COMMITTED_TVC_HEAD = "7f99104979193cd9e308f091b74f78121ae426af"
 
 
 def _load(name, path):
@@ -223,8 +222,8 @@ class Admission(Refusals, unittest.TestCase):
     def test_the_committed_request_is_tvc_run_40137248073s_labs_receipt_and_is_admitted(self):
         """The committed request's TVC receipt is admitted. The method name is kept so the test-suite ratchet sees the
         same test at the head (TEST_PRESENT_AT_BASE_RUNS_AT_HEAD); the request now carries run COMMITTED_RUN_ID
-        (42139387349, TVC main 0a54e497 after TVC#577 / Labs#3442 pin 3481e8c0), which supersedes runs
-        40917305561 (TVC main dbfccec9), 40999761329 (TVC main e9d646ad), 40166845193 (TVC#551),
+        (52410240149, TVC main 7f991049 after TVC#581 / Labs#3665 pin 084444c5), following 52409217910, 52003415750 and
+        42139387349 (TVC main 0a54e497), 40917305561 (TVC main dbfccec9), 40999761329 (TVC main e9d646ad), 40166845193 (TVC#551),
         40160000328 (TVC#546) and 40137248073 (TVC#539)."""
         request = ing.read_request(ROOT / ing.REQUEST_PATH)
         if request["operation"] == ing.SV_PUSH:
@@ -241,7 +240,7 @@ class Admission(Refusals, unittest.TestCase):
         self.assertEqual(receipt["consumed_source"]["commit"], COMMITTED_LABS_COMMIT)
         self.assertEqual((receipt["head_sha"], request["provenance"]["head_sha"]), (COMMITTED_TVC_HEAD,) * 2)
         self.assertEqual(request["provenance"]["run_id"], COMMITTED_RUN_ID)
-        self.assertEqual((receipt["counts"]["tests"], receipt["counts"]["skipped"], receipt["skipped"]), (25, 0, []))
+        self.assertEqual((receipt["counts"]["tests"], receipt["counts"]["skipped"], receipt["skipped"]), (28, 0, []))
         self.assertIsNone(ing.admit_sealed(receipt, request["provenance"], ledger_repository=LABS))
         self.assertTrue(consumer.is_conformance_receipt(receipt, CONTRACT))
         self.assertEqual(CONTRACT["surface_paths_observed_at"]["receipt_sha256"], TVC_LABS_RECEIPT_SHA256)

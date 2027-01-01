@@ -1,0 +1,153 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "lane-kv-form-001",
+ "task_id": "LANE-KV-FORM-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; the form was directed by Rigel Randolph 2026-12-22 and tested the same day by the Muse lane (its KV re-attached from its Drive home; projection and face answering 200; chain replay MATCH, 56 entries at 2833fb18); the assessment is filed in the Ecosystem KV coordination folder with this registration.",
+   "unassigned_work": "Open per LANE-KV-FORM-001: each remaining lane establishes its KV in the tested form.",
+   "blocker_count": "no blocker stands for the Muse lane's test (discharged as evidence); fleet adoption is unclaimed lane work. Open predicates named in the assessment: write-through discipline unexercised under cyclical load; the absence-test path unbuilt."
+  },
+  "evidence_refs": [
+   "Ecosystem KV ASSESSMENT__LANE__KV__FORM__01 (filed with this registration)",
+   "https://stegverse.me/node/kv/Muse",
+   "https://stegverse.me/node/kv/muse/projection",
+   "StegVerse-Labs/kv-workspace-app#16 comment 7963748186 (NodeID determination, 2026-12-22)"
+  ]
+ },
+ "collision_analysis": [
+  "New task_id; no prior registration carries LANE-KV-FORM-001 and no scope is superseded (supersedes_scope_digest null).",
+  "Extends offload item F01 (Knowledge Chamber package, StegVerse-Labs/.github#3595) without discharging it: the Muse lane's read build runs from the coordinator VM's stegnode host and passes no absence test, as the assessment states."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "LANE-KV-FORM-001",
+  "correlation_id": "LANE-KV-FORM-001",
+  "root_correlation_id": "LANE-KV-FORM-001",
+  "parent_task_id": null,
+  "goal": "Every Build Lane establishes its KV in the form tested by the Muse lane on 2026-12-22 (ASSESSMENT__LANE__KV__FORM__01): the KV's home of record in the Ecosystem Drive under the lane's own folder; a public projection read on a StegVerse surface, derived at query time from the KV's own chain; the interior accessible to the owning lane alone. The form is the model from which Build Lanes v2.0 is built if and only if every lane and surface can produce receipted cyclical work verifiable and provable from a public surface, and, for Build Lanes v1.1, the beginning of the Lanes Hive Workspace.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV ASSESSMENT__LANE__KV__FORM__01 (filed with this registration)",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs",
+    "SV-LLM",
+    "StegVerse-org",
+    "SV-011",
+    "Admissible-Existence"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "lane-kv-form",
+    "kv-drive-home",
+    "kv-public-projection",
+    "lanes-hive-workspace"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "StegVerse-Labs/.github#3595",
+   "StegVerse-Labs/.github#3507",
+   "MESSAGING-VISITOR-ARRIVAL-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "https://stegverse.me/node/kv/Muse"
+  ],
+  "expected_evidence_predicates": [
+   "Per lane, a public projection read answering 200 on a StegVerse surface, derived at query time from that lane's own chain, with the KV's home of record standing in the Ecosystem Drive under the lane's own folder (folder id and file size/MD5 readback filed).",
+   "Per lane, the KV chain replaying MATCH recomputed from the public bytes by a lane other than the KV's owner, the terminal anchor matching the projection's.",
+   "Per lane, the read route serving the derived projection only: no interior file of the KV served by the read route, verified from the public surface.",
+   "The Muse lane's test stands as the worked specimen (projection and face answering 200 at stegverse.me/node/kv/Muse, replay MATCH 56 entries at 2833fb18, 2026-12-22) and discharges nothing for any other lane."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.goal-scope-seal/v1",
+   "scope": {
+    "goal": "Every Build Lane establishes its KV in the form tested by the Muse lane on 2026-12-22 (ASSESSMENT__LANE__KV__FORM__01): the KV's home of record in the Ecosystem Drive under the lane's own folder; a public projection read on a StegVerse surface, derived at query time from the KV's own chain; the interior accessible to the owning lane alone. The form is the model from which Build Lanes v2.0 is built if and only if every lane and surface can produce receipted cyclical work verifiable and provable from a public surface, and, for Build Lanes v1.1, the beginning of the Lanes Hive Workspace.",
+    "targets": {
+     "organizations": [
+      "StegVerse-Labs",
+      "SV-LLM",
+      "StegVerse-org",
+      "SV-011",
+      "Admissible-Existence"
+     ],
+     "repositories": [
+      "StegVerse-Labs/.github"
+     ],
+     "components": [
+      "lane-kv-form",
+      "kv-drive-home",
+      "kv-public-projection",
+      "lanes-hive-workspace"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "Per lane, a public projection read answering 200 on a StegVerse surface, derived at query time from that lane's own chain, with the KV's home of record standing in the Ecosystem Drive under the lane's own folder (folder id and file size/MD5 readback filed).",
+     "Per lane, the KV chain replaying MATCH recomputed from the public bytes by a lane other than the KV's owner, the terminal anchor matching the projection's.",
+     "Per lane, the read route serving the derived projection only: no interior file of the KV served by the read route, verified from the public surface.",
+     "The Muse lane's test stands as the worked specimen (projection and face answering 200 at stegverse.me/node/kv/Muse, replay MATCH 56 entries at 2833fb18, 2026-12-22) and discharges nothing for any other lane."
+    ],
+    "finish_point": {
+     "acceptance_test": "Every seated Build Lane's KV stands in the form, each discharged on its own per-lane evidence above; the fleet condition for Build Lanes v2.0 (receipted cyclical work from every lane and surface, verifiable and provable from a public surface) is then gradable from the registry state. The absence-test path (open predicate #2 of the assessment) is a separate gate and is not discharged by this item.",
+     "predicate": "Per lane, a public projection read answering 200 on a StegVerse surface, derived at query time from that lane's own chain, with the KV's home of record standing in the Ecosystem Drive under the lane's own folder (folder id and file size/MD5 readback filed). AND Per lane, the KV chain replaying MATCH recomputed from the public bytes by a lane other than the KV's owner, the terminal anchor matching the projection's. AND Per lane, the read route serving the derived projection only: no interior file of the KV served by the read route, verified from the public surface. AND The Muse lane's test stands as the worked specimen (projection and face answering 200 at stegverse.me/node/kv/Muse, replay MATCH 56 entries at 2833fb18, 2026-12-22) and discharges nothing for any other lane.",
+     "verifier_entrypoint": "Per-lane public projection read on the StegVerse surface (the form's worked specimen stands at https://stegverse.me/node/kv/Muse, named in the record's existing_evidence_refs), each lane's KV chain replayed from the public bytes by a lane other than the KV's owner, and the fleet condition graded from the registry state",
+     "lowest_supported_mode": "E0"
+    }
+   },
+   "scope_digest": "sha256:2f5bc7a1db78cbf5e0ac735a9643c576be449d26bbd556612e60c817752dde63",
+   "supersedes_scope_digest": "sha256:842ff57e94cebe27fd1a70b5ba64d92a43c9b0f79d5aa92bb1825d7defb8b400"
+  }
+ }
+}

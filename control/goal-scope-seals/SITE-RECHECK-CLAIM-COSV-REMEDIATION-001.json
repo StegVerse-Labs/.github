@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+  "scope": {
+    "goal": "Reconcile the historical, already-merged Site PR #1759 claim-provenance failure (workflow 51698575765) without retrospective authorization or relaxed admission, and restore exact Site-local COSV denominator accounting for the still-live SITE-DOMAIN-NODE-CONNECTION-001 claim observed unindexed in Bootstrap run 51698575157. Preserve original evidence and claim semantics; either project the live claim faithfully or terminalize only on full owner-verified release evidence, recompute and validate all relevant current-head checks, protected merge and verify current-main. No chain mutation, new runtime, credentials, release or publication authority.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "site-recheck-publication-claim-provenance-reconciliation",
+        "site-cosv-active-domain-node-claim-projection",
+        "site-cosv-effective-denominator-validation"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PR1759_HISTORICAL_FAILURE_PROVENANCE_RECONCILED_WITHOUT_RETROACTIVE_ADMISSION",
+      "DOMAIN_NODE_CONNECTION_OWNER_CLAIM_PRESERVED_OR_EVIDENCE_TERMINALIZED",
+      "SITE_COSV_EFFECTIVE_CLAIM_DENOMINATOR_RECOMPUTES_ZERO_UNINDEXED",
+      "SITE_EXACT_HEAD_AND_CURRENT_MAIN_REQUIRED_CHECKS_PASS",
+      "README_AND_CANONICAL_HANDOFF_CURRENT_WITH_EVIDENCE"
+    ],
+    "finish_point": {
+      "acceptance_test": "Historical failure disposition filed, owner claim source unchanged unless exact full terminal evidence, canonical loader zero unindexed with stored denominator matching, focused COSV and claim/orchestrator/heartbeat checks and required exact-head and post-merge Bootstrap pass; README and handoff bind exact commits and evidence.",
+      "predicate": "SITE_RECHECK_CLAIM_COSV_REMEDIATION_VERIFIED",
+      "verifier_entrypoint": "StegVerse-Labs/Site:scripts/check_cosv_task_projection.py; scripts/check_session_work_claims.py; scripts/site_handoff_orchestrator.py; scripts/check_ecosystem_heartbeat_orchestration.py; hosted required checks plus current-main readback.",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:dbf41b30d57906d1b5e89cf3b38288c7e5a6827fc9a92b97e6c28b3f86a50427",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

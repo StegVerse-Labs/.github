@@ -1,0 +1,190 @@
+diff --git a/README.md b/README.md
+index b0ba3b6..1b56292 100644
+--- a/README.md
++++ b/README.md
+@@ -829,3 +829,7 @@ implementation claim is released through the separate registry-only follow-up;
+ its Site-local projection is historical and does not establish native Goal/COSV
+ admission. Final central settlement and native-binding disposition are recorded
+ on `StegVerse-Labs/.github#3471` (paired #3472).
++
++### Heartbeat receipt refresh
++
++The [response network](docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md) tracks verified exchanges separately from public reachability. A recovered row with `refresh_state=RETRY` uses an independently revalidated local chain. Check `pending_public_refreshes` and the row's `refresh_error` before treating an import as current.
+diff --git a/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md b/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md
+index ccabe7b..a41232e 100644
+--- a/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md
++++ b/docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md
+@@ -429,3 +429,11 @@ resulting migration-required count: 98
+ ```
+ 
+ Preserved surfaces include `scripts/check_heartbeat_public_visibility.py`, `data/heartbeat-public-visibility.json`, the public Home/Version/heartbeat-status pages, and the historical HB29→HB30 capsule. The active response-network workflows remain unchanged. This retirement creates no response-network `REPEAT`, execution, runtime, activation, publication, custody, release, or credential authority; TV/TVC remains credential authority and GitHub token runtime authority remains NONE.
++
++## Public receipt refresh • 2026-12-25
++
++[Run 2284](https://github.com/StegVerse-Labs/Site/actions/runs/51850965188/job/160303455914) returned five HTTP 503 errors. The collector counted five recovered exchanges while the validator found ten. See [registration 3645](https://github.com/StegVerse-Labs/.github/pull/3645) for SITE-HEARTBEAT-RECEIPT-REFRESH-001.
++
++On public transport failure, revalidate the complete local exchange against the outbox. Keep the recovery and mark the public refresh RETRY until the next successful observation. Never construct missing recovery evidence during fallback. Malformed or mismatched evidence fails validation. No new transition or authority is implied.
++
++Run collector and network tests, then replay the five unavailable sources in an isolated checkout. Expect 10 recovered, 5 pending refreshes and unchanged receipts. Require exact-head CI and a successful current-main run before closure.
+diff --git a/scripts/collect_heartbeat_response_receipts.py b/scripts/collect_heartbeat_response_receipts.py
+index 9de1051..37868fe 100644
+--- a/scripts/collect_heartbeat_response_receipts.py
++++ b/scripts/collect_heartbeat_response_receipts.py
+@@ -140,12 +140,18 @@ def collect(apply_changes=True):
+         try:
+             if mode == "PUBLIC_RAW":
+                 base = target["receipt_base"].rstrip("/")
+-                received = fetch_json(f"{base}/{exchange_id}.received.json")
+-                responded = fetch_json(f"{base}/{exchange_id}.responded.json")
++                try:
++                    received = fetch_json(f"{base}/{exchange_id}.received.json")
++                    responded = fetch_json(f"{base}/{exchange_id}.responded.json")
++                except (URLError, TimeoutError) as exc:
++                    # A failed refresh cannot establish a new recovery.
++                    if not all(p.is_file() for p in (received_path, responded_path, recovered_path)):
++                        raise
++                    received = load_json(received_path)
++                    responded = load_json(responded_path)
++                    row.update(refresh_state="RETRY", refresh_error=str(exc), evidence_source="LOCAL_VERIFIED_CHAIN",
++                               next_action="retry public refresh on the repository-native schedule")
+                 validate_pair(org, exchange_id, messages[org], received, responded)
+-                if apply_changes:
+-                    dump_json(received_path, received)
+-                    dump_json(responded_path, responded)
+             elif mode == "LOCAL":
+                 if not received_path.exists() or not responded_path.exists():
+                     raise FileNotFoundError("local response receipts not yet present")
+@@ -175,6 +181,15 @@ def collect(apply_changes=True):
+ 
+             if recovered_path.exists():
+                 recovered = load_json(recovered_path)
++                if (recovered.get("exchange_id") != exchange_id
++                        or messages[org].get("exchange_id") != exchange_id
++                        or recovered.get("node_org") != org
++                        or recovered.get("destination_org") != org
++                        or recovered.get("source_org") != messages[org]["source_org"]
++                        or recovered.get("observed_message_sha256") != canonical_sha256(messages[org])
++                        or recovered.get("detail_class") != "EVIDENCE"
++                        or recovered.get("classification", {}).get("action_admitted") is not False):
++                    raise ValueError(f"{org} recovered receipt identity or classification mismatch")
+                 if recovered.get("stage") != "RECOVERED" or recovered.get("parent_receipt_sha256") != canonical_sha256(responded):
+                     raise ValueError(f"{org} recovered receipt continuity mismatch")
+                 if not authority_false(recovered.get("authority", {})):
+@@ -184,6 +199,10 @@ def collect(apply_changes=True):
+                 if apply_changes:
+                     dump_json(recovered_path, recovered)
+ 
++            if apply_changes and mode == "PUBLIC_RAW" and "refresh_state" not in row:
++                dump_json(received_path, received)
++                dump_json(responded_path, responded)
++
+             verified[org] = {"received": True, "responded": True, "recovered": True}
+             row.update({
+                 "state": "RECOVERED",
+@@ -256,10 +275,12 @@ def collect(apply_changes=True):
+         "action_authority_rule": "ACTION remains candidate work until destination-owned authority and collision checks admit it",
+         "organizations": classification_rows,
+     }
++    retries = sum(row.get("refresh_state") == "RETRY" for row in report_rows)
+     report = {
+         "schema_version": "1.0.0",
+         "owner": "StegVerse-Labs/Site issue #234",
+-        "state": "COMPLETE_WITH_BLOCKERS" if len(verified) < installed else "COMPLETE",
++        "state": "COMPLETE_WITH_BLOCKERS" if retries or len(verified) < installed else "COMPLETE",
++        **({"pending_public_refreshes": retries} if retries else {}),
+         "verified_recovered": len(verified),
+         "installed_nodes": installed,
+         "rows": report_rows,
+diff --git a/tests/test_collect_heartbeat_response_receipts.py b/tests/test_collect_heartbeat_response_receipts.py
+index 951fe77..32f84fa 100644
+--- a/tests/test_collect_heartbeat_response_receipts.py
++++ b/tests/test_collect_heartbeat_response_receipts.py
+@@ -1,5 +1,13 @@
+ import copy
++import json
++import shutil
+ import unittest
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++from urllib.error import URLError
++
++from scripts import collect_heartbeat_response_receipts as c
+ 
+ from scripts.collect_heartbeat_response_receipts import authority_false, canonical_sha256, make_recovered, validate_pair
+ 
+@@ -73,5 +81,74 @@ class HeartbeatResponseCollectorTests(unittest.TestCase):
+         self.assertFalse(recovered["classification"]["action_admitted"])
+ 
+ 
++class PublicRefreshTests(unittest.TestCase):
++    def setUp(self):
++        temp = TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        root = Path(temp.name)
++        paths = {"ROOT": root}
++        for key in ("TARGETS", "OUTBOX", "NETWORK", "RECEIPTS", "CLASSIFICATION", "IMPORT_REPORT"):
++            original = getattr(c, key)
++            dest = root / original.relative_to(c.ROOT)
++            dest.parent.mkdir(parents=True, exist_ok=True)
++            if key == "RECEIPTS":
++                shutil.copytree(original, dest)
++            else:
++                shutil.copyfile(original, dest)
++            paths[key] = dest
++        binding = patch.multiple(c, **paths)
++        binding.start()
++        self.addCleanup(binding.stop)
++        self.public = [t["exchange_id"] for t in c.load_json(c.TARGETS)["targets"]
++                       if t.get("receipt_mode") == "PUBLIC_RAW"]
++        self.files = {p.name: p.read_bytes() for p in c.RECEIPTS.glob("*.json")}
++        self.paths = c.receipt_paths(self.public[0])
++
++    def fetch(self, url):
++        return json.loads(self.files[url.split("/")[-1]])
++
++    def test_five_refresh_failures_and_reconnect(self):
++        def outage(url):
++            if any(url.endswith("/" + ex + ".responded.json") for ex in self.public[:5]):
++                raise URLError("offline")
++            return self.fetch(url)
++
++        before = c.load_json(c.NETWORK)["coverage"]
++        with patch.object(c, "fetch_json", outage):
++            report = c.collect()
++        self.assertEqual(report["pending_public_refreshes"], 5)
++        self.assertEqual(report["state"], "COMPLETE_WITH_BLOCKERS")
++        self.assertEqual(c.load_json(c.NETWORK)["coverage"], before)
++        self.assertEqual(report["verified_recovered"], before["organizations_recovery_verified"])
++        self.assertEqual(self.files, {p.name: p.read_bytes() for p in c.RECEIPTS.glob("*.json")})
++        with patch.object(c, "fetch_json", self.fetch):
++            self.assertNotIn("pending_public_refreshes", c.collect())
++
++    def test_missing_recovery_is_not_created_offline(self):
++        self.paths[2].unlink()
++        with patch.object(c, "fetch_json", side_effect=TimeoutError()):
++            report = c.collect()
++        self.assertFalse(self.paths[2].exists())
++        self.assertEqual(sum(row["state"] == "RETRY" for row in report["rows"]), 1)
++
++    def test_tampered_chain_fails_closed_offline(self):
++        with patch.object(c, "fetch_json", side_effect=URLError("offline")):
++            for path, field in zip(self.paths, ("observed_message_sha256", "parent_receipt_sha256", "node_org")):
++                with self.subTest(field=field):
++                    c.dump_json(path, {**c.load_json(path), field: "invalid"})
++                    with self.assertRaises(ValueError):
++                        c.collect()
++                    path.write_bytes(self.files[path.name])
++
++    def test_bad_live_response_cannot_fall_back(self):
++        def escalation(url):
++            item = self.fetch(url)
++            item["authority"]["execution"] = True
++            return item
++
++        with patch.object(c, "fetch_json", escalation), self.assertRaises(ValueError):
++            c.collect()
++
++
+ if __name__ == "__main__":
+     unittest.main()

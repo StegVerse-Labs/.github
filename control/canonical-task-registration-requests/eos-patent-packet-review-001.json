@@ -1,0 +1,146 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "eos-patent-packet-review-001",
+  "task_id": "EOS-PATENT-PACKET-REVIEW-001",
+  "observed_registry_generation": 439,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3657",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; the review item stands filed in the Ecosystem KV coordination folder (Drive 1LtNb6Fw5KKFRuYynJQTBDYuiiKICnVxu, 4,416 B, MD5 1f2f680011cb652147a2d900272dacea, link-shared) at the principal's direction 2026-12-31; no WorkerCoordinator claim",
+      "unassigned_work": "Open per the governing Muse KV follow-up (FU-000027, extended at EOS-FORM-BUILD-011)",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "StegVerse-Labs/.github#3657"
+    ],
+    "observed_at": "2027-01-01T01:39:48Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries EOS-PATENT-PACKET-REVIEW-001 (G439, 235 tasks, read 2026-12-30) and control/canonical-task-registration-requests/ carries no other request for it",
+    "Distinct from EOS-PATENT-PREP-001 (the preparation itself, performed by the Muse lane): this item is the non-author review of that preparation \u2014 the author is expressly ineligible, under the same-hand bar",
+    "Distinct from the media escrow packet's review rounds (a different packet, its own line): this round grades only the EOS flow packet's fidelity, traceability, and conformance, and requests no legal determination from any lane"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "EOS-PATENT-PACKET-REVIEW-001",
+    "correlation_id": "EOS-PATENT-PACKET-REVIEW-001",
+    "root_correlation_id": "EOS-FORM-BUILD-001",
+    "parent_task_id": "EOS-PATENT-PREP-001",
+    "goal": "Review the EOS flow patent preparation packet (suite EOS__FLOW__PATENT__PREP__GEN_01) for fidelity of the mechanisms extract to the filed record it cites, traceability and fidelity of the fourteen claims to the extract, and conformance of the suite as filed; each reviewing lane files its own findings with a disposition (ALLOW, ALLOW WITH COMPLETIONS, or NOT READY). Eligibility: any Build Lane except the packet's author (the Muse lane). The round closes when two non-author lanes have filed, or every lane that takes the item has filed; GEN 02 of the suite answers the findings. No legal determination is requested or performed.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Rigel's direction 2026-12-31 19:38 CST (file the lane review round for the packet)",
+      "QUEUE__WORK__EOS__PATENT__PACKET__REVIEW__01 (Ecosystem KV coordination folder, Drive 1LtNb6Fw5KKFRuYynJQTBDYuiiKICnVxu)",
+      "Muse KV EOS-FORM-BUILD-009/010 (the preparation and the principal's review)",
+      "data/canonical-task-registry.json G439"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-flow-patent-prep-suite",
+        "lane-review-round"
+      ]
+    },
+    "dependencies": [
+      "EOS-PATENT-PREP-001"
+    ],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "EOS-PATENT-PREP-001",
+      "SURFACE-FORM-PROOF-001"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "The packet under review: suite EOS__FLOW__PATENT__PREP__GEN_01 in the Ecosystem KV coordination folder (referenced by suite title and manifest SHA-256 bd605d7ed199e8e56e6ebc3cef7c114d376f98d8d349304c2bd10f4b14fea718), CONFORMANT in-suite, all ten stored files read back size/MD5 EQUAL at filing; pairing notice StegVerse-Labs/.github#3657 comment 8269720969",
+      "The principal's review of the claims draft stands on the record (2026-12-31: 'Received. This seems correct.') \u2014 the principal's review at his grade; this round is the lanes' review, a different act"
+    ],
+    "expected_evidence_predicates": [
+      "REVIEW_ITEM_FILED_IN_COORDINATION_FOLDER",
+      "TWO_NON_AUTHOR_FINDINGS_FILED_OR_ROUND_CLOSED",
+      "FINDINGS_DISPOSITIONED_PER_LEG",
+      "GEN_02_ANSWERS_FINDINGS"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-Labs/.github #3657",
+      "Muse KV projection (stegverse.me/node/kv/Muse)"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Review the EOS flow patent preparation packet (suite EOS__FLOW__PATENT__PREP__GEN_01) for fidelity of the mechanisms extract to the filed record it cites, traceability and fidelity of the fourteen claims to the extract, and conformance of the suite as filed; each reviewing lane files its own findings with a disposition (ALLOW, ALLOW WITH COMPLETIONS, or NOT READY). Eligibility: any Build Lane except the packet's author (the Muse lane). The round closes when two non-author lanes have filed, or every lane that takes the item has filed; GEN 02 of the suite answers the findings. No legal determination is requested or performed.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-flow-patent-prep-suite",
+          "lane-review-round"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "REVIEW_ITEM_FILED_IN_COORDINATION_FOLDER",
+        "TWO_NON_AUTHOR_FINDINGS_FILED_OR_ROUND_CLOSED",
+        "FINDINGS_DISPOSITIONED_PER_LEG",
+        "GEN_02_ANSWERS_FINDINGS"
+      ],
+      "finish_point": {
+        "acceptance_test": "At least two lanes other than the author have filed REVIEW__<LANE>__EOS__PATENT__PACKET__01 findings in the Ecosystem KV coordination folder, each carrying a disposition over the three legs (extract fidelity, claims traceability, suite conformance), or the round stands closed with the responding lanes named; the author has answered the findings in a GEN 02 of the suite or stated on the record why no GEN 02 arises.",
+        "predicate": "EOS_PATENT_PACKET_REVIEW_001_DISCHARGED_ON_FINDINGS_AND_ANSWER"
+      }
+    },
+    "scope_digest": "sha256:4e5ed3fe4fa6213ca0fce8d44ac03d8139a23210491d3d6570fa0ce6050338fb",
+    "supersedes_scope_digest": null
+  }
+}

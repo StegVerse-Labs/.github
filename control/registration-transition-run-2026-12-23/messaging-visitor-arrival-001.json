@@ -1,0 +1,150 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "messaging-visitor-arrival-001",
+ "task_id": "MESSAGING-VISITOR-ARRIVAL-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/kv-workspace-app#16",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; filed in StegVerse-Labs/kv-workspace-app as issue #16 at the owner's direction (2026-12-22, GitHub-inside build route); Copilot assigned, pickup verified by readback (assignees Copilot, StegVerse; WIP PR #17 draft, titled for the issue)",
+   "unassigned_work": "Open per StegVerse-Labs/kv-workspace-app#16",
+   "blocker_count": "no blocker stands: the healthy-node front-door mechanism the build presupposes stands live (StegOS resident health report, 2026-12-22, HEALTHY, node SV-NODE registered, diagnostic grade)"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/kv-workspace-app#16",
+   "StegVerse-Labs/kv-workspace-app PR #17 (draft, WIP)",
+   "SPEC__MESSAGING__VISITOR__ARRIVAL__01 (owner walkthrough, 2026-12-22)",
+   "GRADING__CAPABILITIES__AGAINST__V3__STRUCTURE__01 (delta M2)"
+  ],
+  "observed_at": "2026-12-22T17:24:13Z"
+ },
+ "collision_analysis": [
+  "New task_id; no prior registration carries MESSAGING-VISITOR-ARRIVAL-001 and no scope is superseded (supersedes_scope_digest null).",
+  "Extends offload items F01 (Knowledge Chamber package, StegVerse-Labs/.github#3595) and F07 (StegApp faces, StegVerse-Labs/.github#3599) without discharging either; serving on StegVerse.me (grading delta M4) and the F01 absence test stand outside this task.",
+  "Distinct from KV-ASSISTANT-V3-REVIEWABLE-PACKAGE-001: the V3 package supplied the grading form; this task is the build of the owner's own specified form."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "MESSAGING-VISITOR-ARRIVAL-001",
+  "correlation_id": "MESSAGING-VISITOR-ARRIVAL-001",
+  "root_correlation_id": "MESSAGING-VISITOR-ARRIVAL-001",
+  "parent_task_id": null,
+  "goal": "Build the Messaging visitor arrival in StegVerse-Labs/kv-workspace-app per issue #16, in the form specified by Rigel Randolph's walkthrough of 2026-12-22 (SPEC__MESSAGING__VISITOR__ARRIVAL__01, consolidated with GRADING__CAPABILITIES__AGAINST__V3__STRUCTURE__01): the 'New Contact' prepared state (a standing 'New' entry in Contacts; completing the form in one act provides the visitor link, defines exactly what the projection displays for the healthy NodeID that arrives by that link, and mints a one-time projection proof; the label editable at form time; the Messages Page type the default for all New Contacts or specified per link; the prepared contact standing until exactly one of two transitions, confirmation by the arriving NodeID populating it or removal by the owner); the arrival (an ephemeral node establishes healthy status and a NodeID for the visitor's device; the ephemeral node replays the minted proof once, the replay binds to that NodeID, and the proof is spent by its own replay; the same act populates the sender's Contacts with that NodeID); the minted replay as the genesis act of that contact's receipt chain, every later crossing of that NodeID receipted, the chain standing at three grades (one: kept by the sender, preferably by both parties where both hold the messaging webapp interface, the portable self-contained App being the form proven before the KV is deployable; two: anchored to the AC, adding the publicly provable surface; three: anchored to the AC and the DCAC, enabling transfers of funds); the Messages Page as the visitor's first page (conversation form, input at the bottom, ongoing messages above, links to further projected pages for files from the owner's KV, each file projection opening at read or read/write; a visitor without a KV interacts with the projected files and cannot project their own); its header carrying the Healthy Node Status frame opposite 'Generate your Messaging Center', linking to a projection that describes the download and carries the download link, or displays the JSON for setting up the visitor's own adapter/harness, the downloadable container being the most basic shape of the WebApp's storage and projection surface acting by proxy as the visitor's projection surface and housing the visitor's side of the dual-receipted chain, an option never a condition of the crossing, at which the visitor sets his own terms on his side of his NodeID.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "StegVerse-Labs/kv-workspace-app#16",
+   "Ecosystem KV CARRIAGE__MESSAGING__VISITOR__ARRIVAL__BUILD__01 (filed with this registration)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/kv-workspace-app"
+   ],
+   "components": [
+    "messaging-webapp-visitor-arrival",
+    "new-contact-prepared-state",
+    "minted-projection-proof",
+    "messages-page",
+    "messaging-center-adapter"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "StegVerse-Labs/.github#3595",
+   "StegVerse-Labs/.github#3599",
+   "StegVerse-Labs/kv-workspace-app#14",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [],
+  "expected_evidence_predicates": [
+   "A merged PR in StegVerse-Labs/kv-workspace-app carrying the build as directory referents under the two-workflow rule (no new workflow files), with the prepared-contact state machine's exactly two exits demonstrated from the record.",
+   "A filed specimen of the minted replay: a prepared contact's proof replayed once and bound to the arriving NodeID, and a second replay of the same proof refused, with the refusal receipted.",
+   "A filed failed-replay specimen: a bad proof fails closed for that contact only, the failure retained as a state, and other contacts' states and activations preserved.",
+   "A live replay of the full arrival sequence on a scratch KV (prepared, arrival, replay consumed, Messages Page served with the header form, second replay refused), with the replay output filed in the PR.",
+   "The Messages Page served in the build's own surface grade, showing the Healthy Node Status frame opposite 'Generate your Messaging Center', the download description and link, and the adapter JSON display."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.goal-scope-seal/v1",
+   "scope": {
+    "goal": "Build the Messaging visitor arrival in StegVerse-Labs/kv-workspace-app per issue #16, in the form specified by Rigel Randolph's walkthrough of 2026-12-22 (SPEC__MESSAGING__VISITOR__ARRIVAL__01, consolidated with GRADING__CAPABILITIES__AGAINST__V3__STRUCTURE__01): the 'New Contact' prepared state (a standing 'New' entry in Contacts; completing the form in one act provides the visitor link, defines exactly what the projection displays for the healthy NodeID that arrives by that link, and mints a one-time projection proof; the label editable at form time; the Messages Page type the default for all New Contacts or specified per link; the prepared contact standing until exactly one of two transitions, confirmation by the arriving NodeID populating it or removal by the owner); the arrival (an ephemeral node establishes healthy status and a NodeID for the visitor's device; the ephemeral node replays the minted proof once, the replay binds to that NodeID, and the proof is spent by its own replay; the same act populates the sender's Contacts with that NodeID); the minted replay as the genesis act of that contact's receipt chain, every later crossing of that NodeID receipted, the chain standing at three grades (one: kept by the sender, preferably by both parties where both hold the messaging webapp interface, the portable self-contained App being the form proven before the KV is deployable; two: anchored to the AC, adding the publicly provable surface; three: anchored to the AC and the DCAC, enabling transfers of funds); the Messages Page as the visitor's first page (conversation form, input at the bottom, ongoing messages above, links to further projected pages for files from the owner's KV, each file projection opening at read or read/write; a visitor without a KV interacts with the projected files and cannot project their own); its header carrying the Healthy Node Status frame opposite 'Generate your Messaging Center', linking to a projection that describes the download and carries the download link, or displays the JSON for setting up the visitor's own adapter/harness, the downloadable container being the most basic shape of the WebApp's storage and projection surface acting by proxy as the visitor's projection surface and housing the visitor's side of the dual-receipted chain, an option never a condition of the crossing, at which the visitor sets his own terms on his side of his NodeID.",
+    "targets": {
+     "organizations": [
+      "StegVerse-Labs"
+     ],
+     "repositories": [
+      "StegVerse-Labs/kv-workspace-app"
+     ],
+     "components": [
+      "messaging-webapp-visitor-arrival",
+      "new-contact-prepared-state",
+      "minted-projection-proof",
+      "messages-page",
+      "messaging-center-adapter"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "A merged PR in StegVerse-Labs/kv-workspace-app carrying the build as directory referents under the two-workflow rule (no new workflow files), with the prepared-contact state machine's exactly two exits demonstrated from the record.",
+     "A filed specimen of the minted replay: a prepared contact's proof replayed once and bound to the arriving NodeID, and a second replay of the same proof refused, with the refusal receipted.",
+     "A filed failed-replay specimen: a bad proof fails closed for that contact only, the failure retained as a state, and other contacts' states and activations preserved.",
+     "A live replay of the full arrival sequence on a scratch KV (prepared, arrival, replay consumed, Messages Page served with the header form, second replay refused), with the replay output filed in the PR.",
+     "The Messages Page served in the build's own surface grade, showing the Healthy Node Status frame opposite 'Generate your Messaging Center', the download description and link, and the adapter JSON display."
+    ],
+    "finish_point": {
+     "acceptance_test": "The visitor arrival stands built and merged in StegVerse-Labs/kv-workspace-app with its discharge evidence filed on issue #16: the prepared state, the one-time minted replay, the Messages Page, and the Messaging Center door each demonstrated from the record. Serving on StegVerse.me and the F01 absence test are NOT this task's finish; they stand separately (grading delta M4, offload F01).",
+     "predicate": "A merged PR in StegVerse-Labs/kv-workspace-app carrying the build as directory referents under the two-workflow rule (no new workflow files), with the prepared-contact state machine's exactly two exits demonstrated from the record. AND A filed specimen of the minted replay: a prepared contact's proof replayed once and bound to the arriving NodeID, and a second replay of the same proof refused, with the refusal receipted. AND A filed failed-replay specimen: a bad proof fails closed for that contact only, the failure retained as a state, and other contacts' states and activations preserved. AND A live replay of the full arrival sequence on a scratch KV (prepared, arrival, replay consumed, Messages Page served with the header form, second replay refused), with the replay output filed in the PR. AND The Messages Page served in the build's own surface grade, showing the Healthy Node Status frame opposite 'Generate your Messaging Center', the download description and link, and the adapter JSON display.",
+     "verifier_entrypoint": "StegVerse-Labs/kv-workspace-app issue #16 (named in the record's source_refs), where the discharge evidence stands filed, and readback of the merged PR in that repository",
+     "lowest_supported_mode": "E0"
+    }
+   },
+   "scope_digest": "sha256:acdd1d8dd45a782c0690a85b3742dd6d889f6612e08d3683b756677494cd04e1",
+   "supersedes_scope_digest": "sha256:dce21f05a6e9589d5b309680d9d5b23abbafb8346ddcafbe736529d29c97b436"
+  }
+ }
+}

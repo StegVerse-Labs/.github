@@ -643,6 +643,59 @@ class OrgClaimCustodyTests(unittest.TestCase):
         self.assertEqual(env.chain()["head_sha256"], head)
         self.assertEqual([r["boundary_evidence"]["fencing_token"] for r in env.grants()], [8])
 
+    def test_prior_grant_refuses_widened_second_repository_outside_catalog_floor(self):
+        first_env = Env(self.base, generation=7)
+        first = first_env.consume()
+        self.assertEqual(first["disposition"], "ALLOW")
+        path = first_env.source / "tasks/TASK-2026-0013.json"
+        task = json.loads(path.read_text())
+        # Floor covers the first repository only: keep it byte-identical and
+        # widen the second mandatory scope. Before repair this replayed the
+        # old fence and actually projected the ungranted new path.
+        task["requirements"]["mandatory"][1]["scope"]["paths"].append("unadmitted-path-fixture.py")
+        path.write_text(json.dumps(task))
+        second = Env(self.base, generation=7, source=first_env.source,
+                     org_ledger=first_env.org, runtime_name="widened")
+        before = second.claims()
+        result = second.consume()
+        self.assertEqual(result["disposition"], "FAIL_CLOSED")
+        self.assertEqual(result["failed_predicate"], "PRIOR_GRANT_SCOPE_MISMATCH")
+        self.assertFalse(result["fence_issued"])
+        self.assertEqual(second.claims(), before)
+        self.assertEqual(len(second.grants()), 1)
+        self.assertFalse((second.runtime / consumer.GRANT_DIR / "TASK-2026-0013.latest.json").exists())
+
+    def test_prior_grant_refuses_changed_retained_projection(self):
+        env = Env(self.base, generation=7)
+        first = env.consume()
+        self.assertEqual(first["disposition"], "ALLOW")
+        claims_path = env.runtime / "control/claims-active.json"
+        changed = env.claims()
+        changed["claims"][1]["scope"]["paths"].append("unadmitted-path-fixture.py")
+        claims_path.write_text(json.dumps(changed))
+        before = claims_path.read_bytes()
+        result = env.consume()
+        self.assertEqual(result["disposition"], "FAIL_CLOSED")
+        self.assertEqual(result["failed_predicate"], "PRIOR_GRANT_PROJECTION_SCOPE_MISMATCH")
+        self.assertFalse(result["fence_issued"])
+        self.assertEqual(claims_path.read_bytes(), before)
+        self.assertEqual(len(env.grants()), 1)
+
+    def test_new_grant_refuses_stale_runtime_scope_before_ledger_grant(self):
+        env = Env(self.base, generation=7)
+        p = env.runtime / "tasks/TASK-2026-0013.json"
+        p.parent.mkdir(parents=True)
+        task = json.loads((env.source / "tasks/TASK-2026-0013.json").read_text())
+        task["requirements"]["mandatory"][1]["scope"]["paths"].append("unadmitted-path-fixture.py")
+        p.write_text(json.dumps(task))
+        before = env.claims()
+        result = env.consume()
+        self.assertEqual(result["disposition"], "FAIL_CLOSED")
+        self.assertEqual(result["failed_predicate"], "PRIOR_GRANT_SCOPE_MISMATCH")
+        self.assertFalse(result["fence_issued"])
+        self.assertEqual(env.claims(), before)
+        self.assertEqual(env.grants(), [])
+
     def test_concurrent_materialization_cannot_duplicate_fence(self):
         import threading
         first = Env(self.base, runtime_name="runtime-a")

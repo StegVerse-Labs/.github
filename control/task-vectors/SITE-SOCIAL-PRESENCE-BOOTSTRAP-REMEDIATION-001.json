@@ -1,0 +1,38 @@
+{
+  "identity": "StegVerse-Labs/.github:task:SITE-SOCIAL-PRESENCE-BOOTSTRAP-REMEDIATION-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/Site/issues/1761",
+    "https://github.com/StegVerse-Labs/Site/pull/1760",
+    "https://github.com/StegVerse-Labs/Site/actions/runs/51706355096/job/159839585660",
+    "https://github.com/StegVerse-Labs/Site/commit/cd0bff85630a74e741b808eb0607a6efa8a0a771",
+    "https://github.com/StegVerse-Labs/.github/issues/3632#issuecomment-8053023533"
+  ],
+  "observed_at": "2026-12-25T02:16:50+00:00",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED, no WorkerCoordinator claim/fence; issue #1761 identified source replay candidate only",
+    "unassigned_work": "One independently owned static Site social-presence verification/manifest repair; existing released source claim #975/R2 cannot be reused",
+    "canonical_owner_installed": "Site claim/orchestration machinery and canonical Task Registry/WorkerCoordinator boundary exist; no actual admission claimed",
+    "thread_required": "Open Site issue #1761 and parent #3632"
+  },
+  "authority_effect": "NONE"
+}

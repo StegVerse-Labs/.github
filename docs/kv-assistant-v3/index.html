@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KV Assistant V3 · Independent review</title>
+<style>body{font:16px/1.5 system-ui;margin:2rem auto;padding:0 1rem;max-width:66rem;color:#232339;background:#f8f8fd}h1{letter-spacing:-.04em}iframe{width:390px;height:844px;border:0;box-shadow:0 3px 25px #31216222;background:white}main{display:flex;flex-wrap:wrap;gap:24px}section{flex:1;min-width:280px}li{margin:.6rem 0}b{color:#5b3bd1}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>KV Assistant V3 · Independent review</h1><main><section><b id="result">Running local tests…</b><ol id="results"></ol><pre id="why"></pre>
+<p>The test uses a clean loopback origin and a 390 × 844 CSS pixel frame. It leaves a synthetic workspace open for inspection. Run the server on a new port to repeat.</p></section><div style="max-width:100%;overflow:auto"><iframe title="Version 3"></iframe></div></main>
+<script>
+const frame=document.querySelector('iframe'),label=document.querySelector('#result')
+function ok(v,t){if(!v)throw Error(t)}
+function pass(t){let el=document.createElement('li');el.textContent='PASS · '+t;document.querySelector('#results').append(el)}
+const doc=()=>frame.contentDocument
+function load(){return new Promise((res,rej)=>{frame.onload=res;frame.onerror=rej;frame.src='dist/index.html'})}
+const button=(name,scope=doc())=>{let b=[...scope.querySelectorAll('button')].find(x=>x.innerText.trim()===name&&x.getClientRects().length);ok(b,'Missing visible button '+name);return b}
+const fill=(el,s)=>{el.value=s;el.dispatchEvent(new Event('input',{bubbles:true}))}
+const until=async fn=>{for(let i=0;i<150;i++){if(fn())return;await new Promise(r=>setTimeout(r,20))}throw Error('Timeout waiting for local replay')}
+async function review(){
+ ok(location.protocol!=='file:','Use node review.cjs --serve')
+ ok(!localStorage.getItem('steg-coord-v1'),'Existing workspace detected. Start a new review server on a fresh port.')
+ await load()
+ const win=()=>frame.contentWindow, app=()=>doc().querySelector('#root')
+ ok(doc().querySelector('.assistantTitle')&&![8,10,0].some(win().canVisit),'Expected assistant-only launch')
+ ok(win().innerWidth===390&&win().innerHeight===844,'Viewport mismatch')
+ const fits=()=>{ok(doc().documentElement.scrollWidth<=390,'Horizontal overflow');for(let q of ['#question','.send','.suggestion:first-child','.suggestion:last-child']){
+ const r=doc().querySelector(q).getBoundingClientRect()
+ ok(r.width>0&&r.left>=0&&r.right<=390&&r.top>=0&&r.bottom<=844,'Off screen '+q)
+ }}
+ fits();ok(doc().querySelector('.mobile').getClientRects().length>0&&!doc().querySelector('aside').getClientRects().length,'Mobile navigation mismatch')
+ pass('C5 · 390 × 844 layout, controls, and collapsed sidebar')
+ button('Name assistant').click()
+ fill(doc().querySelector('dialog input[name=name]'),'Test Guide')
+ button('Save name').click()
+ await load()
+ ok(win().state().name==='Test Guide'&&doc().querySelector('.assistantTitle').innerText.includes('Test Guide'),'Name missing after reload')
+ pass('C1 · name saved through form and retained after reload')
+ fill(doc().querySelector('#question'),'Enable Messaging')
+ doc().querySelector('.send').click();await until(()=>win().passed(0))
+ ok(!win().passed(1)&&!win().passed(2),'Unrequested activation')
+ await load()
+ ok(win().passed(0)&&!win().passed(1)&&!win().passed(2),'Activation changed on reload')
+ await win().replay(1);ok(win().passed(1)&&win().passed(0)&&!win().passed(2),'Independent activation failed')
+ pass('C2 · typed activation and independent capabilities')
+ const original=win().trials
+ try{win().trials=()=>({result:'MISMATCH'});await win().replay(1)}finally{win().trials=original}
+ ok(!win().passed(1)&&win().state().proofs[1].result==='FAIL_CLOSED'&&win().passed(0),'Failure did not close only the affected feature')
+ pass('C3 · injected replay mismatch removes projection only')
+ win().switcher()
+ const form=doc().querySelector('dialog form');form.elements.project.value='New project…';form.requestSubmit()
+ const next=doc().querySelector('dialog form');next.elements.namedItem('name').value='Second';next.elements.assistant.value='Second Guide';next.requestSubmit()
+ ok(win().state().name==='Second Guide'&&!win().passed(0)&&!win().thread().items.length,'Cross-project leak')
+ win().switcher();const back=doc().querySelector('dialog form');back.elements.project.value='Ecosystem KV';back.requestSubmit()
+ ok(win().state().name==='Test Guide'&&win().passed(0)&&win().thread().items.length,'Original state lost')
+ pass('C4 · project switch and return preserve separate chats and activations')
+ label.textContent='PASS · 5 of 5 browser checks'
+}
+review().catch(e=>{label.textContent='INCOMPLETE · check the error below';document.querySelector('#why').textContent=e.stack||String(e)})
+</script></html>

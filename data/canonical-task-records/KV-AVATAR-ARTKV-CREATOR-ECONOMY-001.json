@@ -1,0 +1,96 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
+  "correlation_id": "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
+  "root_correlation_id": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001",
+  "parent_task_id": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001",
+  "goal": "Deliver a source-only, provider-independent KV Avatar Projection and ArtKV creator economy integration candidate for existing Site KV Projection: every verified NodeID has a personal gallery of owned/licensed artwork and versioned interchangeable saved presets with independently selectable avatar, background/environment, accessories, animation, theme and separately permitted voice reference; repeat activation of an already valid entitlement does not charge or alter identity, contacts, messages, KV or capabilities. Add rights-aware ArtKV custody and media escrow listing/license fixtures, simulated generation and settlement/split/refund/idempotency; validate asset hash, ownership, scope, expiry, revocation, stale activation, prior-state preservation, readback reconstruction and static fallback through isolated fixtures and tests. Preserve existing KV/SKAP user verifier, Interlock/InTr transition, TV/TVC credentials, WorkerCoordinator claim/fence, existing admitted writer, ArtKV custody and media escrow distribution. Exact upstream and existing live contracts to be recovered before runtime binding. No actual payment, listing, provider generation, deployment, release, live write, or extra resident/external device: real commerce and production implementation require separate explicitly governed scope/admission.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "StegVerse-Labs/.github#3641",
+    "docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md",
+    "data/canonical-task-registry.json G433",
+    "docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md",
+    "control/canonical-task-registration-requests/lane-artwork-background-and-avatar-001-gen02.json",
+    "control/canonical-task-registration-requests/m12-demonstration-001.json",
+    "assessment revision 1 sha256:f7333a646434bb76150cd0b64c040e9743dc8c4c415757a35dbe4b5a96c5d7f4",
+    "StegVerse-Labs/Site:assets/my-kv-set-projection-admission-bridge.js"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/Site"
+    ],
+    "components": [
+      "kv-avatar-gallery-source-fixture",
+      "kv-avatar-preset-entitlement-source-fixture",
+      "artkv-media-escrow-license-split-simulation-fixture",
+      "kv-avatar-provider-independent-render-fallback-fixture"
+    ]
+  },
+  "dependencies": [
+    {
+      "dependency_id": "PARENT_WORKSPACE_PROJECTION_BOUNDARY",
+      "kind": "TASK",
+      "state": "RESOLVED",
+      "ref": "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001"
+    },
+    {
+      "dependency_id": "ARTKV_ESCROW_RUNTIME_CONTRACT_BINDING",
+      "kind": "EVIDENCE",
+      "state": "UNRESOLVED",
+      "ref": "GEN02 Artwork and M12 requests; required only before live binding, not fixture construction"
+    }
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "STEGVERSE-WORKSPACE-ANY-DEVICE-KV-SURFACE-001"
+  ],
+  "expected_evidence_predicates": [
+    "PERSONAL_GALLERY_ADMITTED_READBACK_FIXTURE_PER_NODEID",
+    "PRESET_VERSIONED_INDEPENDENT_SLOTS_WITH_IDENTITY_UNCHANGED",
+    "PRESET_REACTIVATION_NO_PAYMENT_OR_DUPLICATE_GRANT",
+    "WRONG_OWNER_EXPIRED_TAMPERED_OR_STALE_ACTIVATION_REFUSED",
+    "PRESET_LAST_VALID_STATE_AND_STATIC_FALLBACK_PRESERVED",
+    "ARTKV_CUSTODY_ESCROW_LICENSE_FIXTURE_PROVENANCE_REPLAY",
+    "SIMULATED_GENERATION_AND_SETTLEMENT_SPLITS_REFUND_IDEMPOTENCY",
+    "NO_EXTERNAL_PROVIDER_PRIVATE_KV_OR_LIVE_PAYMENT",
+    "EXACT_HEAD_SOURCE_TESTS_INDEPENDENT_REPLAY_AND_CURRENT_README_HANDOFF"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "existing_evidence_refs": [
+    "StegVerse-Labs/.github#3641",
+    "control/canonical-task-registration-requests/lane-artwork-background-and-avatar-001-gen02.json",
+    "docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md"
+  ],
+  "handoff_projection_refs": [
+    "docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md"
+  ],
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json"
+}

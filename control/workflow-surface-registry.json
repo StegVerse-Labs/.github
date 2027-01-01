@@ -141,6 +141,12 @@
       "reason": "push-triggered organization-ledger transition surface (class B writer suite companion). Cannot fold into the validation-only dispatcher. P4 registers the live file so workflow-surface hygiene fails closed only on NEW unregistered files; grants no runtime, admission, or credential authority. Credentials belong only in the SKAP Vault inside KV."
     },
     {
+      "path": ".github/workflows/pairing-rollover.yml",
+      "classification": "REVIEW_REQUIRED",
+      "owner": "PAIRING-SURFACE-ROLLOVER-AUTOMATION-001 / proposed by ClaudeChat CC-CHAT-R118",
+      "reason": "Rolls a lane-surface issue to a successor at GitHub's 2,500-comment cap (principal's directive 2026-12-03: platform automation, never lane hand-work). It opens an issue, posts comments and closes an issue with the job's own issues:write token, so it acts rather than validates; it is proposed for review as a registered exception, not as a dispatcher. It writes nothing while control/pairing-rollover-activation.json holds enabled false. Tests: tests/test_pairing_rollover_automation.py."
+    },
+    {
       "path": ".github/workflows/repository-hygiene-ecosystem-bulk-census.yml",
       "classification": "KEEP_STANDALONE_EXCEPTION",
       "owner": "HYGIENE-CAUSAL-ROOTS-001 / StegVerse-Labs/.github#3039",

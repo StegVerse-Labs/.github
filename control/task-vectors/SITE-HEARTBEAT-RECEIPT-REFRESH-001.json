@@ -1,0 +1,36 @@
+{
+  "identity": "StegVerse-Labs/.github:task:SITE-HEARTBEAT-RECEIPT-REFRESH-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "https://github.com/StegVerse-Labs/Site/actions/runs/51850965188/job/160303455914",
+    "StegVerse-Labs/Site:docs/HEARTBEAT_RESPONSE_MIRROR_HANDOFF.md",
+    "docs/SITE_HEARTBEAT_RECEIPT_REFRESH_MIRROR_HANDOFF.md"
+  ],
+  "observed_at": "2026-12-25T21:35:33+00:00",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED, no admission or worker claim",
+    "unassigned_work": "One bounded Site receipt refresh repair",
+    "canonical_owner_installed": "Site maintains collector and validation workflow",
+    "thread_required": "Registration PR tracks admission and evidence"
+  },
+  "authority_effect": "NONE"
+}

@@ -1,0 +1,142 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "media-escrow-provisional-review-001",
+ "task_id": "MEDIA-ESCROW-PROVISIONAL-REVIEW-001",
+ "observed_registry_generation": 435,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the operative queue item in the Ecosystem KV",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "Ecosystem KV QUEUE__WORK__MEDIA__ESCROW__PROVISIONAL__REVIEW__01.md (Drive 1nHctBdKUUMCarv-DykfTRzmtGCifVSeg, MD5 dddf870281b45fc4fe3829d1ebe5f301)",
+   "Ecosystem KV suite MEDIA__ESCROW__PROVISIONAL__PACKET__GEN__01 (folder Drive 1jTKbLcrYttqdbLadzdAL-9muaM2myEYd; 17 files, stored size and MD5 verified on readback 2026-12-27; in-suite conformance proof CONFORMANT, self-check 41 PASS / 0 FAIL)",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "observed_at": "2026-12-27T18:52:00Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries MEDIA-ESCROW-PROVISIONAL-REVIEW-001 in the registry as last read in full (G435, 232 tasks, 2026-12-26); the MEDIA-ESCROW identity is new",
+  "Distinct from THE-BOOK-SET-REVIEW-001 (the book set's merits review): this item grades a patent filing packet's readiness, not the books, and its subject matter (the media form of the self-vaulting artifact) was directed by the principal on 2026-12-27"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "MEDIA-ESCROW-PROVISIONAL-REVIEW-001",
+  "correlation_id": "MEDIA-ESCROW-PROVISIONAL-REVIEW-001",
+  "root_correlation_id": "MEDIA-ESCROW-PROVISIONAL-REVIEW-001",
+  "parent_task_id": null,
+  "goal": "Media escrow provisional readiness review (Rigel, 2026-12-27): an independent Build Lane other than the author lane grades the media escrow provisional filing packet (suite MEDIA__ESCROW__PROVISIONAL__PACKET__GEN__01, Ecosystem KV coordination folder Drive 1jTKbLcrYttqdbLadzdAL-9muaM2myEYd, ProjectID STEGVERSE-PATENT-MEDIA-ESCROW-001) and returns one readiness disposition. The work: grade the specification against the packet's filing checklist item by item; run the two containment checks the author's analysis left open (word-level containment of elements M-2 to M-12 against Filing 1's as-filed text, 64/218,881; and the filing coverage, if any, of the Key:Receipt escrow-unlock form of 2026-12-14), crediting containment only on the filed words; grade enablement against the packet's specimen plan (landed mechanisms L1 to L5 against described constructions); grade drafting additions D1 to D6, with D4 (decoder-supplying projection; receipted transcode derivative) taking the closest reading; file the disposition (ALLOW, ALLOW WITH FILING-ACT COMPLETIONS, or NOT READY with six-field predicates) as a record in the Ecosystem KV coordination folder paired on StegVerse-Labs/.github#3507. Boundaries: no filing act under this item (filing is the inventor's act after the disposition); no public disclosure of the media form; the reviewer does not edit the packet (a cure is a new generation or an addendum by the author lane); no personal information beyond the inventor and applicant identification the form requires. Operative text: QUEUE__WORK__MEDIA__ESCROW__PROVISIONAL__REVIEW__01 (Ecosystem KV, Drive 1nHctBdKUUMCarv-DykfTRzmtGCifVSeg, MD5 dddf870281b45fc4fe3829d1ebe5f301).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Ecosystem KV QUEUE__WORK__MEDIA__ESCROW__PROVISIONAL__REVIEW__01.md (Drive 1nHctBdKUUMCarv-DykfTRzmtGCifVSeg, MD5 dddf870281b45fc4fe3829d1ebe5f301)",
+   "Ecosystem KV suite MEDIA__ESCROW__PROVISIONAL__PACKET__GEN__01 (folder Drive 1jTKbLcrYttqdbLadzdAL-9muaM2myEYd; 17 files, stored size and MD5 verified on readback 2026-12-27; in-suite conformance proof CONFORMANT, self-check 41 PASS / 0 FAIL)",
+   "StegVerse-Labs/.github#3507",
+   "data/canonical-task-registry.json G435"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/.github"
+   ],
+   "components": [
+    "media-escrow-provisional-review",
+    "patent-packet-readiness",
+    "containment-checks"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Packet suite filed and verified 2026-12-27 by the author seat: 17 of 17 files MATCH on stored size and MD5; in-suite conformance proof verdict CONFORMANT; specification draft 31,408 B with 17 informal claims; figures FIGS. 1 to 8 as informal sheets"
+  ],
+  "expected_evidence_predicates": [
+   "MEDIA_ESCROW_PACKET_READINESS_DETERMINED",
+   "OPEN_CONTAINMENT_CHECKS_RUN",
+   "DRAFTING_ADDITIONS_GRADED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github#3507"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.dualscope-seal/v1",
+  "scope": {
+   "goal": "Media escrow provisional readiness review (Rigel, 2026-12-27): an independent Build Lane other than the author lane grades the media escrow provisional filing packet (suite MEDIA__ESCROW__PROVISIONAL__PACKET__GEN__01, Ecosystem KV coordination folder Drive 1jTKbLcrYttqdbLadzdAL-9muaM2myEYd, ProjectID STEGVERSE-PATENT-MEDIA-ESCROW-001) and returns one readiness disposition. The work: grade the specification against the packet's filing checklist item by item; run the two containment checks the author's analysis left open (word-level containment of elements M-2 to M-12 against Filing 1's as-filed text, 64/218,881; and the filing coverage, if any, of the Key:Receipt escrow-unlock form of 2026-12-14), crediting containment only on the filed words; grade enablement against the packet's specimen plan (landed mechanisms L1 to L5 against described constructions); grade drafting additions D1 to D6, with D4 (decoder-supplying projection; receipted transcode derivative) taking the closest reading; file the disposition (ALLOW, ALLOW WITH FILING-ACT COMPLETIONS, or NOT READY with six-field predicates) as a record in the Ecosystem KV coordination folder paired on StegVerse-Labs/.github#3507. Boundaries: no filing act under this item (filing is the inventor's act after the disposition); no public disclosure of the media form; the reviewer does not edit the packet (a cure is a new generation or an addendum by the author lane); no personal information beyond the inventor and applicant identification the form requires. Operative text: QUEUE__WORK__MEDIA__ESCROW__PROVISIONAL__REVIEW__01 (Ecosystem KV, Drive 1nHctBdKUUMCarv-DykfTRzmtGCifVSeg, MD5 dddf870281b45fc4fe3829d1ebe5f301).",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/.github"
+    ],
+    "components": [
+     "media-escrow-provisional-review",
+     "patent-packet-readiness",
+     "containment-checks"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "MEDIA_ESCROW_PACKET_READINESS_DETERMINED",
+    "OPEN_CONTAINMENT_CHECKS_RUN",
+    "DRAFTING_ADDITIONS_GRADED"
+   ],
+   "finish_point": {
+    "acceptance_test": "A lane entering through the registry or the KV coordination folder finds the item, claims it by checkout, and its close carries the readiness disposition filed as a record in the Ecosystem KV coordination folder and paired on issue #3507, with the two open containment checks run on the filed words",
+    "predicate": "MEDIA_ESCROW_PACKET_READINESS_DETERMINED",
+    "verifier_entrypoint": "Independent lane readback of the packet suite in the Ecosystem KV coordination folder (folder 1jTKbLcrYttqdbLadzdAL-9muaM2myEYd) against the queue item and the filed specifications the checks name",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:e4d7a564ab2504e2b172aea4e06f4e2533446a6e844312445914fb469e7e35a3",
+  "supersedes_scope_digest": null
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "tron-anchor-specimen-001",
+ "task_id": "TRON-ANCHOR-SPECIMEN-001",
+ "observed_registry_generation": 430,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/.github#3507",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; the specimen was directed by Rigel Randolph 2026-12-23 (00:58 CST, 'build the rest' after the SOL specimen's carriage) as the Tron member of the chain-native anchor leg, on the repo + Actions route (no owner-operated workspace; the repo is the workspace, Actions the hands, the owner's phone the reading surface); issue #628 filed the same hour, Copilot assigned, pickup verified by readback (WIP PR #629)."
+  },
+  "evidence_refs": [
+   "StegVerse-org/StegVerse-SDK#628",
+   "StegVerse-org/StegVerse-SDK#629",
+   "https://ac.stegverse.org/anchor/chain"
+  ]
+ },
+ "collision_analysis": [
+  "New task_id; no prior registration carries TRON-ANCHOR-SPECIMEN-001 and no scope is superseded (supersedes_scope_digest null).",
+  "Extends RAIL-HARNESS-001 (2026-11-26: the chain-agnostic crossing core, whose Tron adapter already exists for the off-chain core) at a different layer: this specimen is the chain-native anchor leg on Tron itself, and it is the harness's adapter case stated as a specimen — the EVM head contract's logic crosses unchanged; only the plumbing (TronBox, energy/bandwidth, Tron's deploy path) differs. The mounted Tron genesis rail (welded AC 294) is the off-chain rail service and is not reopened by this item. Depends on EVM-ANCHOR-SPECIMEN-001 for the sameness check only; the specimen itself is buildable independently against its vendored source.",
+  "Nile testnet deployment is expressly outside this registration's scope (stage 2, gated on a faucet-funded Nile deployer); nothing in this item authorizes a mainnet act or any key custody. This registration proposes only; authority NONE_REGISTRATION_ONLY."
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "TRON-ANCHOR-SPECIMEN-001",
+  "correlation_id": "TRON-ANCHOR-SPECIMEN-001",
+  "root_correlation_id": "TRON-ANCHOR-SPECIMEN-001",
+  "parent_task_id": null,
+  "goal": "Build the Tron specimen of the chain-native anchor leg in StegVerse-org/StegVerse-SDK (Demo Library): the EVM specimen's head contract carried through Tron's own tooling (TronBox), the vendored contract source byte-identical in logic to EVM-ANCHOR-SPECIMEN-001's (advance accepts only the exact successor: seq == stored_seq + 1 AND prev == stored_head; every other update refused), with tests proving deployment-stores-genesis, exact-successor advance, sequence-skip refusal, prev-mismatch refusal, head-unchanged-after-refusal, and a sameness check hashing the vendored source against the EVM specimen's source; the README documenting Tron's energy/bandwidth resource model in place of gas from the run's own figures where produced; carried as a catalog group in the repository's existing validation dispatcher (ST-002: no new workflow file). Research grade; local executed grade at the level the run reaches (compile-verified and unit-tested at minimum); Nile testnet deployment is a separate later stage gated on a faucet-funded Nile deployer; no key material in the repo or the job. Carried as StegVerse-org/StegVerse-SDK issue #628, Copilot assigned, pickup verified by readback (WIP PR #629).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "StegVerse-org/StegVerse-SDK#628",
+   "StegVerse-org/StegVerse-SDK#629",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "targets": {
+   "components": [
+    "tron-anchor-specimen",
+    "evm-head-contract",
+    "tronbox-tooling",
+    "validation-dispatcher-catalog"
+   ],
+   "organizations": [
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-org/StegVerse-SDK"
+   ]
+  },
+  "dependencies": [
+   "EVM-ANCHOR-SPECIMEN-001"
+  ],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "RAIL-HARNESS-001",
+   "SOL-ANCHOR-SPECIMEN-001",
+   "EVM-ANCHOR-SPECIMEN-001",
+   "StegVerse-Labs/.github#3507"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "https://github.com/StegVerse-org/StegVerse-SDK/issues/628",
+   "https://github.com/StegVerse-org/StegVerse-SDK/pull/629",
+   "https://ac.stegverse.org/anchor/chain"
+  ],
+  "expected_evidence_predicates": [
+   "The specimen stands in StegVerse-org/StegVerse-SDK under demo-library/tron-anchor-specimen/ (README naming its research grade, the executed grade the run reached, the outstanding Nile stage, and the Tron resource-model notes; the TronBox project; the catalog step scripts), added as a group in tools/tasks/task_catalog.json with no new workflow file and no change to any existing group's steps, paths, or verdicts.",
+   "The dispatcher run for the tron-anchor-specimen group passes: the pinned TronBox toolchain installs, the contract compiles, all five behavior tests pass under Tron tooling, and the sameness check prints the vendored contract source's SHA-256 (compared against the EVM specimen's source once that specimen stands; recorded as pending in the run log until then, never silently passed).",
+   "No key material, secret, or wallet file exists anywhere in the PR's diff, and no mainnet or Nile act is taken."
+  ],
+  "handoff_projection_refs": [],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  },
+  "sealed_scope": {
+   "schema": "stegverse.dual-scope-seal/v1",
+   "scope": {
+    "goal": "Build the Tron specimen of the chain-native anchor leg in StegVerse-org/StegVerse-SDK (Demo Library): the EVM specimen's head contract carried through Tron's own tooling (TronBox), the vendored contract source byte-identical in logic to EVM-ANCHOR-SPECIMEN-001's (advance accepts only the exact successor: seq == stored_seq + 1 AND prev == stored_head; every other update refused), with tests proving deployment-stores-genesis, exact-successor advance, sequence-skip refusal, prev-mismatch refusal, head-unchanged-after-refusal, and a sameness check hashing the vendored source against the EVM specimen's source; the README documenting Tron's energy/bandwidth resource model in place of gas from the run's own figures where produced; carried as a catalog group in the repository's existing validation dispatcher (ST-002: no new workflow file). Research grade; local executed grade at the level the run reaches (compile-verified and unit-tested at minimum); Nile testnet deployment is a separate later stage gated on a faucet-funded Nile deployer; no key material in the repo or the job. Carried as StegVerse-org/StegVerse-SDK issue #628, Copilot assigned, pickup verified by readback (WIP PR #629).",
+    "targets": {
+     "components": [
+      "tron-anchor-specimen",
+      "evm-head-contract",
+      "tronbox-tooling",
+      "validation-dispatcher-catalog"
+     ],
+     "organizations": [
+      "StegVerse-org"
+     ],
+     "repositories": [
+      "StegVerse-org/StegVerse-SDK"
+     ]
+    },
+    "expected_evidence_predicates": [
+     "The specimen stands in StegVerse-org/StegVerse-SDK under demo-library/tron-anchor-specimen/ (README naming its research grade, the executed grade the run reached, the outstanding Nile stage, and the Tron resource-model notes; the TronBox project; the catalog step scripts), added as a group in tools/tasks/task_catalog.json with no new workflow file and no change to any existing group's steps, paths, or verdicts.",
+     "The dispatcher run for the tron-anchor-specimen group passes: the pinned TronBox toolchain installs, the contract compiles, all five behavior tests pass under Tron tooling, and the sameness check prints the vendored contract source's SHA-256 (compared against the EVM specimen's source once that specimen stands; recorded as pending in the run log until then, never silently passed).",
+     "No key material, secret, or wallet file exists anywhere in the PR's diff, and no mainnet or Nile act is taken."
+    ]
+   },
+   "digest": "sha256:ed7266cfd14a79365d27ee5404940eb7be38e01977feb94378a5c0d93e618d71"
+  }
+ }
+}

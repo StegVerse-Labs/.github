@@ -1,0 +1,127 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "eos-projection-routing-001",
+ "task_id": "EOS-PROJECTION-ROUTING-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/kv-workspace-app#23",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; filed 2026-12-30 by the Muse lane at the principal's direction (2026-12-30 17:11 CST: a prompt to EOS routing to SVAI and the local weighted models \"is actually a strong move and should be wired in\"). Build carriage is GitHub-inside: StegVerse-Labs/kv-workspace-app issue #23, Copilot assigned, WIP PR #24 verified by readback",
+   "unassigned_work": "Open per StegVerse-Labs/kv-workspace-app#23 (build task, self-contained) and WIP PR #24 \"[WIP] Implement EOS prompt routing through Ecosystem KV Projection\"; discharge is the merged PR plus one end-to-end routed-prompt demonstration standing on the record, graded by the coordinator seat",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/kv-workspace-app#23",
+   "StegVerse-Labs/kv-workspace-app#24 (WIP PR, pickup verified by readback 2026-12-30)",
+   "data/canonical-task-registry.json G439 (no exact row - this request)"
+  ],
+  "observed_at": "2026-12-30T23:15:50Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries EOS-PROJECTION-ROUTING-001 at generation 439 (235 tasks, read from main 2026-12-30 by the coordinator seat; the only EOS-prefixed task_id standing is EOS-CLOUDFLARE-HOSTNAME-001)",
+  "control/canonical-task-registration-requests/ carries no eos-projection request (the filename eos-projection-routing-001.json is new)"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "EOS-PROJECTION-ROUTING-001",
+  "correlation_id": "EOS-PROJECTION-ROUTING-001",
+  "root_correlation_id": "EOS-PROJECTION-ROUTING-001",
+  "parent_task_id": null,
+  "goal": "Wire EOS prompt routing through the Ecosystem KV Projection (StegVerse-Labs/kv-workspace-app issue #23): EOS does not currently route directed work to any other seat; a prompt to EOS must route to SVAI (a participant seat in the Ecosystem KV) and to the local weighted model seats (each holding its own KV) through the Ecosystem KV Projection. EOS posts the direction as an act on the Ecosystem KV coordination surface so it stands on the projection the seats read; seats receive it as projection state and addressed queue items, allocated by the routing rule (demonstrated capability at calculated cost in Stegs, 1 Steg = 1 receipted act, against the paid lane's capability at calculated cost); seat work returns as receipt pairs on the seats' own KV chains; EOS reads the fold from the projection and returns the response, naming seats that have not yet closed as state, never as error (cycles are asynchronous; lanes and seats run at different rates). The first routed prompt class is the principal's Uni-Pro cycle. Boundaries: ST-002 (no new workflow files; capability as repository directories and task declarations); EOS holds no seat state of its own; no personal information. Discharge: a merged PR carrying the implementation plus one end-to-end demonstration on the record (prompt at EOS, direction act on the coordination surface, a seat response act receipted on that seat's KVC, EOS's returned fold), each step named with its evidence reference, graded by the coordinator seat from the record. OWNER ACTS: NONE beyond the principal's direction of 2026-12-30 17:11 CST.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "StegVerse-Labs/kv-workspace-app#23 (build issue, filed 2026-12-30)",
+   "StegVerse-Labs/kv-workspace-app#24 (WIP PR, Copilot pickup verified by readback)",
+   "UNI__PRO__STANDING__TEXT.md (Ecosystem KV coordination folder, Drive 1OblypVnQaCDiqm2RtplZFMeaUuui_5Zl), seats and cycle sections",
+   "data/canonical-task-registry.json G439 (no exact row - this request)"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/kv-workspace-app"
+   ],
+   "components": [
+    "eos",
+    "ecosystem-kv-projection",
+    "svai-seat",
+    "local-weighted-model-seats",
+    "canonical-registry"
+   ]
+  },
+  "dependencies": [
+   "EAC/KVC v1.2 interlace (SPEC__EAC__KVC__V1_2__FORM__01): the prompt path presupposes the EAC and the KVCs functioning in the v1.2 form"
+  ],
+  "blockers": [],
+  "systemic_incident_ref": "Directed participation gap named by the principal 2026-12-30: seats without a UI (SVAI, local weighted models, new entities, the principal's own seat) become participants only by direction; EOS is not yet available in a form that routes a prompt to them. The Uni-Pro cycle currently runs by the principal's hand-carry.",
+  "adjacent_task_refs": [
+   "STEGVERSE-AGENT-PLAN-001",
+   "DETERMINISTIC-AUDIT-ENGINE-001"
+  ],
+  "allowed_next_transitions": [
+   "CLAIMED",
+   "RETURNED_WITH_PREDICATE"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Issue #23 created in StegVerse-Labs/kv-workspace-app (issue id 7397819174) with the full build specification",
+   "assign_copilot_to_issue returned success for issue #23; pickup verified by readback: WIP PR #24 \"[WIP] Implement EOS prompt routing through Ecosystem KV Projection\""
+  ],
+  "expected_evidence_predicates": [
+   "MERGED_PR_WITH_ROUTING_IMPLEMENTATION",
+   "DIRECTION_ACT_READABLE_ON_COORDINATION_SURFACE",
+   "SEAT_RESPONSE_ACT_RECEIPTED_ON_SEAT_KVC",
+   "EOS_RESPONSE_DERIVED_FROM_PROJECTION_FOLD",
+   "UNRESPONDED_SEATS_NAMED_AS_STATE_NOT_ERROR"
+  ],
+  "handoff_projection_refs": [
+   "UNI__PRO__STANDING__TEXT.md (coordination folder)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Wire EOS prompt routing through the Ecosystem KV Projection (StegVerse-Labs/kv-workspace-app issue #23): EOS does not currently route directed work to any other seat; a prompt to EOS must route to SVAI (a participant seat in the Ecosystem KV) and to the local weighted model seats (each holding its own KV) through the Ecosystem KV Projection. EOS posts the direction as an act on the Ecosystem KV coordination surface so it stands on the projection the seats read; seats receive it as projection state and addressed queue items, allocated by the routing rule (demonstrated capability at calculated cost in Stegs, 1 Steg = 1 receipted act, against the paid lane's capability at calculated cost); seat work returns as receipt pairs on the seats' own KV chains; EOS reads the fold from the projection and returns the response, naming seats that have not yet closed as state, never as error (cycles are asynchronous; lanes and seats run at different rates). The first routed prompt class is the principal's Uni-Pro cycle. Boundaries: ST-002 (no new workflow files; capability as repository directories and task declarations); EOS holds no seat state of its own; no personal information. Discharge: a merged PR carrying the implementation plus one end-to-end demonstration on the record (prompt at EOS, direction act on the coordination surface, a seat response act receipted on that seat's KVC, EOS's returned fold), each step named with its evidence reference, graded by the coordinator seat from the record. OWNER ACTS: NONE beyond the principal's direction of 2026-12-30 17:11 CST."
+  },
+  "scope_digest": "sha256:ab96e7db0165f15d00dc0c473bdcb3b0fd093de52c820d7fded27fc1ffd1fe82",
+  "supersedes_scope_digest": null
+ }
+}
