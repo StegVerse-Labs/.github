@@ -4,7 +4,7 @@
   "task_id": "REPLACE-TASK-ID-001",
   "observed_registry_generation": 0,
   "registration_mode": "NEW_IDENTITY",
-  "issue": "StegVerse-Labs/.github#3507",
+  "issue": "REPLACE: owner/repo#number of the issue this task comes from",
   "allocation_request_ref": null,
   "record": {
     "schema": "stegverse.canonical-task-record/v1",
@@ -15,7 +15,7 @@
     "goal": "REPLACE: one sentence naming the outcome and its boundary.",
     "coordination_state": "PROPOSED",
     "source_refs": [
-      "StegVerse-Labs/.github#3507"
+      "REPLACE: where this task was asked for or found"
     ],
     "targets": {
       "organizations": [
@@ -124,7 +124,7 @@
       "propagated": "REPLACE: why this value holds."
     },
     "evidence_refs": [
-      "https://github.com/StegVerse-Labs/.github/issues/3507"
+      "REPLACE: link to what the metric values were read from"
     ],
     "observed_at": "REPLACE: ISO 8601 UTC time the metrics were observed"
   },

@@ -15,6 +15,8 @@ not an earlier request: several staged requests carry the defects listed below.
 
 1. Replace every `REPLACE` value. Keep `goal`, `targets` and `expected_evidence_predicates`
    identical in `record` and in `sealed_scope.scope`.
+   Give `issue`, `record.source_refs` and `vector.evidence_refs` this task's own references,
+   not those of the request or queue you happened to be reading.
 2. Set `observed_registry_generation` to the live `generation` in `data/canonical-task-registry.json`.
 3. Fill `sealed_scope.scope_digest` last, after the scope is final:
    `jq .sealed_scope.scope <request>.json > scope.json && python scripts/goal_scope_seal.py digest scope.json`

@@ -61,6 +61,9 @@ def authored() -> dict:
     task_id = "EXAMPLE-AUTHORING-GUIDE-001"
     request["request_id"] = task_id.lower()
     request["task_id"] = task_id
+    request["issue"] = "StegVerse-Labs/.github#3620"
+    request["record"]["source_refs"] = ["StegVerse-Labs/.github#3620"]
+    request["vector"]["evidence_refs"] = ["https://github.com/StegVerse-Labs/.github/pull/3620"]
     for field in ("task_id", "correlation_id", "root_correlation_id"):
         request["record"][field] = task_id
     scope = {
@@ -140,7 +143,28 @@ class RegistrationRequestTemplateTests(unittest.TestCase):
         text = TEMPLATE.read_text(encoding="utf-8")
         inventory = [re.sub(r"\[(\d+)\]", r".\1", path) for path in placeholders(json.loads(text))]
         self.assertEqual(sorted(readme_preflight(text)), sorted(inventory))
-        self.assertEqual(len(inventory), 34)
+        self.assertEqual(len(inventory), 37)
+
+    def test_the_template_carries_no_real_reference_to_inherit(self) -> None:
+        """A real issue or URL in the template would pass the preflight and follow every copy."""
+        found = []
+
+        def walk(value, path: str) -> None:
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    walk(item, f"{path}.{key}")
+            elif isinstance(value, list):
+                for i, item in enumerate(value):
+                    walk(item, f"{path}[{i}]")
+            elif isinstance(value, str) and re.search(r"#\d|https?://|(?:issues|pull|commit)/\w", value):
+                found.append(path)
+
+        template = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+        walk(template, "$")
+        self.assertEqual(found, [])
+        marked = placeholders(template)
+        for path in ("$.issue", "$.record.source_refs[0]", "$.vector.evidence_refs[0]"):
+            self.assertIn(path, marked)
 
     def test_readme_preflight_finds_an_escaped_placeholder_and_passes_a_clean_request(self) -> None:
         clean = json.dumps(authored())
