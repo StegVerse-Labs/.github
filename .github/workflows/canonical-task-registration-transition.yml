@@ -40,12 +40,15 @@ on:
       # chained registrations in one pull request (applies the engine's own derivation in order)
       - 'scripts/registration_chain_verify.py'
       - 'tests/test_registration_chain_verify.py'
+      - 'scripts/registry_added_rows_verify.py'
+      - 'tests/test_registry_added_rows_verify.py'
   push:
     branches: [main]
     paths:
       - 'control/canonical-task-registration-requests/**'
       - 'scripts/canonical_task_registration_transition.py'
       - 'scripts/registration_chain_verify.py'
+      - 'scripts/registry_added_rows_verify.py'
       - 'scripts/goal_scope_seal.py'
       - 'control/goal-scope-seals/**'
 
@@ -66,7 +69,7 @@ jobs:
           python-version: '3.12'
       - name: Unit tests
         # callable set for the paths this workflow is selected by; 0 skipped
-        run: python -m unittest -v tests.test_canonical_task_registration_transition tests.test_goal_scope_seal tests.test_i1_goal_registration_manifests tests.test_github_universal_governance_product_goal_request tests.test_adjacency_ruling tests.test_write_admission tests.test_pat003_claim_fence_registration tests.test_registration_chain_verify
+        run: python -m unittest -v tests.test_canonical_task_registration_transition tests.test_goal_scope_seal tests.test_i1_goal_registration_manifests tests.test_github_universal_governance_product_goal_request tests.test_adjacency_ruling tests.test_write_admission tests.test_pat003_claim_fence_registration tests.test_registration_chain_verify tests.test_registry_added_rows_verify
       - name: Goal scope freeze (GOAL_SCOPE_SEALED) against the live base
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -105,8 +108,12 @@ jobs:
           git worktree add -q --detach "$RUNNER_TEMP/base" "$base"
           changed=$(git diff --name-only --diff-filter=AM "$base" HEAD -- 'control/canonical-task-registration-requests/*.json' || true)
           if [ -z "$changed" ]; then
-            echo '{"disposition":"ALLOW","detail":"no registration manifest added or changed","authority_effect":"NONE_REGISTRATION_ONLY"}' | tee "$RUNNER_TEMP/receipts/none.json"
-            exit 0
+            # No request changed: any row this change adds must still derive from a committed request.
+            status=0
+            python scripts/registry_added_rows_verify.py --base "$RUNNER_TEMP/base" --head . \
+              --receipt-out "$RUNNER_TEMP/receipts/added-rows.json" || status=1
+            { echo "### added registry rows"; echo '```json'; cat "$RUNNER_TEMP/receipts/added-rows.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit $status
           fi
           status=0
           if [ "$(printf '%s\n' $changed | wc -l)" -gt 1 ]; then

@@ -6269,6 +6269,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_registry_added_rows_verify.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_registry_added_rows_verify.py"
+   ],
+   "tests": [
+    "tests/test_registry_added_rows_verify.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_registry_collision_checkin_gate.py",
    "inputs": [],
    "surfaces": [
@@ -12631,6 +12643,10 @@
   "scripts/registration_parent_existence.py": [
    "data/canonical-task-registry.json"
   ],
+  "scripts/registry_added_rows_verify.py": [
+   "control/canonical-task-registration-requests/**",
+   "scripts/registration_chain_verify.py"
+  ],
   "scripts/registry_gate_findings.py": [
    "docs/ECOSYSTEM_CONTINUITY_HEALER_INTAKE_CONTRACT.md",
    "scripts/evaluate_ecosystem_continuity.py"
@@ -16231,6 +16247,13 @@
    "tests/fixtures/**",
    "tests/fixtures/canonical_task_registration/**",
    "tests/fixtures/canonical_task_registration/fixture.request.json"
+  ],
+  "tests/test_registry_added_rows_verify.py": [
+   "scripts/canonical_task_registration_transition.py",
+   "scripts/registration_chain_verify.py",
+   "scripts/registry_added_rows_verify.py",
+   "tests/__init__.py",
+   "tests/test_registration_chain_verify.py"
   ],
   "tests/test_registry_collision_checkin_gate.py": [
    ".github/workflows/**",
