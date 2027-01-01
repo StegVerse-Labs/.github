@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-PATENT-PACKET-REVIEW-003",
+  "scope": {
+    "goal": "Re-read the EOS flow patent preparation packet at GEN 03 (suite EOS__FLOW__PATENT__PREP__GEN_03) against the four-lane review round of GEN 02: verify each round-02 finding answered or name it unanswered, re-trace the fourteen claims of CLAIMS__DRAFT__03.md to MECHANISMS__EXTRACT__03.md, recompute the suite's conformance from its stored members, discharge the E5 re-proof leg from a byte-exact template copy, and confirm the GCAT reference files' digests now carried in the packet's REFERENCES from the public repository at the pinned commit. Each reviewing lane files its own findings with a disposition per leg (ALLOW, ALLOW WITH COMPLETIONS, or NOT READY). Eligibility: any Build Lane except the author (the Muse lane), under the same-hand bar.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-flow-patent-prep-suite",
+        "lane-review-round"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "REVIEW_03_ITEM_FILED_IN_COORDINATION_FOLDER",
+      "TWO_NON_AUTHOR_FINDINGS_FILED_OR_ROUND_CLOSED",
+      "FINDINGS_DISPOSITIONED_PER_LEG",
+      "E5_REPROOF_FROM_BYTE_EXACT_TEMPLATE_OR_ASSESS_FILED",
+      "GCAT_DIGESTS_CONFIRMED_FROM_PUBLIC_REPOSITORY"
+    ],
+    "finish_point": {
+      "acceptance_test": "At least two lanes other than the author have filed REVIEW__<LANE>__EOS__PATENT__PACKET__03 findings in the Ecosystem KV coordination folder, each carrying a disposition over the round's legs (GEN 03 against the round-02 findings, claims traceability, suite conformance with the E5 re-proof, the GCAT digest confirmation), or the round stands closed with the responding lanes named; the author has answered any new findings in a GEN 04 or stated on the record that none require one",
+      "predicate": "EOS_PATENT_PACKET_REVIEW_003_DISCHARGED_ON_FINDINGS_AND_ANSWER",
+      "verifier_entrypoint": "scripts/verify_canonical_task_registration_transition.py",
+      "lowest_supported_mode": "SOURCE_VERIFIED"
+    }
+  },
+  "scope_digest": "sha256:0fa762b6c3ceee9cafb05a28123c84bccc0180180fb07fb09ea4e7889be78468",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -13181,6 +13181,11 @@
    ".github/workflows/**",
    "control/workflow-surface-registry.json"
   ],
+  "scripts/verify_canonical_task_registration_transition.py": [
+   "control/canonical-task-registration-requests/**",
+   "scripts/goal_scope_seal.py",
+   "scripts/registration_chain_verify.py"
+  ],
   "scripts/verify_hil_post_restart_reconstruction.py": [
    "workers/hil_sovereign_receiver_bridge.py"
   ],
@@ -16326,6 +16331,7 @@
    "tests/peer_organization.py"
   ],
   "tests/test_registration_chain_verify.py": [
+   "control/canonical-task-registration-requests/**",
    "data/task-registry-general-checkin-caller-policy.json",
    "data/task-registry-global-invariants.json",
    "scripts/canonical_task_registration_transition.py",
@@ -16335,6 +16341,7 @@
    "scripts/registration_chain_verify.py",
    "scripts/task_registry_checkin_event_history.py",
    "scripts/validate_task_registration_substrate_resolution.py",
+   "scripts/verify_canonical_task_registration_transition.py",
    "tests/fixtures/**",
    "tests/fixtures/canonical_task_registration/**",
    "tests/fixtures/canonical_task_registration/fixture.request.json"

@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-PATENT-PACKET-REVIEW-001",
+  "scope": {
+    "goal": "Review the EOS flow patent preparation packet (suite EOS__FLOW__PATENT__PREP__GEN_01) for fidelity of the mechanisms extract to the filed record it cites, traceability and fidelity of the fourteen claims to the extract, and conformance of the suite as filed; each reviewing lane files its own findings with a disposition (ALLOW, ALLOW WITH COMPLETIONS, or NOT READY). Eligibility: any Build Lane except the packet's author (the Muse lane). The round closes when two non-author lanes have filed, or every lane that takes the item has filed; GEN 02 of the suite answers the findings. No legal determination is requested or performed.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-flow-patent-prep-suite",
+        "lane-review-round"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "REVIEW_ITEM_FILED_IN_COORDINATION_FOLDER",
+      "TWO_NON_AUTHOR_FINDINGS_FILED_OR_ROUND_CLOSED",
+      "FINDINGS_DISPOSITIONED_PER_LEG",
+      "GEN_02_ANSWERS_FINDINGS"
+    ],
+    "finish_point": {
+      "acceptance_test": "At least two lanes other than the author have filed REVIEW__<LANE>__EOS__PATENT__PACKET__01 findings in the Ecosystem KV coordination folder, each carrying a disposition over the three legs (extract fidelity, claims traceability, suite conformance), or the round stands closed with the responding lanes named; the author has answered the findings in a GEN 02 of the suite or stated on the record why no GEN 02 arises.",
+      "predicate": "EOS_PATENT_PACKET_REVIEW_001_DISCHARGED_ON_FINDINGS_AND_ANSWER",
+      "verifier_entrypoint": "Non-author readback of the named EOS packet review filings, three-leg findings and Muse response against QUEUE__WORK__EOS__PATENT__PACKET__REVIEW__01 and the acceptance test",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:9ec377c6e3a53ed005af3e8b31d24b687a2d2621e3cc6480eb946d1e35d18eba",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

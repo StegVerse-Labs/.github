@@ -79,6 +79,25 @@ class Chain(unittest.TestCase):
             paths.append(path)
         return head, paths
 
+    def test_read_only_entrypoint_checks_all_derived_bytes(self):
+        import contextlib
+        import io
+        import verify_canonical_task_registration_transition as verify
+        head, paths = self.build_head([(self.a, 'a.json'), (self.b, 'b.json')])
+        folder = head / 'control/canonical-task-registration-requests'
+        folder.mkdir(parents=True, exist_ok=True)
+        for path in paths:
+            shutil.copy(path, folder)
+        args = ['--base', str(self.base), '--head', str(head),
+                *[str((folder / p.name).relative_to(head)) for p in reversed(paths)]]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(verify.main(args), 0)
+            registry = head / crt.REGISTRY
+            changed = registry.read_bytes() + b' '
+            registry.write_bytes(changed)
+            self.assertEqual(verify.main(args), 1)
+            self.assertEqual(registry.read_bytes(), changed)
+
     def test_two_link_chain_verifies(self):
         head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
         body = rcv.verify_chain(self.base, head, paths)

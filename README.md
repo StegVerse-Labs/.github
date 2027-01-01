@@ -2544,3 +2544,15 @@ The retry compares the request with the Git blob at the checked-out commit befor
 The resident owner passes a complete invoice group with one binding or a list of bindings to [deliver_work](scripts/sf5_read.py) with the original worker observation, transition context including the carrier-supplied `hb_epoch` verified by the owner for this write, native custody module, exact submission authorization and original evidence verifier. Every usage row carries its invoice_ref. For a shared invoice, supply all events and one total in a single submission. The owner verifies scope for every event and its earlier organization receipt in the same batch. The origin callback accepts (organization_receipt, transition, item). Before submission the first argument is None and the second is the proposed context. The adapter builds canonical JSON evidence and calls the existing organization submission only after both checks pass. It returns the native disposition unchanged. A boundary is not delivery. Do not split a shared invoice, infer event identity from a service name, or replay a submission without retained-receipt reconciliation. Use the existing organization batch reader for readback. No default verifier or runtime trigger is installed.
 
 The reader remains read-only. Production activation requires a separate authenticated decision. Run `python3 -m unittest discover -s tests -p test_sf5_readers.py`. No payment, ledger write, grant or reporting activation is asserted by the source change.
+
+## EOS preparation registration
+
+[Registration handoff](docs/EOS_PATENT_PREP_001_MIRROR_HANDOFF.md) covers the parent dependency and repeatable checks for the EOS work-routing preparation request. It carries no filing authority.
+
+[EOS packet review registration](docs/EOS_PATENT_PACKET_REVIEW_001_MIRROR_HANDOFF.md) follows the preparation in the same proposed registry update. The handoff includes replay instructions for all four requests.
+
+[Review round 02](docs/EOS_PATENT_PACKET_REVIEW_002_MIRROR_HANDOFF.md) joins the preparation and first review in the proposed registration batch. Use the four-request replay after the parent lands.
+
+[Review round 03](docs/EOS_PATENT_PACKET_REVIEW_003_MIRROR_HANDOFF.md) joins the four-request batch. Its handoff describes the read-only replay and the scope corrections.
+
+The [round 03 registration handoff](docs/EOS_PATENT_PACKET_REVIEW_003_MIRROR_HANDOFF.md) covers the fourth proposed request. After changing registration verification dependencies, regenerate the [test manifest](.stegverse/test-sets.json) using the [Item B replay](docs/SUITE_GEN_AUTOMATION_AND_FAILED_ACTIONS_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md).

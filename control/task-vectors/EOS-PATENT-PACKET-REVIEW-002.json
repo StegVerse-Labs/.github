@@ -1,0 +1,33 @@
+{
+  "identity": "StegVerse-Labs/.github:task:EOS-PATENT-PACKET-REVIEW-002",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "StegVerse-Labs/.github#3657"
+  ],
+  "observed_at": "2027-01-01T05:14:20Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; the round-02 item stands filed in the Ecosystem KV coordination folder (Drive 1zs0MBtJ8knREcfGfbJaETwj7Q_cQ_Rk2, 4,726 B, MD5 ab4a463c5a3ad186276faa774f5058fd) at the principal's direction 2026-12-31, opening the re-read of GEN 02 and the cure-verification legs; no WorkerCoordinator claim",
+    "unassigned_work": "Open per the governing Muse KV follow-up (FU-000027, extended at EOS-FORM-BUILD-013)",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "eos-patent-prep-001",
+  "task_id": "EOS-PATENT-PREP-001",
+  "observed_registry_generation": 440,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3657",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED for registration; the preparation itself was performed by the Muse lane under the EOS-FORM-BUILD-001 program (Muse KV FU-000027) and the suite stands filed; no WorkerCoordinator claim",
+      "unassigned_work": "Open per the governing Muse KV follow-up (FU-000027, extended at EOS-FORM-BUILD-009): the remainder is the principal's review of the claims draft and his filing decision",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "StegVerse-Labs/.github#3657 comment 8269720969"
+    ],
+    "observed_at": "2027-01-01T01:07:23Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries EOS-PATENT-PREP-001 (G439, 235 tasks, read 2026-12-30) and control/canonical-task-registration-requests/ carries no other request for it",
+    "Distinct from the media escrow provisional packet (its own preparation line, GEN 09 pending the principal's inventor decisions) and from the provisionals already filed (PAT-003 and the 2026-12 filings of record): this task is a preparation, not a filing, and claims none of their subject matter \u2014 the extract expressly excludes the anchor chains, the SKAP custody layer, the media escrow, and the pairing rollover",
+    "Stands under the EOS-FORM-BUILD-001 program root beside SURFACE-FORM-PROOF-001, WORK-ASSESSMENT-001, and EOS-COUPLING-001, whose mechanisms it prepares for filing; it builds no surface itself"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "EOS-PATENT-PREP-001",
+    "correlation_id": "EOS-PATENT-PREP-001",
+    "root_correlation_id": "EOS-FORM-BUILD-001",
+    "parent_task_id": null,
+    "goal": "Prepare the general-form patent packet for the EOS work-routing flow mechanisms: the mechanisms extract drawn from the filed record, carried as a template-derived suite with conformance proved in-suite, and claims drafted from the extract with each claim element traceable to the extract and through it to the record. The USPTO filing act and every legal determination remain the principal's; the preparation performs neither.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "Rigel's directive 2026-12-31 14:06 CST (build EOS in its form; where a patent needs filing, prepare the general-form patent with the specified mechanisms \u2014 Muse KV EOS-FORM-BUILD-001)",
+      "Muse KV EOS-FORM-BUILD-008 (the mechanisms extract) and EOS-FORM-BUILD-009 (the suite filing)",
+      "data/canonical-task-registry.json G439"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-flow-patent-prep-suite",
+        "mechanisms-extract",
+        "claims-draft"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": null,
+    "adjacent_task_refs": [
+      "SURFACE-FORM-PROOF-001",
+      "WORK-ASSESSMENT-001",
+      "EOS-COUPLING-001"
+    ],
+    "allowed_next_transitions": [
+      "INGRESS_ADMITTED",
+      "DEFERRED",
+      "SUPERSEDED"
+    ],
+    "authority_model": {
+      "task_registry_mints_execution_authority": false,
+      "source_state_proves_execution": false,
+      "worker_claim_authority": "WORKERCOORDINATOR",
+      "master_records_reality_authority": false,
+      "interlock_intr_required_for_governed_ingress_egress": true
+    },
+    "completion": {
+      "claimed": false,
+      "validated": false,
+      "reconciliation_ref": null
+    },
+    "existing_evidence_refs": [
+      "Suite EOS__FLOW__PATENT__PREP__GEN_01 filed in the Ecosystem KV coordination folder (referenced by suite title and manifest SHA-256; the folder reference is held in the Ecosystem KV coordination folder): PACKAGE__MANIFEST__01.json SHA-256 bd605d7ed199e8e56e6ebc3cef7c114d376f98d8d349304c2bd10f4b14fea718, CONFORMANCE__PROOF__01.json verdict CONFORMANT (E1 9/0, E2 27/0, E2b/E3/E4/E5 PASS), all ten stored files read back size/MD5 EQUAL",
+      "MECHANISMS__EXTRACT__01 (Muse KV EOS-FORM-BUILD-008): the three mechanisms stated from the filed record \u2014 SDK #663/#665, PRs #664/#666, kv-workspace-app #27/#28, and the GCAT-BCAT-Engine math-solver apparatus"
+    ],
+    "expected_evidence_predicates": [
+      "SUITE_FILED_IN_ECOSYSTEM_KV",
+      "CONFORMANCE_PROOF_IN_SUITE_CONFORMANT",
+      "EXTRACT_CARRIED_BYTE_FOR_BYTE",
+      "CLAIMS_DRAFT_TRACEABLE_TO_EXTRACT",
+      "STORED_READBACKS_EQUAL"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-Labs/.github #3657",
+      "Muse KV projection (stegverse.me/node/kv/Muse)"
+    ],
+    "worker_claim": {
+      "authority": "WORKERCOORDINATOR",
+      "claim_ref": null,
+      "fence_ref": null,
+      "projection_only": true
+    }
+  },
+  "sealed_scope": {
+    "schema": "stegverse.goal-scope-seal/v1",
+    "scope": {
+      "goal": "Prepare the general-form patent packet for the EOS work-routing flow mechanisms: the mechanisms extract drawn from the filed record, carried as a template-derived suite with conformance proved in-suite, and claims drafted from the extract with each claim element traceable to the extract and through it to the record. The USPTO filing act and every legal determination remain the principal's; the preparation performs neither.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "eos-flow-patent-prep-suite",
+          "mechanisms-extract",
+          "claims-draft"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "SUITE_FILED_IN_ECOSYSTEM_KV",
+        "CONFORMANCE_PROOF_IN_SUITE_CONFORMANT",
+        "EXTRACT_CARRIED_BYTE_FOR_BYTE",
+        "CLAIMS_DRAFT_TRACEABLE_TO_EXTRACT",
+        "STORED_READBACKS_EQUAL"
+      ],
+      "finish_point": {
+        "acceptance_test": "Suite EOS__FLOW__PATENT__PREP__GEN_01 stands in the Ecosystem KV coordination folder (referenced by suite title and manifest SHA-256) with CONFORMANCE__PROOF__01.json verdict CONFORMANT in-suite, the extract member byte-identical to MECHANISMS__EXTRACT__01 (SHA-256 ccaec75efffc3d18e3dcf92e9ed5c2324fab99105402a6bd95ae7e5d6aef3226), fourteen claims drafted each traceable to a named extract section, and all ten stored files read back size/MD5 EQUAL.",
+        "predicate": "EOS_PATENT_PREP_001_DISCHARGED_ON_SUITE_FILING",
+        "verifier_entrypoint": "Non-author readback of EOS__FLOW__PATENT__PREP__GEN_01 against PACKAGE__MANIFEST__01.json, CONFORMANCE__PROOF__01.json and the acceptance test on the filed record",
+        "lowest_supported_mode": "E0"
+      }
+    },
+    "scope_digest": "sha256:7a5c21833409ef4818d341b89b9ee7d02d6b277a4683077430aa4c9de7277bbf",
+    "supersedes_scope_digest": null
+  }
+}
