@@ -36,4 +36,6 @@ transition (contracts/canonical-task-registration-transition.v1.json).
 
 [Run 53067034796](https://github.com/StegVerse-Labs/.github/actions/runs/53067034796) failed while verifying the EOS preparation request. The [repair handoff](EOS_PATENT_PREP_001_MIRROR_HANDOFF.md) preserves the original acceptance test and tracks the missing parent in #3685. Independent verification and merged readback remain open.
 
-[Run 53070567087](https://github.com/StegVerse-Labs/.github/actions/runs/53070567087) exposed a second failed request for [the review round](EOS_PATENT_PACKET_REVIEW_001_MIRROR_HANDOFF.md). Draft #3687 carries both changes in dependency order. Verify both on the integration base after #3685 lands. No completion or execution claim.
+[Run 53070567087](https://github.com/StegVerse-Labs/.github/actions/runs/53070567087) exposed a second failed request for [the review round](EOS_PATENT_PACKET_REVIEW_001_MIRROR_HANDOFF.md). Draft #3687 carries all three requests in dependency order. Verify all three on the integration base after #3685 lands. No completion or execution claim.
+
+[Review round 02](EOS_PATENT_PACKET_REVIEW_002_MIRROR_HANDOFF.md) joins the preparation and first review in the proposed registration batch. Use the three-request replay after the parent lands.

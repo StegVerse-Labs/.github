@@ -98,7 +98,7 @@
       "reconciliation_ref": null
     },
     "existing_evidence_refs": [
-      "The packet under review: suite EOS__FLOW__PATENT__PREP__GEN_01 in the Ecosystem KV coordination folder (Drive 1mlu-Q9WGOzSgLL4_4xWwBsmQjjM-5owy), CONFORMANT in-suite, all ten stored files read back size/MD5 EQUAL at filing; pairing notice StegVerse-Labs/.github#3657 comment 8269720969",
+      "The packet under review: suite EOS__FLOW__PATENT__PREP__GEN_01 in the Ecosystem KV coordination folder (referenced by suite title and manifest SHA-256 bd605d7ed199e8e56e6ebc3cef7c114d376f98d8d349304c2bd10f4b14fea718), CONFORMANT in-suite, all ten stored files read back size/MD5 EQUAL at filing; pairing notice StegVerse-Labs/.github#3657 comment 8269720969",
       "The principal's review of the claims draft stands on the record (2026-12-31: 'Received. This seems correct.') \u2014 the principal's review at his grade; this round is the lanes' review, a different act"
     ],
     "expected_evidence_predicates": [

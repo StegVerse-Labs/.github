@@ -8,7 +8,7 @@ The [review round](https://github.com/StegVerse-Labs/.github/issues/3657#issueco
 
 Under SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001 item B, [run 53070567087](https://github.com/StegVerse-Labs/.github/actions/runs/53070567087) failed step 6 of registration verification for f001d772. Local replay found an invalid seal schema and missing verifier and mode fields. The corrected request uses the existing goal scope seal format and E0 mode. It preserves the original goal, acceptance test, predicate, vector and parent. The dependency is now a TASK object with an unresolved state, retaining the original reference. Its presence as a proposed row cannot establish completion.
 
-G439 lacks both the root and parent. [PR #3685](https://github.com/StegVerse-Labs/.github/pull/3685) proposes the root at G440. The current draft then proposes the preparation followed by review in a single G441 containing 249 distinct tasks. Each request observes G440. The batch tool resolves their order.
+G439 lacks both the root and parent. [PR #3685](https://github.com/StegVerse-Labs/.github/pull/3685) proposes the root at G440. The current draft then proposes the preparation followed by both review rounds in a single G441 containing 250 distinct tasks. Each request observes G440. The batch tool resolves their order.
 
 ## Replay and integration
 
@@ -17,10 +17,10 @@ Keep the draft separate from the parent branch. Retarget to main after the root 
 ```sh
 set -eu
 dir=control/canonical-task-registration-requests
-set -- "$dir/eos-patent-prep-001.json" "$dir/eos-patent-packet-review-001.json"
+set -- "$dir/eos-patent-prep-001.json" "$dir/eos-patent-packet-review-001.json" "$dir/eos-patent-packet-review-002.json"
 python scripts/registration_chain_verify.py --base "$BASE" --head . "$@"
 python scripts/goal_scope_seal.py check --base "$BASE" --head .
 python -m unittest tests.test_canonical_task_registration_transition tests.test_registration_chain_verify
 ```
 
-If the base moves, check for existing registrations first. If both are still absent and the root is present, refresh both observed generations and regenerate with the same batch command using --write in a clean successor. Recheck the nine outputs, unchanged prior rows, scope freeze, generation fence and hosted checks. If one registration has landed, derive only the remaining request against the new predecessor. Close after non-author review and verified readback on main.
+If the base moves, check for existing registrations first. If all three are still absent and the root is present, refresh all three observed generations and regenerate with the same batch command using --write in a clean successor. Recheck the thirteen outputs, unchanged prior rows, scope freeze, generation fence and hosted checks. If some registrations have landed, derive only the missing requests against the new predecessor. Close after non-author review and verified readback on main.

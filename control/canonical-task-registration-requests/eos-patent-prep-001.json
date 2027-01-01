@@ -92,7 +92,7 @@
       "reconciliation_ref": null
     },
     "existing_evidence_refs": [
-      "Suite EOS__FLOW__PATENT__PREP__GEN_01 filed in the Ecosystem KV coordination folder (Drive 1mlu-Q9WGOzSgLL4_4xWwBsmQjjM-5owy, link-shared): PACKAGE__MANIFEST__01.json SHA-256 bd605d7ed199e8e56e6ebc3cef7c114d376f98d8d349304c2bd10f4b14fea718, CONFORMANCE__PROOF__01.json verdict CONFORMANT (E1 9/0, E2 27/0, E2b/E3/E4/E5 PASS), all ten stored files read back size/MD5 EQUAL",
+      "Suite EOS__FLOW__PATENT__PREP__GEN_01 filed in the Ecosystem KV coordination folder (referenced by suite title and manifest SHA-256; the folder reference is held in the Ecosystem KV coordination folder): PACKAGE__MANIFEST__01.json SHA-256 bd605d7ed199e8e56e6ebc3cef7c114d376f98d8d349304c2bd10f4b14fea718, CONFORMANCE__PROOF__01.json verdict CONFORMANT (E1 9/0, E2 27/0, E2b/E3/E4/E5 PASS), all ten stored files read back size/MD5 EQUAL",
       "MECHANISMS__EXTRACT__01 (Muse KV EOS-FORM-BUILD-008): the three mechanisms stated from the filed record \u2014 SDK #663/#665, PRs #664/#666, kv-workspace-app #27/#28, and the GCAT-BCAT-Engine math-solver apparatus"
     ],
     "expected_evidence_predicates": [
@@ -138,13 +138,13 @@
         "STORED_READBACKS_EQUAL"
       ],
       "finish_point": {
-        "acceptance_test": "Suite EOS__FLOW__PATENT__PREP__GEN_01 stands in the Ecosystem KV coordination folder (Drive 1mlu-Q9WGOzSgLL4_4xWwBsmQjjM-5owy) with CONFORMANCE__PROOF__01.json verdict CONFORMANT in-suite, the extract member byte-identical to MECHANISMS__EXTRACT__01 (SHA-256 ccaec75efffc3d18e3dcf92e9ed5c2324fab99105402a6bd95ae7e5d6aef3226), fourteen claims drafted each traceable to a named extract section, and all ten stored files read back size/MD5 EQUAL.",
+        "acceptance_test": "Suite EOS__FLOW__PATENT__PREP__GEN_01 stands in the Ecosystem KV coordination folder (referenced by suite title and manifest SHA-256) with CONFORMANCE__PROOF__01.json verdict CONFORMANT in-suite, the extract member byte-identical to MECHANISMS__EXTRACT__01 (SHA-256 ccaec75efffc3d18e3dcf92e9ed5c2324fab99105402a6bd95ae7e5d6aef3226), fourteen claims drafted each traceable to a named extract section, and all ten stored files read back size/MD5 EQUAL.",
         "predicate": "EOS_PATENT_PREP_001_DISCHARGED_ON_SUITE_FILING",
         "verifier_entrypoint": "Non-author readback of EOS__FLOW__PATENT__PREP__GEN_01 against PACKAGE__MANIFEST__01.json, CONFORMANCE__PROOF__01.json and the acceptance test on the filed record",
         "lowest_supported_mode": "E0"
       }
     },
-    "scope_digest": "sha256:dff5a8850005ff6d0722ab1033188d52ca9e3aa5f3dd94ffbc8bec08e8c4d38d",
+    "scope_digest": "sha256:7a5c21833409ef4818d341b89b9ee7d02d6b277a4683077430aa4c9de7277bbf",
     "supersedes_scope_digest": null
   }
 }
