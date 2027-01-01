@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-PATENT-PREP-001",
+  "scope": {
+    "goal": "Prepare the general-form patent packet for the EOS work-routing flow mechanisms: the mechanisms extract drawn from the filed record, carried as a template-derived suite with conformance proved in-suite, and claims drafted from the extract with each claim element traceable to the extract and through it to the record. The USPTO filing act and every legal determination remain the principal's; the preparation performs neither.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-flow-patent-prep-suite",
+        "mechanisms-extract",
+        "claims-draft"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SUITE_FILED_IN_ECOSYSTEM_KV",
+      "CONFORMANCE_PROOF_IN_SUITE_CONFORMANT",
+      "EXTRACT_CARRIED_BYTE_FOR_BYTE",
+      "CLAIMS_DRAFT_TRACEABLE_TO_EXTRACT",
+      "STORED_READBACKS_EQUAL"
+    ],
+    "finish_point": {
+      "acceptance_test": "Suite EOS__FLOW__PATENT__PREP__GEN_01 stands in the Ecosystem KV coordination folder (Drive 1mlu-Q9WGOzSgLL4_4xWwBsmQjjM-5owy) with CONFORMANCE__PROOF__01.json verdict CONFORMANT in-suite, the extract member byte-identical to MECHANISMS__EXTRACT__01 (SHA-256 ccaec75efffc3d18e3dcf92e9ed5c2324fab99105402a6bd95ae7e5d6aef3226), fourteen claims drafted each traceable to a named extract section, and all ten stored files read back size/MD5 EQUAL.",
+      "predicate": "EOS_PATENT_PREP_001_DISCHARGED_ON_SUITE_FILING",
+      "verifier_entrypoint": "Non-author readback of EOS__FLOW__PATENT__PREP__GEN_01 against PACKAGE__MANIFEST__01.json, CONFORMANCE__PROOF__01.json and the acceptance test on the filed record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:dff5a8850005ff6d0722ab1033188d52ca9e3aa5f3dd94ffbc8bec08e8c4d38d",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,3 +1,5 @@
+Discharge is a filed receipt in the coordination folder; an in-chat summary discharges nothing.
+
 # SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001 — Task Registry Registration Mirror Handoff
 
 Goal Task ID: SUITE-GEN-AUTOMATION-AND-FAILED-ACTIONS-001
@@ -29,3 +31,7 @@ non-ALLOW per item. The coordinator verifies each discharge on its record.
 
 INGRESS_ADMITTED, DEFERRED, or SUPERSEDED, under the canonical registration
 transition (contracts/canonical-task-registration-transition.v1.json).
+
+## Item B · December 31, 2026
+
+[Run 53067034796](https://github.com/StegVerse-Labs/.github/actions/runs/53067034796) failed while verifying the EOS preparation request. The [repair handoff](EOS_PATENT_PREP_001_MIRROR_HANDOFF.md) preserves the original acceptance test and tracks the missing parent in #3685. Independent verification and merged readback remain open.
