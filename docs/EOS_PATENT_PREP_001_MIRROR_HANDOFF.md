@@ -12,4 +12,6 @@ The original request on main at 44824343 fails schema validation. The corrected 
 
 [PR #3685](https://github.com/StegVerse-Labs/.github/pull/3685) must land first. [Draft #3687](https://github.com/StegVerse-Labs/.github/pull/3687) now carries the preparation and its [review registration](EOS_PATENT_PACKET_REVIEW_001_MIRROR_HANDOFF.md) as one batch, preparation first. Use the batch replay instructions in that handoff. A standalone verify of the first manifest against the combined output expects a different aggregate and is insufficient for this revision. Preserve the parent and all earlier registry rows. Independent review, hosted checks against the actual base and merged readback remain open.
 
-[Review round 02](EOS_PATENT_PACKET_REVIEW_002_MIRROR_HANDOFF.md) joins the preparation and first review in the proposed registration batch. Use the three-request replay after the parent lands.
+[Review round 02](EOS_PATENT_PACKET_REVIEW_002_MIRROR_HANDOFF.md) joins the preparation and first review in the proposed registration batch. Use the four-request replay after the parent lands.
+
+[Review round 03](EOS_PATENT_PACKET_REVIEW_003_MIRROR_HANDOFF.md) joins the four-request batch. Its handoff describes the read-only replay and the scope corrections.

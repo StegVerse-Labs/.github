@@ -2549,6 +2549,8 @@ The reader remains read-only. Production activation requires a separate authenti
 
 [Registration handoff](docs/EOS_PATENT_PREP_001_MIRROR_HANDOFF.md) covers the parent dependency and repeatable checks for the EOS work-routing preparation request. It carries no filing authority.
 
-[EOS packet review registration](docs/EOS_PATENT_PACKET_REVIEW_001_MIRROR_HANDOFF.md) follows the preparation in the same proposed registry update. The handoff includes replay instructions for all three requests.
+[EOS packet review registration](docs/EOS_PATENT_PACKET_REVIEW_001_MIRROR_HANDOFF.md) follows the preparation in the same proposed registry update. The handoff includes replay instructions for all four requests.
 
-[Review round 02](docs/EOS_PATENT_PACKET_REVIEW_002_MIRROR_HANDOFF.md) joins the preparation and first review in the proposed registration batch. Use the three-request replay after the parent lands.
+[Review round 02](docs/EOS_PATENT_PACKET_REVIEW_002_MIRROR_HANDOFF.md) joins the preparation and first review in the proposed registration batch. Use the four-request replay after the parent lands.
+
+[Review round 03](docs/EOS_PATENT_PACKET_REVIEW_003_MIRROR_HANDOFF.md) joins the four-request batch. Its handoff describes the read-only replay and the scope corrections.

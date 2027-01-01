@@ -107,7 +107,8 @@
       "TWO_NON_AUTHOR_FINDINGS_FILED_OR_ROUND_CLOSED",
       "FINDINGS_DISPOSITIONED_PER_LEG",
       "E5_REPROOF_FROM_BYTE_EXACT_TEMPLATE_OR_ASSESS_FILED",
-      "GCAT_DIGESTS_FILED_OR_NAMED_UNREACHABLE"
+      "GCAT_DIGESTS_FILED_OR_NAMED_UNREACHABLE",
+      "AUTHOR_ANSWER_FILED_OR_NONE_REQUIRED_STATED"
     ],
     "handoff_projection_refs": [
       "StegVerse-Labs/.github #3657",
@@ -141,7 +142,8 @@
         "TWO_NON_AUTHOR_FINDINGS_FILED_OR_ROUND_CLOSED",
         "FINDINGS_DISPOSITIONED_PER_LEG",
         "E5_REPROOF_FROM_BYTE_EXACT_TEMPLATE_OR_ASSESS_FILED",
-        "GCAT_DIGESTS_FILED_OR_NAMED_UNREACHABLE"
+        "GCAT_DIGESTS_FILED_OR_NAMED_UNREACHABLE",
+        "AUTHOR_ANSWER_FILED_OR_NONE_REQUIRED_STATED"
       ],
       "finish_point": {
         "acceptance_test": "At least two lanes other than the author have filed REVIEW__<LANE>__EOS__PATENT__PACKET__02 findings in the Ecosystem KV coordination folder, each carrying a disposition over the round's legs (GEN 02 against the round-01 findings, claims traceability, suite conformance with the E5 re-proof, the GCAT digests), or the round stands closed with the responding lanes named; the author has answered any new findings in a GEN 03 or stated on the record that none require one",
@@ -150,7 +152,7 @@
         "lowest_supported_mode": "E0"
       }
     },
-    "scope_digest": "sha256:0e5d92a71ad02366d3efeda9dbd3d25d35931a8ab5740bfb40523031513125b2",
+    "scope_digest": "sha256:0d64b0e64464a2db036e708b2839ca2d2cc13486efc93665daef6acaafc4176e",
     "supersedes_scope_digest": null
   }
 }
