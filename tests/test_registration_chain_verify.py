@@ -1,0 +1,140 @@
+"""Tests for scripts/registration_chain_verify.py.
+
+The chain is built from the committed engine fixture under fixture task IDs, so it never
+reads the live registry or live request files and cannot drift as the repository moves.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests" / "fixtures" / "canonical_task_registration" / "fixture.request.json"
+sys.path.insert(0, str(ROOT / "scripts"))
+# The collision check-in predicate runs from the predecessor tree (same set as the engine's own tests).
+CHECKIN_FILES = ("scripts/check_registry_collision_checkin.py", "scripts/evaluate_task_registry_collision_checkin.py",
+                 "scripts/task_registry_checkin_event_history.py",
+                 "scripts/validate_task_registration_substrate_resolution.py",
+                 "data/task-registry-global-invariants.json", "data/task-registry-general-checkin-caller-policy.json")
+
+import canonical_task_registration_transition as crt  # noqa: E402
+import goal_scope_seal  # noqa: E402
+
+spec = importlib.util.spec_from_file_location("registration_chain_verify",
+                                              ROOT / "scripts" / "registration_chain_verify.py")
+rcv = importlib.util.module_from_spec(spec)
+assert spec.loader is not None
+spec.loader.exec_module(rcv)
+
+
+def write(path: Path, value) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+def renamed(request: dict, new_id: str, generation: int) -> dict:
+    """The fixture under another task ID, its sealed-scope digest recomputed, observing `generation`."""
+    old_id = request["task_id"]
+    clone = json.loads(json.dumps(request).replace(old_id, new_id))
+    clone["observed_registry_generation"] = generation
+    clone["sealed_scope"]["scope_digest"] = goal_scope_seal.digest(clone["sealed_scope"]["scope"])
+    return clone
+
+
+class Chain(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.base = self.tmp / "base"
+        (self.base / "schemas").mkdir(parents=True)
+        shutil.copy(ROOT / crt.RECORD_SCHEMA_PATH, self.base / crt.RECORD_SCHEMA_PATH)
+        write(self.base / crt.REGISTRY, {"schema": "fixture", "generation": 41,
+                                         "tasks": [{"task_id": "EXISTING-001"}]})
+        write(self.base / crt.INDEX, {"tasks": [{"task_id": "INDEXED-001"}]})
+        for rel in CHECKIN_FILES:
+            (self.base / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, self.base / rel)
+        fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        self.a = renamed(fixture, "CHAIN-VERIFY-FIXTURE-A-001", 41)
+        self.b = renamed(fixture, "CHAIN-VERIFY-FIXTURE-B-001", 42)
+
+    def manifest(self, request: dict, name: str) -> Path:
+        path = self.tmp / "manifests" / name
+        write(path, request)
+        return path
+
+    def build_head(self, requests: list[tuple[dict, str]]) -> tuple[Path, list[Path]]:
+        head = self.tmp / "head"
+        shutil.copytree(self.base, head)
+        paths = []
+        for request, name in requests:
+            path = self.manifest(request, name)
+            body = crt.run("apply", path, head, head)
+            self.assertEqual(body["disposition"], "ALLOW", body)
+            paths.append(path)
+        return head, paths
+
+    def test_two_link_chain_verifies(self):
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        body = rcv.verify_chain(self.base, head, paths)
+        self.assertEqual(body["disposition"], "ALLOW", body)
+        self.assertEqual((body["base_tip"], body["final_generation"]), (41, 43))
+        self.assertEqual(body["authority_effect"], "NONE_REGISTRATION_ONLY")
+
+    def test_argument_order_does_not_matter(self):
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        self.assertEqual(rcv.verify_chain(self.base, head, list(reversed(paths)))["disposition"], "ALLOW")
+
+    def test_the_existing_verifier_refuses_the_second_link(self):
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        self.assertEqual(crt.run("verify", paths[1], self.base, head)["disposition"], "FAIL_CLOSED")
+
+    def test_tampered_output_is_refused_with_the_path(self):
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        record = head / crt.RECORDS / "CHAIN-VERIFY-FIXTURE-B-001.json"
+        record.write_bytes(record.read_bytes() + b" ")
+        body = rcv.verify_chain(self.base, head, paths)
+        self.assertEqual(body["failure_code"], "REGISTRATION_BYTES_DIVERGE", body)
+        self.assertIn(f"{crt.RECORDS}/CHAIN-VERIFY-FIXTURE-B-001.json", body["detail"]["diverged"])
+
+    def test_missing_output_is_refused(self):
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        (head / crt.RECORDS / "CHAIN-VERIFY-FIXTURE-A-001.json").unlink()
+        self.assertEqual(rcv.verify_chain(self.base, head, paths)["failure_code"], "REGISTRATION_NOT_APPLIED")
+
+    def test_gap_in_generations_is_refused(self):
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        gap = self.manifest(dict(self.b, observed_registry_generation=43), "gap.json")
+        body = rcv.verify_chain(self.base, head, [paths[0], gap])
+        self.assertEqual(body["failure_code"], "REGISTRATION_CHAIN_NOT_CONTIGUOUS", body)
+        for field in ("failed_predicate", "required_evidence_or_repair", "retry_entrypoint",
+                      "owning_existing_goal", "next_attempt"):
+            self.assertTrue(body.get(field), field)
+
+    def test_chain_must_start_at_the_base_tip(self):
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        late = [self.manifest(dict(self.a, observed_registry_generation=42), "a2.json"),
+                self.manifest(dict(self.b, observed_registry_generation=43), "b2.json")]
+        self.assertEqual(rcv.verify_chain(self.base, head, late)["failure_code"], "REGISTRATION_CHAIN_NOT_CONTIGUOUS")
+
+    def test_single_manifest_delegates_to_the_existing_verifier(self):
+        head, paths = self.build_head([(self.a, "a.json")])
+        body = rcv.verify_chain(self.base, head, paths)
+        self.assertEqual((body["disposition"], body["mode"]), ("ALLOW", "single-delegated"))
+        self.assertEqual(body["steps"][0], crt.run("verify", paths[0], self.base, head))
+
+    def test_base_tree_is_not_written(self):
+        before = {p.relative_to(self.base): p.read_bytes() for p in self.base.rglob("*") if p.is_file()}
+        head, paths = self.build_head([(self.a, "a.json"), (self.b, "b.json")])
+        rcv.verify_chain(self.base, head, paths)
+        after = {p.relative_to(self.base): p.read_bytes() for p in self.base.rglob("*") if p.is_file()}
+        self.assertEqual(before, after)
+
+
+if __name__ == "__main__":
+    unittest.main()
