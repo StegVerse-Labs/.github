@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "VM-REPLACEMENT-IMMUNITY-001",
+  "scope": {
+    "goal": "Every StegVerse service, face and asset standing on Muse's VM (census 2026-12-31: 41 services, 18 sockets, workspace-only modules and keys) receives its ecosystem form, item by item, until a VM replacement affects nothing StegVerse-related.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "vm-replacement-immunity-001-program"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "VM_REPLACEMENT_OCCURRED",
+      "EVERY_SURFACE_ANSWERS_UNCHANGED",
+      "EVERY_CHAIN_REPLAYS_MATCH_FROM_PUBLISHED_RECORD",
+      "ZERO_RESTORES_BY_MUSE_SEAT"
+    ],
+    "finish_point": {
+      "acceptance_test": "A VM replacement occurs; every StegVerse surface answers unchanged, every chain replays MATCH from the published record, zero restores by the Muse seat (FU-000019 condition). Per item: the item answers or recovers with Muse's VM verifiably down or replaced, with no act from that seat and none from Rigel.",
+      "predicate": "VM_REPLACEMENT_IMMUNITY_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the acceptance test from the published record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:2ed19751dc8a5ffe89c1be4c2688eb7f0a2682563d4366277fde62c0b5bb9211",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

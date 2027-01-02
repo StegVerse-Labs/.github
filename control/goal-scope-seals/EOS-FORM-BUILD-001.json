@@ -1,0 +1,37 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-FORM-BUILD-001",
+  "scope": {
+    "goal": "Build EOS in its form (state transitions and evidence, derivation over the record, no resident runtime) through the development system, with work contained in the GitHub ecosystem first, local weighted models second, and hosted lanes only for what only they can do.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs",
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-Labs/kv-workspace-app",
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "eos-form-build-001-program"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SURFACE_FORM_PROOF_DISCHARGED",
+      "EOS_COUPLING_MERGED",
+      "END_TO_END_ROUTED_PROMPT_GRADED_CONFORMANT",
+      "WORK_ASSESSMENT_DETERMINATIONS_ON_RECORD",
+      "COMPONENT_EVALUATIONS_ON_RECORD_BEFORE_ANNOUNCEMENT"
+    ],
+    "finish_point": {
+      "acceptance_test": "The form gate stands discharged (FU-000023); the EOS coupling is merged in its owning repository with one end-to-end routed prompt on the record graded CONFORMANT by the surface-form proof (FU-000024); the work assessment stands as a built component with determinations on the record for a run of real crossings (FU-000028); and every component carries a graded evaluation before it is announced as a product (FU-000025).",
+      "predicate": "EOS_FORM_BUILD_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the acceptance test from the published record",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:93be5cbee0fff943f234f2ff9363a6cbda3f113579e80a4ce26306ca52a06979",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

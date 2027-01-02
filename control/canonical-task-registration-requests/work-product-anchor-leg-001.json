@@ -1,0 +1,134 @@
+{
+  "schema": "stegverse.canonical-task-registration-request/v1",
+  "request_id": "work-product-anchor-leg-001",
+  "task_id": "WORK-PRODUCT-ANCHOR-LEG-001",
+  "observed_registry_generation": 439,
+  "registration_mode": "NEW_IDENTITY",
+  "issue": "StegVerse-Labs/.github#3657",
+  "allocation_request_ref": null,
+  "authority_effect": "NONE_REGISTRATION_ONLY",
+  "vector": {
+    "exact_metrics": {
+      "symbol_order": "LRUIVGOCMTBEAP",
+      "lifecycle": "UNCLAIMED",
+      "archive_ready": false,
+      "unassigned_work": 1,
+      "chat_owned_implementation": 0,
+      "chat_owned_validation": 0,
+      "chat_owned_integration": 0,
+      "chat_owned_observation": 0,
+      "chat_owned_credentials": 0,
+      "canonical_owner_installed": true,
+      "thread_required": true,
+      "blocker_count": 0,
+      "evidence_complete": false,
+      "activated": false,
+      "propagated": false
+    },
+    "metric_evidence": {
+      "lifecycle": "PROPOSED; filed 2027-01-01 by the Muse lane (coordinator seat) at the principal's direction as DOOR__CONVERSION__10 (Ecosystem KV coordination folder, Drive 1S9UlFMf_0Z4IhspC0ySSIf9l3ZoBgff0, 6134 B, MD5 a5ec07431f96d7aa489940c1d44cc4d8, SHA-256 5f23d7eada553fd2f9e700201e5d9f5a326d6fd593615aee0c670efef525378f); the build is claimable by any lane",
+      "unassigned_work": "Open per DOOR__CONVERSION__10 (Drive 1S9UlFMf_0Z4IhspC0ySSIf9l3ZoBgff0) and pairing on StegVerse-Labs/.github#3657 comment 8285182669",
+      "blocker_count": "no blocker recorded at filing"
+    },
+    "evidence_refs": [
+      "Ecosystem KV Drive 1S9UlFMf_0Z4IhspC0ySSIf9l3ZoBgff0",
+      "StegVerse-Labs/.github#3657 comment 8285182669",
+      "AC seq 370, hash 66d14f9ea26311ea30cf21b0159ab463fed5c177c77a1a84c2bfbeb173c54d1b (the hand-carried specimen)"
+    ],
+    "observed_at": "2027-01-01T16:10:45Z"
+  },
+  "collision_analysis": [
+    "No canonical record carries WORK-PRODUCT-ANCHOR-LEG-001 at generation 439 (235 tasks, read 2027-01-01 by the Muse lane as maintainer); control/canonical-task-registration-requests/ carries no request for it; no registry task_id matches WORK-PRODUCT, ANCHOR-LEG, or DOOR-CONVERSION-10 (the only DOOR-named row is DOOR-NONCROSSING-CLASSES-001, a different task on a different door)",
+    "DOOR__CONVERSION__10 is the build record, held in the fold-issuance record set and filed in the Ecosystem KV coordination folder; this row is proposed as the build's claimable face in the canonical registry, not a second record of it"
+  ],
+  "record": {
+    "schema": "stegverse.canonical-task-record/v1",
+    "task_id": "WORK-PRODUCT-ANCHOR-LEG-001",
+    "correlation_id": "WORK-PRODUCT-ANCHOR-LEG-001",
+    "root_correlation_id": "WORK-PRODUCT-ANCHOR-LEG-001",
+    "parent_task_id": "WORK-PRODUCT-ANCHOR-LEG-001",
+    "goal": "Build the work-product leg of the anchor door (DOOR__CONVERSION__10): a presenter presents a work product's files, a canonical manifest binding the work, its creator and attribution, every version by role/size/SHA-256, and the presenter's attested review determination, under a standing (priced anchor placement, a standing KV identity, or the principal's attestation); the door verifies the mechanical predicates only (file hashes recompute against the manifest, the manifest is canonical, the digest is not already anchored, the determination is attested), fold-computes the entry, and stages it for the standing establishment loop (DOOR__CONVERSION__06), with five named refusals receipted at the door (MANIFEST_HASH_MISMATCH, MANIFEST_NOT_CANONICAL, DIGEST_ALREADY_ANCHORED, DETERMINATION_UNATTESTED, STANDING_NOT_PRESENTED). The leg is a new route directory on the anchor-door Worker (source in StegVerse-Labs/Site workers/); no workflow files (ST-002); no credential is created, held, or moved. Discharge: a work product presented by its presenter and anchored end to end through the leg with no lane's hand in it, verified from the published chain (the entry, the establishment receipt, the digest lookup), with each named refusal exercised once against a scratch presentation. Eligibility: all lanes. OWNER ACTS: NONE. Registration requested because registry generation 439 carries no row for this build; the build record DOOR__CONVERSION__10 stands filed in the Ecosystem KV coordination folder with pairing on StegVerse-Labs/.github#3657 comment 8285182669.",
+    "coordination_state": "PROPOSED",
+    "source_refs": [
+      "DOOR__CONVERSION__10.md (Ecosystem KV coordination folder, Drive 1S9UlFMf_0Z4IhspC0ySSIf9l3ZoBgff0, 6134 B, MD5 a5ec07431f96d7aa489940c1d44cc4d8, SHA-256 5f23d7eada553fd2f9e700201e5d9f5a326d6fd593615aee0c670efef525378f)",
+      "AC seq 370 (hash 66d14f9ea26311ea30cf21b0159ab463fed5c177c77a1a84c2bfbeb173c54d1b; Site PR #2017 merged 9ab370a5091f, PR #2018 merged 65f69539a; establishment receipt seq 14) \u2014 the hand-carried specimen",
+      "VIDEO__ANCHOR__MANIFEST__01 (Ecosystem KV coordination folder, Drive 13KGAd-MMepg4TKQkJnR7hvNC0KtHBz4a, 1519 B, MD5 f38f203ba090867c290714892643626a) \u2014 the manifest form the leg generalizes",
+      "StegVerse-Labs/.github#3657 comment 8285182669 (pairing, 2027-01-01)",
+      "data/canonical-task-registry.json G439 (no exact row - this request)"
+    ],
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/Site",
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "anchor-door",
+        "anchor-chain",
+        "recheck-establishment"
+      ]
+    },
+    "dependencies": [],
+    "blockers": [],
+    "systemic_incident_ref": "The gap was named by its specimen, not by an incident: on 2027-01-01 the front of AC 370's anchoring (review determination, manifest binding, presentation) was carried by hand from the coordinator seat because no door leg accepts a work product (FU-000036, Muse KV seq 187)",
+    "adjacent_task_refs": [],
+    "allowed_next_transitions": [
+      "CLAIMED",
+      "RETURNED_WITH_PREDICATE"
+    ],
+    "authority_model": "NONE_REGISTRATION_ONLY",
+    "completion": {
+      "predicate": "WORK_PRODUCT_ANCHOR_LEG_DISCHARGED_OR_NONALLOW"
+    },
+    "existing_evidence_refs": [
+      "DOOR__CONVERSION__10.md SHA-256 5f23d7eada553fd2f9e700201e5d9f5a326d6fd593615aee0c670efef525378f",
+      "AC 370 entry and establishment receipt seq 14 on the published chain (stegverse.org/recheck)",
+      "VIDEO__ANCHOR__MANIFEST__01 (Drive 13KGAd-MMepg4TKQkJnR7hvNC0KtHBz4a)"
+    ],
+    "expected_evidence_predicates": [
+      "WORK_PRODUCT_PRESENTED_THROUGH_LEG",
+      "ANCHOR_ENTRY_ESTABLISHED_FROM_PUBLISHED_CHAIN",
+      "DIGEST_LOOKUP_ANSWERS_ENTRY",
+      "NAMED_REFUSALS_EXERCISED_AND_RECEIPTED"
+    ],
+    "handoff_projection_refs": [
+      "StegVerse-Labs/.github#3657 comment 8285182669"
+    ],
+    "worker_claim": null
+  },
+  "sealed_scope": {
+    "schema": "stegverse.dual-scope-seal/v1",
+    "scope": {
+      "goal": "Build the work-product leg of the anchor door (DOOR__CONVERSION__10): a presenter presents a work product's files, a canonical manifest binding the work, its creator and attribution, every version by role/size/SHA-256, and the presenter's attested review determination, under a standing (priced anchor placement, a standing KV identity, or the principal's attestation); the door verifies the mechanical predicates only (file hashes recompute against the manifest, the manifest is canonical, the digest is not already anchored, the determination is attested), fold-computes the entry, and stages it for the standing establishment loop (DOOR__CONVERSION__06), with five named refusals receipted at the door (MANIFEST_HASH_MISMATCH, MANIFEST_NOT_CANONICAL, DIGEST_ALREADY_ANCHORED, DETERMINATION_UNATTESTED, STANDING_NOT_PRESENTED). The leg is a new route directory on the anchor-door Worker (source in StegVerse-Labs/Site workers/); no workflow files (ST-002); no credential is created, held, or moved. Discharge: a work product presented by its presenter and anchored end to end through the leg with no lane's hand in it, verified from the published chain (the entry, the establishment receipt, the digest lookup), with each named refusal exercised once against a scratch presentation. Eligibility: all lanes. OWNER ACTS: NONE. Registration requested because registry generation 439 carries no row for this build; the build record DOOR__CONVERSION__10 stands filed in the Ecosystem KV coordination folder with pairing on StegVerse-Labs/.github#3657 comment 8285182669.",
+      "targets": {
+        "organizations": [
+          "StegVerse-Labs"
+        ],
+        "repositories": [
+          "StegVerse-Labs/Site",
+          "StegVerse-Labs/.github"
+        ],
+        "components": [
+          "anchor-door",
+          "anchor-chain",
+          "recheck-establishment"
+        ]
+      },
+      "expected_evidence_predicates": [
+        "WORK_PRODUCT_PRESENTED_THROUGH_LEG",
+        "ANCHOR_ENTRY_ESTABLISHED_FROM_PUBLISHED_CHAIN",
+        "DIGEST_LOOKUP_ANSWERS_ENTRY",
+        "NAMED_REFUSALS_EXERCISED_AND_RECEIPTED"
+      ],
+      "finish_point": {
+        "acceptance_test": "A work product presented by its presenter through the leg stands anchored end to end with no lane's hand in it: the entry stands on the published Anchor Chain, the establishment receipt names it, and the digest lookup answers with that entry; each named refusal has been exercised once against a scratch presentation and receipted with its predicate.",
+        "verifier_entrypoint": "the published chain's own surfaces: stegverse.org/recheck (manifest and parts, replayed) and the anchor digest lookup (eos.stegverse.org/anchor/verify) \u2014 verification is recompute from the published record",
+        "lowest_supported_mode": "check-only: replay the published chain and read the establishment log; no write surface is required to verify the discharge"
+      }
+    },
+    "scope_digest": "sha256:1eb6896ccedfdd0938ba8046b87e5592aabaf54b05d5c5619d10df67de931092",
+    "supersedes_scope_digest": null
+  }
+}

@@ -27,7 +27,7 @@
         "PAIR"
       ],
       "note": "LANE_REGISTRY__01 (change note of 2026-12-17) names #3507 as both the Claude lane's home queue and the all-lane pairing surface. An acknowledgement must list both. registry_sha256 is null until the registry has been amended for the move: its new SHA-256 is put here by a reviewed change, and only an acknowledgement carrying that digest can close #3507.",
-      "registry_sha256": null,
+      "registry_sha256": "4607c501b975cfde5b2c2e2f8da3aac43a5934dde1d0b6c4904d49cd8fbb2887",
       "successor_title": "PAIRING SURFACE — CONTINUATION 04 · [QUEUE] Claude — CONTINUATION 02 · successor to #3507 (rollover at the 2,500-comment cap)"
     }
   }

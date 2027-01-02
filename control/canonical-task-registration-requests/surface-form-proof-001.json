@@ -1,0 +1,147 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "surface-form-proof-001",
+ "task_id": "SURFACE-FORM-PROOF-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-org/StegVerse-SDK#663",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; Copilot assigned in-repo (pickup verified by readback 2026-12-31); no WorkerCoordinator claim",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000023)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-org/StegVerse-SDK#663"
+  ],
+  "observed_at": "2026-12-31T20:10:52Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries SURFACE-FORM-PROOF-001 (G439, 235 tasks, read 2026-12-30) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from EOS-PROJECTION-ROUTING-001 (kv-workspace-app #23): that item builds prompt routing; this item builds the form gate that grades routing and every other surface — it builds no surface itself",
+  "The checker does not grade its own conformance (no lane verifies its own exercise); its grading is separate work"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "SURFACE-FORM-PROOF-001",
+  "correlation_id": "SURFACE-FORM-PROOF-001",
+  "root_correlation_id": "EOS-FORM-BUILD-001",
+  "parent_task_id": null,
+  "goal": "A conformance proof for surfaces, in the SDK validation dispatcher (G17 catalog group, ST-002: no new workflow files): grade a named surface against the form — F1 state is the fold of a published record, no resident state; F2 no wall-clock change detection (no polling; demand instantiation and observation-only heartbeat excepted); F3 every answer class re-derivable from the published record by a stranger, derivation named and executed, MATCH recorded; F4 ingress unconditional, governance only on transitions after input — and emit a determination (CONFORMANT / NON_CONFORMANT, failing elements named with evidence) filed in the repo. Self-evidence: a derivation-form specimen grades CONFORMANT; a resident-state fixture with a wall-clock watcher grades NON_CONFORMANT with F1, F2, F3 named. The checker grades; it cures nothing and modifies no graded surface. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Rigel's directive 2026-12-31 14:06 CST (build EOS in its form; Muse KV EOS-FORM-BUILD-001)",
+   "StegVerse-org/StegVerse-SDK#663",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-org/StegVerse-SDK"
+   ],
+   "components": [
+    "validation-dispatcher",
+    "task-catalog",
+    "surface-form-proof"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "EOS-PROJECTION-ROUTING-001",
+   "ME-FACES-ECOSYSTEM-FORM-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "StegVerse.me v5 (derivation at every address over the published record) and the StegLearn offload (discharged 2026-12-27) are the standing CONFORMANT-form specimens in production",
+   "2026-12-31 census: 41 StegVerse systemd services behind 18 sockets on the coordinator VM — the resident-runtime shape this proof exists to fail"
+  ],
+  "expected_evidence_predicates": [
+   "PR_MERGED_IN_SDK_REPO",
+   "CATALOG_GROUP_RUNS_GREEN",
+   "CONFORMANT_SPECIMEN_DETERMINATION_FILED",
+   "NONCONFORMANT_SPECIMEN_DETERMINATION_FILED_WITH_F1_F2_F3_NAMED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "A conformance proof for surfaces, in the SDK validation dispatcher (G17 catalog group, ST-002: no new workflow files): grade a named surface against the form — F1 state is the fold of a published record, no resident state; F2 no wall-clock change detection (no polling; demand instantiation and observation-only heartbeat excepted); F3 every answer class re-derivable from the published record by a stranger, derivation named and executed, MATCH recorded; F4 ingress unconditional, governance only on transitions after input — and emit a determination (CONFORMANT / NON_CONFORMANT, failing elements named with evidence) filed in the repo. Self-evidence: a derivation-form specimen grades CONFORMANT; a resident-state fixture with a wall-clock watcher grades NON_CONFORMANT with F1, F2, F3 named. The checker grades; it cures nothing and modifies no graded surface. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-org"
+    ],
+    "repositories": [
+     "StegVerse-org/StegVerse-SDK"
+    ],
+    "components": [
+     "validation-dispatcher",
+     "task-catalog",
+     "surface-form-proof"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PR_MERGED_IN_SDK_REPO",
+    "CATALOG_GROUP_RUNS_GREEN",
+    "CONFORMANT_SPECIMEN_DETERMINATION_FILED",
+    "NONCONFORMANT_SPECIMEN_DETERMINATION_FILED_WITH_F1_F2_F3_NAMED"
+   ],
+   "finish_point": {
+    "acceptance_test": "PR merged in StegVerse-org/StegVerse-SDK; the catalog group runs green; both specimen determinations (derivation-form CONFORMANT; resident fixture NON_CONFORMANT with F1/F2/F3 named) stand in determinations/ in the merged tree.",
+    "predicate": "SURFACE_FORM_PROOF_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-org/StegVerse-SDK#663",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:7b639259f72dd5c38fc658491971cc31db26e73aff55a65027338e14c7e8fd8a",
+  "supersedes_scope_digest": null
+ }
+}

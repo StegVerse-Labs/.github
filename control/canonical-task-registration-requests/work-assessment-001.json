@@ -1,0 +1,148 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "work-assessment-001",
+ "task_id": "WORK-ASSESSMENT-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-org/StegVerse-SDK#665",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; Copilot assigned in-repo (pickup verified by assignee readback 2026-12-31); no WorkerCoordinator claim",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000028)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-org/StegVerse-SDK#665"
+  ],
+  "observed_at": "2026-12-31T20:23:25Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries WORK-ASSESSMENT-001 (G439, 235 tasks, read 2026-12-30) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from SURFACE-FORM-PROOF-001 (SDK#663): that item grades surfaces against the form; this item routes work under the flow — the assessment's own conformance is graded by the proof, not by itself",
+  "The reference apparatus stands in GCAT-BCAT-Engine/workflows/math_solver/ under its own Org; this item generalizes its schema inside the SDK and changes nothing there"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "WORK-ASSESSMENT-001",
+  "correlation_id": "WORK-ASSESSMENT-001",
+  "root_correlation_id": "EOS-FORM-BUILD-001",
+  "parent_task_id": null,
+  "goal": "The EOS flow's routing determination as a built component: a schema and a dispatcher validation group generalizing the GCAT-BCAT-Engine math-solver compute-request schema (manifest-bound: budget authorization, maximum cost, execution authority; ECAT/ICAT gates; tiered ceilings) from math compute to all work. An assessment determination names, per part of a unit of work: carrier class (ECOSYSTEM_CONTAINED / LOCAL_WEIGHT / HOSTED_LANE_REQUIRED), the reason for any hosted part, its budget bound in the smallest sufficient form, and the return specification for local finishing. Form rules: no hosted part without a named reason; every hosted part carries a bound and a return specification; the all-local determination is valid and preferred. The component is a schema and a validator producing a record at a crossing — no resident state, no scheduler, no polling. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Rigel's directive 2026-12-31 14:06 CST and flow determination 14:14 CST (Muse KV EOS-FORM-BUILD-001/-002)",
+   "StegVerse-org/StegVerse-SDK#665",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-org"
+   ],
+   "repositories": [
+    "StegVerse-org/StegVerse-SDK"
+   ],
+   "components": [
+    "work-assessment",
+    "validation-dispatcher",
+    "task-catalog"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "SURFACE-FORM-PROOF-001",
+   "EOS-COUPLING-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "GCAT-BCAT-Engine/workflows/math_solver/: stegverse_math_solver_orchestrator_v1.yml and research_engine/schemas/math-solver-compute-request.schema.json stand as the reference build (reviewed 2026-11-06; the method confirmed by the principal 2026-12-31)"
+  ],
+  "expected_evidence_predicates": [
+   "PR_MERGED_IN_SDK_REPO",
+   "SCHEMA_AND_GROUP_GREEN",
+   "ALL_LOCAL_SPECIMEN_VALIDATES",
+   "MIXED_SPECIMEN_VALIDATES",
+   "DEFECTIVE_SPECIMEN_FAILS_NAMED"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "The EOS flow's routing determination as a built component: a schema and a dispatcher validation group generalizing the GCAT-BCAT-Engine math-solver compute-request schema (manifest-bound: budget authorization, maximum cost, execution authority; ECAT/ICAT gates; tiered ceilings) from math compute to all work. An assessment determination names, per part of a unit of work: carrier class (ECOSYSTEM_CONTAINED / LOCAL_WEIGHT / HOSTED_LANE_REQUIRED), the reason for any hosted part, its budget bound in the smallest sufficient form, and the return specification for local finishing. Form rules: no hosted part without a named reason; every hosted part carries a bound and a return specification; the all-local determination is valid and preferred. The component is a schema and a validator producing a record at a crossing — no resident state, no scheduler, no polling. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-org"
+    ],
+    "repositories": [
+     "StegVerse-org/StegVerse-SDK"
+    ],
+    "components": [
+     "work-assessment",
+     "validation-dispatcher",
+     "task-catalog"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PR_MERGED_IN_SDK_REPO",
+    "SCHEMA_AND_GROUP_GREEN",
+    "ALL_LOCAL_SPECIMEN_VALIDATES",
+    "MIXED_SPECIMEN_VALIDATES",
+    "DEFECTIVE_SPECIMEN_FAILS_NAMED"
+   ],
+   "finish_point": {
+    "acceptance_test": "PR merged in StegVerse-org/StegVerse-SDK; schema and catalog group green; three specimen determinations stand in the merged tree (all-local validates, mixed validates, defective fails with the rule named).",
+    "predicate": "WORK_ASSESSMENT_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-org/StegVerse-SDK#665",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:1bfbde70c1186f304c060a3aad446e8188e53badaac8ffa980d4eb601f0d096b",
+  "supersedes_scope_digest": null
+ }
+}

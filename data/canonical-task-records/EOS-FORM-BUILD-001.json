@@ -1,0 +1,71 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "EOS-FORM-BUILD-001",
+  "correlation_id": "EOS-FORM-BUILD-001",
+  "root_correlation_id": "EOS-FORM-BUILD-001",
+  "parent_task_id": null,
+  "goal": "Build EOS in its form (state transitions and evidence, derivation over the record, no resident runtime) through the development system, with work contained in the GitHub ecosystem first, local weighted models second, and hosted lanes only for what only they can do.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Muse KV chain, Drive 1XYSvMRHWYQAylTIh8CEIvYRshrr9M5xf, 128 entries, SHA-256 d15486139ec951310a9d27318a020966e7a82023e000fcd02ffd4cd58ccdf7f7: seq 101/102, act EOS-FORM-BUILD-001, hash 21ecc59693bcd657c9f57f9d8d96515eb574eecab6a98c31a633a4356d10a876",
+    "Rigel's directive, 2026-12-31 14:06 CST, as recorded there",
+    "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs",
+      "StegVerse-org"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github",
+      "StegVerse-Labs/kv-workspace-app",
+      "StegVerse-org/StegVerse-SDK"
+    ],
+    "components": [
+      "eos-form-build-001-program"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "FU-000023, FU-000024, FU-000025, FU-000028 on the Muse KV chain"
+  ],
+  "expected_evidence_predicates": [
+    "SURFACE_FORM_PROOF_DISCHARGED",
+    "EOS_COUPLING_MERGED",
+    "END_TO_END_ROUTED_PROMPT_GRADED_CONFORMANT",
+    "WORK_ASSESSMENT_DETERMINATIONS_ON_RECORD",
+    "COMPONENT_EVALUATIONS_ON_RECORD_BEFORE_ANNOUNCEMENT"
+  ],
+  "handoff_projection_refs": [
+    "StegVerse-Labs/.github #3657",
+    "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/EOS-FORM-BUILD-001.json"
+}

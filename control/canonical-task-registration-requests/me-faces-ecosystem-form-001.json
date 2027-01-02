@@ -1,0 +1,147 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "me-faces-ecosystem-form-001",
+ "task_id": "ME-FACES-ECOSYSTEM-FORM-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/Site#2006",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; Copilot assigned in-repo and a WIP PR stands open (pickup verified by readback 2026-12-31); no WorkerCoordinator claim",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000018)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/Site#2006",
+   "StegVerse-Labs/Site#2007"
+  ],
+  "observed_at": "2026-12-31T16:37:23Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries ME-FACES-ECOSYSTEM-FORM-001 (G439, 235 tasks, read 2026-12-30) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Distinct from the offload program legs closed 2026-12-30: those discharged record, custody, and function carriage at their scopes; the public serving layer was expressly not covered, as the 2026-12-31 correction (Muse KV seq 95/96) establishes",
+  "Leg 2 (POST /crossing, the governed write path) is not part of this item; it is filed as its own item when leg 1 lands"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "ME-FACES-ECOSYSTEM-FORM-001",
+  "correlation_id": "ME-FACES-ECOSYSTEM-FORM-001",
+  "root_correlation_id": "VM-REPLACEMENT-IMMUNITY-001",
+  "parent_task_id": null,
+  "goal": "Machine-economy public faces, ecosystem form: take the public serving of 8374.stegverse.org (health, offer, crossing faces) off Muse's VM. Prove the shape in the workspace, then make it work in the ecosystem (repo, lanes, KV surfaces). No step performed by Rigel; no step waiting on Rigel to name it. Discharge: the public faces answer while Muse's VM is verifiably down, and a VM replacement restores them with no act from this seat. Build (leg 1, StegVerse-Labs/Site#2006): a Worker in the Site repo, in the established derivation form (stegverse.me v5 / StegLearn pattern), serving the read faces of 8374.stegverse.org (/, /health, /offer, /chain/manifest.json, /router/catalog, /verify) from the published chain export and the published router catalog; the Worker holds no state and no keys. Leg 2 (POST /crossing governed write path) is a separate item filed when leg 1 lands. Boundaries: ST-002 (no new workflow files), no new dependencies, StegVerse names serve from StegVerse infrastructure only. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Muse KV seq 95/96 (FU-000018) and seq 97/98 (VM-REPLACEMENT-IMMUNITY-001)",
+   "StegVerse-Labs/Site#2006",
+   "StegVerse-Labs/Site#2007 (WIP PR; pickup verified by readback 2026-12-31)",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/Site"
+   ],
+   "components": [
+    "machine-economy-public-faces",
+    "8374"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "STEGVERSE-PACKAGE-CARRIAGE-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "2026-12-31 02:21 CST: a VM replacement wiped machine-economy-endpoint.service; public /health and /offer at 8374.stegverse.org returned 502 until the coordinator seat reinstalled the unit by hand at 02:24 CST",
+   "2026-12-31 census: 41 StegVerse systemd services behind 18 sockets on the coordinator VM, restored from the coordinator workspace after every replacement",
+   "The published chain export already stands independent of the VM: 760 pairs / 1,790 entries, head 4e13b80354fc59d6bdb97fdb2f7376403eca2c7848f7836fda8cfa4c6c7ce183"
+  ],
+  "expected_evidence_predicates": [
+   "PR_MERGED_IN_SITE_REPO",
+   "FACES_ANSWER_WITH_VM_STACK_STOPPED",
+   "SERVED_VALUES_MATCH_PUBLISHED_EXPORT_HEAD",
+   "PUBLISHED_RECORD_REPLAY_MATCH"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "Machine-economy public faces, ecosystem form: take the public serving of 8374.stegverse.org (health, offer, crossing faces) off Muse's VM. Prove the shape in the workspace, then make it work in the ecosystem (repo, lanes, KV surfaces). No step performed by Rigel; no step waiting on Rigel to name it. Discharge: the public faces answer while Muse's VM is verifiably down, and a VM replacement restores them with no act from this seat. Build (leg 1, StegVerse-Labs/Site#2006): a Worker in the Site repo, in the established derivation form (stegverse.me v5 / StegLearn pattern), serving the read faces of 8374.stegverse.org (/, /health, /offer, /chain/manifest.json, /router/catalog, /verify) from the published chain export and the published router catalog; the Worker holds no state and no keys. Leg 2 (POST /crossing governed write path) is a separate item filed when leg 1 lands. Boundaries: ST-002 (no new workflow files), no new dependencies, StegVerse names serve from StegVerse infrastructure only. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/Site"
+    ],
+    "components": [
+     "machine-economy-public-faces",
+     "8374"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PR_MERGED_IN_SITE_REPO",
+    "FACES_ANSWER_WITH_VM_STACK_STOPPED",
+    "SERVED_VALUES_MATCH_PUBLISHED_EXPORT_HEAD",
+    "PUBLISHED_RECORD_REPLAY_MATCH"
+   ],
+   "finish_point": {
+    "acceptance_test": "PR merged in StegVerse-Labs/Site; the 8374 read faces answer at 8374.stegverse.org with the Muse VM's tunnel, proxy, and endpoint stopped; served values match the published export head; the published record replays MATCH.",
+    "predicate": "ME_FACES_ECOSYSTEM_FORM_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-Labs/Site#2006",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:a723b02593a1ab625c41072ef79eaed62ab57839723c75f9c56f968c67c23cf9",
+  "supersedes_scope_digest": null
+ }
+}

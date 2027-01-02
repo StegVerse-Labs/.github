@@ -7451,6 +7451,18 @@
   {
    "always": false,
    "exclude": [],
+   "id": "tests/test_sf5_readers.py",
+   "inputs": [],
+   "surfaces": [
+    "tests/test_sf5_readers.py"
+   ],
+   "tests": [
+    "tests/test_sf5_readers.py"
+   ]
+  },
+  {
+   "always": false,
+   "exclude": [],
    "id": "tests/test_sharded_canonical_work_ingress.py",
    "inputs": [],
    "surfaces": [
@@ -12974,6 +12986,16 @@
    "data/canonical-task-records/**",
    "scripts/stegindex_preflight_gate.py"
   ],
+  "scripts/sf5_read.py": [
+   "scripts/estimate_worker_cost_basis.py"
+  ],
+  "scripts/sf5_report.py": [
+   "scripts/sf5_rail.py"
+  ],
+  "scripts/sf5_selfcheck.py": [
+   "control/worker-cost-observations.json",
+   "scripts/sf5_read.py"
+  ],
   "scripts/stage_hil_esrl_exact_byte_acceptance.py": [
    "control/task-vectors/SHWP-HIL-SOVEREIGN-RECEIVER-001.json",
    "control/worker-registry.d/hil-sovereign-receiver-001.json",
@@ -16892,6 +16914,12 @@
   "tests/test_session_build_preflight.py": [
    "README.md",
    "scripts/session_build_preflight.py"
+  ],
+  "tests/test_sf5_readers.py": [
+   "scripts/sf5_rail.py",
+   "scripts/sf5_read.py",
+   "scripts/sf5_report.py",
+   "scripts/sf5_selfcheck.py"
   ],
   "tests/test_sharded_canonical_work_ingress.py": [
    "data/canonical-task-records/**",

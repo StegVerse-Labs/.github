@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "PAIRING-ROLLOVER-CONFORMANCE-001",
+  "scope": {
+    "goal": "Conform the pairing-rollover automation to the principal's described build (stated by him 2026-12-31): the successor issue opens on comment 2,499; comment 2,500 on the predecessor states the link plus the hash, for any lane to follow the path; the predecessor's close is part of the same automated act; no step waits on any lane. As built, the automation deviates twice — it prepares the successor at 2,400 comments and gates the close on a registrar's acknowledgement chain (registry amendment, activation-file digest by reviewed change, exact-form ACK line on the successor) — and its final notice on #3507 (comment 8230701683, 2026-12-30) carried the link but no hash and expressly deferred the move. The conformance removes the acknowledgement machinery (the activation file keeps only its enable hold), opens the successor at the 2,499 transition, states link plus hash in the final comment, and closes the predecessor in the same act, preserving the script's idempotency and refusal-safety properties. The registry amendment remains the maintainer's ordinary record work, no longer a gate on the close. OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "pairing-rollover",
+        "rollover-script",
+        "activation-file"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PR_MERGED_IN_DOTGITHUB_REPO",
+      "ROLLOVER_TEST_SUITE_GREEN",
+      "DRY_RUN_SHOWS_SPEC_SEQUENCE",
+      "NO_ACKNOWLEDGEMENT_STEP_IN_RUN"
+    ],
+    "finish_point": {
+      "acceptance_test": "PR merged in StegVerse-Labs/.github; the rollover test suite green against the new form; a dry run at the threshold showing the specified sequence with no acknowledgement step.",
+      "predicate": "PAIRING_ROLLOVER_CONFORMANCE_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-Labs/.github#3683",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:6ddfa3693ccf51c7bbd1ae9096cc406921a4286b71c257bc43107690881158e7",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

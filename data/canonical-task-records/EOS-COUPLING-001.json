@@ -1,0 +1,73 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "EOS-COUPLING-001",
+  "correlation_id": "EOS-COUPLING-001",
+  "root_correlation_id": "EOS-FORM-BUILD-001",
+  "parent_task_id": null,
+  "goal": "The EOS face's part of the flow coupling, in derivation form: a prompt entered at EOS runs under a work-assessment determination (WORK-ASSESSMENT-001); ecosystem-contained and local-weight parts are carried at the local layer; hosted-lane parts cross only as the determination bounds them; results return for local processing; the response is composed at the local layer; the whole crossing is receipted into a crossing record that replays, and the face derives what it shows from that record at access — no resident state, no polling. Succeeds EOS-PROJECTION-ROUTING-001 (kv-workspace-app #23) in form; neither item claims the other's discharge. Discharge: merged PR, one end-to-end routed prompt on the record, and a CONFORMANT grade from the surface-form proof (SDK#663) or the grade standing as the named remainder. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Rigel's directive 2026-12-31 14:06 CST and flow determination 14:14 CST (Muse KV EOS-FORM-BUILD-001/-002)",
+    "StegVerse-Labs/kv-workspace-app#27",
+    "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/kv-workspace-app"
+    ],
+    "components": [
+      "eos-face",
+      "crossing-record",
+      "flow-coupling"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "EOS-PROJECTION-ROUTING-001",
+    "SURFACE-FORM-PROOF-001",
+    "WORK-ASSESSMENT-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Issue #23 on this repo carries the standing StegTalk-to-EOS response-window form (comments 8237999430, 8238534800), carried into this item as the crossing's response-window rule",
+    "StegVerse.me v5 stands in production as the derivation-at-access pattern this face follows"
+  ],
+  "expected_evidence_predicates": [
+    "PR_MERGED_IN_KV_WORKSPACE_APP",
+    "END_TO_END_ROUTED_PROMPT_ON_RECORD",
+    "SURFACE_FORM_GRADE_CONFORMANT_OR_NAMED_REMAINDER"
+  ],
+  "handoff_projection_refs": [
+    "StegVerse-Labs/.github #3507",
+    "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/EOS-COUPLING-001.json"
+}
