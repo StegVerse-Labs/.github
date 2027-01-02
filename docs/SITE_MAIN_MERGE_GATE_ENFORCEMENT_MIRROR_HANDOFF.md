@@ -1,5 +1,7 @@
 # Site main merge-gate enforcement — mirror handoff
 
+Discharge is a filed receipt in the coordination folder. An in-chat summary does not discharge the task.
+
 Proposed task `SITE-MAIN-MERGE-GATE-ENFORCEMENT-001`, derived COSV `10100000110000`, proposed G432 → G433. Parent `SITE-RECHECK-CLAIM-COSV-REMEDIATION-001`; intake [Labs #3638](https://github.com/StegVerse-Labs/.github/issues/3638). Scope seal `sha256:c51c4a7c6e91586ebcb680c5ed23c137988335f2dcd266b5c05770febbc8fae2`. Registration-only: no admission, claim/fence, merge-control mutation, deployment, new runtime or provider credential issued.
 
 ## Verified findings
@@ -21,3 +23,38 @@ Proposed task `SITE-MAIN-MERGE-GATE-ENFORCEMENT-001`, derived COSV `101000001100
 4. Hand provider promotion evidence and the above controls to existing SPPA owner; no production setting, promotion or custody change under this goal. Preserve provenance of the historic failures. Update Site README/handoff and record rule/merge/promotion-boundary evidence, then release bounded claim by authentic owner.
 
 This task is not a live claim. Scope excludes new providers, credentials, chain edits, social source repair, authority-plane changes and runtime activation. Main at derivation Labs `ccaab8401d581680a61d242faedb0ac0bd67c25a`, 5336/5336 Git archive blob hashes matched; local canonical plan/apply/verify and collision check-in ALLOW for one proposed registry row (not admission).
+
+## 2026-12-26 — writer migration review
+
+The [direct-writer transition plan](SITE_WRITER_PROTECTED_PR_REVIEW.md) pins seven workflows and two existing PR transport examples on current Site source. Nine source assertions and eight disposable-Git controls passed. Conectrr and VA status commits show why bypass-free enforcement needs producer migration. TIDC has an additional direct writer without a CI-skip marker, and several generated paths currently match operational triggers. CFP and the additional writer candidates identified in the scan remain with their existing owners. Require reviewed exact generated paths, authenticated producer and P4 scope, current-base validation and transport-trigger readback before enabling effective rules. The plan is a review proposal and has no effect on the canonical task state, GitHub rules or runtime.
+
+### Direct-writer trigger replay
+
+[Owner-review draft #3658](https://github.com/StegVerse-Labs/.github/pull/3658) now includes the [event path replay](SITE_WRITER_PROTECTED_PR_REVIEW.md#replay-generated-output-events-before-migrating-the-writers). It reproduces a Conectrr selection change under a reviewed merge subject, two safe-to-evaluate exact exclusion candidates, and the two-way TIDC queue and plan trigger. Require authenticated Conectrr producer lineage, publication and coordinator owner approval for exact exceptions, and TIDC cross-producer ordering before enabling no-bypass. The existing protected-PR transport and Site Bootstrap automation retain their respective scopes. Candidate validation covers 21 path and review-event cases and six executions of the unchanged Conectrr selector.
+
+### VA document evidence writer review
+
+The VA producer still issued hourly direct-main commits when only the receipt timestamp and its derived digest changed. The [tested VA candidate](SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) replaces that persistence step with a read-only, exact-base, single-receipt review artifact for changes in the validation result. The source patch and replay are on the existing owner-review draft. Site producer adoption requires the VA document owner and the existing scoped review transport. Registry G435 still holds the merge gate, Bootstrap remediation and Gallery as PROPOSED; the writer candidate carries no receipt-chain or rules transition.
+
+
+### VA writer review reconciliation (2026-12-27)
+
+[Original review return #3638](https://github.com/StegVerse-Labs/.github/issues/3638#issuecomment-8115249235) adds explicit pipeline failure propagation and raw receipt retention on review failure. The existing #3658 candidate now incorporates these concrete corrections with its stronger exact event and digest bindings; the nine fresh Site source blobs match `fce0d9361f17d0e8af44899b3a1771ec138916fb`. The replay validates the failing pipeline, three authority flag rejections, FAIL rejection, artifact gates, one exact-path review branch and stale base in disposable Git. See the [reconciled plan](SITE_WRITER_PROTECTED_PR_REVIEW.md#va-document-evidence-writer-candidate) for digests. No Site installation, dispatch, claim or governance transition. G435 remains PROPOSED; Site source adoption, authentic native receipt/claim-fence and independent P4 are still distinct conditions.
+
+### Required workflow Action pins (2026-12-27)
+
+The [same owner review](SITE_WRITER_PROTECTED_PR_REVIEW.md#pin-the-executable-actions-used-by-the-required-checks) now has a deterministic supplement for the checksum-pinned joint Site fixture. The two workflows’ seven Action references resolve to verified commits from their current official tags. Five drift controls, the joint replay and 24 incumbent ruleset checks passed offline. Scope is confined to review. Registry G435 records PROPOSED with null claim and fence. Effective branch rules, trusted repository-local validator source, genuine scoped admission and grant, independent P4, protected merge and current-main Bootstrap remain acceptance conditions. The separate Site #1760/#1761 review retains its owner.
+
+### Reviewed merge-tree readback (2026-12-27)
+
+The [source replay](SITE_WRITER_PROTECTED_PR_REVIEW.md#verify-the-reviewed-test-tree-and-the-landed-tree) ties the reviewed executable tree and both ordered parents to the trusted test merge checkout. After the eligible protected merge, it requires an identical tree and parent pair on current main and a successful push run from the approved Bootstrap workflow. All 12 offline cases passed. GitHub readback for Site #1760 exercised the stale-base refusal without writing to Site. The existing owner review must supply verified effective rules, issuer and exact hosted CI evidence in addition to the original admission, scoped claim/fence and independent decision. G435 continues to record this goal as PROPOSED.
+
+### HIL public page proof writer review (2026-12-27)
+
+The [existing writer draft](https://github.com/StegVerse-Labs/.github/pull/3658) carries the [tested HIL proof conversion](SITE_WRITER_PROTECTED_PR_REVIEW.md#hil-public-page-proof-writer-candidate). The remaining default-branch writer becomes a read-only proof producer and prepares a one-receipt review patch on changed PASS. The existing fail-closed disposition remains a failed run with its changed diagnostic. The source-only replay verifies the pinned workflow checkout, deployed source, receipt path and digests, and preserves ordinary Site review. The committed review candidate changes neither Site main nor the existing writer.
+
+Registry G435 holds the Site enforcement and recheck/claim goals as PROPOSED with null claim and fence. Authenticated Site source-owner and independent P4 decisions, native claim and fence, effective GitHub rules and a protected green merge with current-main Bootstrap remain open. Site #1760 remains on the separate Bootstrap review path.
+
+### Required PR check readback (2026-12-28)
+
+The [offline check replay](SITE_WRITER_PROTECTED_PR_REVIEW.md#verify-the-pr-checks-for-the-reviewed-base-and-head) binds each required job to its issuing App and designated workflow on the exact PR and reviewed base. Nine offline controls passed. The public readback matched the Labs #3649 allocator transition at `7b84944a` and refused Site #1760’s ambiguous `validate` context across 120 check runs. Replay this alongside the effective-rules and tested-tree checks after independent review. G435 remains PROPOSED. Site #1760 remains on the existing Bootstrap route.

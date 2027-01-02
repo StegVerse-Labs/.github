@@ -1,0 +1,262 @@
+diff --git a/.github/workflows/hil-public-page-proof.yml b/.github/workflows/hil-public-page-proof.yml
+index c1806508f9c4f988a41060d13b15cf5d1e9d3f2b..7569fe889b2c3d3547bc9054cac6c3fc2f807bf6 100644
+--- a/.github/workflows/hil-public-page-proof.yml
++++ b/.github/workflows/hil-public-page-proof.yml
+@@ -1,7 +1,6 @@
+ name: HIL Public Page Proof
+ 
+-# Bound to a state transition: a completed GitHub Pages deployment. One request per HIL surface, no
+-# waiting or retrying (scripts/hil_public_page_proof.py); a mismatch is FAIL_CLOSED with its retry edge.
++# A completed Pages deployment supplies the source to compare with the served HIL pages.
+ on:
+   workflow_run:
+     workflows: ["pages-build-deployment"]
+@@ -9,7 +8,7 @@ on:
+   workflow_dispatch:
+ 
+ permissions:
+-  contents: write
++  contents: read
+ 
+ concurrency:
+   group: hil-public-page-proof
+@@ -17,36 +16,148 @@ concurrency:
+ 
+ jobs:
+   prove:
+-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == github.event.repository.default_branch) }}
++    if: >-
++      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
++      (github.event_name == 'workflow_dispatch' ||
++       (github.event.workflow_run.conclusion == 'success' &&
++        github.event.workflow_run.head_branch == github.event.repository.default_branch &&
++        github.event.workflow_run.head_repository.full_name == github.repository))
+     runs-on: ubuntu-latest
+     timeout-minutes: 5
++    env:
++      DEPLOYED_COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+-          ref: ${{ github.event.repository.default_branch }}
++          ref: ${{ github.sha }}
+           fetch-depth: 0
++          persist-credentials: false
++
++      - name: Verify the pinned checkout and deployed commit
++        shell: bash
++        run: |
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          [[ "$DEPLOYED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
++          test "$(git cat-file -t "$DEPLOYED_COMMIT")" = commit
++          git merge-base --is-ancestor "$DEPLOYED_COMMIT" "$GITHUB_SHA"
+ 
+       - name: Prove served HIL surfaces equal the deployed commit
+         id: proof
+         shell: bash
+-        env:
+-          DEPLOYED_COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+         run: python3 scripts/hil_public_page_proof.py --commit "$DEPLOYED_COMMIT"
+ 
+-      - name: Commit proof record
+-        if: ${{ always() && steps.proof.outcome != 'skipped' }}
++      - name: Prepare proof change for protected review
++        id: review
++        if: ${{ !cancelled() && (steps.proof.outcome == 'success' || steps.proof.outcome == 'failure') }}
+         shell: bash
+         env:
+-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
++          PROOF_OUTCOME: ${{ steps.proof.outcome }}
++          PAGES_RUN_ID: ${{ github.event.workflow_run.id }}
++          PAGES_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+         run: |
+-          set -euo pipefail
+-          git add data/hil-public-page-proof-latest.json
+-          if git diff --cached --quiet; then
+-            echo "Proof record unchanged."
+-            exit 0
+-          fi
+-          git config user.name 'stegverse-hil-page-prover'
+-          git config user.email 'actions@users.noreply.github.com'
+-          git commit -m 'chore(hil): record public page proof'
+-          git pull --rebase origin "$DEFAULT_BRANCH"
+-          git push origin "HEAD:$DEFAULT_BRANCH"
++          python3 - <<'PY'
++          import json
++          import os
++          from pathlib import Path
++          import subprocess
++          import sys
++
++          sys.path.insert(0, "scripts")
++          import hil_public_page_proof as proof
++
++          def git(*args):
++              return subprocess.check_output(["git", *args])
++
++          base = os.environ["GITHUB_SHA"]
++          if git("rev-parse", "HEAD").decode().strip() != base:
++              raise SystemExit("HIL proof checkout differs from the event SHA")
++          path = proof.RECORD.relative_to(proof.ROOT)
++          if path.is_symlink() or not path.is_file() or git("diff", "--summary", base, "--", str(path)):
++              raise SystemExit("Expected the original regular HIL proof record and mode")
++          before = git("show", f"{base}:{path}")
++          after = path.read_bytes()
++          if before == after:
++              print("HIL proof record unchanged.")
++              raise SystemExit(0)
++
++          record = json.loads(after)
++          deployed = os.environ["DEPLOYED_COMMIT"]
++          if (
++              record.get("schema_version") != proof.SCHEMA
++              or record.get("deployed_commit") != deployed
++              or record.get("attempts") != 1
++              or record.get("runtime_evidence_claimed") is not False
++              or record.get("authority_effect") is not False
++          ):
++              raise SystemExit("HIL proof record does not match the deployed commit or proof boundary")
++
++          temp = Path(os.environ["RUNNER_TEMP"])
++          output_path = Path(os.environ["GITHUB_OUTPUT"])
++          if os.environ["PROOF_OUTCOME"] == "failure":
++              if record.get("result") != "FAIL_CLOSED" or not record.get("failure_code"):
++                  raise SystemExit("A failed run did not produce its own fail-closed proof")
++              (temp / "hil-page-proof-diagnostic.json").write_bytes(after)
++              with output_path.open("a", encoding="utf-8") as output:
++                  print("diagnostic=true", file=output)
++              raise SystemExit(0)
++
++          if record.get("result") != "PASS" or record.get("failure_code"):
++              raise SystemExit("A successful run must produce a passing HIL proof")
++          sources = {page: proof.sha256(git("show", f"{deployed}:{page}")) for page in proof.SURFACES}
++          if record.get("source_sha256") != sources or record.get("surfaces") != [
++              {
++                  "path": page,
++                  "url": proof.BASE_URL + page,
++                  "http_status": 200,
++                  "source_sha256": digest,
++                  "served_sha256": digest,
++                  "served_bytes_match_source": True,
++              }
++              for page, digest in sources.items()
++          ]:
++              raise SystemExit("The passing record must bind both served page digests to the deployed source")
++
++          patch = git("diff", "--no-ext-diff", "--binary", "--full-index", base, "--", str(path))
++          if not patch:
++              raise SystemExit("The changed HIL proof did not produce a patch")
++          review = temp / "hil-page-proof-review"
++          review.mkdir()
++          (review / "receipt.patch").write_bytes(patch)
++          manifest = {
++              "workflow": proof.WORKFLOW,
++              "repository": os.environ["GITHUB_REPOSITORY"],
++              "event": os.environ["GITHUB_EVENT_NAME"],
++              "run_id": os.environ["GITHUB_RUN_ID"],
++              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
++              "pages_run_id": os.environ["PAGES_RUN_ID"] or None,
++              "pages_run_attempt": os.environ["PAGES_RUN_ATTEMPT"] or None,
++              "base_sha": base,
++              "deployed_commit": deployed,
++              "path": str(path),
++              "before_sha256": proof.sha256(before),
++              "after_sha256": proof.sha256(after),
++              "patch_sha256": proof.sha256(patch),
++          }
++          (review / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
++          with output_path.open("a", encoding="utf-8") as output:
++              print("changed=true", file=output)
++          PY
++
++      - name: Upload changed failed proof for diagnosis
++        if: ${{ !cancelled() && steps.review.outputs.diagnostic == 'true' }}
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        with:
++          name: hil-page-proof-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/hil-page-proof-diagnostic.json
++          if-no-files-found: error
++          retention-days: 30
++
++      - name: Upload passing proof change for protected review
++        if: ${{ success() && steps.review.outputs.changed == 'true' }}
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        with:
++          name: hil-page-proof-review-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/hil-page-proof-review/
++          if-no-files-found: error
++          retention-days: 30
+diff --git a/README.md b/README.md
+index b0ba3b6caa6ec0196666e5d4fdf0e7036731e5fa..a96fcdf2aefb4ce33bb083a40a5a1e3656bdab4f 100644
+--- a/README.md
++++ b/README.md
+@@ -709,6 +709,10 @@ The state-only HIL custody predicate repair merged in Site PR #1434 as `0b3d2fe8
+ The HIL custody activation path now requires actual service-worker control before posting to the existing `hil-custody-v1` route. An uncontrolled first load performs one automatic convergence reload; a second uncontrolled result fails closed rather than bypassing the custody handler. No new runtime or manual step is introduced.
+ 
+ 
++### HIL public page proof review
++
++A changed passing proof from the existing Pages observer produces a single-receipt patch for the scoped Site review path. The manifest binds the proof run, the deployed commit and the exact workflow checkout. A changed failed proof is retained as a diagnostic on the failed run. See the [HIL public proof handoff](docs/HIL_RESUME_PUBLIC_PROOF_MIRROR_HANDOFF.md#protected-review-of-proof-record-updates).
++
+ ### HIL partial custody recovery
+ 
+ A write-once HIL custody object left without its receipt no longer dead-ends every retry. The existing object is reused only after exact lineage, byte hash, provenance, and InTr-chain verification, then the normal receipt write/readback completes. Mismatched partial state remains fail-closed.
+diff --git a/control/workflow-surface-registry.json b/control/workflow-surface-registry.json
+index 74a055100a7f8f5c0d22f75b3491829a40a6bc0a..4a194be855fc98ca26cfb1b02a8909fe66b00b5e 100644
+--- a/control/workflow-surface-registry.json
++++ b/control/workflow-surface-registry.json
+@@ -397,19 +397,19 @@
+     },
+     {
+       "path": ".github/workflows/hil-public-page-proof.yml",
+-      "classification": "KEEP_EXISTING_SURFACE_UNCHANGED",
++      "classification": "KEEP_EXISTING_SURFACE_GATING_CONVERTED",
+       "triggers": [
+         "workflow_run",
+         "workflow_dispatch"
+       ],
+       "permissions": {
+-        "contents": "write"
++        "contents": "read"
+       },
+-      "reason": "KEEP_PENDING_LATER_BATCH: byte-unchanged. This surface has not yet been dispositioned and is handled in a later G17 validator batch PR for this repository; until then it runs exactly as on main.",
+-      "verbatim_sha256": "cc34a89d072b39190c98156933e143986d394a3e0375c0c5e61c5f6e7dbad527",
++      "reason": "KEEP_AFTER_PROTECTED_REVIEW_CONVERSION (proposed #3638): retain the completed deployment and manual proof inputs. The pinned read-only producer emits a passing single-receipt review artifact or a failing diagnostic. Persistence requires the existing scoped Site review transport.",
++      "verbatim_sha256": "f0591e080632b46d222efca25abf99a0a3d0ec6ea8b78ccc1dbf09c62525bedc",
+       "exception": {
+-        "lifecycle": "pending later G17 batch",
+-        "justification": "KEEP_PENDING_LATER_BATCH: byte-unchanged. This surface has not yet been dispositioned and is handled in a later G17 validator batch PR for this repository; until then it runs exactly as on main.",
++        "lifecycle": "kept review-only producer pending later G17 batch",
++        "justification": "KEEP_AFTER_PROTECTED_REVIEW_CONVERSION (proposed #3638): retain the completed deployment and manual proof inputs. The pinned read-only producer emits a passing single-receipt review artifact or a failing diagnostic. Persistence requires the existing scoped Site review transport.",
+         "within_exception_ceiling": true
+       }
+     },
+diff --git a/data/site-workflow-inventory.json b/data/site-workflow-inventory.json
+index bc2e325862fecac3480bc52494a3ccc4291e0205..12f086aa377164f993b648d5778d9dcc4beaa724 100644
+--- a/data/site-workflow-inventory.json
++++ b/data/site-workflow-inventory.json
+@@ -1343,7 +1343,7 @@
+       "has_jobs": true,
+       "operational": true,
+       "capabilities": {
+-        "contents_write": true,
++        "contents_write": false,
+         "pages_write": false,
+         "id_token_write": false,
+         "uses_secrets": false,
+diff --git a/docs/HIL_RESUME_PUBLIC_PROOF_MIRROR_HANDOFF.md b/docs/HIL_RESUME_PUBLIC_PROOF_MIRROR_HANDOFF.md
+index 88770c8251f46db4dc4e3387c754ef6c183aedb0..7f0c885ba28088217387e9eaa5da66abaca34ad6 100644
+--- a/docs/HIL_RESUME_PUBLIC_PROOF_MIRROR_HANDOFF.md
++++ b/docs/HIL_RESUME_PUBLIC_PROOF_MIRROR_HANDOFF.md
+@@ -31,3 +31,9 @@ Each attempt ends in one disposition:
+ ## Next step
+ 
+ After a merged workflow change produces a passing public proof receipt for the resume page, public propagation may be considered proven. Authentic HIL receiver/custody evidence still requires execution on the current iPhone and remains separate from deployment proof.
++
++## Protected review of proof record updates
++
++The existing observer runs on a successful default-branch Pages run from this repository or a default-branch manual dispatch. It verifies that the selected deployment commit is in the pinned checkout's history before making the existing one-attempt comparison. An unchanged proof creates no review output. A changed fail-closed record is uploaded as a diagnostic and the run stays failed. Only a changed passing proof can produce a review patch.
++
++For the existing Site protected-PR route, verify the original producer workflow and run attempt, the original Pages run when present, the unchanged current base, and all three digests in the manifest. Require an authentic claim for exactly `data/hil-public-page-proof-latest.json`. Stage only those bytes on the authorized review branch and use ordinary independent review and trusted Site checks. A stale base requires a fresh eligible observation. The patch carries published-page evidence only.
