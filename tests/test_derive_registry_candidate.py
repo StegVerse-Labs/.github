@@ -1,5 +1,6 @@
 """Exercise the real CLI against pinned temporary predecessors, without touching its files."""
 import copy
+import gzip
 import hashlib
 import shutil
 import json
@@ -12,6 +13,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "scripts/derive_registry_candidate.py"
 REGISTRY = ROOT / "data/canonical-task-registry.json"
+# The G428 registry as it stood. The live registry cannot stand in for it: a row registered
+# before G428 may still change state later, as DIATHESIS-INTERLACING-PROOF-001 did at G439.
+G428 = ROOT / "tests/fixtures/canonical_task_registration/registry-g428.json.gz"
 REQUEST = ROOT / "control/canonical-task-registration-requests/lane-reseat-v1-1-review-001.json"
 
 
@@ -68,7 +72,7 @@ class CandidateTests(unittest.TestCase):
         self.request = json.loads(REQUEST.read_bytes())
 
     def fixture(self, generation):
-        # Reconstruct append-only historical inputs and fail on any pin drift.
+        # Historical registry from its snapshot (G427 is G428 less its last row); any pin drift fails.
         root = self.root / "fixture"
         for directory in ("scripts", "schemas", "data", REQUEST.parent.relative_to(ROOT)):
             (root / directory).mkdir(parents=True, exist_ok=True)
@@ -86,7 +90,7 @@ class CandidateTests(unittest.TestCase):
             427: (224, "796c02d236065cc9c18a693eec5bd76e5b644ef1e55ba0976e4d45db4985c4a9"),
             428: (225, "234ed70831d6545495a21811a18ed138ae81f9ae09183363c5399ba814abb795"),
         }[generation]
-        registry = json.loads(REGISTRY.read_bytes())
+        registry = json.loads(gzip.decompress(G428.read_bytes()))
         registry.update(generation=generation, tasks=registry["tasks"][:count])
         raw = dump(registry)
         self.assertEqual(hashlib.sha256(raw).hexdigest(), pin)
