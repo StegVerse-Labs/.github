@@ -142,6 +142,14 @@ class WriterWorkflowsNeverTriggerOnPullRequest(unittest.TestCase):
             self.assertNotIn("secrets.", text, writer.name)
             self.assertNotIn("pull_request", text.split("\njobs:\n", 1)[1], writer.name)
 
+    def test_manual_writer_retry_is_main_only_and_head_pinned(self):
+        text = read(ALLOCATOR_WRITER)
+        self.assertIn("if: github.ref == 'refs/heads/main'", text)
+        for field in ("request_path", "request_sha256", "target_task_id"):
+            self.assertIn("\n      " + field + ":\n", text)
+        self.assertEqual(text.count("git ls-remote --exit-code origin refs/heads/main"), 2)
+        self.assertEqual(text.count('test "$GITHUB_SHA" = "$current"'), 2)
+
     def test_split_files_are_registered(self):
         registry = json.loads(read(ROOT / "control" / "workflow-surface-registry.json"))
         entries = {entry["path"]: entry for entry in registry["surfaces"]}
@@ -157,11 +165,24 @@ class WriterWorkflowsNeverTriggerOnPullRequest(unittest.TestCase):
 
 class DryRunScope(unittest.TestCase):
     def test_allocator_dry_run_runs_the_same_consumer_without_an_epoch(self):
+        # Preserve the historical test identity and check the absent-epoch branch.
+        transition = jobs(read(ALLOCATOR_PR))["transition"]
+        check = transition.index('if ! hb_epoch="$(python scripts/organization_ledger_head_epoch.py')
+        invoke = transition.index("python scripts/consume_org_claim_allocator_request.py", check)
+        refusal = transition[check:invoke].split("then", 1)[1].split("\n          fi", 1)[0]
+        self.assertIn("epoch-refusal.json", refusal)
+        self.assertIn("exit 1", refusal)
+        self.assertNotIn("--hb-epoch", refusal)
+        self.assertNotIn("scripts/consume_org_claim_allocator_request.py", refusal)
+
+    def test_allocator_dry_run_runs_the_same_consumer_with_the_verified_ledger_head_epoch(self):
         transition = jobs(read(ALLOCATOR_PR))["transition"]
         self.assertIn("scripts/consume_org_claim_allocator_request.py", transition)
         self.assertIn('--repo-ledger-root "git+$DRY_RUN_LEDGER#$LEDGER_REF:$REPO_LEDGER_NAMESPACE"', transition)
         self.assertIn("--readback-result", transition)
-        self.assertNotIn("--hb-epoch", transition)
+        self.assertIn("scripts/organization_ledger_head_epoch.py", transition)
+        self.assertIn('--hb-epoch "$hb_epoch"', transition)
+        self.assertIn("epoch-refusal.json", transition)
         self.assertNotIn("--org-ledger-root", transition)
 
 

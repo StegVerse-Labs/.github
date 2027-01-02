@@ -1,0 +1,38 @@
+{
+  "identity": "StegVerse-Labs/.github:task:KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "StegVerse-Labs/.github#3641",
+    "docs/KV_AVATAR_ARTKV_CREATOR_ECONOMY_MIRROR_HANDOFF.md",
+    "data/canonical-task-registry.json G433 blob cd6bd2894e1673afa61ce25dc70584d3af4c8230",
+    "assessment revision 1 sha256:f7333a646434bb76150cd0b64c040e9743dc8c4c415757a35dbe4b5a96c5d7f4"
+  ],
+  "observed_at": "2026-12-25T08:10:54Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no authentic admission, claim or fence",
+    "unassigned_work": "one source-only integration candidate, issue #3641",
+    "canonical_owner_installed": "existing Site and registry owner; not live admission",
+    "thread_required": "intake issue #3641",
+    "blocker_count": "0 for bounded source fixture goal; live-operation requirements remain outside this scope"
+  },
+  "authority_effect": "NONE"
+}

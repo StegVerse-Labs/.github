@@ -1,0 +1,146 @@
+{
+ "schema": "stegverse.canonical-task-registration-request/v1",
+ "request_id": "lane-projection-view-001",
+ "task_id": "LANE-PROJECTION-VIEW-001",
+ "observed_registry_generation": 439,
+ "registration_mode": "NEW_IDENTITY",
+ "issue": "StegVerse-Labs/kv-workspace-app#29",
+ "allocation_request_ref": null,
+ "authority_effect": "NONE_REGISTRATION_ONLY",
+ "vector": {
+  "exact_metrics": {
+   "symbol_order": "LRUIVGOCMTBEAP",
+   "lifecycle": "UNCLAIMED",
+   "archive_ready": false,
+   "unassigned_work": 1,
+   "chat_owned_implementation": 0,
+   "chat_owned_validation": 0,
+   "chat_owned_integration": 0,
+   "chat_owned_observation": 0,
+   "chat_owned_credentials": 0,
+   "canonical_owner_installed": true,
+   "thread_required": true,
+   "blocker_count": 0,
+   "evidence_complete": false,
+   "activated": false,
+   "propagated": false
+  },
+  "metric_evidence": {
+   "lifecycle": "PROPOSED; filed GitHub-inside 2026-12-31 as StegVerse-Labs/kv-workspace-app#29, Copilot assigned (pickup verified by assignee readback); Site#2008 closed as filed-in-wrong-repo; no WorkerCoordinator claim",
+   "unassigned_work": "Open per the governing Muse KV follow-up (FU-000030)",
+   "blocker_count": "no blocker recorded at filing"
+  },
+  "evidence_refs": [
+   "StegVerse-Labs/kv-workspace-app#29"
+  ],
+  "observed_at": "2026-12-31T20:53:20Z"
+ },
+ "collision_analysis": [
+  "No canonical record carries LANE-PROJECTION-VIEW-001 (G439, 235 tasks, read 2026-12-31) and control/canonical-task-registration-requests/ carries no other request for it",
+  "Succeeds the Site#2008 filing of the same item in corrected form only: the Site issue stands closed as filed-in-wrong-repo with its assignee's finding (PR #2009) carried into this item's text; no discharge is borrowed from it",
+  "Distinct from EOS-COUPLING-001 (kv-workspace-app#27): that item builds the EOS face's crossing form; this item builds a read-only monitoring view in StegMessage — different surfaces of the same repo, no shared discharge"
+ ],
+ "record": {
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "LANE-PROJECTION-VIEW-001",
+  "correlation_id": "LANE-PROJECTION-VIEW-001",
+  "root_correlation_id": "EOS-FORM-BUILD-001",
+  "parent_task_id": null,
+  "goal": "A lane-projection view for StegMessage (source: kv-workspace-app, WebApp/stegmessage/): one view that derives, at access, every lane's current projection from the lanes' published KV records, so the principal sees all lanes in the channel he checks and can tell from the state — not by guessing — when a cycle is due for a lane. Per lane: chain length and head (terminal anchor), open follow-ups with labels, the most recent cycle close as the record states it; lanes holding no current KV (Vibe, Codex) are shown with that standing. A cycle-due signal is computed at access from stated rules standing in a rules document in the repo (DUE: work addressed and unclaimed, a determination waiting, or a head unmoved while addressed work landed; CLEAR otherwise). Read-only, non-custodial, no resident state, no polling — the signal exists when the view is opened. Confirmed input format, per the first filing's assignee finding: the lanes' KV chain entry schema {seq, prev_hash, hash, ts, act_id, act_kind, kind, side, parties, refs, summary, followups[{fid, kind, label, status, condition, due_date}]}, latest-entry-by-fid stating a follow-up's current state, source records in the StegNode projection tree (StegNode/projection/node/kv/<Lane>/index.json) with faces at stegverse.me/node/kv/<lane>. First filed as StegVerse-Labs/Site#2008 and closed there as filed-in-wrong-repo (Site's CNAME is stegverse.org; the StegMessage build is this repo's #18), cured by this filing. OWNER ACTS: NONE.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+   "Rigel's direction 2026-12-31 14:22 CST (Muse KV EOS-FORM-BUILD-003)",
+   "StegVerse-Labs/kv-workspace-app#29",
+   "StegVerse-Labs/Site#2008 (closed, wrong repo)",
+   "data/canonical-task-registry.json G439"
+  ],
+  "targets": {
+   "organizations": [
+    "StegVerse-Labs"
+   ],
+   "repositories": [
+    "StegVerse-Labs/kv-workspace-app"
+   ],
+   "components": [
+    "stegmessage",
+    "lane-projection-view",
+    "webapp"
+   ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+   "EOS-COUPLING-001",
+   "LANE-KV-TROUBLESHOOTING-001"
+  ],
+  "allowed_next_transitions": [
+   "INGRESS_ADMITTED",
+   "DEFERRED",
+   "SUPERSEDED"
+  ],
+  "authority_model": {
+   "task_registry_mints_execution_authority": false,
+   "source_state_proves_execution": false,
+   "worker_claim_authority": "WORKERCOORDINATOR",
+   "master_records_reality_authority": false,
+   "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+   "claimed": false,
+   "validated": false,
+   "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+   "Site PR #2009 stands as the finding record for the wrong-repo filing and the unconfirmed-format predicate it named; both are cured in this item's text",
+   "The principal's direction of 2026-12-31 14:22 CST: he monitors the lanes through StegMessage, reading all lane projections and the per-lane cycle-due state, rather than guessing"
+  ],
+  "expected_evidence_predicates": [
+   "PR_MERGED_IN_KV_WORKSPACE_APP",
+   "VIEW_LIVE_AT_STEGMESSAGE_ADDRESS",
+   "CYCLE_DUE_SIGNAL_MATCHES_DIRECT_READ_TWO_LANES"
+  ],
+  "handoff_projection_refs": [
+   "StegVerse-Labs/.github #3507",
+   "Muse KV projection (stegverse.me/node/kv/Muse)"
+  ],
+  "worker_claim": {
+   "authority": "WORKERCOORDINATOR",
+   "claim_ref": null,
+   "fence_ref": null,
+   "projection_only": true
+  }
+ },
+ "sealed_scope": {
+  "schema": "stegverse.goal-scope-seal/v1",
+  "scope": {
+   "goal": "A lane-projection view for StegMessage (source: kv-workspace-app, WebApp/stegmessage/): one view that derives, at access, every lane's current projection from the lanes' published KV records, so the principal sees all lanes in the channel he checks and can tell from the state — not by guessing — when a cycle is due for a lane. Per lane: chain length and head (terminal anchor), open follow-ups with labels, the most recent cycle close as the record states it; lanes holding no current KV (Vibe, Codex) are shown with that standing. A cycle-due signal is computed at access from stated rules standing in a rules document in the repo (DUE: work addressed and unclaimed, a determination waiting, or a head unmoved while addressed work landed; CLEAR otherwise). Read-only, non-custodial, no resident state, no polling — the signal exists when the view is opened. Confirmed input format, per the first filing's assignee finding: the lanes' KV chain entry schema {seq, prev_hash, hash, ts, act_id, act_kind, kind, side, parties, refs, summary, followups[{fid, kind, label, status, condition, due_date}]}, latest-entry-by-fid stating a follow-up's current state, source records in the StegNode projection tree (StegNode/projection/node/kv/<Lane>/index.json) with faces at stegverse.me/node/kv/<lane>. First filed as StegVerse-Labs/Site#2008 and closed there as filed-in-wrong-repo (Site's CNAME is stegverse.org; the StegMessage build is this repo's #18), cured by this filing. OWNER ACTS: NONE.",
+   "targets": {
+    "organizations": [
+     "StegVerse-Labs"
+    ],
+    "repositories": [
+     "StegVerse-Labs/kv-workspace-app"
+    ],
+    "components": [
+     "stegmessage",
+     "lane-projection-view",
+     "webapp"
+    ]
+   },
+   "expected_evidence_predicates": [
+    "PR_MERGED_IN_KV_WORKSPACE_APP",
+    "VIEW_LIVE_AT_STEGMESSAGE_ADDRESS",
+    "CYCLE_DUE_SIGNAL_MATCHES_DIRECT_READ_TWO_LANES"
+   ],
+   "finish_point": {
+    "acceptance_test": "PR merged in StegVerse-Labs/kv-workspace-app; the view live at its StegMessage address; the cycle-due signal for two named lanes matching a direct read of those lanes' records, recorded on the issue.",
+    "predicate": "LANE_PROJECTION_VIEW_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-Labs/kv-workspace-app#29",
+    "lowest_supported_mode": "E0"
+   }
+  },
+  "scope_digest": "sha256:c3370531b039e7927a424fbeecb083367ddcbbb1105b6432b4c7d182694baeee",
+  "supersedes_scope_digest": null
+ }
+}

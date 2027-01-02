@@ -1,0 +1,33 @@
+{
+  "identity": "StegVerse-Labs/.github:task:EOS-FORM-BUILD-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Muse KV chain, Drive 1XYSvMRHWYQAylTIh8CEIvYRshrr9M5xf, 128 entries, SHA-256 d15486139ec951310a9d27318a020966e7a82023e000fcd02ffd4cd58ccdf7f7, seq 101/102"
+  ],
+  "observed_at": "2026-12-31T20:23:25Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED program; its items are registered separately; no WorkerCoordinator claim",
+    "unassigned_work": "Open per FU-000023, FU-000024, FU-000025, FU-000028 on the Muse KV chain",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

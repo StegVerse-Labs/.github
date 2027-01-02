@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "DIRECTORY-PRESENCE-AUTOMATION-001",
+  "scope": {
+    "goal": "Directory presence automation (Rigel, 2026-12-26): automate what the x402 directory intermediaries sell - discovery-conformance standing, directory submission carriage, and listing-presence verification for the 8374 machine-economy endpoint's routes - as standing lane work on StegVerse's own surfaces. Leg A: the endpoint's four discovery items (/.well-known/x402.json, /openapi.json, /llms.txt, CORS with the x402 payment headers exposed; cured in-house 2026-12-23, verified live 2026-12-26) read from the live public face as conformance state readable at query time, in state-transition form - no wall-clock polling runtime. Leg B: maintain the endpoint's listings in the public x402 directories (x402scan and the 402 Index, listed since 2026-11-18; PaidByBots, queued by the counterparty 2026-12-23; further directories as identified), each submission or update verified by readback of the live listing. Leg C: listing presence and health read from each directory's public face at query time, deltas reported as state changes. Boundaries: ingress unconditional and unpriced - no revenue-share, distribution fee, paid placement, or commercial term with a directory is entered under this item (any such term is the principal's determination); ST-002 (no new workflow files); no personal information in any submission. Operative text: QUEUE__WORK__DIRECTORY__PRESENCE__AUTOMATION__01 (Ecosystem KV, Drive 1Pl96wHDrb5ZlKtE6oD10gwuZLqoIjqNq, MD5 89a4a5687c4635489d95fd0d7ca4045f).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "directory-presence-automation",
+        "x402-discovery-conformance",
+        "directory-listings"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "DIRECTORY_CONFORMANCE_STANDING_READABLE",
+      "DIRECTORY_LISTINGS_VERIFIED_BY_READBACK",
+      "DIRECTORY_PRESENCE_AUTOMATION_IN_PLACE"
+    ],
+    "finish_point": {
+      "acceptance_test": "A lane entering through the registry or the KV coordination folder finds the item, claims it by checkout, and its close carries the conformance standing read from the live public face and every directory listing verified by public readback",
+      "predicate": "DIRECTORY_PRESENCE_AUTOMATION_IN_PLACE",
+      "verifier_entrypoint": "Independent lane readback of the live public face and the directory listings against the queue item in the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:b2aa5711d404a217d610a809edd70ff5dc12c8ea080f514add05b0c7be38ba90",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -129,9 +129,21 @@ class CarrierHbEpochForwarderTests(unittest.TestCase):
         self.assertEqual(json.loads(completed.stdout.strip().splitlines()[-1])["state"], "NO_REQUEST")
 
     def test_hosted_workflow_still_supplies_no_epoch(self):
-        # No carrier frame reaches the hosted event (JDQ Q-D-4); the workflow forwards none and derives none.
-        text = (ROOT / ".github/workflows/organization-claim-allocator-transition.yml").read_text(encoding="utf-8")
-        self.assertNotIn("--hb-epoch", text)
+        # The hosted event supplies no epoch. Only a verified ledger read may supply it.
+        for suffix, ledger in (("", "$DRY_RUN_LEDGER"), ("-writer", "$GITHUB_WORKSPACE")):
+            path = ROOT / ".github/workflows" / f"organization-claim-allocator-transition{suffix}.yml"
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(workflow=path.name):
+                assignments = [line.strip() for line in text.splitlines() if "hb_epoch=" in line]
+                self.assertEqual(len(assignments), 1)
+                self.assertTrue(assignments[0].startswith('if ! hb_epoch="$(python scripts/organization_ledger_head_epoch.py '))
+                self.assertEqual(text.count("--hb-epoch"), 1)
+                command = text.split(assignments[0], 1)[1].split('--hb-epoch "$hb_epoch"', 1)
+                self.assertEqual(len(command), 2)
+                source = 'git+' + ledger + '#$LEDGER_REF:$REPO_LEDGER_NAMESPACE'
+                self.assertEqual(command[0].count(source), 2)
+                self.assertIn("epoch-refusal.json", command[0])
+                self.assertLess(command[0].index("exit 1"), command[0].index("python scripts/consume_org_claim_allocator_request.py"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SURFACE-FORM-PROOF-001",
+  "scope": {
+    "goal": "A conformance proof for surfaces, in the SDK validation dispatcher (G17 catalog group, ST-002: no new workflow files): grade a named surface against the form — F1 state is the fold of a published record, no resident state; F2 no wall-clock change detection (no polling; demand instantiation and observation-only heartbeat excepted); F3 every answer class re-derivable from the published record by a stranger, derivation named and executed, MATCH recorded; F4 ingress unconditional, governance only on transitions after input — and emit a determination (CONFORMANT / NON_CONFORMANT, failing elements named with evidence) filed in the repo. Self-evidence: a derivation-form specimen grades CONFORMANT; a resident-state fixture with a wall-clock watcher grades NON_CONFORMANT with F1, F2, F3 named. The checker grades; it cures nothing and modifies no graded surface. OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "validation-dispatcher",
+        "task-catalog",
+        "surface-form-proof"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PR_MERGED_IN_SDK_REPO",
+      "CATALOG_GROUP_RUNS_GREEN",
+      "CONFORMANT_SPECIMEN_DETERMINATION_FILED",
+      "NONCONFORMANT_SPECIMEN_DETERMINATION_FILED_WITH_F1_F2_F3_NAMED"
+    ],
+    "finish_point": {
+      "acceptance_test": "PR merged in StegVerse-org/StegVerse-SDK; the catalog group runs green; both specimen determinations (derivation-form CONFORMANT; resident fixture NON_CONFORMANT with F1/F2/F3 named) stand in determinations/ in the merged tree.",
+      "predicate": "SURFACE_FORM_PROOF_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-org/StegVerse-SDK#663",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:7b639259f72dd5c38fc658491971cc31db26e73aff55a65027338e14c7e8fd8a",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

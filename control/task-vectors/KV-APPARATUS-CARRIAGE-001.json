@@ -1,0 +1,33 @@
+{
+  "identity": "StegVerse-Labs/.github:task:KV-APPARATUS-CARRIAGE-001",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "StegVerse-org/StegVerse-SDK#667"
+  ],
+  "observed_at": "2026-12-31T21:17:14Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; filed GitHub-inside 2026-12-31 as StegVerse-org/StegVerse-SDK#667, Copilot assigned (pickup verified by assignee readback); no WorkerCoordinator claim",
+    "unassigned_work": "Open per the governing Muse KV follow-up (FU-000029)",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

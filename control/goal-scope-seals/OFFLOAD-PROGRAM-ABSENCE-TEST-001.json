@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "OFFLOAD-PROGRAM-ABSENCE-TEST-001",
+  "scope": {
+    "goal": "Offload program absence test (Leg 12 of the offload completion program, Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg): the program's final whole-ecosystem absence test. With the coordinator VM verifiably down for a full receipted window, every census function (F01-F05, F07-F13, B1-B6) is exercised from its published record, repo home, KV package, or StegNode participation install - never from a process on the coordinator VM - and each function's absence predicate from census section 6 is graded PASS or named in the six-field failure form. Precondition: Legs 1-11 discharged at their filed scopes, including every outstanding absence window (Leg 8 F05, Leg 9 F13/F07, Leg 9/B3, Leg 11 per-surface). Discharge: the per-function verdicts and the program verdict are appended to census section 9 in the Ecosystem KV filing; a PASS closes the program and lifts the gate that no owner outbound rides a VM-dependent surface. Boundaries: scheduled with the owner; no function is re-homed, re-built, or repaired inside the test window - a failure is graded and filed, not cured in place; ST-002 (no new workflow files); no personal information in any evidence.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "offload-program-absence-test",
+        "census-offload-completion"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "VM_DOWN_WINDOW_RECEIPTED",
+      "EVERY_CENSUS_FUNCTION_EXERCISED_FROM_PUBLISHED_RECORD",
+      "PROGRAM_VERDICT_FILED_TO_CENSUS"
+    ],
+    "finish_point": {
+      "acceptance_test": "With the coordinator VM verifiably down for a full receipted window, every census function's absence predicate is re-run from its published record or repo/KV home; each function's verdict and the program verdict stand appended to census section 9 in the Ecosystem KV filing",
+      "predicate": "PROGRAM_VERDICT_FILED_TO_CENSUS",
+      "verifier_entrypoint": "Independent lane readback of the window receipt and the per-function evidence against census section 9 (Ecosystem KV CENSUS__AND__PROGRAM__OFFLOAD__COMPLETION__01, Drive 1ipiEG034rDEyg_zep2PQa4RzWbAF7iKg)",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:2a5f0214a5d6c7d5051a0278fa076d09ad0dbdab0177e695406f1c6b64c684f4",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

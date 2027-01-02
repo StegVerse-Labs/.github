@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STEGVERSE-PACKAGE-CARRIAGE-001",
+  "scope": {
+    "goal": "Repo carriage for the kv-assistant modules: stegverse.projection and stegverse.capability_install exist only in ~/workspace/sdk-capability-build. Carry them in a repository so KV capability install and projection do not depend on this workspace. Condition: both modules import from a repo checkout on a fresh host; the workspace copies are mirrors. Build (StegVerse-org/StegVerse-SDK#661): add the stegverse package to the SDK repo in its existing Python layout (stegverse/__init__.py, stegverse/projection.py, stegverse/capability_install.py at minimum; sibling modules where the two named modules require them to import cleanly), behavior identical to the workspace source; equivalent tests in the repo's test form are the evidence. Boundaries: ST-002 (no new workflow files), no new third-party dependencies, carriage not redesign; a behavior change found necessary is filed as its own item, never made silently. OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-org"
+      ],
+      "repositories": [
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "stegverse-package",
+        "kv-projection",
+        "capability-install"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PR_MERGED_IN_SDK_REPO",
+      "FRESH_CLONE_IMPORTS_BOTH_MODULES",
+      "CARRIED_TESTS_PASS"
+    ],
+    "finish_point": {
+      "acceptance_test": "PR merged in StegVerse-org/StegVerse-SDK; from a fresh clone on a clean host, stegverse.projection and stegverse.capability_install import and the carried tests pass; the workspace copies are mirrors.",
+      "predicate": "STEGVERSE_PACKAGE_CARRIAGE_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-org/StegVerse-SDK#661",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:a8b405620cb0d0e7ef1c92a574d8b487196f931071420659a30bcd4f13c6765b",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}
