@@ -1,3 +1,7 @@
+## Coordination self-audit — filing continuity
+
+[Canonical mirror handoff](docs/COORDINATION_SELF_AUDIT_001_TASK_REGISTRY_REGISTRATION_MIRROR_HANDOFF.md) · [Ecosystem KV audit queue](https://drive.google.com/open?id=1VwDECY40VicyOU_J8tOgjHMMhKh-Q-56). Registry state remains PROPOSED at G435; documentation carries Amendment 04's filing term and does not grant admission, claim, fence, or execution authority.
+
 ## KV Assistant Version 3
 
 [Review the source and replay the tests](docs/kv-assistant-v3/REVIEW.md) · [Mirror handoff](docs/STEGVERSE_WORKSPACE_ANY_DEVICE_KV_SURFACE_MIRROR_HANDOFF.md)
