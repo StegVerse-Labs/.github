@@ -64,7 +64,8 @@
         "credential_authority": "TV/TVC",
         "github_token_runtime_authority": false,
         "temporal_class": "current",
-        "task_relationship": "reuses_runtime_capability",
+        "task_relationship": "integrates_capability",
+        "task_relationship_detail": "reuses_runtime_capability",
         "target_phase": "ACTIVATED",
         "runtime_dependency_correction": {
           "unsupported_healer_dependency_present": false,

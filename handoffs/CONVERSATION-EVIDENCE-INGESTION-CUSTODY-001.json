@@ -29,13 +29,15 @@
       "bounded receipt persistence",
       "existing canonical Master Records organization records and reconstruction"
     ],
-    "successor_policy": "PUBLIC_SITE_PROJECTION_SUCCESSOR_ONLY_AFTER_AUTHENTIC_CUSTODY",
+    "successor_policy": "SEPARATE_AUTHORIZATION_REQUIRED_FOR_EXPANSION",
+    "successor_condition": "PUBLIC_SITE_PROJECTION_SUCCESSOR_ONLY_AFTER_AUTHENTIC_CUSTODY",
     "max_successor_depth": 1
   },
   "task": {
     "task_id": "CONVERSATION-EVIDENCE-INGESTION-CUSTODY-001",
     "repository": "StegVerse-Labs/.github",
     "canonical_owner_ref": "data/canonical-task-records/CONVERSATION-EVIDENCE-INGESTION-CUSTODY-001.json",
+    "canonical_lineage_key": "conversation-evidence:ingestion-custody",
     "parent_task_id": null,
     "derivation_depth": 0,
     "source_refs": [

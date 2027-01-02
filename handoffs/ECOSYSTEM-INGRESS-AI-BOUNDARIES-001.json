@@ -62,6 +62,7 @@
   },
   "authority": {
     "authority_source": "ECOSYSTEM-INGRESS-AI-BOUNDARIES-001 canonical Task Registry + existing WorkerCoordinator",
+    "policy_version": "ecosystem-ai-defensive-envelope-v0.1",
     "authority_domain": "INDEPENDENT_TASK_CONTROL",
     "heartbeat_grants_execution_authority": false,
     "fresh_fence_required": true,
