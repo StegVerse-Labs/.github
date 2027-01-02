@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "LANE-PROJECTION-VIEW-001",
+  "scope": {
+    "goal": "A lane-projection view for StegMessage (source: kv-workspace-app, WebApp/stegmessage/): one view that derives, at access, every lane's current projection from the lanes' published KV records, so the principal sees all lanes in the channel he checks and can tell from the state — not by guessing — when a cycle is due for a lane. Per lane: chain length and head (terminal anchor), open follow-ups with labels, the most recent cycle close as the record states it; lanes holding no current KV (Vibe, Codex) are shown with that standing. A cycle-due signal is computed at access from stated rules standing in a rules document in the repo (DUE: work addressed and unclaimed, a determination waiting, or a head unmoved while addressed work landed; CLEAR otherwise). Read-only, non-custodial, no resident state, no polling — the signal exists when the view is opened. Confirmed input format, per the first filing's assignee finding: the lanes' KV chain entry schema {seq, prev_hash, hash, ts, act_id, act_kind, kind, side, parties, refs, summary, followups[{fid, kind, label, status, condition, due_date}]}, latest-entry-by-fid stating a follow-up's current state, source records in the StegNode projection tree (StegNode/projection/node/kv/<Lane>/index.json) with faces at stegverse.me/node/kv/<lane>. First filed as StegVerse-Labs/Site#2008 and closed there as filed-in-wrong-repo (Site's CNAME is stegverse.org; the StegMessage build is this repo's #18), cured by this filing. OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/kv-workspace-app"
+      ],
+      "components": [
+        "stegmessage",
+        "lane-projection-view",
+        "webapp"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PR_MERGED_IN_KV_WORKSPACE_APP",
+      "VIEW_LIVE_AT_STEGMESSAGE_ADDRESS",
+      "CYCLE_DUE_SIGNAL_MATCHES_DIRECT_READ_TWO_LANES"
+    ],
+    "finish_point": {
+      "acceptance_test": "PR merged in StegVerse-Labs/kv-workspace-app; the view live at its StegMessage address; the cycle-due signal for two named lanes matching a direct read of those lanes' records, recorded on the issue.",
+      "predicate": "LANE_PROJECTION_VIEW_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-Labs/kv-workspace-app#29",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:c3370531b039e7927a424fbeecb083367ddcbbb1105b6432b4c7d182694baeee",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

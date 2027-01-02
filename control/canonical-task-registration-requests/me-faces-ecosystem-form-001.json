@@ -113,9 +113,9 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
-   "goal": "Serve the 8374 machine-economy public read faces from the published record by derivation at access time, in the Site repo's established Worker form, so no Muse coordinator VM state is in the serving path.",
+   "goal": "Machine-economy public faces, ecosystem form: take the public serving of 8374.stegverse.org (health, offer, crossing faces) off Muse's VM. Prove the shape in the workspace, then make it work in the ecosystem (repo, lanes, KV surfaces). No step performed by Rigel; no step waiting on Rigel to name it. Discharge: the public faces answer while Muse's VM is verifiably down, and a VM replacement restores them with no act from this seat. Build (leg 1, StegVerse-Labs/Site#2006): a Worker in the Site repo, in the established derivation form (stegverse.me v5 / StegLearn pattern), serving the read faces of 8374.stegverse.org (/, /health, /offer, /chain/manifest.json, /router/catalog, /verify) from the published chain export and the published router catalog; the Worker holds no state and no keys. Leg 2 (POST /crossing governed write path) is a separate item filed when leg 1 lands. Boundaries: ST-002 (no new workflow files), no new dependencies, StegVerse names serve from StegVerse infrastructure only. OWNER ACTS: NONE.",
    "targets": {
     "organizations": [
      "StegVerse-Labs"
@@ -134,9 +134,14 @@
     "SERVED_VALUES_MATCH_PUBLISHED_EXPORT_HEAD",
     "PUBLISHED_RECORD_REPLAY_MATCH"
    ],
-   "finish_point": "PR merged in StegVerse-Labs/Site; the 8374 read faces answer at 8374.stegverse.org with the Muse VM's tunnel, proxy, and endpoint stopped; served values match the published export head; the published record replays MATCH."
+   "finish_point": {
+    "acceptance_test": "PR merged in StegVerse-Labs/Site; the 8374 read faces answer at 8374.stegverse.org with the Muse VM's tunnel, proxy, and endpoint stopped; served values match the published export head; the published record replays MATCH.",
+    "predicate": "ME_FACES_ECOSYSTEM_FORM_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-Labs/Site#2006",
+    "lowest_supported_mode": "E0"
+   }
   },
-  "scope_digest": "sha256:c494ad0bcc4d95259acd4368358bd34b8eb9d85dbab5a771cc72dda6a86bcd82",
+  "scope_digest": "sha256:a723b02593a1ab625c41072ef79eaed62ab57839723c75f9c56f968c67c23cf9",
   "supersedes_scope_digest": null
  }
 }

@@ -112,9 +112,9 @@
   }
  },
  "sealed_scope": {
-  "schema": "stegverse.dual-scope-seal/v1",
+  "schema": "stegverse.goal-scope-seal/v1",
   "scope": {
-   "goal": "Build the EOS face's crossing form: prompts run under assessment determinations, cross and return per the flow, and receipt into a replayable crossing record the face derives from at access.",
+   "goal": "The EOS face's part of the flow coupling, in derivation form: a prompt entered at EOS runs under a work-assessment determination (WORK-ASSESSMENT-001); ecosystem-contained and local-weight parts are carried at the local layer; hosted-lane parts cross only as the determination bounds them; results return for local processing; the response is composed at the local layer; the whole crossing is receipted into a crossing record that replays, and the face derives what it shows from that record at access — no resident state, no polling. Succeeds EOS-PROJECTION-ROUTING-001 (kv-workspace-app #23) in form; neither item claims the other's discharge. Discharge: merged PR, one end-to-end routed prompt on the record, and a CONFORMANT grade from the surface-form proof (SDK#663) or the grade standing as the named remainder. OWNER ACTS: NONE.",
    "targets": {
     "organizations": [
      "StegVerse-Labs"
@@ -133,9 +133,14 @@
     "END_TO_END_ROUTED_PROMPT_ON_RECORD",
     "SURFACE_FORM_GRADE_CONFORMANT_OR_NAMED_REMAINDER"
    ],
-   "finish_point": "PR merged in StegVerse-Labs/kv-workspace-app; one end-to-end routed prompt stands on the record with its receipts readable; the surface-form grade stands CONFORMANT or as the named remainder on the issue."
+   "finish_point": {
+    "acceptance_test": "PR merged in StegVerse-Labs/kv-workspace-app; one end-to-end routed prompt stands on the record with its receipts readable; the surface-form grade stands CONFORMANT or as the named remainder on the issue.",
+    "predicate": "EOS_COUPLING_001_DISCHARGED_OR_NONALLOW",
+    "verifier_entrypoint": "Non-author lane readback of the acceptance test on StegVerse-Labs/kv-workspace-app#27",
+    "lowest_supported_mode": "E0"
+   }
   },
-  "scope_digest": "sha256:8b5f11a8aeb52ee82e2c4c41c7e80e659e422c6f83b3527e8fb802a1ddb3e4ae",
+  "scope_digest": "sha256:abfd1e064ab502fdb2cc8d53399436b87491ae9c118627cf06d254629d63a046",
   "supersedes_scope_digest": null
  }
 }
