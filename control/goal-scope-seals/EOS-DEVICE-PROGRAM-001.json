@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-DEVICE-PROGRAM-001",
+  "scope": {
+    "goal": "EOS Device Program — suite of record and Stage S0 work program. The EOS Device Program Suite GEN 01 stands filed in the Ecosystem KV coordination folder (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; PACKAGE__MANIFEST__01.json SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752; conformance proof in-suite, CONFORMANT, self-check 29 PASS / 0 FAIL). This parent carries the ten S0 queue items EOS-DEVICE-S0-1…S0-10, each filed as a single self-contained queue document in the same folder.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-device-program",
+        "suite-of-record",
+        "stage-s0"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SUITE_CONFORMANT_IN_SUITE_PROOF",
+      "SUITE_FILED_KV_VERIFIED",
+      "S0_ITEMS_FILED_AND_REGISTERED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The suite reads back from the Ecosystem KV with stored size/MD5 verified for every member and the in-suite conformance proof at CONFORMANT; the ten S0 queue items stand filed and registered",
+      "predicate": "EOS_DEVICE_PROGRAM_SUITE_AND_S0_QUEUE_DISCHARGED",
+      "verifier_entrypoint": "Independent lane readback of the filed deliverable against the queue item in the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:7c6cc15a3816a5bc0574d2f143572ff7bedbbeb82dfbe4418e3e9242235fea09",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

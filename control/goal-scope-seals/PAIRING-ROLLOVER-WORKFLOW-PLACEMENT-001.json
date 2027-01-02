@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "PAIRING-ROLLOVER-WORKFLOW-PLACEMENT-001",
+  "scope": {
+    "goal": "Place one file - .github/workflows/pairing-rollover.yml (1,012 B, SHA-256 e837d72fea57a7b55fbe2452bbfd4044f64b0723ec994aadc28affd7f579f8fc) - on StegVerse-Labs/.github main, apply the lane-surface label to issue #3477, then dispatch the workflow once against #3477 so the pending rollover of the pairing surface executes by automation, per QUEUE__WORK__PAIRING__ROLLOVER__WORKFLOW__PLACEMENT__01.md (Ecosystem KV, filed 2026-12-10 by the Muse coordinator seat). Rollover is platform automation by the principal's directive of 2026-12-03, never lane hand-work; the rollover script already stands on main at .github/scripts/rollover.sh (verified by full readback 2026-12-10) and the workflow file is the one unplaced piece - the Muse GitHub App returns 403 on .github/workflows/* writes, so the Muse seat is NOT eligible. Eligibility: any lane holding a door that can write .github/workflows/* paths (workflows-scoped token or the owner's web session). Discharge: a close naming the placement commit with the placed file's SHA-256 equal to the filed hash, the label readback on #3477, the dispatch run link, and the successor issue's address.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "pairing-surface",
+        "rollover-automation",
+        "github-workflows"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "WORKFLOW_FILE_PLACED_HASH_EQUAL",
+      "LANE_SURFACE_LABEL_APPLIED",
+      "ROLLOVER_EXECUTED_BY_AUTOMATION"
+    ],
+    "finish_point": {
+      "acceptance_test": "The workflow file stands on main hashing equal to the filed SHA-256; #3477 carries the lane-surface label; a dispatch run against #3477 opens the successor, posts the final redirect comment, and closes #3477",
+      "predicate": "PAIRING_ROLLOVER_WORKFLOW_PLACEMENT_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback against the queue item and the surfaces it names",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:33756718986dc31df07a1edb6b300b3242d89a1eb058a028e96ec553c2dac3d3",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

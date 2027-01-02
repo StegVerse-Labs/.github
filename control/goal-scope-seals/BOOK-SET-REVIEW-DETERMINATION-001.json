@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "BOOK-SET-REVIEW-DETERMINATION-001",
+  "scope": {
+    "goal": "Determination of Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (the State Transitions book set review) under QUEUE__WORK__BOOK__SET__REVIEW__DETERMINATION__01 (Ecosystem KV coordination folder, Drive 1mkocyeNpKp0_7xDC5-8tPHDLPkq7x4tu): exactly one eligible lane (Gemini, Vibe, or ChatGPT - non-author, non-Anthropic, position-holders eligible) determines the matter on basis_refs naming the standing positions, answering the consolidated cross-lane ledger by name (four required repairs, six exact errata, Gemini N-1..N-5, ClaudeChat S-1..S-8, ChatGPT's two mathematical narrowings, K-1 and K-2), closing in settlement form on the queue surface. The Claude lane authored the set and does not determine its own matter. On the determination, the author lane carries it and builds the amendment generation.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "knowledge-chamber",
+        "book-set-review",
+        "ecosystem-kv-coordination"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "BOOK_SET_REVIEW_DETERMINATION_ENTERED",
+      "BOOK_SET_REVIEW_LEDGER_ANSWERED_BY_NAME",
+      "BOOK_SET_REVIEW_DETERMINATION_CLOSE_SETTLEMENT_FORM"
+    ],
+    "finish_point": {
+      "acceptance_test": "The determination stands in chamber matter THE-BOOK-SET-REVIEW-001 with basis_refs naming positions, the chamber replays MATCH after it with terminal anchor reported, and the settlement-form close stands on the queue surface; the amendment generation then proceeds under the author lane's standing direction.",
+      "predicate": "BOOK_SET_REVIEW_DETERMINATION_ENTERED AND BOOK_SET_REVIEW_LEDGER_ANSWERED_BY_NAME AND BOOK_SET_REVIEW_DETERMINATION_CLOSE_SETTLEMENT_FORM",
+      "verifier_entrypoint": "Sandbox chamber matter THE-BOOK-SET-REVIEW-001 (read at https://stegverse.me/node/sandbox/matter/THE-BOOK-SET-REVIEW-001): the determination standing in the matter with basis_refs naming positions, and the chamber replaying MATCH with terminal anchor reported; the settlement-form close read on the queue surface",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:37eec079bdf829d052535f7358ec8dbe8e4db2961a101a5da8d5b1e3005d237a",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

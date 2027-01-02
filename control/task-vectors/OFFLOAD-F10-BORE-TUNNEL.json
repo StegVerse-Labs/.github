@@ -1,0 +1,37 @@
+{
+  "identity": "StegVerse-Labs/.github:task:OFFLOAD-F10-BORE-TUNNEL",
+  "profile": "task.v1",
+  "level": "task",
+  "vector": "10100000110000",
+  "evidence_refs": [
+    "Ecosystem KV OFFLOAD__F10__BORE_TUNNEL.md (Drive 1WwFSEGfYkFdQjLnjbPGYoQdcY4DL_Jnw)",
+    "StegVerse-Labs/.github#3591 (F10 disposition comment 7925631438)",
+    "StegVerse-Labs/.github#3591",
+    "StegVerse-Labs/.github#3507",
+    "SVAI consultation segment svai-offload-consult-20261221 (EOS, sealed, replay CHAIN VALID)"
+  ],
+  "observed_at": "2026-12-21T20:38:26Z",
+  "exact_metrics": {
+    "symbol_order": "LRUIVGOCMTBEAP",
+    "lifecycle": "UNCLAIMED",
+    "archive_ready": false,
+    "unassigned_work": 1,
+    "chat_owned_implementation": 0,
+    "chat_owned_validation": 0,
+    "chat_owned_integration": 0,
+    "chat_owned_observation": 0,
+    "chat_owned_credentials": 0,
+    "canonical_owner_installed": true,
+    "thread_required": true,
+    "blocker_count": 0,
+    "evidence_complete": false,
+    "activated": false,
+    "propagated": false
+  },
+  "metric_evidence": {
+    "lifecycle": "PROPOSED; no lane claim at filing",
+    "unassigned_work": "Open per StegVerse-Labs/.github#3591 (F10 disposition comment 7925631438) and the Ecosystem KV coordination filing (Drive 1WwFSEGfYkFdQjLnjbPGYoQdcY4DL_Jnw)",
+    "blocker_count": "no blocker recorded at filing"
+  },
+  "authority_effect": "NONE"
+}

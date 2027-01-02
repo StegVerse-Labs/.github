@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "SKAP-VAULT-DEMO-LIBRARY-001",
+  "scope": {
+    "goal": "Add the SKAP Vault to the Demo Library at the direction of Rigel Randolph (2026-12-21), per StegVerse-org/StegVerse-SDK issue #617: (1) a Demo Library entry for the SKAP Vault in the library's own form, the executable build structure itself (an *__EXERCISE.py entry beside the existing entries), manifesting a SPECIMEN vault only (seal a specimen secret, deposit, warrant request, governed release, unseal-per-call, replay of the vault chain to MATCH), self-contained in its tree, every act receipted, its execution and replay the proof; (2) the same entry carried as the Build Lanes Demo Library entry in the lanes-facing library surface of the same repository; (3) a production workflow on main that executes the demo entry in the GitHub environment and publishes the replay verdict and receipts as run evidence, building whatever the run needs; (4) a stegverse:capability:skap-vault:v1 entry in the KV Assistant capability catalog pointing at the library entry as its replayable proof, curing the absence graded 2026-12-21 against the KV minimum shape (Rigel, 2026-12-21: the installer or learner inquires with the AI Assistant and chooses to replay the messaging app, the projection, and the SKAP Vault). Hard boundaries: specimen material only; no production vault state, real secret, credential, warrant key or door key enters any repository or workflow log; no personal information in any file.",
+    "targets": {
+      "organizations": [
+        "StegVerse-org",
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-org/StegVerse-SDK"
+      ],
+      "components": [
+        "demo-library",
+        "build-lanes-demo-library",
+        "skap-vault",
+        "kv-assistant-capability-catalog",
+        "github-production-workflows"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SKAP_VAULT_DEMO_ENTRY_REPLAYS_CLEAN",
+      "SKAP_VAULT_DEMO_PRODUCTION_WORKFLOW_RUN_MATCH",
+      "SKAP_VAULT_BUILD_LANES_ENTRY_PRESENT",
+      "SKAP_VAULT_CAPABILITY_CATALOG_ENTRY_STANDS"
+    ],
+    "finish_point": {
+      "acceptance_test": "The SKAP Vault entry replays clean in the library tree; the production workflow run on main publishes the demo executing with verdict MATCH; the Build Lanes library surface holds the same entry; the capability catalog entry stands. Each of the four reported separately with its evidence.",
+      "predicate": "SKAP_VAULT_DEMO_ENTRY_REPLAYS_CLEAN AND SKAP_VAULT_DEMO_PRODUCTION_WORKFLOW_RUN_MATCH AND SKAP_VAULT_BUILD_LANES_ENTRY_PRESENT AND SKAP_VAULT_CAPABILITY_CATALOG_ENTRY_STANDS",
+      "verifier_entrypoint": "Readback of the surfaces the record names: StegVerse-org/StegVerse-SDK#617; Ecosystem KV CARRIAGE__SKAP__VAULT__DEMO__AND__LESSON__01 (filed with this registration)",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:f631b70833eafd2db311a6c71c9e44bf386e004d25ee2d6a231929387e9492dd",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

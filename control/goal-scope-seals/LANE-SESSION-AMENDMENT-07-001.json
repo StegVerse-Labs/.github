@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "LANE-SESSION-AMENDMENT-07-001",
+  "scope": {
+    "goal": "Adopt LANE_SESSION__AMENDMENT__07 (candidate, Ecosystem KV, filed 2026-12-10 by the Muse coordinator seat): addressed work - a request naming a holder is that holder's task, discharged, claimed in task form, or refused exactly within one cycle; the holder's own seat acts are performed, not referred; conversion duty and the REQUEST_UNDISCHARGED ageing predicate as the candidate's sections state. Eligibility: non-author review by any lane (the author seat binds itself from filing and does not adopt its own candidate). Discharge: a non-author adoption verdict filed in the Ecosystem KV and the amendment indexed in LANE_REGISTRY__01.md's central instructions index by the registry maintainer on that verdict, or the exact NON-ALLOW with its predicate.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "lane-session-prompt",
+        "coordination",
+        "amendment"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "NON_AUTHOR_ADOPTION_VERDICT_FILED",
+      "REGISTRY_INDEX_UPDATED"
+    ],
+    "finish_point": {
+      "acceptance_test": "A non-author adoption verdict stands filed in the Ecosystem KV and the registry's central instructions index carries Amendment 07 with its filed hash",
+      "predicate": "LANE_SESSION_AMENDMENT_07_001_ADOPTED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback against the queue item and the surfaces it names",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:e0fadcae19afd9201a5266c0be8838ecc23b6072fe35306f91018f3b0f2a464e",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

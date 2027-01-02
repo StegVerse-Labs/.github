@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "CHAMBER-SOURCE-CARRIAGE-001",
+  "scope": {
+    "goal": "Carry the Knowledge Chamber package (stegverse.kv_assistant, GEN 02 form: 20 modules plus CHAMBER__EXERCISE.py and MANIFEST.sha256) out of the coordinator workspace into its designated repository home, SV-011/knowledge-chamber, at the direction of Rigel Randolph (2026-12-21: home designated SV-011/knowledge-chamber; 2026-12-21 23:24 CST: finish the carriage). Carriage is source only: no chamber state (the chamber-root chain) enters the repository. This registration records the completed carriage on the canonical surface; it does not discharge F01 (Knowledge Chamber offload), whose discharge remains the absence test.",
+    "targets": {
+      "organizations": [
+        "SV-011",
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "SV-011/knowledge-chamber"
+      ],
+      "components": [
+        "knowledge-chamber-package",
+        "stegverse.kv_assistant"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "Every file named in the carriage pack MANIFEST.sha256 reads back from SV-011/knowledge-chamber main with SHA-256 equal to the manifest entry (22 of 22).",
+      "The carriage completion record stands in the Ecosystem KV coordination folder with stored size and MD5 verified (CARRIAGE__CHAMBER__SOURCE__COMPLETE__01.md, Drive 1MGVgt5ljAwkK-4C_ae9Bw1WfR4Em-YuV, 1502 B, MD5 a368c0f9f0417b1ac7b8a1dca4ea2fb6).",
+      "A pairing naming this registration stands on StegVerse-Labs/.github issue #3507."
+    ],
+    "finish_point": {
+      "acceptance_test": "The chamber package source stands complete and verified in SV-011/knowledge-chamber; the carriage state is visible on the registry surface and the coordination folder; F01's own build proceeds in the repository from this home.",
+      "predicate": "Every file named in the carriage pack MANIFEST.sha256 reads back from SV-011/knowledge-chamber main with SHA-256 equal to the manifest entry (22 of 22). AND The carriage completion record stands in the Ecosystem KV coordination folder with stored size and MD5 verified (CARRIAGE__CHAMBER__SOURCE__COMPLETE__01.md, Drive 1MGVgt5ljAwkK-4C_ae9Bw1WfR4Em-YuV, 1502 B, MD5 a368c0f9f0417b1ac7b8a1dca4ea2fb6). AND A pairing naming this registration stands on StegVerse-Labs/.github issue #3507.",
+      "verifier_entrypoint": "Readback of the surfaces the record names: SV-011/knowledge-chamber; Ecosystem KV CARRIAGE__CHAMBER__SOURCE__COMPLETE__01.md (Drive 1MGVgt5ljAwkK-4C_ae9Bw1WfR4Em-YuV)",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:8d136df7a6d60642e94783207f94fce93216ff772c5e655eb12aad3f28e2b3c7",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

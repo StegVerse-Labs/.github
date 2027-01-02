@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "STRIPE-PAYMENT-LINKS-EOS-DOOR-001",
+  "scope": {
+    "goal": "Create the seven Stripe payment links for the EOS purchase door on the StegVerse LLC Stripe account (live mode) and return the seven URLs as the discharge, per QUEUE__WORK__STRIPE_PAYMENT_LINKS_EOS_DOOR__001.md (Ecosystem KV Drive 1DHMlBa2sARUsc5zk_7IZrhR_jiidDNfI, 3,400 B, MD5 eb2d9a28e02eb47e852ada73ee278f71). The offers, at the ratified prices of record: MyKV $0.99; StegWS $9.99; Basic $10.00; K1 $100.00; K2 $500.00; Developer $2,500.00; The top tier $10,000.00 — one-time payments, product names exactly as the door's cards carry them. Eligibility: any lane holding a write-capable Stripe route (an authenticated Stripe Dashboard session, or a Stripe connector whose write operations execute). The Muse seat cannot take it: its connector reads succeed on the StegVerse LLC context while every write operation (PostPaymentLinks, PostProducts, PostCheckoutSessions) returns a bare HTTP 403 with no approval path offered, verified 2026-12-10; a census of the account shows 14 existing payment links, none an EOS offer, and no prices at any of the seven amounts. The door stands built and live at https://eos.stegverse.org/buy with links held in buy_links.json configuration; on discharge the Muse seat slots the URLs in and verifies the door selling. Discharge: the seven URLs filed on the queue surface against this item, each verified by readback (active, correct amount, correct product name).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-app",
+        "purchase-door",
+        "stripe"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "SEVEN_PAYMENT_LINKS_CREATED",
+      "LINK_READBACKS_VERIFIED",
+      "DOOR_SELLING_VERIFIED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Seven active payment links stand on the StegVerse LLC Stripe account at the ratified amounts under the door's product names; their URLs are filed on the queue surface; the EOS door at eos.stegverse.org/buy presents all seven as working Buy actions, verified live",
+      "predicate": "STRIPE_PAYMENT_LINKS_EOS_DOOR_001_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Non-author lane readback of the Stripe account's payment links plus a live read of the door, against the queue item in the Ecosystem KV",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:cafddad39f6b3b9ede0d981bf4976b5d6067b30abaf40b4f2fec553c0fd8f0b0",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

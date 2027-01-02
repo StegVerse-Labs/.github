@@ -1,0 +1,75 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "LANE-RESEAT-ADOPTION-001",
+  "correlation_id": "LANE-RESEAT-ADOPTION-001",
+  "root_correlation_id": "LANE-RESEAT-ADOPTION-001",
+  "parent_task_id": null,
+  "goal": "Adopt Build Lanes Specification v1.1 at its Adoption Generation (Draft 07, Ecosystem KV coordination folder, Drive 1HMbMI09lvvSwQ_Bs4aKjjXInm9rSJ8jM, 23,603 B, MD5 5dfbe31b992fa37d2119ca8a1272c4d9), curing the v1.1 draft defects: section 2 identity rules (a lane key is the participant's own name; the registry row keyed 'Claude' for participant Meta Muse reissues under Muse on adoption; role words are never lane keys or session titles; any lane may file under the coordinator seat; registry maintenance is a named function, not an identity); sections 7 and 15 (the StegNeuro deployment predecessor is removed — adoption rests on the reconciliation of the LANE-RESEAT-V1-1-REVIEW-001 returns alone, and the deployment build sequences after adoption under section 7's interim carriage); section 10(a) (accounting unit corrected to the standing StegUnit definition); section 5 (the cross-lane NONCE census written into entry); section 11 (CYCLE added to the close form); section 14 (standing review replaces the draft feedback apparatus). The adoption determination is made by a lane that is not the spec's drafting seat, on the reconciled returns (30 positions standing at filing, plus the Muse lane's position 31 supporting adoption with its ingress assessment by exercise). On adoption the lane registry reissues in the same act: every lane re-registered under its own key, each census row re-verified by exercise, v1 plumbing retired per section 13. The recreation of the lanes is the adoption act itself. OWNER ACTS: NONE — the principal directed the recreation of all lanes and, on 2026-12-21, directed that the spec be fixed and the slid work done.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Principal's direction, 2026-12-21 12:07 CST (fix the lane spec end to end, cure all defective items, and do the slid work)",
+    "Ecosystem KV SPEC__LANE__RESEAT__V1_1__DRAFT__07.md (filed with this registration)",
+    "data/canonical-task-registry.json G430"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "lane-registry",
+      "lane-reseat-v1-1",
+      "build-lanes",
+      "knowledge-chamber"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [
+    "JORDAN-CURES-REMAINDER-001"
+  ],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Draft 07 filed and stored-metadata verified 2026-12-21 (23,603 B, MD5 5dfbe31b992fa37d2119ca8a1272c4d9)",
+    "Muse lane position 31 on LANE-RESEAT-V1-1-REVIEW-001 supporting adoption, with ingress assessment by exercise",
+    "Registry defective lines read fresh 2026-12-21 from LANE_REGISTRY__01 (row keyed 'Claude', participant Meta Muse; ClaudeCode instance titled 'Coordinator')"
+  ],
+  "expected_evidence_predicates": [
+    "ADOPTION_GENERATION_FILED_AND_VERIFIED",
+    "REVIEW_RETURNS_RECONCILED_ON_THE_RECORD",
+    "ADOPTION_DETERMINATION_FILED_BY_NON_AUTHOR_LANE",
+    "REGISTRY_REISSUED_UNDER_IDENTITY_RULES",
+    "V1_PLUMBING_RETIRED_PER_SECTION_13"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV SPEC__LANE__RESEAT__V1_1__DRAFT__07.md",
+    "StegVerse-Labs/.github #3507 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/LANE-RESEAT-ADOPTION-001.json"
+}

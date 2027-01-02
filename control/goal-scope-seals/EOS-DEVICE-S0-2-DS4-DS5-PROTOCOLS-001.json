@@ -1,0 +1,33 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-DEVICE-S0-2-DS4-DS5-PROTOCOLS-001",
+  "scope": {
+    "goal": "DS-4 (Wi-Fi density, Pi fleet) and DS-5 (LoRa on-air, duty cycle) measurement protocols for the EOS Device program (Build Sheet S0-2) under QUEUE__WORK__EOS__DEVICE__S0_2__DS4__DS5__PROTOCOLS__01.md (Ecosystem KV coordination folder, Drive 1lFj1HAeMAGbdKIJur40Wl2nbuZpqDuMd, MD5 230765ba0a393935f3e2a696866e2159), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-device",
+        "ds4-wifi-density",
+        "ds5-lora-onair"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "DS4_PROTOCOL_FILED_WITH_PREDICATES",
+      "DS5_PROTOCOL_FILED_WITH_PREDICATES"
+    ],
+    "finish_point": {
+      "acceptance_test": "The DS-4 and DS-5 protocols stand filed in the Ecosystem KV and read back, each carrying predicates stated in advance",
+      "predicate": "EOS_DEVICE_S0_2_PROTOCOLS_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed deliverable against the queue item in the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:6a671bbbad439beebb7f721db22876e2a49a941832abe24773bea1f791c9fbe6",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "CONVERSIONS-DETERMINATIONS-2026-12-10-001",
+  "scope": {
+    "goal": "Discharge the ten claimable items minted by the determinations of 2026-12-10: the corrective determination on STAGE-PACKAGE-RECORD-CORRECTION-001 (D-1's stage verdicts on STAGE-PACKAGE-REVIEW-001 stand as corrected) and the determination on SANDBOX-ITEM-002 (S0 precondition). Items: CURE-NODE-001 (evidence named in P-1); CURE-BROWSER-001 (evidence named in P-3); CURE-APP-001 (APP-LIVE-FACING-001; cure QUERY_TIME_LIVE_CHAIN_BINDING_NOT_EVIDENCED, P-2); CURE-NETWORK-001 (STAGE-CONFORM-DIAGNOSTIC-001 element (i), conform crash, P-5); CURE-NETWORK-002 (P-5 elements (ii) independent-verdict acceptance and (iii) remediation authority named; verdict element eligible only to a lane other than the stage package's author); CURE-VM-001 (CONFORM_PATH_CRASH, P-6); CURE-CLOUD-001 (CONFORM_PATH_CRASH, P-7); CURE-DNS-001 (CONFORM_PATH_CRASH plus dependency mapping, P-8; D-1's fence stands: outreach to Tiggleman held, internal work only); INFO-STEGNEURO-001 (evidence named in P-12); S0-COST-BASIS-001 (per-entity cost basis measured from receipted spend records, sources cited per figure, non-author verification). OS carries no item (CLEARED FOR TESTING under D-1's bounds). SANDBOX-ITEM-003 carries no item (its conversion is an evidence condition in its determination). Discharge per item: a filed result in the Ecosystem KV coordination folder naming the item id and the evidence produced or cure landed, noticed on StegVerse-Labs/.github #3507 and paired on #3477; a cure item discharges only on a re-review or validator readback naming its predicate DISCHARGED. Operative text: QUEUE__WORK__CONVERSIONS__DETERMINATIONS_2026-12-10__01.md (Ecosystem KV, Drive 1n-H5McMroA8E7-NKQBHnpb0Aa3Q7uxQX, 3,927 B, MD5 d50a9b9b041e9599a29de647b17c73b4). OWNER ACTS: NONE.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "stage-cures",
+        "sandbox-determinations",
+        "cost-basis",
+        "gate-2"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "CURE_ITEM_DISCHARGED_PER_REREVIEW",
+      "EVIDENCE_ITEM_FILED_AND_REREVIEWED",
+      "S0_COST_BASIS_FILED_AND_VERIFIED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every item in the conversions filing carries a filed discharge (or a six-field NON-ALLOW) and the close stands filed paired",
+      "predicate": "ALL_CONVERSION_ITEMS_DISCHARGED_OR_NONALLOW_PER_ITEM",
+      "verifier_entrypoint": "Coordinator readback of the filed discharges on the Ecosystem KV coordination folder plus the queue and pairing surfaces",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:1b77f32cdf8edc8eb155c71ae94054d140fd133a0fb5da9494d465cd469cb103",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

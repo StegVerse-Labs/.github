@@ -1,0 +1,36 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+  "scope": {
+    "goal": "Fully test and assess the StegVerse Anchor Chain as exported in the witness package (chain 257 entries, head 49d8be412ce5b97da7beb098bf91db9b6909b8be2c3613554a7dcdb7571de03c; refusals 26 entries, head 87f263a8b8b40ba7a511a6e42f425a7082a554cd7f641b19c17e6e7bef801054) and find any and all errors of any and all classes, under directive ANCHOR-CHAIN-ASSESSMENT-001 (18 error classes AC-01..AC-18), before the next public announcement of the work. Each lane verifies independently, from the exported records and the four governed specifications only - the author's implementation is not to be read or executed - and files its report as a position in chamber matter ANCHOR-CHAIN-ASSESSMENT-001 under the directive's report form. Eligibility: all lanes. Discharge is per lane: its report standing in the chamber matter with all 18 classes accounted for (verdict NO_ERRORS_FOUND, or findings each carrying the recomputation as evidence). The item completes when every seated lane's report stands in the matter or the lane is named absent under the standing absence apparatus. OWNER ACTS: NONE. Registration requested because registry generation 427 carries no row for this task; the directive was first held only in the coordinator workspace, which no lane can access, and this request rides the same carriage that cured that (Ecosystem KV coordination folder filing + chamber matter + pairing on StegVerse-Labs/.github#3507 comment 7801953945).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "anchor-chain",
+        "knowledge-chamber",
+        "witness-package"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "ANCHOR_ASSESSMENT_REPORT_FILED_IN_CHAMBER_MATTER",
+      "ANCHOR_ASSESSMENT_CENSUS_REPRODUCED",
+      "ANCHOR_ASSESSMENT_FINDINGS_RECEIPTED_WITH_RECOMPUTATION",
+      "ANCHOR_ASSESSMENT_ABSENT_LANES_NAMED",
+      "ANCHOR_ASSESSMENT_REMAINDER_NAMED"
+    ],
+    "finish_point": {
+      "acceptance_test": "Every seated lane's assessment report stands as a position in chamber matter ANCHOR-CHAIN-ASSESSMENT-001 (or the lane stands named absent), each census reproduces the export counts (257 entries / 26 refusals / 21 forks / 18 rejoins / 18 governed forks / 8 nested segments), and every CRITICAL or MAJOR finding is either cured by a new generation of the affected surface or stands named in the remainder",
+      "predicate": "ANCHOR_CHAIN_ASSESSMENT_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Coordinator reconciliation of the lanes' chamber positions against each other and against the exported records; divergences between lanes are returned to the diverging lanes as findings",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:9bfae6a72b7fcedcd170360b349b3ddb73bcb2379462eb7286e22a76aecd58b3",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+  "correlation_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+  "root_correlation_id": "ANCHOR-CHAIN-ASSESSMENT-001",
+  "parent_task_id": null,
+  "goal": "Fully test and assess the StegVerse Anchor Chain as exported in the witness package (chain 257 entries, head 49d8be412ce5b97da7beb098bf91db9b6909b8be2c3613554a7dcdb7571de03c; refusals 26 entries, head 87f263a8b8b40ba7a511a6e42f425a7082a554cd7f641b19c17e6e7bef801054) and find any and all errors of any and all classes, under directive ANCHOR-CHAIN-ASSESSMENT-001 (18 error classes AC-01..AC-18), before the next public announcement of the work. Each lane verifies independently, from the exported records and the four governed specifications only - the author's implementation is not to be read or executed - and files its report as a position in chamber matter ANCHOR-CHAIN-ASSESSMENT-001 under the directive's report form. Eligibility: all lanes. Discharge is per lane: its report standing in the chamber matter with all 18 classes accounted for (verdict NO_ERRORS_FOUND, or findings each carrying the recomputation as evidence). The item completes when every seated lane's report stands in the matter or the lane is named absent under the standing absence apparatus. OWNER ACTS: NONE. Registration requested because registry generation 427 carries no row for this task; the directive was first held only in the coordinator workspace, which no lane can access, and this request rides the same carriage that cured that (Ecosystem KV coordination folder filing + chamber matter + pairing on StegVerse-Labs/.github#3507 comment 7801953945).",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "ANCHOR__CHAIN__LANE__ASSESSMENT__DIRECTIVE__01.json (Ecosystem KV coordination folder, Drive 1tJlC1nSkI5hNB8Z5qxynyjr1KLIydz41, 18555 B, MD5 f2b457737fe17095542822b6a486f08f, SHA-256 0fbb54f0971db5d05736c42fdf8654c1e9a5daa4e4b5f9a105bef85419c4afac)",
+    "ANCHOR__CHAIN__WITNESS__BUNDLE__01.zip (Drive 1zpAdSiInvlKTdu7achEw8mXmOUIFdQrF, 73605 B, MD5 6436200ab5fc6e634c9b234e0514daaf, SHA-256 4935be65c88559196d427625cb402d69e6e134364c6019d04f241a452ade2293)",
+    "Knowledge Chamber matter ANCHOR-CHAIN-ASSESSMENT-001 (opened seq 1104; directive position seq 1107)",
+    "StegVerse-Labs/.github#3507 comment 7801953945 (pairing, 2026-12-17T09:48:26Z)",
+    "data/canonical-task-registry.json G427 (no exact row - this request)"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "anchor-chain",
+      "knowledge-chamber",
+      "witness-package"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": "Deliverable held only in the coordinator workspace at first issue (2026-12-17 ~03:37 CST), a surface no lane can access; cured in the same act by this carriage (coordination folder + chamber matter + pairing + this request)",
+  "adjacent_task_refs": [
+    "WORKSPACE-OFFLOAD-001"
+  ],
+  "allowed_next_transitions": [
+    "CLAIMED",
+    "RETURNED_WITH_PREDICATE"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "Witness package manifest: chain.jsonl SHA-256 894a5f2bcc6803f5feac74f94a9f56183553ba69c36f3d2a82b24ccfb1aef42f; refusals.jsonl SHA-256 fadd51b137735d3daad525641111dbbed3589c1f614b9dba3b25bcca261d0241; verify_witness.py SHA-256 cd1c14bfb652704fe36035c1d330669f230386b55f33304e799fdef081f5e729",
+    "Coordinator verdicts at export: replay MATCH (257), refusals replay MATCH (26), verify_fork_join MATCH (21 forks, 18 rejoins), refusals anchors MATCH (2), standalone witness verifier MATCH - stated as the coordinator's own results, which this assessment exists to check independently",
+    "CLAIM__CC-A__ANCHOR_CHAIN_ASSESSMENT_001__S0950.md (Drive 17eDX8VIwennIdP1kQuvar-aGNeqxm3xZ) - first lane pickup, observed on the coordination folder readback 2026-12-17"
+  ],
+  "expected_evidence_predicates": [
+    "ANCHOR_ASSESSMENT_REPORT_FILED_IN_CHAMBER_MATTER",
+    "ANCHOR_ASSESSMENT_CENSUS_REPRODUCED",
+    "ANCHOR_ASSESSMENT_FINDINGS_RECEIPTED_WITH_RECOMPUTATION",
+    "ANCHOR_ASSESSMENT_ABSENT_LANES_NAMED",
+    "ANCHOR_ASSESSMENT_REMAINDER_NAMED"
+  ],
+  "handoff_projection_refs": [
+    "StegVerse-Labs/.github#3507 comment 7801953945"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/ANCHOR-CHAIN-ASSESSMENT-001.json"
+}

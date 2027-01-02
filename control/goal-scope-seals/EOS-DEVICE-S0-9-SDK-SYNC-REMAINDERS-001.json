@@ -1,0 +1,34 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-DEVICE-S0-9-SDK-SYNC-REMAINDERS-001",
+  "scope": {
+    "goal": "SDK sync remainders from the 2026-12-20 ask() cure: GitHub SDK hash match, StegLearn EOS-ask check, generated-copy regeneration flags (Build Sheet S0-9) under QUEUE__WORK__EOS__DEVICE__S0_9__SDK__SYNC__REMAINDERS__01.md (Ecosystem KV coordination folder, Drive 1cPYGA4qZjuc_2Z6czFleNF3lQH4VIfKC, MD5 4867aab2969f041508504558d0f4b09e), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-device",
+        "sdk-sync",
+        "ask-cure-remainders"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "GITHUB_SDK_HASH_STATE_STATED",
+      "STEGLEARN_ASK_CHECK_RECORDED",
+      "GENERATED_COPIES_FLAGGED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The sync state stands filed: (a) GitHub SDK eos_app.py matched to ae523400… by hash or divergence named; (b) StegLearn EOS-ask check record filed; (c) regeneration flags recorded for the three generated site copies",
+      "predicate": "EOS_DEVICE_S0_9_SYNC_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed deliverable against the queue item in the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:71c44e46550532a5e156c258967c5703c218cf79642ed7fa1105c511a5ccc409",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

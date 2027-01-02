@@ -1,0 +1,74 @@
+{
+  "schema": "stegverse.canonical-task-record/v1",
+  "task_id": "MAILED-SPEND-INSTRUMENT-001",
+  "correlation_id": "MAILED-SPEND-INSTRUMENT-001",
+  "root_correlation_id": "MAILED-SPEND-INSTRUMENT-001",
+  "parent_task_id": null,
+  "goal": "Give the Mailed service a dollar spend path so settled orders can pay a print-and-mail vendor: a live Lob vendor account held by the service with its key sealed in the SKAP Vault and released only through the governed component path; the vendor account funded from the service's own settled funds per the treasury conversion form, with vendor cost booked in the Mailed ledger against each order's settled obligation and never charged to a customer a second time; the two standing settled orders (SVM-000020-6FB18226, DTPA notice as ordered; SVM-000022-3874F3A8, Texas AG complaint with the GEN 02 packet as the document of record, GEN 01 never mailing) discharged through /fulfill/vendor-submit with tracking captured and booked into the Mailed chain and the household complaints register; and a standing guard so a settled order can never again sit unsubmitted past one USPS operating day without a named defect on the service's own face.",
+  "coordination_state": "PROPOSED",
+  "source_refs": [
+    "Ecosystem KV QUEUE__WORK__MAILED__SPEND__INSTRUMENT__01",
+    "Mailed order records SVM-000020-6FB18226 and SVM-000022-3874F3A8 (state/orders, read 2026-12-04)",
+    "MONDAY__MAILING__STAGING__NOTE__01 (the principal's 2026-11-29 decision of record: mail both directly; cost is the service's, booked against the settled obligations)"
+  ],
+  "targets": {
+    "organizations": [
+      "StegVerse-Labs"
+    ],
+    "repositories": [
+      "StegVerse-Labs/.github"
+    ],
+    "components": [
+      "mailed-service-vendor-lane",
+      "mailhub-dispatch",
+      "skap-release-wiring",
+      "mailed-ledger-accounting"
+    ]
+  },
+  "dependencies": [],
+  "blockers": [],
+  "systemic_incident_ref": null,
+  "adjacent_task_refs": [],
+  "allowed_next_transitions": [
+    "INGRESS_ADMITTED",
+    "DEFERRED",
+    "SUPERSEDED"
+  ],
+  "authority_model": {
+    "task_registry_mints_execution_authority": false,
+    "source_state_proves_execution": false,
+    "worker_claim_authority": "WORKERCOORDINATOR",
+    "master_records_reality_authority": false,
+    "interlock_intr_required_for_governed_ingress_egress": true
+  },
+  "completion": {
+    "claimed": false,
+    "validated": false,
+    "reconciliation_ref": null
+  },
+  "existing_evidence_refs": [
+    "SVM-000020-6FB18226: fulfillment_stage RECEIVED since 2026-11-25, settlement_state SETTLED $14.00, rail usdc, obligation SPAY-000024-A7BC68D5, tracking null",
+    "SVM-000022-3874F3A8: fulfillment_stage RECEIVED since 2026-11-26, settlement_state SETTLED $14.00, rail usdc, obligation SPAY-000029-0B4B69B2, tracking null; stored document is GEN 01 (fd52010d...) which must never mail; document of record is GEN 02 (a26d04a8...)",
+    "stegverse-mail.service environment carries no SVMAIL_LOB_API_KEY (verified 2026-12-04); fulfill_vendor.enabled() is false in production; the tree only ever used a drill TEST_KEY",
+    "MailHub BUILD__MAILHUB__GEN__01: courier lane DECLARED, NOT INTEGRATED; the usps lane (Mailed itself) is the only performing lane"
+  ],
+  "expected_evidence_predicates": [
+    "MAILED_VENDOR_LANE_LIVE_AND_KEY_GOVERNED",
+    "VENDOR_COST_BOOKED_AGAINST_SETTLED_OBLIGATIONS_NO_SECOND_CHARGE",
+    "SVM_000020_MAILED_WITH_TRACKING_ON_RECORD",
+    "SVM_000022_GEN02_MAILED_WITH_TRACKING_ON_RECORD",
+    "SETTLED_ORDER_STALL_GUARD_ON_SERVICE_FACE"
+  ],
+  "handoff_projection_refs": [
+    "Ecosystem KV QUEUE__WORK__MAILED__SPEND__INSTRUMENT__01.md",
+    "StegVerse-Labs/.github #3477 pairing comment (filed with this registration)"
+  ],
+  "worker_claim": {
+    "authority": "WORKERCOORDINATOR",
+    "claim_ref": null,
+    "fence_ref": null,
+    "projection_only": true
+  },
+  "cosv_task_vector": "10100000110000",
+  "source_state_vector_ref": "control/task-vectors/MAILED-SPEND-INSTRUMENT-001.json"
+}

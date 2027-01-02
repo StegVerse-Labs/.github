@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "ANCHOR-SERVICE-001",
+  "scope": {
+    "goal": "Stand up the ecosystem's public anchor service as a sellable product on the existing rails: a caller submits a SHA-256 digest and the service binds it into a public hash chain, returning a receipt (sequence, entry hash, issue time) that anyone can replay; paid issuance binds only to a settled crossing verified against the 8374 endpoint chain or the 4LPH4 crossing chain, never to a caller's assertion; a second offer on the same rails sells a receipted cryptographic-posture classification (CLASSICAL_ONLY, LATTICE_EXPOSED, HYBRID_MIGRATION_REQUIRED, HASH_BASED, UNINVENTORIED) under the QUANTUM-RESILIENCE-001 census grammar; and load scales by the ecosystem grammar, threshold crossings receipted as transitions that birth writers on the next node with headroom, ingress never closing. The GEN 01 core is built by the Muse lane in the filing cycle; the discharge that matters commercially is the first anchor paid for by a party outside the ecosystem and replayed by an independent reader (market proof P1).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "anchor-service-core",
+        "eos-app-public-routes",
+        "machine-economy-endpoint-8374",
+        "4lph4-crossing",
+        "quantum-census-grammar"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "ANCHOR_SERVICE_PUBLIC_AND_REPLAYING",
+      "ANCHOR_ISSUED_ONLY_AGAINST_SETTLED_CROSSING",
+      "FIRST_EXTERNAL_ANCHOR_PAID_AND_REPLAYED",
+      "POSTURE_ATTESTATION_OFFER_LIVE",
+      "LOAD_THRESHOLD_TRANSITIONS_RECEIPTED"
+    ],
+    "finish_point": {
+      "acceptance_test": "A non-author lane verifies from public surfaces: the /anchor face shows READY with replay MATCH; an anchor issued against a settled crossing carries payment standing recomputed from the rail chain while an unpaid attempt returns no PAID anchor; the first external paid anchor replays from an independent reader; a posture classification is issued, anchored, and replayed; a rung-1 load drill files its LOAD_TRANSITION receipt and opens a segment on a second node",
+      "predicate": "FIRST_EXTERNAL_ANCHOR_PAID_AND_REPLAYED",
+      "verifier_entrypoint": "Independent lane readback of the public anchor face, the anchor chain, the rail chain payment entry, and the filed drill receipts",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:c2711fd12bc82d65375f5c4c2b9c6f1bf65d9c697c34bb0602bfea2dcc09d3c1",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

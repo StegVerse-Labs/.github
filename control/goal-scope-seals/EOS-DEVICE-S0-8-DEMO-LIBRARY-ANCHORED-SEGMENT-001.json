@@ -1,0 +1,35 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "EOS-DEVICE-S0-8-DEMO-LIBRARY-ANCHORED-SEGMENT-001",
+  "scope": {
+    "goal": "Demo Library build: the library's own anchored segment plus Ecosystem KV projections carrying it, validated per determination 7 (Build Sheet S0-8) under QUEUE__WORK__EOS__DEVICE__S0_8__DEMO__LIBRARY__ANCHORED__SEGMENT__AND__KV__PROJECTIONS__01.md (Ecosystem KV coordination folder, Drive 1FdDiiA1mujJWBtRbhjjK1CfOlngQyFEw, MD5 0a0b1521439135c0d58ecfd89290c5c1), a Stage S0 item of EOS-DEVICE-PROGRAM-001. The program of record is the EOS Device Program Suite GEN 01 (suite folder Drive 1lSadpJn-eDP1rbkzevhOX6-T4vfqAtOt; manifest SHA-256 10ae4fe3a8b053d35e829f0a7bf8757cd4bc0586a9bd6c4e5b3010d5adaef752).",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github"
+      ],
+      "components": [
+        "eos-device",
+        "demo-library",
+        "kv-projection",
+        "anchor-segment"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "LIBRARY_SEGMENT_ANCHORED",
+      "KV_PROJECTION_SERVING_LIBRARY",
+      "SEGMENT_VS_ANCHOR_VERIFICATION_DEMONSTRATED"
+    ],
+    "finish_point": {
+      "acceptance_test": "The library segment stands anchored (anchor sequence + entry named) and at least one KV projection serves the library with segment-vs-anchor verification demonstrated by replay",
+      "predicate": "EOS_DEVICE_S0_8_LIBRARY_RESIDENCE_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane readback of the filed deliverable against the queue item in the Ecosystem KV coordination folder",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:7f8c9b13b777ccb377850b6c55685f0e30300b8217ababd854a537e6b5bec081",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

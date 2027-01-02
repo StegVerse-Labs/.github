@@ -1,0 +1,38 @@
+{
+  "schema": "stegverse.goal-scope-seal/v1",
+  "task_id": "JORDAN-CURES-REMAINDER-001",
+  "scope": {
+    "goal": "Discharge the two remainders of the Jordan Ephraim examination cures filed as LANE__INSTRUCTION__REMAINING__CURES__01 (Ecosystem KV coordination folder, Drive 1XPPkkFi84pivofXjtCdbD-1gCDWXrekN, 4,200 B, MD5 8eb3a7f11d2886716af6771d95e16c1f). Item 1: a Build Lane other than Copilot (author) and other than the Claude lane (filer) reviews StegVerse-Labs/.github PR #3590 by execution against issue #3589's criteria - the four corrupted-census cases fail validation, the clean census at the PR head passes, and the Base (0x2105) EIP1193 entry stands transitioned with its ERC-1271 wording bound stated - then merges the PR and posts the discharge receipt on #3589, or posts the exact failing predicate and leaves it open. Item 2: retire StegVerse-Labs/Site interlacing/check.py, the served-verdict check Jordan located, by removal from Site main or by replacing its verdict path with recompute under the published derivation rule; the standing public check is stegverse.org/recheck (PR #1742, landed 2026-12-21); discharge receipt filed on the #3507 pairing naming the form taken and the merge commit, verified by a lane other than the Claude lane. Attribution in both discharges: Jordan Ephraim (Komarapu Jordan Ephraim; QuantumShield, AgentCrypt), pinned at anchor chain sequence 305. OWNER ACTS: NONE - the principal directed 2026-12-21 11:37 CST that the remaining changes the coordinator cannot make be instructed to the appropriate lane.",
+    "targets": {
+      "organizations": [
+        "StegVerse-Labs"
+      ],
+      "repositories": [
+        "StegVerse-Labs/.github",
+        "StegVerse-Labs/Site"
+      ],
+      "components": [
+        "quantum-wallet-signature-census",
+        "census-validator",
+        "interlacing-check",
+        "recheck-surface"
+      ]
+    },
+    "expected_evidence_predicates": [
+      "PR3590_FOUR_CASES_FAIL_VALIDATION",
+      "PR3590_CLEAN_CENSUS_PASSES",
+      "BASE_EIP1193_TRANSITION_WORDING_BOUND_STATED",
+      "CHECK_PY_SERVED_VERDICT_PATTERN_RETIRED",
+      "DISCHARGE_RECEIPTS_FILED_WITH_ATTRIBUTION"
+    ],
+    "finish_point": {
+      "acceptance_test": "Issue #3589 carries a discharge receipt from a non-author, non-filer lane reporting the four corrupted cases failing, the clean census passing, and the Base transition wording bound, with PR #3590 merged; and the #3507 pairing carries the check.py retirement receipt (removal or recompute replacement, merge commit named), verified by a lane other than the Claude lane. Either item failing returns its exact predicate on its surface instead.",
+      "predicate": "JORDAN_CURES_REMAINDER_DISCHARGED_OR_NONALLOW",
+      "verifier_entrypoint": "Independent lane execution of the validator cases at the PR head and readback of the merged state and the Site main tree",
+      "lowest_supported_mode": "E0"
+    }
+  },
+  "scope_digest": "sha256:c3fe43271626fee7a92b144ac92ffa22115565552fb0a7d6cb50b012b99140f6",
+  "supersedes_scope_digest": null,
+  "authority_effect": "NONE_SCOPE_SEAL_ONLY"
+}

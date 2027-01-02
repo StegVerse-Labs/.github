@@ -1,0 +1,11 @@
+{
+  "schema": "stegverse.cosv-task-vector-index-entry/v1",
+  "task_id": "STEGCOIN-ISSUANCE-AND-METERING-001",
+  "repository": "StegVerse-Labs/.github",
+  "registry_ref": "data/canonical-task-records/STEGCOIN-ISSUANCE-AND-METERING-001.json",
+  "source_state_vector_ref": "control/task-vectors/STEGCOIN-ISSUANCE-AND-METERING-001.json",
+  "vector": "10300000110000",
+  "vector_state": "EMITTED",
+  "profile": "task.v1",
+  "authority_effect": "NONE"
+}
