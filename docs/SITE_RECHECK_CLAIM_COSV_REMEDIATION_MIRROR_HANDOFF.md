@@ -31,3 +31,25 @@ All original `SITE-DOMAIN-NODE-CONNECTION-20261119` release predicates are now o
 [Site issue #1761](https://github.com/StegVerse-Labs/Site/issues/1761) contains the exact local candidate (SHA-256 `8ef5bce26b1f6f44cda1beebb64b12832f43402f4ee654d058c2d8a41f145df8`) for the newly exposed independently owned social-presence predicate. Current source has four owner-recorded networks while the old verifier demands two; all source verification fields say OBSERVED. Discord public API confirmed guild ID; LinkedIn and X blocked; Facebook redirected to different numeric ID. Safe candidate preserves observed references while withholding three unverified canonical links; waits for authorized social owner review/admission and a real fresh scoped claim. Nine negative changes refused. Actual full local application validation 115/115 PASS with both candidates. No independent account control or external publication inferred. The original social claim is terminal and cannot be reused.
 
 **Continuation:** use existing owner/coordination producer for authoritative admission of the separate social source repair, adopt or revise the conservative candidate with real evidence, commit regression tests and social README/handoff, run exact-head validation and reconcile Site #1760 to fresh main. Only after all required checks are green perform protected merge, independently observe current-main Bootstrap, and dispose the proposed registry successor using the canonical transition owner; do not mint a claim/fence or mark completion prematurely. #3632 remains the coordination intake. No current registry state changed.
+
+## Proposed parent maintenance catalog binding (owner review only)
+
+The provisional `TASK-2026-0019` references the existing sealed `SITE-RECHECK-CLAIM-COSV-REMEDIATION-001` record at G435. This is a proposed source identity, not a reservation, request, claim or grant. Its two exclusive paths are the existing domain claim fragment and COSV adoption handoff. The README is an intentionally shared implementation/maintenance surface already present in TASK-2026-0017; a second exclusive README scope conflicts. Do not infer shared-path coverage or approve a combined branch from non-overlapping catalog paths. The three new claim/projection paths still require explicit owner coverage based on the real claim, never the specimen filename.
+
+Run `python3 -I docs/evidence/site-allocator/parent_preflight.py` for bounded parent/child scope and collision checks. Do not queue this row, add a request, resurrect the superseded parent request-only draft, or reuse the child's materialization. The existing owner must determine whether the already-evidenced native terminalization-only route suffices for parent maintenance or whether separate real parent admission/grant is required for the combined PR; return the native disposition using the existing #3632/#3451 intake. Independently ratify the actual single Site branch claim and all eleven paths on P4. Recheck candidate number, source floor, scope, and current generation before any adoption. No scope extension to TASK-2026-0018, RTG or merge controls.
+
+
+## Native selector review correction — 2026-12-26 CST
+
+The parent route is a source-only provisional TASK-2026-0019 selector declaration, not a new materialization or adopted task. [Existing allocator review #3649](https://github.com/StegVerse-Labs/.github/pull/3649)
+and [review evidence](evidence/site-allocator/README.md) carry the source-only
+selector and explicit targeted-dispatch correction. No request is activated,
+no task is queued, and no native receipt, live fence, independent P4 or Site
+source authorization is inferred. Keep the actual eleven-path boundary and
+prior consumption checks; resume only with the actual verified native evidence.
+
+## Review refreshed after the Gallery allocator merge
+
+The merged exact-byte current-main retry interface remains in use, including the Gallery admission check. The Site remediation routes require distinct, matching canonical ingress projections with no existing WorkerCoordinator claim or fence. G435 still records both tasks as proposed. Source review status and hosted checks do not stand in for native custody or independent P4 for the eleven-path Site branch.
+
+The provisional parent route also refuses reuse of any original enforcement ingress-identity field. The enforcement task remains distinct and does not grant source maintenance or social implementation authority. No change to the eleven-path P4 boundary.

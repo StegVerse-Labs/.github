@@ -249,6 +249,11 @@ SITE_ROUTES = {
     REQUEST_REL.with_name("org-claim-allocator-site-gallery-001.json"):
         ("TASK-2026-0020", "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001",
          "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-GALLERY-001"),
+    # Proposed parent maintenance route. This is a routing label only, not an
+    # issued request, ingress materialization, admission, or branch claim.
+    REQUEST_REL.with_name("org-claim-allocator-site-recheck-001.json"):
+        ("TASK-2026-0019", "SITE-RECHECK-CLAIM-COSV-REMEDIATION-001",
+         "RESIDENT-EXEC-ORG-CLAIM-ALLOCATOR-SITE-RECHECK-001"),
 }
 
 
@@ -256,6 +261,7 @@ SITE_DEPENDENCY_SURFACES = {
     "TASK-2026-0017": "site:social-presence",
     "TASK-2026-0018": "site:main-merge-enforcement",
     "TASK-2026-0020": "site:workspace-device-kv",
+    "TASK-2026-0019": "site:domain-node-claim-cosv-maintenance",
 }
 
 
@@ -264,50 +270,85 @@ GALLERY_GOAL = "KV-AVATAR-ARTKV-CREATOR-ECONOMY-001"
 GALLERY_COSV = "10100000110000"
 
 
-def require_gallery_ingress_projection(source: Path, catalog: Mapping[str, Any]) -> None:
-    """Reject unprojected Gallery queue entries; this checks source consistency only.
+SITE_ADMISSION_TASKS = {"TASK-2026-0017", "TASK-2026-0018", "TASK-2026-0019"}
+
+
+# Pin the original social ingress identity. This is ONLY a source consistency
+# gate on the canonical projection; it does not authenticate a TV/TVC receipt,
+# mint admission, or replace the actual native prior-consumption verification.
+SITE_SOCIAL_INGRESS = {
+    "materialization_id": "INTR-MAT-3c244a8672c45815167048b1",
+    "request_hash": "sha256:930b785c811c54e93df148d46b05b407bbe488b59cbab4b464d24be7f1f3045f",
+    "payload_hash": "sha256:65880da1c9b17b7103ec466ebe3d418c620a820d6d3854852e19ecec33201cee",
+}
+
+
+# Separate original enforcement intake, reviewed as source consistency only.
+SITE_ENFORCEMENT_INGRESS = {
+    "materialization_id": "INTR-MAT-e4859152588201a8a312f2fa",
+    "request_hash": "sha256:71c7a6445918a79ab2c5e6d3d5a24b41bcb7f9f4a39e8c994ed481af7e62bf95",
+    "payload_hash": "sha256:1765d007d2ddc863b901039b5f7be2eeac41b1c7471691db2e1573f85617c81c",
+}
+
+
+def require_site_ingress_projection(
+        source: Path, catalog: Mapping[str, Any], target: str, goal: str) -> None:
+    """Check the existing admission projection before a scoped request is selected.
 
     The actual ingress, consumption and claim/fence receipts must still
     originate in their existing native authorities. This gate neither verifies
     a signature from source metadata nor creates an authorization.
     """
+    prefix = "GALLERY" if target == GALLERY_TASK else "SITE"
     ref = catalog.get("canonical_task_record")
     try:
         record = load_json(source / str(ref))
         registry = load_json(source / "data/canonical-task-registry.json")
     except (OSError, ValueError, RuntimeError) as exc:
-        raise RuntimeError("GALLERY_CANONICAL_INGRESS_NOT_PROJECTED") from exc
+        raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_NOT_PROJECTED") from exc
     rows = [row for row in registry.get("tasks", []) if isinstance(row, dict)
-            and row.get("task_id") == GALLERY_GOAL]
+            and row.get("task_id") == goal]
     if len(rows) != 1 or rows[0] != record:
-        raise RuntimeError("GALLERY_CANONICAL_PROJECTION_MISMATCH")
+        raise RuntimeError(f"{prefix}_CANONICAL_PROJECTION_MISMATCH")
     runtime = record.get("runtime_refs")
     claim = record.get("worker_claim")
     completion = record.get("completion")
     evidence = record.get("existing_evidence_refs")
-    if (record.get("task_id") != GALLERY_GOAL
-            or record.get("correlation_id") != GALLERY_GOAL
-            or record.get("cosv_task_vector") != GALLERY_COSV
+    if (record.get("task_id") != goal
+            or record.get("correlation_id") != goal
+            or (target == GALLERY_TASK and record.get("cosv_task_vector") != GALLERY_COSV)
             or record.get("coordination_state") not in {"INGRESS_ADMITTED", "CLAIMABLE"}
             or not isinstance(runtime, dict) or runtime.get("ingress_state") != "INGRESS_ADMITTED"
             or not isinstance(claim, dict) or claim.get("authority") != "WORKERCOORDINATOR"
             or claim.get("claim_ref") is not None or claim.get("fence_ref") is not None
             or not isinstance(completion, dict) or completion.get("claimed") is not False
             or completion.get("validated") is not False or not isinstance(evidence, list)):
-        raise RuntimeError("GALLERY_CANONICAL_INGRESS_NOT_PROJECTED")
+        raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_NOT_PROJECTED")
     mid = runtime.get("materialization_id")
     if (not isinstance(mid, str) or not mid.startswith("INTR-MAT-")
             or len(mid) != 33 or any(ch not in "0123456789abcdef" for ch in mid[9:])):
-        raise RuntimeError("GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID")
+        raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_REFERENCE_INVALID")
     for field in ("request_hash", "payload_hash"):
         digest = runtime.get(field)
         if (not isinstance(digest, str) or not digest.startswith("sha256:")
                 or len(digest) != 71 or any(ch not in "0123456789abcdef" for ch in digest[7:])):
-            raise RuntimeError("GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID")
+            raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_REFERENCE_INVALID")
     for field in ("ingress_receipt_ref", "consumption_receipt_ref"):
         value = runtime.get(field)
         if not isinstance(value, str) or not value.strip() or value not in evidence:
-            raise RuntimeError("GALLERY_CANONICAL_INGRESS_REFERENCE_INVALID")
+            raise RuntimeError(f"{prefix}_CANONICAL_INGRESS_REFERENCE_INVALID")
+
+    if target == "TASK-2026-0017" and any(
+            runtime[key] != value for key, value in SITE_SOCIAL_INGRESS.items()):
+        raise RuntimeError("SITE_SOCIAL_ORIGINAL_INGRESS_MISMATCH")
+    if target == "TASK-2026-0018" and any(
+            runtime[key] != value for key, value in SITE_ENFORCEMENT_INGRESS.items()):
+        raise RuntimeError("SITE_ENFORCEMENT_ORIGINAL_INGRESS_MISMATCH")
+    if target == "TASK-2026-0019":
+        if any(runtime[key] == value for key, value in SITE_SOCIAL_INGRESS.items()):
+            raise RuntimeError("SITE_PARENT_CHILD_INGRESS_REUSE")
+        if any(runtime[key] == value for key, value in SITE_ENFORCEMENT_INGRESS.items()):
+            raise RuntimeError("SITE_PARENT_ENFORCEMENT_INGRESS_REUSE")
 
 
 def single_site_request(source: Path, root: Path, rel: Path):
@@ -328,8 +369,8 @@ def single_site_request(source: Path, root: Path, rel: Path):
         raise RuntimeError("SITE_CATALOG_GOAL_MISMATCH")
     if observed.get("task_status_observed") != "queued":
         raise RuntimeError("TARGET_TASK_NOT_QUEUED")
-    if target == GALLERY_TASK:
-        require_gallery_ingress_projection(source, catalog)
+    if target == GALLERY_TASK or target in SITE_ADMISSION_TASKS:
+        require_site_ingress_projection(source, catalog, target, goal)
     return request
 
 

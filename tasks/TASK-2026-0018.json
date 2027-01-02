@@ -1,0 +1,55 @@
+{
+  "schema": "stegverse.org-task/v0.2",
+  "task_id": "TASK-2026-0018",
+  "organization": "StegVerse-Labs",
+  "goal": "Allocator projection of SITE-MAIN-MERGE-GATE-ENFORCEMENT-001 (COSV 10100000110000). Prevent recurrence of unprotected StegVerse-Labs/Site main merges after failed pre-work reconciliation, as observed at Site PR #1766 after #1759. Reconcile historical #1766 provenance without retrospective admission; with actual scoped owner admission, install or restore effective prospective protected-main enforcement of exact-head required check contexts and no unauthorized bypass, test red or missing checks cannot merge, and verify one legitimate admitted exact-head protected merge with current-main validation. Record authenticated control evidence and route the separately owned production promotion boundary to the existing SPPA owner; no SPPA, custody, source claim, chain, publication, credential or social-source mutation in this scope. Keep proposed until independent admission readback. No grant, branch reservation or administrative rights.",
+  "status": "proposed",
+  "requested_at": "2026-12-25T22:55:35Z",
+  "priority_class": "normal",
+  "requirements": {
+    "mandatory": [
+      {
+        "repository": {
+          "host": "github.com",
+          "owner": "StegVerse-Labs",
+          "name": "Site",
+          "full_name": "StegVerse-Labs/Site",
+          "default_branch": "main"
+        },
+        "mode": "scoped_exclusive",
+        "preemptible": true,
+        "scope": {
+          "paths": [],
+          "contracts": [],
+          "release_surfaces": [],
+          "capabilities": [
+            "site-main-effective-protected-branch-rule",
+            "site-main-required-exact-head-check-and-bypass-enforcement",
+            "site-1766-historical-merge-provenance-observation",
+            "site-main-merge-negative-control"
+          ],
+          "workflows": [],
+          "dependency_surfaces": [
+            "site:main-merge-enforcement"
+          ]
+        }
+      }
+    ],
+    "optional": []
+  },
+  "dependencies": [],
+  "workspace": {
+    "branch": "review/site-main-merge-gate-3638",
+    "merge_target": "main",
+    "direct_push_allowed": false,
+    "pull_request_required": true
+  },
+  "canonical_task_record": "data/canonical-task-records/SITE-MAIN-MERGE-GATE-ENFORCEMENT-001.json",
+  "authority": {
+    "heartbeat_grants_claim_authority": false,
+    "workercoordinator_authority_owner": "StegVerse-Labs/.github WorkerCoordinator",
+    "credential_authority": "TV/TVC",
+    "github_token_runtime_authority": "NONE",
+    "runtime_execution_inferred": false
+  }
+}

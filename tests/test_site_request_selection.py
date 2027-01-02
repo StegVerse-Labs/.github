@@ -49,13 +49,31 @@ class Selection(unittest.TestCase):
             requirements={"mandatory":[dict(repository={"full_name":"StegVerse-Labs/Site"},scope=scope)]}))
         self.write(self.rel,req)
         self.req=req
-        if target == c.GALLERY_TASK and status == "queued":
-            self.project_gallery_fixture()
+        if status == "queued":
+            if target == c.GALLERY_TASK:
+                self.project_gallery_fixture()
+            elif target in c.SITE_ADMISSION_TASKS:
+                self.project_site_fixture(target, goal)
+
+    def project_site_fixture(self, target, goal):
+        identity = dict(c.SITE_SOCIAL_INGRESS)
+        if target == "TASK-2026-0018":
+            identity = dict(c.SITE_ENFORCEMENT_INGRESS)
+        elif target == "TASK-2026-0019":
+            identity = {
+                "materialization_id": "INTR-MAT-" + "a" * 24,
+                "request_hash": "sha256:" + "b" * 64,
+                "payload_hash": "sha256:" + "c" * 64,
+            }
+        return self.project_ingress_fixture(goal, identity)
 
     def project_gallery_fixture(self):
+        return self.project_ingress_fixture(c.GALLERY_GOAL, {})
+
+    def project_ingress_fixture(self, goal, identity):
         # A deliberately synthetic *source projection*, not an ingress receipt.
         # It verifies source consistency only; never invokes either authority.
-        rel = Path("data/canonical-task-records") / (c.GALLERY_GOAL + ".json")
+        rel = Path("data/canonical-task-records") / (goal + ".json")
         record = c.load_json(ROOT / rel)
         refs = {
             "materialization_id": "INTR-MAT-" + "a" * 24,
@@ -64,6 +82,7 @@ class Selection(unittest.TestCase):
             "ingress_receipt_ref": "fixture:ingress",
             "consumption_receipt_ref": "fixture:consumption",
             "ingress_state": "INGRESS_ADMITTED",
+            **identity,
         }
         record.update(coordination_state="INGRESS_ADMITTED", runtime_refs=refs)
         record["existing_evidence_refs"] += [refs["ingress_receipt_ref"], refs["consumption_receipt_ref"]]
@@ -181,6 +200,94 @@ class Selection(unittest.TestCase):
         self.commit()
         with self.assertRaisesRegex(RuntimeError, "SITE_CATALOG_GOAL_MISMATCH"):
             self.select()
+
+    def test_site_queued_catalog_requires_matching_unclaimed_admission(self):
+        for index, (_, (target, goal, _)) in enumerate(c.SITE_ROUTES.items()):
+            if target not in c.SITE_ADMISSION_TASKS:
+                continue
+            with self.subTest(target=target):
+                self.stage(index)
+                rel, record = self.project_site_fixture(target, goal)
+                self.commit()
+                self.assertEqual(self.dispatch(), (self.rel,))
+                record["coordination_state"] = "CLAIMED"
+                self.write(rel, record)
+                with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_PROJECTION_MISMATCH"):
+                    self.dispatch()
+                self.write(Path("data/canonical-task-registry.json"), {"tasks": [record]})
+                with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_INGRESS_NOT_PROJECTED"):
+                    self.dispatch()
+                (self.src / rel).unlink()
+                with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_INGRESS_NOT_PROJECTED"):
+                    self.dispatch()
+
+    def test_site_ingress_identities_cannot_be_swapped(self):
+        for index, (_, (target, goal, _)) in enumerate(c.SITE_ROUTES.items()):
+            if target not in c.SITE_ADMISSION_TASKS:
+                continue
+            with self.subTest(target=target):
+                self.stage(index)
+                self.commit()
+                if target == "TASK-2026-0019":
+                    identity = dict(c.SITE_SOCIAL_INGRESS)
+                    error = "SITE_PARENT_CHILD_INGRESS_REUSE"
+                elif target == "TASK-2026-0018":
+                    identity = dict(c.SITE_SOCIAL_INGRESS)
+                    error = "SITE_ENFORCEMENT_ORIGINAL_INGRESS_MISMATCH"
+                else:
+                    identity = {"materialization_id": "INTR-MAT-" + "a" * 24}
+                    error = "SITE_SOCIAL_ORIGINAL_INGRESS_MISMATCH"
+                self.project_ingress_fixture(goal, identity)
+                with self.assertRaisesRegex(RuntimeError, error):
+                    self.dispatch()
+
+    def test_enforcement_actual_proposed_record_refuses_queued_specimen(self):
+        task = c.load_json(ROOT / "tasks/TASK-2026-0018.json")
+        req = c.load_json(ROOT / "docs/evidence/site-allocator/enforcement.request.json.txt")
+        rel = c.REQUEST_REL.with_name("org-claim-allocator-site-enforcement-001.json")
+        record_rel = Path(task["canonical_task_record"])
+        record = c.load_json(ROOT / record_rel)
+        self.assertEqual(record["coordination_state"], "PROPOSED")
+        self.assertEqual(task["status"], "proposed")
+        self.assertFalse((ROOT / rel).exists())
+        task["status"] = "queued"  # isolated negative fixture; never a live request
+        self.rel, self.req = rel, req
+        self.write(Path("tasks/TASK-2026-0018.json"), task)
+        self.write(rel, req)
+        self.write(record_rel, record)
+        self.write(Path("data/canonical-task-registry.json"), {"tasks": [record]})
+        self.commit()
+        for action in (self.select, self.dispatch):
+            with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_INGRESS_NOT_PROJECTED"):
+                action()
+        runtime = self.src / "runtime"
+        self.write(Path("runtime") / rel, req)
+        with self.assertRaisesRegex(RuntimeError, "SITE_CANONICAL_INGRESS_NOT_PROJECTED"):
+            c.request_paths(self.src, runtime)
+
+    def test_enforcement_each_original_binding_required(self):
+        i = next(i for i, value in enumerate(c.SITE_ROUTES.values())
+                 if value[0] == "TASK-2026-0018")
+        self.stage(i)
+        self.commit()
+        goal = c.SITE_ROUTES[self.rel][1]
+        for field, value in c.SITE_ENFORCEMENT_INGRESS.items():
+            with self.subTest(field=field):
+                identity = dict(c.SITE_ENFORCEMENT_INGRESS)
+                identity[field] = value[:-1] + ("0" if value[-1] != "0" else "1")
+                self.project_ingress_fixture(goal, identity)
+                with self.assertRaisesRegex(RuntimeError, "SITE_ENFORCEMENT_ORIGINAL_INGRESS_MISMATCH"):
+                    self.dispatch()
+
+    def test_parent_cannot_reuse_enforcement_identity(self):
+        i = next(i for i, value in enumerate(c.SITE_ROUTES.values())
+                 if value[0] == "TASK-2026-0019")
+        self.stage(i)
+        self.commit()
+        goal = c.SITE_ROUTES[self.rel][1]
+        self.project_ingress_fixture(goal, c.SITE_ENFORCEMENT_INGRESS)
+        with self.assertRaisesRegex(RuntimeError, "SITE_PARENT_ENFORCEMENT_INGRESS_REUSE"):
+            self.dispatch()
 
     def test_exact_manual_site_retry_never_fans_out(self):
         for idx in range(len(c.SITE_ROUTES)):

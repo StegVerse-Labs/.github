@@ -17008,7 +17008,9 @@
    "data/canonical-task-records/KV-AVATAR-ARTKV-CREATOR-ECONOMY-001.json",
    "data/canonical-task-registry.json",
    "docs/evidence/kv-gallery-allocator/gallery.request.json.txt",
+   "docs/evidence/site-allocator/enforcement.request.json.txt",
    "scripts/consume_org_claim_allocator_request.py",
+   "tasks/TASK-2026-0018.json",
    "tasks/TASK-2026-0020.json"
   ],
   "tests/test_source_receipt_on_ledger.py": [
